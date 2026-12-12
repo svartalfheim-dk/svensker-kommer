@@ -2,6 +2,7 @@ import './style.css'
 import './collection.css'
 import './campaign.css'
 import './evner.css'
+import './mixer.css'
 import {heroSkills,towerSkills} from './evner.js'
 import {loadPieces} from './pieces.js'
 import {loadVest} from './vest.js'
@@ -10,13 +11,15 @@ import {readProgress,loadRound,checkpoint} from './progress.js'
 import {View} from './render.js'
 import {getSpire} from './kit.js'
 import {HUD,$} from './ui.js'
-import {AudioFX} from './audio.js'
+import {AudioFX,decodeClips} from './audio.js'
+import {foley} from './foley.js'
+import {instruments} from './instruments.js'
 import {district} from './tour.js'
 import {trackMission} from './quests.js'
 import {Effects} from './fx.js'
 
 class App{
-  constructor(spire){
+  constructor(spire,clips){
     this.view=new View($('#view'),spire)
     this.fx=new Effects(this.view)
     this.sessions=[];this.best=[];this.speed=1
@@ -25,7 +28,7 @@ class App{
     try{this.seals=new Set(JSON.parse(localStorage.getItem('kbh-stempler')||'[]'))}catch{}
     this.buns=new Set()
     try{this.buns=new Set(JSON.parse(localStorage.getItem('sk-kanel')||'[]'))}catch{}
-    this.audio=new AudioFX(district)
+    this.audio=new AudioFX(district,clips)
     this.hud=new HUD(this)
     this.progress=readProgress()
     let last=0
@@ -50,7 +53,7 @@ class App{
     if(this.game.done)this.hud.open('result')
     this.last=performance.now()
   }
-  soundScene(){this.audio.scene(this.game.index,this.game.state,this.paused)}
+  soundScene(){this.audio.scene(this.game.index,this.game.state,this.paused,this.game.wave)}
   save(){
     const g=this.game
     if(g.done||g.state==='ready'||!g.spent)this.progress[g.index]=checkpoint(g)
@@ -86,6 +89,7 @@ class App{
     if(type==='buff')this.hud.toast(g.power.name+'! '+g.power.role+'.',1400)
     if(type==='end'){
       if(g.challenge){
+        if(!this.buns.has(g.index))this.audio.emit('prize')
         this.buns.add(g.index)
         try{localStorage.setItem('sk-kanel',JSON.stringify([...this.buns]))}catch{}
       }
@@ -196,8 +200,8 @@ class App{
   }
 }
 async function main(){
-  const [spire]=await Promise.all([getSpire(),loadPieces(),loadVest(),loadOest()])
-  const app=new App(spire)
+  const [spire,clips]=await Promise.all([getSpire(),decodeClips({...foley,...instruments}),loadPieces(),loadVest(),loadOest()])
+  const app=new App(spire,clips)
   $('#loading').hidden=true
   if(DEBUG){window.app=app;window.view=app.view}
 }

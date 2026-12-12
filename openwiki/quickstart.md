@@ -1,31 +1,33 @@
 ---
 type: guide
 title: Find rundt i Svenskerne Kommer!
-description: Start første bølge med en placeret helt og find opgraderinger, forsøg, de 17 steder og kilderne bag dem.
+description: Start din første bølge, placér en helt og hør musikken fra fire landsdele.
 tags: [quickstart, denmark, tower-defense]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T14:08:25.406Z
+    at: 2026-12-12T14:29:12.702Z
 sources:
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
+  - id: openwiki-source-4a06cca645fd77f106b3ba64
+    resource: repo://research/lyd.md
   - id: openwiki-source-b599c75cc50874dab9fc7073
     resource: repo://research/spildesign.md
   - id: openwiki-source-42922f6f5023be9002456157
     resource: repo://src/evner.js
   - id: openwiki-source-d108f687449b962ddcdaeba8
     resource: repo://src/main.js
+  - id: openwiki-source-8634fadd8036282804bce28c
+    resource: repo://src/mixer.js
   - id: openwiki-source-caa3fdb5e9a561a0df6032be
     resource: repo://src/progress.js
   - id: openwiki-source-f17dac415363235bca07c2b4
     resource: repo://tests/collection.test.js
   - id: openwiki-source-c1e49d3acc0d26972a2e5b40
     resource: repo://tests/evner.test.js
-  - id: openwiki-source-b8ad925ff8608957375ba38a
-    resource: repo://tools/build.mjs
   - id: openwiki-source-da38d7a15473edf5bbb0a3db
     resource: repo://tools/skills.mjs
-generated: { by: "codex", at: "2026-12-12T14:08:25.406Z" }
+generated: { by: "codex", at: "2026-12-12T14:29:12.702Z" }
 ---
 
 # Find rundt i Svenskerne Kommer!
@@ -35,6 +37,10 @@ generated: { by: "codex", at: "2026-12-12T14:08:25.406Z" }
 Åbn `dist/index.html` i en browser med WebGL 2. Tryk på heltens portræt, vælg H.C. Andersen, bekræft og tryk på et lysende plus ved vejen. Byg en kanon i svinget efter broen. Start bølgen. Når gruppen er samlet, tryk på **Ællingeflokken**. Læg mærke til, hvem der går fri af trylleriet. Brug derefter **Bybogen** for at undersøge Christiansborgs tre kroner, mens spillet venter.
 
 Skjoldet eller **K** åbner Danmarkskortet med 17 baner fordelt på fire områder. Alle har ti bølger. I pausen står Kong Kanels frivillige udfordring. Skal du bruge en bestemt helt, skal du vælge den før første bølge.
+
+## Hør musikken
+
+Tryk på et kort, åbn **Pause** og tryk **Lyt**. Her kan du justere styrken på musik og effekter hver for sig. Prøv at lytte før og efter start på bølge 5. Der kommer ekstra horn og rytme i kampen. [Lytteguiden](../research/lyd.md) viser, hvor de gratis optagelser kommer fra.
 
 ## Hvordan får du en ravdrage?
 
@@ -55,7 +61,7 @@ Ved baneskift bliver den aktuelle kamp i fanen. Ved genindlæsning henter spille
 | Hvornår betaler Møntgården sig? | [Strategi og balance](spil/strategi.md) | [Seks spilreferencer og simuleringer](../research/spildesign.md) |
 | Hvad kan man lære på banerne? | [Bybogens 51 stop](danmark/bybogen.md) | [Alle tekster, spørgsmål og kildehenvisninger](../src/steder.js) |
 | Hvor findes de enkelte steder? | [Danmarks 17 baner](danmark/nye-baner.md) | [Kilder, tvivlsspørgsmål og idéer til prototyper](../research/steder.md) |
-| Hvorfor ændrer musikken sig? | [Fire melodier og lyden af en bølge](udvikling/lyd.md) | [Noder og afspilning](../src/audio.js) |
+| Hvorfor ændrer musikken sig? | [Fire melodier og lyden af en bølge](udvikling/lyd.md) | [Noder](../src/score.js) og [afspilning](../src/audio.js) |
 | Hvordan blev arkitekturen til? | [Geometrioversigt](../research/geometri.md) | [Stedernes særpræg og kilder](../research/steder.md) |
 | Hvordan bygger man en ny version? | [Modeller, browserfil og prøver](udvikling/byg-og-test.md) | [Kommandoer, betjening og forlæg](../README.md) |
 

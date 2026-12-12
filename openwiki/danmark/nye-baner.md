@@ -1,11 +1,11 @@
 ---
 type: roadmap
 title: Danmarks 17 baner og deres vartegn
-description: Fra Christiansborg til Hammershus med stedernes særlige valg og kanelopgaver.
+description: De fire landsdele, alle 17 steder og deres opgaver i sidste bølge.
 tags: [level-design, architecture, landmarks, campaign]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T14:08:25.406Z
+    at: 2026-12-12T14:29:12.702Z
 sources:
   - id: openwiki-source-fa7dd566ce666c98ed26d300
     resource: repo://research/steder.md
@@ -29,12 +29,12 @@ sources:
     resource: repo://src/vest.js
   - id: openwiki-source-7cd02529226e48ae271d6f6c
     resource: repo://tests/quests.test.js
-generated: { by: "codex", at: "2026-12-12T14:08:25.406Z" }
+generated: { by: "codex", at: "2026-12-12T14:29:12.702Z" }
 ---
 
 # Danmarks 17 baner og deres vartegn
 
-Tryk på skjoldet i spillet eller brug **K**. Vælg et område på kortet. Alle steder er åbne fra begyndelsen. På mindre skærme erstatter fire områdeknapper kortet. En sejr med den lokale opgave opfyldt gennem hele sidste bølge giver en kanelbolle. Du finder kravet i pausen eller med **O**.
+Tryk på skjoldet i spillet eller brug **K**. Vælg et område på kortet. Alle steder er åbne fra begyndelsen. På mindre skærme erstatter fire områdeknapper kortet. Når du rejser til en anden landsdel, skifter [musikken](../udvikling/lyd.md) også. En sejr med den lokale opgave opfyldt gennem hele sidste bølge giver en kanelbolle. Du finder kravet i pausen eller med **O**.
 
 ## Fra Slotsholmen til Bornholm
 

@@ -80,7 +80,7 @@ test('Placering og begge træningstrin har hver sit signal, og tætte pulser dæ
   assert.equal(notes.length,4)
 })
 
-test('Fire landsdele har egne melodier, roligere mellemspil og pauser',()=>{
+test('Fire landsdele har egne melodier, roligere mellemspil og to lette overgangstakter',()=>{
   const {audio,notes}=record()
   const melodies=new Set()
   for(let i=0;i<4;i++){
@@ -94,7 +94,7 @@ test('Fire landsdele har egne melodier, roligere mellemspil og pauser',()=>{
     assert.ok(active.every(([,hz])=>Number.isFinite(hz)&&hz>0))
     melodies.add(JSON.stringify(active.map(([kind,hz])=>[kind,hz])))
     for(let tick=48;tick<60;tick++)audio.beat(tick,.23,0,true)
-    assert.equal(notes.length,0)
+    assert.ok(notes.length>0&&notes.length<active.length/8)
   }
   assert.equal(melodies.size,4)
 })
@@ -143,4 +143,59 @@ test('Musik og master gemmes hver for sig, og skjulte faner er lydløse',t=>{
   assert.ok(!audio.timer)
   audio.scene(0,'won')
   assert.ok(!audio.timer)
+})
+
+test('Skyderne huskes hver for sig og afviser ugyldige værdier',t=>{
+  const data=new Map([['sk-volume-effects','750'],['sk-volume-music','0']])
+  const prior=Object.getOwnPropertyDescriptor(globalThis,'localStorage')
+  const value={getItem:k=>data.get(k),setItem:(k,v)=>data.set(k,v)}
+  Object.defineProperty(globalThis,'localStorage',{configurable:true,value})
+  t.after(()=>{if(prior)Object.defineProperty(globalThis,'localStorage',prior);else delete globalThis.localStorage})
+  const audio=new AudioFX()
+  assert.deepEqual(audio.levels,{music:0,effects:75})
+  audio.setVolume('music',32)
+  audio.setVolume('music',NaN)
+  audio.setVolume('effects',105)
+  audio.setVolume('other',50)
+  assert.deepEqual(new AudioFX().levels,{music:32,effects:100})
+  assert.equal(data.size,2)
+  audio.setVolume('effects',-2)
+  assert.equal(new AudioFX().levels.effects,0)
+})
+
+test('En prøve i pausen og den normale musik bruger kun én timer',t=>{
+  const {audio}=record()
+  t.after(()=>audio.stopMusic())
+  audio.scene(0,'running',true,10)
+  assert.equal(audio.wave,10)
+  assert.ok(!audio.timer)
+  audio.startMusic(true)
+  const first=audio.timer
+  assert.ok(first&&audio.previewing)
+  audio.startMusic(true)
+  assert.equal(audio.timer,first)
+  audio.scene(0,'running',false,10)
+  assert.ok(!audio.previewing&&audio.timer&&audio.timer!==first)
+  audio.scene(1,'ready')
+  assert.equal(audio.song.name,'Lyng over heden')
+  audio.toggleMusic()
+  audio.startMusic(true)
+  assert.ok(!audio.previewing&&!audio.timer)
+})
+
+test('Alle 23 orkesteroptagelser indgår i gyldige musikstemmer',()=>{
+  const {audio}=record(),used=new Set()
+  audio.sample=(name,volume,delay,pan,speed,score,length)=>{
+    assert.ok(volume>0&&volume<1&&delay>=0&&Math.abs(pan)<=1)
+    assert.ok(speed>.45&&speed<2&&score&&length>0)
+    used.add(name)
+    return true
+  }
+  for(let i=0;i<4;i++)for(const live of [false,true])for(const wave of [1,10]){
+    audio.scene(i,live?'running':'ready',true,wave)
+    audio.variation=0
+    const step=20/(audio.song.pace*(live?1:.74))
+    for(let n=0;n<120;n++)audio.beat(n,step,n*step,live)
+  }
+  assert.equal(used.size,23)
 })

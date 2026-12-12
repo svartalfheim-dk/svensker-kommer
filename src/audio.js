@@ -1,35 +1,4 @@
-// Egne melodier i 6/8. Hver takt består af bastrin og seks ottendedele.
-// Et punkt forlænger tonen, en streg giver luft. Hver landsdel har to svar.
-const tunes=[
-  { // København · Slotstrappen
-    root:293.665,mode:[0,2,4,5,7,9,10],pace:87,lead:['horn','flute'],
-    bars:[
-      [1,'3.51.2'],[4,'4.326.'],[5,'5.7827'],[1,'3..1.-'],
-      [4,'6.548.'],[1,'5.3213'],[7,'4.327.'],[1,'8..5.-']
-    ]
-  },
-  { // Jylland · Lyng over heden
-    root:261.626,mode:[0,2,3,5,7,9,10],pace:78,lead:['bow','flute'],
-    bars:[
-      [1,'1.53.2'],[4,'4..654'],[7,'2.47.6'],[1,'5..3.-'],
-      [1,'8.756.'],[4,'4.6432'],[7,'2..432'],[1,'1...--']
-    ]
-  },
-  { // Fyn og Storebælt · Færgemandens hopsa
-    root:329.628,mode:[0,2,4,5,7,9,11],pace:93,lead:['flute','pluck'],
-    bars:[
-      [1,'-355.3'],[6,'6.35.6'],[2,'-42432'],[5,'5..2.-'],
-      [1,'-358.7'],[4,'6.84.3'],[5,'2.5723'],[1,'1..3.-']
-    ]
-  },
-  { // Sjælland og øerne · Lanterner i sundet
-    root:246.942,mode:[0,2,3,5,7,8,10],pace:82,lead:['flute','bow'],
-    bars:[
-      [1,'5..321'],[6,'6.54.3'],[7,'2.47.5'],[1,'3...-2'],
-      [4,'4..864'],[3,'5.37.5'],[7,'4.232.'],[1,'1...--']
-    ]
-  }
-]
+import {tunes,beat} from './score.js'
 
 // Styrken af grundtone og overtoner. Web Audio normaliserer og båndbegrænser dem.
 const colours={
@@ -57,19 +26,76 @@ const panAt=p=>Math.max(-.55,Math.min(.55,(p.x||0)/30))
 function enabled(key){
   try{return localStorage.getItem(key)!=='0'}catch{return true}
 }
+function volume(channel,initial){
+  try{
+    const n=localStorage.getItem('sk-volume-'+channel)
+    if(n!=null&&/^\d{1,3}$/.test(n)&&Number(n)<=100)return Number(n)
+  }catch{}
+  return initial
+}
+
+// Decode the bundled mono recordings before the first click. If a browser cannot
+// read an individual file, its synthesised counterpart is still available.
+export async function decodeClips(files){
+  const Offline=globalThis.OfflineAudioContext||globalThis.webkitOfflineAudioContext
+  const clips={}
+  if(!Offline)return clips
+  try{
+    const decoder=new Offline(1,1,24000)
+    await Promise.all(Object.entries(files).map(async([name,bytes])=>{
+      try{clips[name]=await decoder.decodeAudioData(bytes.slice().buffer)}catch{}
+    }))
+  }catch{}
+  return clips
+}
+
 function save(key,on){
   try{localStorage.setItem(key,on?'1':'0')}catch{}
 }
 
+// En kort stereoimpuls til orkestret. Direkte lyd og rumklang følger
+// samme musikskyder. Mønter, klik og andre korte signaler forbliver tørre.
+function stage(c,bus){
+  const dry=c.createGain()
+  dry.gain.value=1.36
+  dry.connect(bus)
+  if(!c.createConvolver)return dry
+  const hall=c.createConvolver(),wet=c.createGain()
+  const response=c.createBuffer(2,Math.round(c.sampleRate*.61),c.sampleRate)
+  let seed=2173
+  for(let ch=0;ch<2;ch++){
+    const a=response.getChannelData(ch)
+    let energy=0,y=0
+    for(let i=Math.round((.018+ch*.005)*c.sampleRate);i<a.length;i++){
+      seed=(Math.imul(seed,1664525)+1013904223)>>>0
+      y=.57*y+seed/2147483648-1
+      a[i]=y*Math.exp(-10*i/c.sampleRate)
+      energy+=a[i]*a[i]
+    }
+    const scale=1/Math.sqrt(energy)
+    for(let i=0;i<a.length;i++)a[i]*=scale
+  }
+  hall.normalize=false
+  hall.buffer=response
+  wet.gain.value=.18
+  dry.connect(hall).connect(wet).connect(bus)
+  return dry
+}
+
 export class AudioFX{
-  constructor(district=()=>0){
+  constructor(district=()=>0,clips={}){
     this.district=district
+    this.clips=clips
+    this.wave=1
+    this.levels={effects:volume('effects',75),music:volume('music',65)}
     this.song=tunes[0]
+    this.previewing=false
     this.muted=!enabled('kbh-sound')
     this.music=enabled('kbh-music')
     this.voices=new Set()
     this.until=new Map()
     this.variation=0
+    this.resumeBeat=0
     this.credit=3
     this.lastShot=0
     globalThis.document?.addEventListener('visibilitychange',()=>{
@@ -78,32 +104,56 @@ export class AudioFX{
       else if(!this.muted)this.unlock()
     })
   }
+  connect(c){
+    this.ctx=c
+    const mix=c.createDynamicsCompressor()
+    mix.threshold.value=-14
+    mix.knee.value=9
+    mix.ratio.value=7
+    mix.attack.value=.003
+    mix.release.value=.16
+    mix.connect(c.destination)
+    this.mix=mix
+    this.duck=c.createGain()
+    this.duck.connect(mix)
+    this.tracks={music:c.createGain(),effects:c.createGain()}
+    this.stage=stage(c,this.tracks.music)
+    this.tracks.music.connect(this.duck)
+    this.tracks.effects.connect(mix)
+    for(const [name,bus] of Object.entries(this.tracks))bus.gain.value=this.levels[name]/100
+    this.waves={}
+    for(const [name,partials] of Object.entries(colours)){
+      this.waves[name]=c.createPeriodicWave(new Float32Array(partials.length+1),new Float32Array([0,...partials]))
+    }
+    this.noise=c.createBuffer(1,c.sampleRate,c.sampleRate)
+    const samples=this.noise.getChannelData(0)
+    for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1
+  }
   unlock(){
     if(this.muted||globalThis.document?.hidden)return
     if(!this.ctx){
       const Context=globalThis.AudioContext||globalThis.webkitAudioContext
       if(!Context)return
-      try{this.ctx=new Context()}catch{return}
-      const c=this.ctx
-      const mix=c.createDynamicsCompressor()
-      mix.threshold.value=-14
-      mix.knee.value=9
-      mix.ratio.value=7
-      mix.attack.value=.003
-      mix.release.value=.16
-      mix.connect(c.destination)
-      this.mix=mix
-      this.waves={}
-      for(const [name,partials] of Object.entries(colours)){
-        this.waves[name]=c.createPeriodicWave(new Float32Array(partials.length+1),new Float32Array([0,...partials]))
-      }
-      this.noise=c.createBuffer(1,c.sampleRate,c.sampleRate)
-      const samples=this.noise.getChannelData(0)
-      for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1
+      try{this.connect(new Context())}catch{this.ctx=null;return}
     }
     if(this.sleeping||this.ctx.state!=='running')this.ctx.resume().catch(()=>{})
     this.sleeping=false
     this.startMusic()
+  }
+  setVolume(name,amount){
+    if(!['music','effects'].includes(name)||!Number.isFinite(amount))return
+    const n=Math.max(0,Math.min(100,Math.round(amount)))
+    this.levels[name]=n
+    try{localStorage.setItem('sk-volume-'+name,String(n))}catch{}
+    this.tracks?.[name].gain.setTargetAtTime(n/100,this.ctx.currentTime,.018)
+  }
+  // Give a hero, new rank or tower spell a brief opening in the score.
+  accent(){
+    if(!this.duck||!this.music)return
+    const t=this.ctx.currentTime,g=this.duck.gain
+    g.cancelScheduledValues(t)
+    g.setTargetAtTime(.57,t,.031)
+    g.setTargetAtTime(1,t+.42,.24)
   }
   toggle(){
     this.muted=!this.muted
@@ -140,6 +190,37 @@ export class AudioFX{
       }else v.source.stop(t)
       this.voices.delete(v)
     }
+  }
+  route(source,env,score,pan){
+    const c=this.ctx,bus=score?this.stage:this.tracks.effects
+    if(pan&&c.createStereoPanner){
+      const node=c.createStereoPanner()
+      node.pan.value=Math.min(1,Math.max(-1,pan))
+      env.connect(node).connect(bus)
+    }else env.connect(bus)
+    const voice={source,gain:env.gain,score}
+    this.voices.add(voice)
+    source.onended=()=>this.voices.delete(voice)
+  }
+  sample(id,level,delay=0,pan=0,rate=1,score=false,duration=0){
+    const buffer=this.clips[id]
+    if(!buffer||!this.audible||!this.tracks||this.voices.size>=44)return false
+    const c=this.ctx,t=c.currentTime+delay+.007
+    const source=c.createBufferSource(),env=c.createGain(),g=env.gain
+    source.buffer=buffer
+    source.playbackRate.value=rate
+    const len=Math.min(duration||Infinity,buffer.duration/rate)
+    const fade=duration?Math.min(.06,len*.32):Math.min(.008,len*.18)
+    g.value=0
+    g.setValueAtTime(0,t)
+    g.linearRampToValueAtTime(level,t+Math.min(.001,len*.1))
+    g.setValueAtTime(level,t+len-fade)
+    g.linearRampToValueAtTime(0,t+len)
+    source.connect(env)
+    this.route(source,env,score,pan)
+    source.start(t)
+    source.stop(t+len+.001)
+    return true
   }
   // Ét kort anslag. Ved støj styrer frekvensen et båndpas, ellers tonehøjden.
   play(kind,hz,duration,level,delay=0,end=hz,pan=0,score=false){
@@ -178,15 +259,8 @@ export class AudioFX{
     gain.linearRampToValueAtTime(level,t+attack)
     if(sustained)gain.linearRampToValueAtTime(level*.72,t+duration*.64)
     gain.exponentialRampToValueAtTime(.0001,t+duration)
-    if(pan&&c.createStereoPanner){
-      const node=c.createStereoPanner()
-      node.pan.value=pan
-      env.connect(node).connect(this.mix)
-    }else env.connect(this.mix)
-    const voice={source,gain,score}
-    this.voices.add(voice)
-    source.onended=()=>this.voices.delete(voice)
-    if(noise)source.start(t,Math.random()*(1-duration))
+    this.route(source,env,score,pan)
+    if(noise)source.start(t,Math.random()*Math.max(0,1-duration))
     else source.start(t)
     source.stop(t+duration+.01)
   }
@@ -194,9 +268,11 @@ export class AudioFX{
     const n=degree-1
     return this.song.root*2**(Math.floor(n/7)+this.song.mode[(n%7+7)%7]/12)
   }
-  scene(mapId,state,paused=false){
+  scene(mapId,state,paused=false,wave=1){
+    this.wave=wave
     if(this.mapId===mapId&&this.state===state&&this.paused===paused)return
     this.stopMusic()
+    if(this.mapId!==mapId||this.state!==state)this.resumeBeat=0
     if(this.mapId!==mapId){
       this.song=tunes[this.district(mapId)]||tunes[0]
       this.variation=mapId%2
@@ -208,58 +284,33 @@ export class AudioFX{
     this.paused=paused
     this.startMusic()
   }
-  startMusic(){
-    if(!this.audible||this.timer||!this.music||this.paused||!['ready','running'].includes(this.state))return
+  startMusic(preview=false){
+    if(!this.audible||this.timer||!this.music||(this.paused&&!preview)||!['ready','running'].includes(this.state))return
+    this.previewing=preview
     const running=this.state==='running'
     const step=20/(this.song.pace*(running?1:.74))
     // Planlæg 300 ms ad gangen på lydkortets ur, uafhængigt af spiltempoet.
-    let next=this.ctx.currentTime+(running ? .66 : .43),tick=0
-    this.timer=setInterval(()=>{
+    let tick=preview?0:this.resumeBeat
+    let next=this.ctx.currentTime+(preview||tick ? .025 : running ? .66 : .43)
+    const schedule=()=>{
       const now=this.ctx.currentTime
       if(next<now)next=now+.018
       while(next<now+.3){
         this.beat(tick++,step,next-now,running)
         next+=step
       }
-    },100)
+      if(!preview)this.resumeBeat=Math.max(0,tick-Math.floor((next-now)/step))
+    }
+    schedule()
+    this.timer=setInterval(schedule,90)
   }
   stopMusic(immediate=false){
+    this.previewing=false
     clearInterval(this.timer)
     this.timer=null
     this.cut(true,immediate)
   }
-  beat(tick,step,delay,running){
-    const bar=Math.floor(tick/6),i=tick%6
-    const cycle=running?10:12,part=bar%cycle
-    if(part>=8)return // To eller fire takters ro mellem versene.
-    const flip=(this.variation+Math.floor(bar/cycle))%2
-    const [base,line]=this.song.bars[(part+4*flip)%8]
-    const note=(kind,hz,len,level,pan)=>this.play(kind,hz,len,level,delay,hz,pan,true)
-    const low=this.hz(base)*(base>=5 ? .25 : .5)
-    if(!i){
-      note('bass',low,step*4,.055,-.12)
-      if(running){
-        this.play('drum',117,.2,.043,delay,73,0,true)
-        if(part%2)note('bow',low*1.5,step*5,.013,.21)
-      }
-    }
-    if(i===1||i===4)delay+=step*.067
-    if(i===3||running&&i===5&&part%2===0)
-      note('pluck',low*(i===5?2:1.5),step*2.7,.029,.28)
-    const degree=Number(line[i])
-    if(!degree)return
-    let length=1
-    while(line[i+length]==='.')length++
-    const lead=running?this.song.lead[Math.floor(part/4)]:(part<4?'pluck':'flute')
-    const pluck=lead==='pluck'
-    if(running&&!pluck&&length>1&&i===0&&part%2===1){
-      note(lead,this.hz(degree+1),.072,.022,-.21)
-      delay+=.043
-    }
-    const duration=step*(pluck?length+1:length*1.07)
-    const level=(i%3 ? .031 : .039)*(running?1:.86)*(pluck?1.32:1)
-    note(lead,this.hz(degree),duration,level,-.21)
-  }
+  beat(tick,step,delay,running){beat(this,tick,step,delay,running)}
   tune(notes){
     notes.forEach((f,i)=>this.play('bell',f,.44,.066,i*.117))
   }
@@ -285,29 +336,29 @@ export class AudioFX{
     this.credit--
     this.until.set(type,now+(type===0 ? .12 : .2))
     const pan=panAt(p)
-    const pitch=.959+Math.random()*.082
-    const fx=(kind,f,d,v,end=f,delay=0)=>this.play(kind,f*pitch,d,v,delay,end*pitch,pan)
+    const pitch=.955+Math.random()*.09
+    const fx=(kind,f,d,v,end=f,delay=0)=>this.play(kind,f*pitch,d,.79*v,delay,end*pitch,pan)
     switch(type){
       case 0: // Garder
-        fx('air',2900,.071,.13,820)
-        fx('wood',295,.145,.104,126)
+        fx('air',2900,.066,.076,820)
+        if(!this.sample('pop',.072,0,pan,pitch*.68))fx('wood',295,.145,.077,126)
         break
       case 1: // Kanon
-        fx('drum',155,.45,.17,47)
-        fx('air',1090,.32,.15,115)
+        fx('drum',155,.39,.135,47)
+        if(!this.sample('thud',.118,0,pan,pitch*1.12))fx('air',1090,.32,.12,115)
         break
       case 2: // Frosttårn
-        fx('air',2300,.38,.054,5900)
-        fx('bell',967,.35,.041,1120)
+        fx('air',2300,.38,.046,5900)
+        if(!this.sample('crystal',.058,0,pan,pitch*.75))fx('bell',967,.35,.031,1120)
         fx('bell',1463,.31,.019,1630,.045)
         break
       case 3: // Lynspir
-        fx('air',4600,.17,.073,950)
-        fx('reed',910,.108,.053,95)
+        fx('air',4600,.17,.059,950)
+        fx('reed',910,.108,.042,95)
         break
       case 6:{ // Solspejlet stiger i tone, mens det varmer op.
         const f=413*(1+.085*(p.tower.heat||0))
-        fx('sine',f,.21,.065,1.48*f)
+        fx('sine',f,.21,.045,1.48*f)
         fx('sine',f*2,.14,.02,f*3,.022)
         break
       }
@@ -325,8 +376,8 @@ export class AudioFX{
     switch(id){
       case 0: // Holgers tunge skridt
         for(const t of [0,.34]){
-          this.play('drum',161,.54,.24,t,49)
-          this.play('air',1170,.31,.17,t,186)
+          this.play('drum',161,.54,.185,t,49)
+          if(!this.sample(t?'stepB':'stepA',.28,t,t ? .16:-.16,.63))this.play('air',1170,.31,.14,t,186)
         }
         break
       case 1: // Kvantespring
@@ -464,7 +515,7 @@ export class AudioFX{
         break
     }
   }
-  cast(type){
+  cast(type,pan=0){
     switch(type){
       case 0: // Vagtskifte
         this.phrase('drum',[-2,-2,-6,-2],.109,.26,.13)
@@ -476,6 +527,8 @@ export class AudioFX{
         this.phrase('wood',[12,5,10,8,15],.074,.211,.085,.081)
         break
       case 2: // Vintertid
+        this.sample('glass',.138,0,pan,.67)
+        this.sample('crystal',.101,.084,pan,.86)
         this.play('wind',824,.63,.064,0,3716)
         this.phrase('bell',[15,10,12,8],.123,.73,.058,.066)
         break
@@ -489,13 +542,17 @@ export class AudioFX{
         this.phrase('bell',[8,12,15,10],.205,.65,.043)
         break
       case 5: // Guldregn
+        this.sample('coins',.29,0,-.28,.97)
+        this.sample('coins',.19,.25,.28,1.13)
         this.phrase('bell',[19,17,15,12,10,8,12],.072,.42,.052)
         break
       case 6: // Vingeslag og ravdragens kald
-        this.play('wind',441,.43,.101,0,1741,-.38)
-        this.play('wind',1227,.49,.087,.31,391,.38)
-        this.play('reed',159,.48,.073,.064,428)
-        this.play('horn',421,.41,.074,.429,204)
+        if(!this.sample('wings',.254,0,pan,1.15)){
+          this.play('wind',441,.43,.101,0,1741,-.38)
+          this.play('wind',1227,.49,.087,.31,391,.38)
+        }
+        if(!this.sample('roar',.178,.082,pan,1.37))this.play('reed',159,.48,.073,.064,428)
+        this.play('horn',421,.41,.051,.429,204)
         this.play('bell',this.hz(12),.53,.042,.52)
         break
       case 7: // Runekreds
@@ -515,32 +572,52 @@ export class AudioFX{
     const now=this.ctx.currentTime
     if(now<(this.until.get(type)||0))return
     this.until.set(type,now+(cooldown[type]||.034))
+    if(type==='burst'||type==='cast'||type==='buff'||type==='trainHero')this.accent()
     switch(type){
+      case 'select':this.sample('choose',.116,0,0,data===undefined?1:1+data*.027);break
+      case 'menu':this.sample('tick',.153);break
+      case 'book':this.sample('openBook',.257);this.sample('page',.19,.077,-.09,.95);break
+      case 'page':this.sample(data%2?'page':'pageAlt',.245,0,.08,.92);break
+      case 'closeBook':this.sample('closeBook',.188);break
+      case 'stamp':this.sample('setDown',.218,0,0,.8);break
+      case 'prize':this.sample('cheer',.105,.62,.06,1.07);break
       case 'placeHero':
+        this.sample('stepA',.24,0,panAt(data.p),.93)
+        this.sample('stepB',.18,.135,panAt(data.p),1.04)
+        this.call(data,type);break
       case 'trainHero':
+        this.sample('latch',.22,.02,panAt(data.p),.80)
+        this.call(data,type);break
       case 'pulse':this.call(data,type);break
       case 'burst':this.burst(data);break
-      case 'cast':this.cast(data.type);break
+      case 'cast':this.cast(data.type,panAt(data.p));break
       case 'dragon':{
         const pan=panAt(data.p)
-        this.play('wind',628,.24,.051,0,2113,pan)
-        this.play('bell',942,.27,.042,.036,483,pan)
+        this.play('wind',628,.24,.037,0,2113,pan)
+        this.play('bell',942,.27,.029,.036,483,pan)
         break
       }
       case 'coin':
-        this.play('bell',this.hz(data.type==='b'?15:12),.19,.046,0,this.hz(15))
+        if(data.type==='b')this.sample('coins',.183,0,panAt(data),1.17)
+        this.play('bell',this.hz(data.type==='b'?15:12),.15,.027,0,this.hz(15),panAt(data))
         break
       case 'income':
-        this.phrase('bell',[10,12,15],.06,.28,.043)
+        this.sample('coins',.141,0,panAt(data),1.13)
+        this.phrase('bell',[10,12,15],.06,.28,.032)
         break
       case 'build':{
         const {rank,type}=data.tower
-        this.play('wood',205,.17,.092,0,123)
+        const pan=panAt(data)
+        if(!this.sample('setDown',.235,0,pan,.81+rank*.09))this.play('wood',205,.17,.092,0,123)
+        if(rank>1)this.sample('latch',.215,.063,pan,.74)
+        if(rank===3)this.sample('glass',.111,.264,pan,this.hz(12)/1911)
         this.phrase(type===4?'bell':'pluck',[1,5,8,10].slice(0,rank+1),.093,.44,.089,.034)
         if(data.tower.path===1)this.play('bell',this.hz(12),.58,.061,.361)
         break
       }
-      case 'sell':this.phrase('pluck',[8,5,1],.083,.36,.078);break
+      case 'sell':
+        this.sample('coins',.27,0,panAt(data),.90)
+        this.phrase('pluck',[8,5,1],.083,.36,.069);break
       case 'dissolve':this.play('bell',709,.52,.064,0,132);break
       case 'leak':
         if(data.loss===0)this.phrase('flute',[5,8],.105,.47,.077)

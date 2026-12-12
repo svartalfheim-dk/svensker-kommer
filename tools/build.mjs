@@ -1,7 +1,7 @@
 import {build} from 'esbuild'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
 export async function make(development=false){
-  let {outputFiles} = await build({entryPoints:['src/main.js'],bundle:true,format:'iife',target:'es2020',minify:!development,write:false,outfile:'game.js',loader:{'.png':'dataurl','.glb':'binary','.woff2':'dataurl','.webp':'dataurl'}, define:{'DEBUG':String(development)}})
+  let {outputFiles} = await build({entryPoints:['src/main.js'],bundle:true,format:'iife',target:'es2020',minify:!development,write:false,outfile:'game.js',loader:{'.png':'dataurl','.glb':'binary','.wav':'binary','.woff2':'dataurl','.webp':'dataurl'}, define:{'DEBUG':String(development)}})
   const js=outputFiles.find(o=>o.path.endsWith('.js')).text, css=outputFiles.find(o=>o.path.endsWith('.css'))?.text||''
   const licenses=await readFile('LICENSER.md','utf8')
   const html=(await readFile('index.html','utf8')).replace('</head>',()=>'<script type="text/plain" id="licenses">'+licenses+'</script></head>')

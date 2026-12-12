@@ -1,11 +1,11 @@
 ---
 type: workflow
 title: Læring midt i spillet
-description: Følg de 51 historier og quizzer fra kameraets nærbilleder til et gemt stempel.
+description: Bybogens 51 fortællinger, kamera, quizzer og personlige stempler.
 tags: [learning, history, quiz, camera]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T14:08:25.406Z
+    at: 2026-12-12T14:29:12.702Z
 sources:
   - id: openwiki-source-94799c4e01d976ae4e795b96
     resource: repo://src/collection.js
@@ -25,7 +25,7 @@ sources:
     resource: repo://tests/collection.test.js
   - id: openwiki-source-dd768c0829ca393b94a7a10b
     resource: repo://tools/collection.mjs
-generated: { by: "codex", at: "2026-12-12T14:08:25.406Z" }
+generated: { by: "codex", at: "2026-12-12T14:29:12.702Z" }
 ---
 
 # Læring midt i spillet
@@ -56,7 +56,7 @@ Under læsningen ser man den samme by med en anden overflade. Den gemmes før ru
 
 ## Hvad får spilleren?
 
-Quizzen skjuler fortællingen og dens titel. Et forkert svar kan prøves om. Det rigtige svar føjer ét stempel til samlingen. Den samme kombination af bane og kort kan kun give ét stempel. Stempler giver ingen guld eller ekstra liv. De gemmes under `kbh-stempler`, hvis browseren tillader lokal lagring. Når siden genindlæses under en kamp, genskaber spillet [opstillingen ved bølgens start](../../src/progress.js).
+Quizzen skjuler fortællingen og dens titel. Et forkert svar kan prøves om. Det rigtige svar føjer ét stempel til samlingen. Man kan høre papiret, når man bladrer, og et ekstra dunk, når man får et nyt stempel. Den samme kombination af bane og kort kan kun give ét stempel. Stempler giver ingen guld eller ekstra liv. De gemmes under `kbh-stempler`, hvis browseren tillader lokal lagring. Når siden genindlæses under en kamp, genskaber spillet [opstillingen ved bølgens start](../../src/progress.js).
 
 Når et stop ændres, skal man sammenholde kortet med kamerakoordinaterne og den gemte nøgle. Begge følger rækkefølgen. En ny rækkefølge uden flytning af de gamle nøgler kan give et stempel for et andet spørgsmål.
 

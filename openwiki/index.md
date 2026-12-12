@@ -4,7 +4,7 @@ okf_version: "0.2"
 
 # Filer
 
-- [Find rundt i Svenskerne Kommer!](quickstart.md) - Start første bølge med en placeret helt og find opgraderinger, forsøg, de 17 steder og kilderne bag dem.
+- [Find rundt i Svenskerne Kommer!](quickstart.md) - Start din første bølge, placér en helt og hør musikken fra fire landsdele.
 
 # Mapper
 

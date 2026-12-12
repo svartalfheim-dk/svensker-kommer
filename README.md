@@ -96,7 +96,11 @@ Alle evner er opfundet til spillet. Tabellen viser den første aktive evne. [Her
 | Gå tilbage til startvinklen | Sigtekorn eller 0 |
 | Lyd og pause | M og P. Escape annullerer et valg eller åbner pausen |
 
-Hver landsdel har et originalt musikstykke i 6/8-takt. Musikken skifter tempo, når kampen går i gang. Lyd aktiveres ved første tryk. Musikken kan slås fra i pausemenuen, mens lydeffekter bevares.
+## Hør orkestret
+
+Hver landsdel har sit eget stykke i 6/8. Tryk på et kort for at få lyd. I **Pause** kan du bruge **Lyt** til at høre banens melodi, mens du justerer **Musik** og **Effekter** hver for sig. Højttaleren i spillets hjørne styrer al lyd. Dine valg huskes i browseren.
+
+Harpe og cello følger indkøbene, og orkestret tager fat, når en bølge starter. [Se lydbiblioteker, licenser og lytteguide](research/lyd.md). [Instrumentoversigten](assets/orchestra/Kilder.md) henviser til hver optagelse. De fire arrangementer ligger i [score.js](src/score.js). Du kan ændre noder og tempo uden at hente nye lydklip.
 
 ## Arkitektur og kilder
 
@@ -130,7 +134,7 @@ npm run dev
 
 Åbn [den lokale udviklingsserver](http://127.0.0.1:4180/). Startfilen i roden er en skabelon. Den færdige fil ligger i `dist`.
 
-Spilregler, baner og økonomi ligger i `src/game.js`. Heltenes og tårnenes opgraderinger ligger i `src/evner.js` og vises i `src/abilities.js`. Arkitekturen ligger i `src/buildings.js`, `src/vest.js` og `src/oest.js`, terrænet i `src/ground.js` og omgivelserne i `src/city.js`. Three.js tegner animerede figurer oven på det seneste 3D-billede af byen med samme dybdekort. Når kameraet flyttes, beregnes baggrunden, lyset og skyggerne på ny. Illustrationerne til kortene er beskrevet i [Illustrationer](assets/Illustrationer.md). Se også [licenser for Three.js og skrifterne](LICENSER.md).
+Spilregler, baner og økonomi ligger i `src/game.js`. Heltenes og tårnenes opgraderinger ligger i `src/evner.js` og vises i `src/abilities.js`. Arkitekturen ligger i `src/buildings.js`, `src/vest.js` og `src/oest.js`, terrænet i `src/ground.js` og omgivelserne i `src/city.js`. Three.js tegner animerede figurer oven på det seneste 3D-billede af byen med samme dybdekort. Når kameraet flyttes, beregnes baggrunden, lyset og skyggerne på ny. Illustrationerne til kortene er beskrevet i [Illustrationer](assets/Illustrationer.md). Se også [licenser for lyde, Three.js og skrifterne](LICENSER.md).
 
 ### SolidCraft
 
@@ -157,6 +161,8 @@ Spiret over Christiansborg er opbygget og kontrolleret med [SolidCraft 0.62.0](h
 ### Kontrol
 
 - `npm test` afprøver økonomi, de ni forsvar, de 13 helte, kanelopgaver, lyd, quizdata, ruter, byggepladser samt sejr og nederlag på hver bane.
+- `node tools/soundcheck.mjs` afprøver alle 41 klip, lydstyrker og lytteknappen med udviklingsserveren kørende.
+- `node tools/lydspor.mjs MAPPE` bruger Chromium og FFmpeg til at gemme de fire arrangementer og en kampprøve i stereo.
 - `node tools/skills.mjs` afprøver valg, placering, flytning, træning, Ravdrage og Lysspektrum med mus og emuleret touch i Chromium. Brug udviklingsserveren og eventuelt `SHOTS=/tmp/evner` til skærmbilleder.
 - `node tools/branches.mjs` sammenligner fem opgraderingsvalg på alle 17 baner og gentager Christiansborg ved seks andre tidspunkter.
 - `node tools/strategies.mjs` og `node tools/strategies.mjs --sekund=16` sammenligner 225 forløb pr. tidspunkt. Se antagelserne i [spildesign](research/spildesign.md).

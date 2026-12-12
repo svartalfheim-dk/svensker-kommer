@@ -5,6 +5,7 @@ import {campaign,wireCampaign,stars} from './campaign.js'
 import {Collection,icon,fairy,portrait} from './collection.js'
 import {cost,pretty,tools,tray,signals} from './abilities.js'
 import {helte} from './helte.js'
+import {mixer,wireMixer} from './mixer.js'
 import {towers,troops,specs,maps,total,isAttack} from './game.js'
 
 export const $=s=>document.querySelector(s)
@@ -59,6 +60,7 @@ export class HUD{
     $('#center').onclick=()=>{app.view.reset();this.layout()}
     $('#modal').oncancel=e=>{e.preventDefault();this.close()}
     $('#modal').onclick=e=>{if(e.target===$('#modal'))this.close()}
+    document.addEventListener('visibilitychange',()=>{if(this.page==='pause')this.syncMixer?.()})
     this.sound()
   }
   sound(){
@@ -182,6 +184,7 @@ export class HUD{
     if(this.g.coins<this.g.price(i)){this.toast('Du mangler '+(this.g.price(i)-this.g.coins)+' guld.');return}
     if(p&&!p.tower&&!p.hero){this.build(p.i,i);return}
     this.placing=false
+    this.app.audio.emit('select',i)
     this.picked=i;this.spot=-1;this.clearToast()
     this.refresh()
   }
@@ -189,6 +192,7 @@ export class HUD{
     const p=this.g.pads[i]
     if(this.placing){this.deploy(i);return}
     if(!p.tower&&!p.hero&&this.picked>=0){this.build(i,this.picked);return}
+    this.app.audio.emit('menu')
     this.clearToast();this.spot=this.spot===i?-1:i;this.picked=-1
     this.refresh()
   }
@@ -258,6 +262,9 @@ export class HUD{
   }
   clearToast(){clearTimeout(this.timeout);$('#message').textContent=''}
   open(page){
+    const from=this.page
+    this.syncMixer=null
+    if(this.app.audio.previewing)this.app.audio.stopMusic()
     if(page==='maps'&&this.page!=='maps')this.region=district(this.g.index)
     if(page!=='book')this.collection.end()
     if(page==='heroes'&&this.page!=='heroes')this.collection.choice=this.g.hero
@@ -268,6 +275,11 @@ export class HUD{
     const close=item('close','Fortsæt','play','buy'),choose=item('maps','Vælg bane','map'),again=item('retry','Start forfra','restart')
     const q=mission(g),won=this.app.buns.has(g.index)
     const audio=this.app.audio
+    if(from!==page){
+      if(page==='book')audio.emit('book')
+      else if(page==='atlas')audio.emit('page',1)
+      else if(page!=='result')audio.emit('menu')
+    }
     const body={
       quest:()=>`<small>Kong Kanels udfordring</small>${fairy(8)}
         <h2>${q.name}</h2><small>${g.map.name}</small>
@@ -279,8 +291,7 @@ export class HUD{
       book:()=>this.collection.story(),
       atlas:()=>this.collection.atlas(),
       pause:()=>`<small>Pause · Bølge ${g.wave} af ${total}</small><h2>Svenskerne Kommer!</h2>${close}${choose}${item('book','Bybogen','map')}${item('heroes','Danske helte','star')}${item('quest','Kong Kanels udfordring','star')}${item('guide','Sådan spiller du','help')}${again}
-      <div class="mix"><button id="master" aria-pressed="${!audio.muted}">${svg(audio.muted?'mute':'sound')} Lyd ${audio.muted?'fra':'til'}</button>
-      <button id="music" aria-pressed="${audio.music}">♫ Musik ${audio.music?'til':'fra'}</button></div>`,
+      ${mixer(audio)}`,
       guide:()=>`<h2>Svenskerne Kommer!</h2>
       <p>Hold svenskerne væk i ti bølger. Du vinder, hvis du har mindst ét liv tilbage.</p>
       <p>Vælg et kort, og klik på et plus. På en bygning rækker forsvaret 25 % længere. Klik på en figur for at sælge eller opgradere den.</p>
@@ -310,10 +321,7 @@ export class HUD{
       const id=Number(b.dataset.map)
       if(id===g.index)this.close();else this.app.load(id)
     })
-    if(page==='pause'){
-      $('#master').onclick=()=>{audio.toggle();this.sound();this.open('pause')}
-      $('#music').onclick=()=>{audio.toggleMusic();this.open('pause')}
-    }
+    if(page==='pause')this.syncMixer=wireMixer(this,modal)
     if(!modal.open)modal.showModal()
     modal.scrollTop=0
     if(page==='maps')wireCampaign(this,modal)
@@ -322,6 +330,8 @@ export class HUD{
   close(){
     this.collection.end()
     if(this.g.done){if(this.page!=='result')this.open('result');return}
+    if(this.page==='book'||this.page==='atlas')this.app.audio.emit('closeBook')
+    this.syncMixer=null
     $('#modal').close();this.app.paused=false;this.app.soundScene();this.page=null;this.app.last=performance.now()
   }
 }

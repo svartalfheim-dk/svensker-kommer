@@ -1,4 +1,15 @@
-# Biblioteker og skrifter
+# Lyd, biblioteker og skrifter
+
+## Lydoptagelser
+
+Følgende lydbiblioteker er af udgiverne mærket [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). De udvalgte klip er forkortet, filtreret, omsamplet og tilpasset spillet.
+
+- Kenney Vleugels, [RPG Audio](https://kenney.nl/assets/rpg-audio) og [Interface Sounds](https://kenney.nl/assets/interface-sounds).
+- AntumDeluge, [Large Wings Flap](https://opengameart.org/content/large-wings-flap), efter en lyd af [dave.des](https://freesound.org/s/127197/).
+- rubberduck, [80 CC0 Creature SFX](https://opengameart.org/content/80-cc0-creature-sfx).
+- Versilian Studios, [VS Chamber Orchestra 2 Community Edition](https://versilian-studios.com/vsco-community/). Optagelser af Sam Gossner og Simon Dalzell, redigeret af Elan Hickler. [Kildemateriale og licens](https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e).
+
+Spillets melodier og arrangementer er skrevet til Svenskerne Kommer! Filoversigter og oplysninger om bearbejdningen findes i `research/lyd.md` og `assets/orchestra/Kilder.md` i kildekoden.
 
 ## three
 

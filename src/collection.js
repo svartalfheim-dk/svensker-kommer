@@ -133,7 +133,10 @@ export class Collection{
       }
     }
     if(page!=='book')return
-    const to=(j,ask=false)=>{this.entries[id]=(j+3)%3;this.ask=ask;h.open('book')}
+    const to=(j,ask=false)=>{
+      this.entries[id]=(j+3)%3;this.ask=ask
+      this.app.audio.emit('page',this.entries[id]);h.open('book')
+    }
     for(const b of modal.querySelectorAll('[data-step]'))b.onclick=()=>to(i+Number(b.dataset.step))
     for(const b of modal.querySelectorAll('[data-entry]'))b.onclick=()=>to(+b.dataset.entry)
     const click=(sel,fn)=>{const b=modal.querySelector(sel);if(b)b.onclick=fn}
@@ -146,6 +149,7 @@ export class Collection{
         modal.querySelector('.feedback').textContent='Prøv igen, eller læs historien en gang til.'
         return
       }
+      if(!this.app.seals.has(sealId(id,i)))this.app.audio.emit('stamp')
       this.app.seals.add(sealId(id,i))
       try{localStorage.setItem('kbh-stempler',JSON.stringify([...this.app.seals]))}catch{}
       this.app.audio.tune([523,659,784,1047]);this.refresh()
