@@ -1,0 +1,149 @@
+import './style.css'
+import {Game} from './game.js'
+import {View} from './render.js'
+import {getSpire} from './kit.js'
+import {HUD,$} from './ui.js'
+import {AudioFX,Effects} from './fx.js'
+
+class App{
+  constructor(spire){
+    this.view=new View($('#view'),spire)
+    this.fx=new Effects(this.view)
+    this.sessions=[];this.best=[];this.speed=1
+    try{this.best=JSON.parse(localStorage.getItem('kbh-defense-stars'))||[]}catch{}
+    this.audio=new AudioFX()
+    this.hud=new HUD(this)
+    this.load(0);this.controls()
+    this.last=performance.now();this.clock=0;this.next=0
+    requestAnimationFrame(t=>this.loop(t))
+  }
+  load(index,fresh=false){
+    $('#modal').close()
+    this.paused=false
+    if(!this.sessions[index]||fresh)this.sessions[index]=new Game(index,(type,detail)=>this.event(type,detail))
+    this.game=this.sessions[index]
+    this.fx.clear()
+    this.view.load(this.game)
+    this.hud.init()
+    if(this.game.done)this.hud.open('result')
+    this.last=performance.now()
+  }
+  score(){const g=this.game;return g.state==='won'?(g.lives===20?3:g.lives>=10?2:1):0}
+  event(type,data){
+    const g=this.game
+    this.fx.emit(type,data)
+    this.audio.emit(type,data)
+    if(type==='clear')this.hud.toast(`Bølge ${g.wave-1} klaret!  +${data} guld`)
+    if(type==='leak')this.hud.toast(`${data.stats.name} slap igennem!  −${data.stats.cost} liv`,1200)
+    if(type==='start'&&g.wave>1){
+      let next=g.preview.includes('b')?'Kong Kanel angriber!':g.preview.includes('v')?'Skjoldbærere på vej!':'Her kommer fikaløberne!'
+      this.hud.toast(next)
+    }
+    if(type==='buff')this.hud.toast('Kongens kald! Forsvaret angriber dobbelt så hurtigt.',1850)
+    if(type==='end'){
+      this.best[g.index]=Math.max(this.best[g.index]||0,this.score())
+      try{localStorage.setItem('kbh-defense-stars',JSON.stringify(this.best))}catch{}
+      this.audio.fanfare(this.score()>0)
+      this.hud.open('result')
+    }
+    this.hud.stats()
+  }
+  loop(now){
+    requestAnimationFrame(t=>this.loop(t))
+    let dt=Math.max(0,Math.min(.25,(now-this.last)/1000))
+    if(this.paused){this.last=now;return}
+    const running=this.game.state==='running'
+    if(!running&&now<this.next&&this.fx.idle)return
+    this.last=now;this.next=now+1000/26
+    this.clock+=dt*(running?Math.sqrt(this.speed):1)
+    if(running){
+      let elapsed=dt*this.speed
+      while(elapsed>0){let s=Math.min(elapsed,1/60);this.game.tick(s);elapsed-=s}
+      this.hud.stats()
+    }
+    this.view.draw(this.clock)
+    this.fx.render(dt)
+  }
+  zoom(mult,x=innerWidth*.5,y=innerHeight*.5){
+    const v=this.view,old=v.zoom
+    v.zoom=Math.min(3.1,Math.max(.82,v.zoom*mult))
+    if(old===v.zoom)return
+    v.panX+=(x-v.w*.5)/v.unit*(1-old/v.zoom);v.panY+=(y-v.h*.5)/v.unit*(1-old/v.zoom)
+    this.move()
+  }
+  move(){
+    const v=this.view
+    v.panX=Math.min(20,Math.max(-20,v.panX));v.panY=Math.min(13,Math.max(-13,v.panY))
+    v.place();this.hud.layout()
+  }
+  controls(){
+    const v=this.view,el=$('#view'),h=this.hud
+    addEventListener('resize',()=>{v.resize();h.layout();h.tip()})
+    document.addEventListener('visibilitychange',()=>{
+      if(document.hidden&&this.game.state==='running'&&!this.paused)h.open('pause')
+    })
+    document.addEventListener('pointerdown',()=>this.audio.unlock())
+    el.addEventListener('wheel',e=>{
+      e.preventDefault()
+      this.zoom(Math.exp(-Math.sign(e.deltaY)*.115),e.clientX,e.clientY)
+    },{passive:false})
+    el.oncontextmenu=e=>{e.preventDefault();if(!moving)h.cancel()}
+    let fingers=new Map(),moving=false
+    const dist=()=>{const [a,b]=[...fingers.values()];return Math.hypot(a.x-b.x,a.y-b.y)}
+    el.onpointerdown=e=>{
+      if(!fingers.size)moving=false
+      el.setPointerCapture(e.pointerId)
+      fingers.set(e.pointerId,{x:e.clientX,y:e.clientY,orbit:e.button===2||e.shiftKey})
+    }
+    el.onpointermove=e=>{
+      let p=fingers.get(e.pointerId);if(!p)return
+      let x=e.clientX,y=e.clientY,dx=x-p.x,dy=y-p.y
+      if(!moving&&Math.abs(dx)+Math.abs(dy)<5)return
+      moving=true
+      if(fingers.size===2){
+        const d=dist();fingers.set(e.pointerId,{x,y})
+        if(d>2)this.zoom(dist()/d)
+      }else{
+        if(p.orbit){
+          const a=v.game.map.angle
+          v.angle=Math.max(a-.6,Math.min(a+.6,v.angle-dx*.0046))
+          v.pitch=Math.max(.48,Math.min(1.25,v.pitch+dy*.004))
+        }else{
+          v.panX-=dx/v.unit;v.panY-=dy/v.unit
+        }
+        fingers.set(e.pointerId,{x,y,orbit:p.orbit});this.move()
+      }
+    }
+    el.onpointerup=e=>{fingers.delete(e.pointerId);if(!moving)h.cancel()}
+    el.onpointercancel=e=>fingers.delete(e.pointerId)
+    addEventListener('keydown',e=>{
+      this.audio.unlock()
+      if(this.paused||e.ctrlKey||e.altKey||e.metaKey||e.repeat)return
+      const k=e.key.toLowerCase()
+      if(k==='escape'){
+        e.preventDefault()
+        if(h.picked!==-1||h.spot!==-1)h.cancel()
+        else h.open('pause')
+      }else if(k===' '){
+        if(e.target.matches('button:focus-visible'))return
+        e.preventDefault();h.action()
+      }else if('1234'.includes(k)&&k.length===1)h.choose(+k-1)
+      else if(k==='+'||k==='=')this.zoom(1.18)
+      else if(k==='-')this.zoom(1/1.18)
+      else if(k==='0')$('#center').click()
+      else if(k==='f')$('#speed').click()
+      else if(k==='p')h.open('pause')
+      else if(k==='m')$('#sound').click()
+      else if(k.startsWith('arrow')){
+        v.panX+=(k==='arrowright'?2:k==='arrowleft'?-2:0)
+        v.panY+=(k==='arrowdown'?2:k==='arrowup'?-2:0);this.move()
+      }
+    })
+  }
+}
+async function main(){
+  const app=new App(await getSpire())
+  $('#loading').hidden=true
+  if(DEBUG){window.app=app;window.view=app.view}
+}
+main().catch(e=>{console.error(e);$('#loading').textContent='Kunne ikke åbne spillet. Aktivér WebGL 2 i browseren, og prøv igen.'})

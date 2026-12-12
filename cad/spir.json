@@ -1,0 +1,1360 @@
+{
+  "commands": [
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "Spir1",
+        "body_name": "Spir1",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          0
+        ],
+        "height": 7,
+        "radius": 111
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Spir2",
+        "body_name": "Spir2",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          7
+        ],
+        "height": 8,
+        "radius": 111,
+        "top_radius": 94
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Spir3",
+        "body_name": "Spir3",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          15
+        ],
+        "height": 12,
+        "radius": 94,
+        "top_radius": 88
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Spir4",
+        "body_name": "Spir4",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          27
+        ],
+        "height": 8,
+        "radius": 88,
+        "top_radius": 87
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Spir5",
+        "body_name": "Spir5",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          35
+        ],
+        "height": 4,
+        "radius": 87,
+        "top_radius": 97
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "Spir6",
+        "body_name": "Spir6",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          39
+        ],
+        "height": 7,
+        "radius": 97
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Spir7",
+        "body_name": "Spir7",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          46
+        ],
+        "height": 4,
+        "radius": 97,
+        "top_radius": 93
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Spir8",
+        "body_name": "Spir8",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          50
+        ],
+        "height": 24,
+        "radius": 93,
+        "top_radius": 96
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Spir9",
+        "body_name": "Spir9",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          74
+        ],
+        "height": 13,
+        "radius": 96,
+        "top_radius": 93
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Spir10",
+        "body_name": "Spir10",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          87
+        ],
+        "height": 13,
+        "radius": 93,
+        "top_radius": 83
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Spir11",
+        "body_name": "Spir11",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          100
+        ],
+        "height": 10,
+        "radius": 83,
+        "top_radius": 74
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Spir12",
+        "body_name": "Spir12",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          110
+        ],
+        "height": 10,
+        "radius": 74,
+        "top_radius": 66
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Spir13",
+        "body_name": "Spir13",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          120
+        ],
+        "height": 12,
+        "radius": 66,
+        "top_radius": 65
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Spir14",
+        "body_name": "Spir14",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          132
+        ],
+        "height": 4,
+        "radius": 65,
+        "top_radius": 71
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "Spir15",
+        "body_name": "Spir15",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          136
+        ],
+        "height": 5,
+        "radius": 71
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Spir16",
+        "body_name": "Spir16",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          141
+        ],
+        "height": 4,
+        "radius": 71,
+        "top_radius": 65
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Spir17",
+        "body_name": "Spir17",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          145
+        ],
+        "height": 64,
+        "radius": 65,
+        "top_radius": 60
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Spir18",
+        "body_name": "Spir18",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          209
+        ],
+        "height": 5,
+        "radius": 60,
+        "top_radius": 69
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "Spir19",
+        "body_name": "Spir19",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          214
+        ],
+        "height": 7,
+        "radius": 69
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Spir20",
+        "body_name": "Spir20",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          221
+        ],
+        "height": 5,
+        "radius": 69,
+        "top_radius": 63
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Spir21",
+        "body_name": "Spir21",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          226
+        ],
+        "height": 22,
+        "radius": 63,
+        "top_radius": 61
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Spir22",
+        "body_name": "Spir22",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          248
+        ],
+        "height": 12,
+        "radius": 61,
+        "top_radius": 53
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Spir23",
+        "body_name": "Spir23",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          260
+        ],
+        "height": 6,
+        "radius": 53,
+        "top_radius": 50
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Spir24",
+        "body_name": "Spir24",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          266
+        ],
+        "height": 1,
+        "radius": 50,
+        "top_radius": 38
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "Spir25",
+        "body_name": "Spir25",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          267
+        ],
+        "height": 16,
+        "radius": 38
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Spir26",
+        "body_name": "Spir26",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          283
+        ],
+        "height": 2,
+        "radius": 38,
+        "top_radius": 48
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "Spir27",
+        "body_name": "Spir27",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          285
+        ],
+        "height": 8,
+        "radius": 48
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Spir28",
+        "body_name": "Spir28",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          293
+        ],
+        "height": 10,
+        "radius": 48,
+        "top_radius": 38
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Spir29",
+        "body_name": "Spir29",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          303
+        ],
+        "height": 5,
+        "radius": 38,
+        "top_radius": 40
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "Spir30",
+        "body_name": "Spir30",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          308
+        ],
+        "height": 3,
+        "radius": 40
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Spir31",
+        "body_name": "Spir31",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          311
+        ],
+        "height": 12,
+        "radius": 40,
+        "top_radius": 45
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Spir32",
+        "body_name": "Spir32",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          323
+        ],
+        "height": 12,
+        "radius": 45,
+        "top_radius": 16
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Spir33",
+        "body_name": "Spir33",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          335
+        ],
+        "height": 6,
+        "radius": 16,
+        "top_radius": 12
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Spir34",
+        "body_name": "Spir34",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          341
+        ],
+        "height": 3,
+        "radius": 12,
+        "top_radius": 20
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "Spir35",
+        "body_name": "Spir35",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          344
+        ],
+        "height": 3,
+        "radius": 20
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Spir36",
+        "body_name": "Spir36",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          347
+        ],
+        "height": 4,
+        "radius": 20,
+        "top_radius": 27
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Spir37",
+        "body_name": "Spir37",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          351
+        ],
+        "height": 9,
+        "radius": 27,
+        "top_radius": 20
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Spir38",
+        "body_name": "Spir38",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          360
+        ],
+        "height": 5,
+        "radius": 20,
+        "top_radius": 10
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Spir39",
+        "body_name": "Spir39",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          365
+        ],
+        "height": 5,
+        "radius": 10,
+        "top_radius": 6
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Spir40",
+        "body_name": "Spir40",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          370
+        ],
+        "height": 5,
+        "radius": 6,
+        "top_radius": 14
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Spir41",
+        "body_name": "Spir41",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          375
+        ],
+        "height": 4,
+        "radius": 14,
+        "top_radius": 19
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "Spir42",
+        "body_name": "Spir42",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          379
+        ],
+        "height": 4,
+        "radius": 19
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Spir43",
+        "body_name": "Spir43",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          383
+        ],
+        "height": 6,
+        "radius": 19,
+        "top_radius": 13
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Spir44",
+        "body_name": "Spir44",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          389
+        ],
+        "height": 5,
+        "radius": 13,
+        "top_radius": 4
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Spir45",
+        "body_name": "Spir45",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          394
+        ],
+        "height": 19,
+        "radius": 4,
+        "top_radius": 3
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Soejle0",
+        "body_name": "Soejle0",
+        "operation": "new",
+        "base": [
+          62,
+          0,
+          145
+        ],
+        "height": 64,
+        "radius": 7,
+        "top_radius": 6
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Krone1tak0",
+        "body_name": "Krone1tak0",
+        "operation": "new",
+        "base": [
+          41,
+          0,
+          315
+        ],
+        "height": 13,
+        "radius": 5,
+        "top_radius": 7
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Krone2tak0",
+        "body_name": "Krone2tak0",
+        "operation": "new",
+        "base": [
+          24,
+          0,
+          348
+        ],
+        "height": 13,
+        "radius": 5,
+        "top_radius": 7
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Krone3tak0",
+        "body_name": "Krone3tak0",
+        "operation": "new",
+        "base": [
+          17,
+          0,
+          378
+        ],
+        "height": 13,
+        "radius": 5,
+        "top_radius": 7
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Soejle1",
+        "body_name": "Soejle1",
+        "operation": "new",
+        "base": [
+          43.84062043356595,
+          43.840620433565945,
+          145
+        ],
+        "height": 64,
+        "radius": 7,
+        "top_radius": 6
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Krone1tak1",
+        "body_name": "Krone1tak1",
+        "operation": "new",
+        "base": [
+          28.99137802864845,
+          28.991378028648445,
+          315
+        ],
+        "height": 13,
+        "radius": 5,
+        "top_radius": 7
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Krone2tak1",
+        "body_name": "Krone2tak1",
+        "operation": "new",
+        "base": [
+          16.970562748477143,
+          16.97056274847714,
+          348
+        ],
+        "height": 13,
+        "radius": 5,
+        "top_radius": 7
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Krone3tak1",
+        "body_name": "Krone3tak1",
+        "operation": "new",
+        "base": [
+          12.020815280171309,
+          12.020815280171307,
+          378
+        ],
+        "height": 13,
+        "radius": 5,
+        "top_radius": 7
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Soejle2",
+        "body_name": "Soejle2",
+        "operation": "new",
+        "base": [
+          3.796405077356795e-15,
+          62,
+          145
+        ],
+        "height": 64,
+        "radius": 7,
+        "top_radius": 6
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Krone1tak2",
+        "body_name": "Krone1tak2",
+        "operation": "new",
+        "base": [
+          2.510525938252074e-15,
+          41,
+          315
+        ],
+        "height": 13,
+        "radius": 5,
+        "top_radius": 7
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Krone2tak2",
+        "body_name": "Krone2tak2",
+        "operation": "new",
+        "base": [
+          1.4695761589768238e-15,
+          24,
+          348
+        ],
+        "height": 13,
+        "radius": 5,
+        "top_radius": 7
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Krone3tak2",
+        "body_name": "Krone3tak2",
+        "operation": "new",
+        "base": [
+          1.0409497792752501e-15,
+          17,
+          378
+        ],
+        "height": 13,
+        "radius": 5,
+        "top_radius": 7
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Soejle3",
+        "body_name": "Soejle3",
+        "operation": "new",
+        "base": [
+          -43.840620433565945,
+          43.84062043356595,
+          145
+        ],
+        "height": 64,
+        "radius": 7,
+        "top_radius": 6
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Krone1tak3",
+        "body_name": "Krone1tak3",
+        "operation": "new",
+        "base": [
+          -28.991378028648445,
+          28.99137802864845,
+          315
+        ],
+        "height": 13,
+        "radius": 5,
+        "top_radius": 7
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Krone2tak3",
+        "body_name": "Krone2tak3",
+        "operation": "new",
+        "base": [
+          -16.97056274847714,
+          16.970562748477143,
+          348
+        ],
+        "height": 13,
+        "radius": 5,
+        "top_radius": 7
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Krone3tak3",
+        "body_name": "Krone3tak3",
+        "operation": "new",
+        "base": [
+          -12.020815280171307,
+          12.020815280171309,
+          378
+        ],
+        "height": 13,
+        "radius": 5,
+        "top_radius": 7
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Soejle4",
+        "body_name": "Soejle4",
+        "operation": "new",
+        "base": [
+          -62,
+          7.59281015471359e-15,
+          145
+        ],
+        "height": 64,
+        "radius": 7,
+        "top_radius": 6
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Krone1tak4",
+        "body_name": "Krone1tak4",
+        "operation": "new",
+        "base": [
+          -41,
+          5.021051876504148e-15,
+          315
+        ],
+        "height": 13,
+        "radius": 5,
+        "top_radius": 7
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Krone2tak4",
+        "body_name": "Krone2tak4",
+        "operation": "new",
+        "base": [
+          -24,
+          2.9391523179536475e-15,
+          348
+        ],
+        "height": 13,
+        "radius": 5,
+        "top_radius": 7
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Krone3tak4",
+        "body_name": "Krone3tak4",
+        "operation": "new",
+        "base": [
+          -17,
+          2.0818995585505003e-15,
+          378
+        ],
+        "height": 13,
+        "radius": 5,
+        "top_radius": 7
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Soejle5",
+        "body_name": "Soejle5",
+        "operation": "new",
+        "base": [
+          -43.84062043356596,
+          -43.840620433565945,
+          145
+        ],
+        "height": 64,
+        "radius": 7,
+        "top_radius": 6
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Krone1tak5",
+        "body_name": "Krone1tak5",
+        "operation": "new",
+        "base": [
+          -28.991378028648455,
+          -28.991378028648445,
+          315
+        ],
+        "height": 13,
+        "radius": 5,
+        "top_radius": 7
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Krone2tak5",
+        "body_name": "Krone2tak5",
+        "operation": "new",
+        "base": [
+          -16.970562748477143,
+          -16.97056274847714,
+          348
+        ],
+        "height": 13,
+        "radius": 5,
+        "top_radius": 7
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Krone3tak5",
+        "body_name": "Krone3tak5",
+        "operation": "new",
+        "base": [
+          -12.02081528017131,
+          -12.020815280171307,
+          378
+        ],
+        "height": 13,
+        "radius": 5,
+        "top_radius": 7
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Soejle6",
+        "body_name": "Soejle6",
+        "operation": "new",
+        "base": [
+          -1.1389215232070385e-14,
+          -62,
+          145
+        ],
+        "height": 64,
+        "radius": 7,
+        "top_radius": 6
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Krone1tak6",
+        "body_name": "Krone1tak6",
+        "operation": "new",
+        "base": [
+          -7.531577814756221e-15,
+          -41,
+          315
+        ],
+        "height": 13,
+        "radius": 5,
+        "top_radius": 7
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Krone2tak6",
+        "body_name": "Krone2tak6",
+        "operation": "new",
+        "base": [
+          -4.408728476930472e-15,
+          -24,
+          348
+        ],
+        "height": 13,
+        "radius": 5,
+        "top_radius": 7
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Krone3tak6",
+        "body_name": "Krone3tak6",
+        "operation": "new",
+        "base": [
+          -3.1228493378257506e-15,
+          -17,
+          378
+        ],
+        "height": 13,
+        "radius": 5,
+        "top_radius": 7
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Soejle7",
+        "body_name": "Soejle7",
+        "operation": "new",
+        "base": [
+          43.84062043356594,
+          -43.84062043356596,
+          145
+        ],
+        "height": 64,
+        "radius": 7,
+        "top_radius": 6
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Krone1tak7",
+        "body_name": "Krone1tak7",
+        "operation": "new",
+        "base": [
+          28.99137802864844,
+          -28.991378028648455,
+          315
+        ],
+        "height": 13,
+        "radius": 5,
+        "top_radius": 7
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Krone2tak7",
+        "body_name": "Krone2tak7",
+        "operation": "new",
+        "base": [
+          16.970562748477136,
+          -16.970562748477143,
+          348
+        ],
+        "height": 13,
+        "radius": 5,
+        "top_radius": 7
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "Krone3tak7",
+        "body_name": "Krone3tak7",
+        "operation": "new",
+        "base": [
+          12.020815280171306,
+          -12.02081528017131,
+          378
+        ],
+        "height": 13,
+        "radius": 5,
+        "top_radius": 7
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#694a45",
+        "bodies": [
+          "Spir1",
+          "Spir5",
+          "Spir6",
+          "Spir8",
+          "Spir14",
+          "Spir15",
+          "Spir18",
+          "Spir19",
+          "Spir25",
+          "Spir26",
+          "Spir27"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#574244",
+        "bodies": [
+          "Spir2",
+          "Spir3",
+          "Spir4",
+          "Spir7",
+          "Spir9",
+          "Spir10",
+          "Spir11",
+          "Spir12",
+          "Spir13",
+          "Spir16",
+          "Spir20",
+          "Spir21",
+          "Spir22",
+          "Spir23",
+          "Spir24",
+          "Spir28"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#172536",
+        "bodies": [
+          "Spir17"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#62ad95",
+        "bodies": [
+          "Spir29",
+          "Spir30",
+          "Spir31",
+          "Spir34",
+          "Spir35",
+          "Spir36",
+          "Spir40",
+          "Spir41",
+          "Spir42"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#468276",
+        "bodies": [
+          "Spir32",
+          "Spir33",
+          "Spir37",
+          "Spir38",
+          "Spir39",
+          "Spir43",
+          "Spir44",
+          "Spir45"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#896156",
+        "bodies": [
+          "Soejle0",
+          "Soejle1",
+          "Soejle2",
+          "Soejle3",
+          "Soejle4",
+          "Soejle5",
+          "Soejle6",
+          "Soejle7"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#66b19d",
+        "bodies": [
+          "Krone1tak0",
+          "Krone2tak0",
+          "Krone3tak0",
+          "Krone1tak1",
+          "Krone2tak1",
+          "Krone3tak1",
+          "Krone1tak2",
+          "Krone2tak2",
+          "Krone3tak2",
+          "Krone1tak3",
+          "Krone2tak3",
+          "Krone3tak3",
+          "Krone1tak4",
+          "Krone2tak4",
+          "Krone3tak4",
+          "Krone1tak5",
+          "Krone2tak5",
+          "Krone3tak5",
+          "Krone1tak6",
+          "Krone2tak6",
+          "Krone3tak6",
+          "Krone1tak7",
+          "Krone2tak7",
+          "Krone3tak7"
+        ]
+      }
+    }
+  ]
+}
