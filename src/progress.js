@@ -1,19 +1,42 @@
 import {Game,specs,powers,towers,total,maps} from './game.js'
+import {crowding,footprint,freePad,inBounds} from './placement.js'
 
 const key=id=>'sk-kampagne-1-'+id
 const valid=(n,min,max)=>Number.isInteger(n)&&n>=min&&n<=max
+const coordinate=n=>Number.isFinite(n)&&Number.isInteger(n*2)
+function validTower(t){
+  return t===null||!!t&&valid(t.type,0,towers.length-1)&&valid(t.rank,1,3)
+    &&(t.path===undefined||valid(t.path,0,t.rank===3?1:0))
+    &&valid(t.aim,0,2)&&valid(t.invested,0,5000)
+    &&(t.cd===undefined||Number.isFinite(t.cd))
+    &&(t.angle===undefined||Number.isFinite(t.angle))
+}
+
+function validRound(map,data){
+  if(!data||data.name!==map.name||!valid(data.wave,1,total)||!valid(data.hero,0,powers.length-1)
+    ||!valid(data.lives,1,20)||!valid(data.coins,0,100000)||!valid(data.kills,0,1000)
+    ||data.heroXP!==undefined&&!valid(data.heroXP,0,17))return false
+  const {pads,heroPad=-1,sites=[]}=data,base=map.pads.length
+  if(!Array.isArray(pads)||!Array.isArray(sites)||pads.length!==base+sites.length
+    ||!valid(heroPad,-1,pads.length-1)||pads[heroPad]||!pads.every(validTower))return false
+  if(!sites.length)return true
+  const occupied=map.pads.map(([x,z],i)=>({x,z,hero:heroPad===i,tower:pads[i]}))
+  for(const [j,point] of sites.entries()){
+    if(!Array.isArray(point)||point.length!==2||!point.every(coordinate))return false
+    const [x,z]=point,i=base+j,hero=heroPad===i,tower=pads[i]
+    if(!hero&&!tower)return false
+    const type=hero?-1:tower.type
+    if(!inBounds(x,z,footprint(type))||crowding(occupied,x,z,type))return false
+    occupied.push({x,z,hero,tower})
+  }
+  return true
+}
+
 export function readProgress(){
   return maps.map((m,i)=>{
     try{
       const data=JSON.parse(localStorage.getItem(key(i)))
-      if(!data||data.name!==m.name||!valid(data.wave,1,total)||!valid(data.hero,0,powers.length-1)
-        ||!valid(data.lives,1,20)||!valid(data.coins,0,100000)||!valid(data.kills,0,1000)
-        ||!Array.isArray(data.pads)||data.pads.length!==m.pads.length
-        ||data.heroXP!==undefined&&!valid(data.heroXP,0,17)
-        ||data.heroPad!==undefined&&(!valid(data.heroPad,-1,m.pads.length-1)||data.pads[data.heroPad]))return null
-      if(data.pads.every(t=>!t||valid(t.type,0,towers.length-1)&&valid(t.rank,1,3)
-        &&(t.path===undefined||valid(t.path,0,t.rank===3?1:0))
-        &&valid(t.aim,0,2)&&valid(t.invested,0,5000)))return data
+      if(validRound(m,data))return data
     }catch{}
     return null
   })
@@ -24,26 +47,38 @@ export function checkpoint(game){
     try{localStorage.removeItem(key(game.index))}catch{}
     return null
   }
-  const {wave,coins,lives,kills,hero,heroPad,heroXP}=game
-  const pads=game.pads.map(({tower:t})=>t?{
-    type:t.type,rank:t.rank,path:t.path??0,invested:t.invested,aim:t.aim,cd:t.cd,angle:t.angle
-  }:null)
+  const {wave,coins,lives,kills,hero,heroXP}=game
+  // De gamle indeks bevares. Gem kun ekstra koordinater for besatte felter,
+  // og giv helten det tilsvarende indeks i den kompakte liste.
+  const pads=[],sites=[]
+  let heroPad=-1
+  for(const p of game.pads){
+    const t=p.tower?.copy?null:p.tower
+    if(p.free){
+      if(!t&&!p.hero)continue
+      sites.push([p.x,p.z])
+    }
+    if(p.hero)heroPad=pads.length
+    pads.push(t?{type:t.type,rank:t.rank,path:t.path??0,invested:t.invested,aim:t.aim,cd:t.cd,angle:t.angle}:null)
+  }
   const data={name:game.map.name,wave,coins,lives,kills,hero,heroPad,heroXP,pads}
+  if(sites.length)data.sites=sites
   try{localStorage.setItem(key(game.index),JSON.stringify(data))}catch{}
   return data
 }
 export function loadRound(id,saved,event){
   const game=new Game(id,event)
-  if(saved){
+  if(validRound(game.map,saved)){
     // Old saves had a global hero and earned one rank at waves 4 and 8.
-    const {wave,coins,lives,kills,hero,pads,heroPad=-1,heroXP=wave-1}=saved
+    const {wave,coins,lives,kills,hero,pads,heroPad=-1,heroXP=wave-1,sites=[]}=saved
     Object.assign(game,{wave,coins,lives,kills,hero,heroPad,heroXP})
+    for(const [x,z] of sites)game.pads.push(freePad(game.pads.length,x,z))
     if(heroPad!==-1)game.pads[heroPad].hero=true
     for(const [i,t] of pads.entries())if(t){
       const p=game.pads[i]
       p.tower={type:t.type,rank:t.rank,path:t.path??0,invested:t.invested,aim:t.aim,
-        cd:Number.isFinite(t.cd)?t.cd:0,angle:Number.isFinite(t.angle)?t.angle:0,
-        focus:null,heat:0,copy:false,deposit:0,chime:0,stats:specs(t.type,t.rank,p.y>0,t.path)}
+        cd:t.cd??0,angle:t.angle??0,focus:null,heat:0,copy:false,deposit:0,chime:0,
+        stats:specs(t.type,t.rank,p.y>0,t.path)}
     }
     game.syncSupport()
   }

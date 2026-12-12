@@ -48,6 +48,6 @@ Spillet bruger 31 redigerbare SolidCraft-modeller med i alt 587 lukkede legemer.
 
 ## Hvad blev ændret efter første skærmtest?
 
-Et plus kan ligge på den rigtige plads i plan og alligevel være skjult af en gavl. På Kronborg er tagpladserne hævet og rykket frem. På Rundetårn og ved museet i Odense er udsynet til pladserne forbedret. Markedsboder og forreste huse i Ribe er trukket væk fra ruten. Roskildes tvillingespir er forlænget. Ved Rubjerg er bevoksningen trukket fri af vandet, og opgaveknappen er flyttet væk fra toppen af fyret.
+En placering kan se rigtig ud på plantegningen og alligevel være skjult af en gavl. På Kronborg er tagpladserne hævet og rykket frem. På Rundetårn og ved museet i Odense er udsynet til pladserne forbedret. Markedsboder og forreste huse i Ribe er trukket væk fra ruten. Roskildes tvillingespir er forlænget. Ved Rubjerg er bevoksningen trukket fri af vandet, og opgaveknappen er flyttet væk fra toppen af fyret.
 
 Kontrollér både stillbilleder og aktive klikpunkter med [scenetesten](../tools/scenes.mjs). [Bybogens test](../tools/collection.mjs) kontrollerer separat, at kameraet retter sig mod det valgte motiv.

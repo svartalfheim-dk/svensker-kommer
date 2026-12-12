@@ -5,7 +5,7 @@ description: De fire landsdele, alle 17 steder og deres opgaver i sidste bølge.
 tags: [level-design, architecture, landmarks, campaign]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T15:38:38.969Z
+    at: 2026-12-12T16:38:27.987Z
 sources:
   - id: openwiki-source-fa7dd566ce666c98ed26d300
     resource: repo://research/steder.md
@@ -13,6 +13,8 @@ sources:
     resource: repo://src/campaign.js
   - id: openwiki-source-94799c4e01d976ae4e795b96
     resource: repo://src/collection.js
+  - id: openwiki-source-7568a58a5196694d0a798326
+    resource: repo://src/framing.js
   - id: openwiki-source-945324d469a9bd5bdcf56094
     resource: repo://src/game.js
   - id: openwiki-source-d108f687449b962ddcdaeba8
@@ -29,9 +31,11 @@ sources:
     resource: repo://src/tour.js
   - id: openwiki-source-f4b9ece17b2f45ea11f3e9e3
     resource: repo://src/vest.js
+  - id: openwiki-source-f7e0aadf3706849a01c6c8dd
+    resource: repo://tests/framing.test.js
   - id: openwiki-source-7cd02529226e48ae271d6f6c
     resource: repo://tests/quests.test.js
-generated: { by: "codex", at: "2026-12-12T15:38:38.969Z" }
+generated: { by: "codex", at: "2026-12-12T16:38:27.987Z" }
 ---
 
 # Danmarks 17 baner og deres vartegn
@@ -39,6 +43,10 @@ generated: { by: "codex", at: "2026-12-12T15:38:38.969Z" }
 Tryk på skjoldet i spillet eller brug **K**. Vælg et område på kortet. Alle steder er åbne fra begyndelsen. På mindre skærme erstatter fire områdeknapper kortet. Når du rejser til en anden landsdel, skifter [musikken](../udvikling/lyd.md) også. En sejr med den lokale opgave opfyldt gennem hele sidste bølge giver en kanelbolle. Du finder kravet i pausen eller med **O**.
 
 Øverst på Danmarkskortet ligger **Øvebane**. Her kan du prøve tre bølger ved Christiansborg uden at bruge kampagnens guld eller optjene stjerner og kanelboller. Se [guiden til din første kamp](../quickstart.md).
+
+### Find en placering
+
+På tværs af banerne kan helte og tårne stå frit på græs og flad belægning med plads til hele foden. Mens du placerer, viser en gylden pil et højt sted med ekstra rækkevidde. Sælger du enheden, forsvinder soklen igen. [Kameraet](../../src/framing.js) tager højde for skærmens form og pladsen til knapperne. På en høj telefon drejer ruten i Rådhusparken ned langs skærmen. Tryk 0 for at få standardudsnittet tilbage efter et træk eller zoom.
 
 ## Fra Slotsholmen til Bornholm
 
@@ -59,5 +67,5 @@ De første udvidelser var Aarhus Rådhus, Ribe Domkirke og Kronborg. Et sted sku
 
 1. Modellér de karakteristiske former i SolidCraft. Brug [geometrioversigten](../../research/geometri.md) til at sammenligne størrelser. Afkort afstande med omtanke, så eksempelvis tårnene kan skelnes fra den normale spilvinkel.
 2. Lad stedets interne indeks være stabilt. [Rækkefølgen på kortet](../../src/tour.js) er separat. Det gør det muligt at flytte en bane mellem kapitler og bevare dens stempler. Københavns tre oprindelige scener har egne funktioner. De næste fjorten fordeles mellem [vest](../../src/vest.js) og [øst](../../src/oest.js). Vælg den rigtige gruppe, og kontrollér forskydningen fra det globale nummer til gruppens lokale indeks.
-3. Beskriv terræn, rute, pladser, perspektiv og tre kildebelagte kort med kameramål som i [vestdata](../../src/vest-data.js) eller [østdata](../../src/oest-data.js). Bygninger og [Bybog](bybogen.md) skal vise samme sted.
-4. Afprøv [ruten](../../tests/game.test.js), alle byggefelter og den særlige opgave. Tjek billederne på telefon og computer. En gavl kan dække et ellers gyldigt plus. Gem det opdaterede miniaturebillede, og [byg den selvstændige fil](../udvikling/byg-og-test.md).
+3. Beskriv terræn, rute, høje pladser, perspektiv og tre kildebelagte kort med kameramål som i [vestdata](../../src/vest-data.js) eller [østdata](../../src/oest-data.js). Bygninger og [Bybog](bybogen.md) skal vise samme sted.
+4. Afprøv [ruten](../../tests/game.test.js), de [frie placeringer](../../tools/free-placement.mjs) og den særlige opgave. Tjek billederne på telefon og computer. En gavl kan dække en græsplæne i én vinkel. Tjek, at fladen kan vælges, når man drejer den frem. Gem det opdaterede miniaturebillede, og [byg den selvstændige fil](../udvikling/byg-og-test.md).

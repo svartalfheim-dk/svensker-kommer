@@ -171,17 +171,12 @@ function tower(k,type,level){
 }
 function platform(k,lv){
   const {tube,box}=k
-  for(const [y,r,h,c] of [[.079,1.177,.153,'#6a5341'],[.189,1.143,.163,'#eed699'],[.271,1.042,.057,'#695041'],[.322,1.002,.073,lv?red:'#f5be55'],[.377,.913,.062,lv?'#425069':'#354351']])tube(c,0,y,0,r,h,r,24)
+  for(const [y,r,h,c] of [[.079,1.177,.153,'#6a5341'],[.189,1.143,.163,'#eed699'],[.271,1.042,.057,'#695041'],[.322,1.002,.073,red],[.377,.913,.062,'#425069']])tube(c,0,y,0,r,h,r,24)
   for(let i=0;i<8;i++){
     const a=TAU*i/8
     box('#ad8a5c',cos(a)*1.092,.271,sin(a)*1.092,.114,.027,.063,-a)
   }
-  if(!lv){
-    box('#ffefad',0,.474,0,.235,.15,1.12)
-    box('#ffefad',0,.473,0,1.12,.147,.235)
-    box('#fff9dc',0,.557,0,.233,.025,1.092)
-    box('#fff9dc',0,.558,0,1.092,.025,.233)
-  }else for(let i=0;i<lv;i++)k.oval('#ffdb42',.318*(i-(lv-1)/2),.31,1.004,.112)
+  for(let i=0;i<lv;i++)k.oval('#ffdb42',.318*(i-(lv-1)/2),.31,1.004,.112)
 }
 function cloth(k,swede){
   const ctx=canvas(256,168)
@@ -303,10 +298,7 @@ export class Pieces{
     this.flags.push(this.swedish);this.swedish.scale.setScalar(2.07)
     this.scene.add(this.post)
     this.mats=['#282234','#9bf237','#54eaff','#fc5039','#ff72b5','#ffe35b','#ce8746','#44f7dd'].map(color=>new T.MeshBasicMaterial({color,depthTest:false,depthWrite:false,transparent:true}))
-    this.pads=game.pads.map(p=>{
-      let o=new T.Mesh(disk,this.shade);o.position.set(p.x,p.y+.062,p.z+.05);o.scale.setScalar(3.55)
-      scene.add(o);return {p,mesh:null,t:null,lv:-1}
-    })
+    this.pads=[]
     this.idle=[0,1,2,3,4].map((n)=>({id:-n-1,type:game.preview[n],...game.route.at(5.6-n*1.4),d:5.6-n*1.4}))
     this.mills=k.mills
     for(const m of this.mills)this.scene.add(m.parent)
@@ -339,10 +331,27 @@ export class Pieces{
     const g=this.game,players=g.state==='ready'?this.idle:g.enemies
     if(g.dragon&&!this.dragon)this.dragon=makeDragon(this.scene,this.shade,this.heart)
     if(this.dragon)fly(this.dragon,g.dragon,t)
-    for(const o of this.pads){
-      const p=o.p,hero=p.hero||g.heroPad===p.i,a=hero?null:p.tower,lv=hero?g.heroRank:a?.rank||0
+    for(const p of g.pads){
+      let o=this.pads[p.i]
+      if(!p.hero&&!p.tower){
+        if(o){
+          this.scene.remove(o.mesh,o.shadow)
+          if(o.t)this.scene.remove(o.t)
+          this.pads[p.i]=null
+        }
+        continue
+      }
+      if(!o){
+        const shadow=new T.Mesh(disk,this.shade)
+        shadow.scale.setScalar(3.55)
+        this.scene.add(shadow)
+        o=this.pads[p.i]={shadow,lv:-1}
+      }
+      const hero=p.hero,a=p.tower,lv=hero?g.heroRank:a.rank
       const magic=lv===3&&a?.path===1
-      if(o.lv!==lv||o.type!==a?.type||o.copy!==a?.copy||o.hero!==hero||o.magic!==magic){
+      if(o.x!==p.x||o.z!==p.z||o.lv!==lv||o.type!==a?.type||o.copy!==a?.copy||o.hero!==hero||o.magic!==magic){
+        o.x=p.x;o.z=p.z
+        o.shadow.position.set(p.x,p.y+.062,p.z+.05)
         if(o.mesh)this.scene.remove(o.mesh)
         if(o.t)this.scene.remove(o.t)
         const mesh=hero?podium(lv):figure('platform'+lv,k=>platform(k,lv))
@@ -369,7 +378,7 @@ export class Pieces{
       }
       if(hero)o.mesh.rotation.y=Math.atan2(cam.matrixWorld.elements[8],cam.matrixWorld.elements[10])
       if(a){
-        o.t.rotation.y=a.type<2?a.angle:a.type>=6?g.map.angle:0
+        o.t.rotation.y=a.type<2?a.angle:a.type>=6?Math.atan2(cam.matrixWorld.elements[8],cam.matrixWorld.elements[10]):0
         if(o.wings)o.wings.rotation.z=.67+t*(g.state==='running'?1.47:.47)
         if(o.halo){
           const used=g.state==='running'&&g.casts.has(a.type)

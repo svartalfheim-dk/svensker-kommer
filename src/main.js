@@ -5,6 +5,8 @@ import './evner.css'
 import './mixer.css'
 import './byg.css'
 import './practice.css'
+import './field.css'
+import {createTerrain} from './terrain.js'
 import {Practice} from './practice.js'
 import {heroSkills,towerSkills} from './evner.js'
 import {loadPieces} from './pieces.js'
@@ -66,6 +68,7 @@ class App{
     this.game=game
     this.fx.clear()
     this.view.load(this.game)
+    this.game.terrain??=createTerrain(this.view)
     this.hud.init()
     this.soundScene()
     if(this.game.done)this.hud.open('result')
@@ -183,25 +186,37 @@ class App{
       e.preventDefault()
       this.zoom(Math.exp(-Math.sign(e.deltaY)*.115),e.clientX,e.clientY)
     },{passive:false})
-    el.oncontextmenu=e=>{e.preventDefault();if(!moving)h.cancel()}
-    let fingers=new Map(),moving=false
+    // Touch placement happens on pointerup. Suppress the subsequent legacy
+    // click on the newly created tower, which would immediately pause again.
+    el.addEventListener('touchstart',e=>{if(e.cancelable)e.preventDefault()},{passive:false})
+    el.oncontextmenu=e=>e.preventDefault()
+    let fingers=new Map(),moving=false,pinch=false
     const dist=()=>{const [a,b]=[...fingers.values()];return Math.hypot(a.x-b.x,a.y-b.y)}
     el.onpointerdown=e=>{
-      if(!fingers.size)moving=false
+      if(!fingers.size)moving=pinch=false
+      else {pinch=moving=true;h.field.leave()}
       el.setPointerCapture(e.pointerId)
-      fingers.set(e.pointerId,{x:e.clientX,y:e.clientY,orbit:e.button===2||e.shiftKey})
+      const preview=e.pointerType!=='mouse'&&h.field.active
+      fingers.set(e.pointerId,{x:e.clientX,y:e.clientY,orbit:e.button===2||e.shiftKey,preview})
+      if(!pinch&&preview)h.field.move(e.clientX,e.clientY)
     }
     el.onpointermove=e=>{
-      let p=fingers.get(e.pointerId);if(!p)return
+      const p=fingers.get(e.pointerId)
+      if(!p){
+        if(!fingers.size&&e.pointerType==='mouse')h.field.move(e.clientX,e.clientY)
+        return
+      }
+      if(p.preview&&!pinch)return h.field.move(e.clientX,e.clientY)
       let x=e.clientX,y=e.clientY,dx=x-p.x,dy=y-p.y
       if(!moving&&Math.abs(dx)+Math.abs(dy)<5)return
-      moving=true
+      moving=true;h.field.leave()
       if(fingers.size===2){
         const d=dist();fingers.set(e.pointerId,{x,y})
+        v.panX-=dx/(2*v.unit);v.panY-=dy/(2*v.unit)
         if(d>2)this.zoom(dist()/d)
       }else{
         if(p.orbit){
-          const a=v.game.map.angle
+          const a=v.framing?.angle??v.game.map.angle
           v.angle=Math.max(a-.6,Math.min(a+.6,v.angle-dx*.0046))
           v.pitch=Math.max(.48,Math.min(1.25,v.pitch+dy*.004))
         }else{
@@ -210,8 +225,23 @@ class App{
         fingers.set(e.pointerId,{x,y,orbit:p.orbit});this.move()
       }
     }
-    el.onpointerup=e=>{fingers.delete(e.pointerId);if(!moving)h.cancel()}
-    el.onpointercancel=e=>fingers.delete(e.pointerId)
+    el.onpointerup=e=>{
+      const p=fingers.get(e.pointerId)
+      fingers.delete(e.pointerId)
+      if(!p||moving||this.paused)return
+      if(e.button===2){h.cancel();return}
+      if(p.orbit||e.button!==0)return
+      const {clientX:x,clientY:y}=e
+      const target=document.elementFromPoint(x,y)
+      if(el.contains(target))h.field.click(x,y)
+      else if(p.preview){
+        h.field.leave()
+        const roof=target?.closest('.eligible')
+        if(roof)h.select(+roof.dataset.p)
+      }
+    }
+    el.onpointerleave=()=>{if(!fingers.size)h.field.leave()}
+    el.onpointercancel=e=>{fingers.delete(e.pointerId);h.field.leave()}
     addEventListener('keydown',e=>{
       this.audio.unlock()
       if(this.paused||e.ctrlKey||e.altKey||e.metaKey||e.repeat)return

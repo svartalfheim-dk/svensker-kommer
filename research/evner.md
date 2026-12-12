@@ -2,7 +2,7 @@
 
 ## Prøv det ved Christiansborg
 
-1. Tryk på heltens portræt nederst til højre. Vælg **Niels Bohr** og derefter **Placér Niels Bohr**. Vælg plusset lige ved den svenske bro. Vil du beholde Holger Danske, kan du gå direkte til **Placér helt**.
+1. Tryk på heltens portræt nederst til højre. Vælg **Niels Bohr** og derefter **Placér Niels Bohr**. Vælg et grønt felt ved den svenske bro. Vil du beholde Holger Danske, kan du gå direkte til **Placér helt**.
 2. Tryk på **Byg forsvar**, vælg **Solvognen** og sæt den i det næste sving. Opgradér den til niveau 2. Det koster 150 + 180 guld. Du har 20 af de oprindelige 350 tilbage.
 3. Start bølgen. Bohrs puls rammer automatisk omkring hans plads. Prøv den blå **Kvantespring** efter cirka tre sekunder i hver af de første tre bølger. Det er en særskilt evne, der kan ramme længere væk.
 4. I browserprøven stod vi nu før bølge 4 med 20 liv og 427 guld. Tryk på Solvognen og vælg **Ravdrage** for 270. Den lilla knap til evnen dukker op, når bølgen starter. Vent, til en flok står tæt, og tryk på den.
@@ -14,7 +14,7 @@
 | Kilde | Hvad spillet gør | Hvad det betyder her |
 | --- | --- | --- |
 | [Ninja Kiwi om Bloons TD 6](https://store.steampowered.com/app/960090/Bloons_TD_6/?l=english) | De almindelige tårne har tre udviklingsveje. Beskrivelsen fremhæver 20 forbedringer og to særlige evner til helte. | En bane varer ti bølger. Tre niveauer og ét afgørende valg giver tid til at bruge det, man har købt. |
-| [Bloons Wiki om helte](https://bloons.fandom.com/wiki/Heroes_%28BTD6%29) | I et almindeligt solospil placerer man én helt. Helten får erfaring, og prisen for at købe næste niveau falder undervejs. | Én gratis helteplads blandt de ledige plusser. Hver gennemført bølge sænker træningsprisen. Man kan flytte helten mellem bølgerne. |
+| [Bloons Wiki om helte](https://bloons.fandom.com/wiki/Heroes_%28BTD6%29) | I et almindeligt solospil placerer man én helt. Helten får erfaring, og prisen for at købe næste niveau falder undervejs. | Helten kan placeres gratis på en fri flade eller en tagplads. Hver gennemført bølge sænker træningsprisen. Man kan flytte helten mellem bølgerne. |
 | [Bloons Wiki om Summon Phoenix](https://bloons.fandom.com/wiki/Activated_Abilities_%28BTD6%29) og [Ironhide om Kingdom Rush](https://store.steampowered.com/app/246420/Kingdom_Rush___Tower_Defense/) | Wizard Monkey kan tilkalde en flyvende føniks i en begrænset periode. Kingdom Rush har blandt andet troldmænd, som tilkalder jordelementarer. | Solvognen kan tilkalde en flyvende ravdrage. Et glimt søger en tæt flok, og den næste flok kan ligge et andet sted. |
 | [Ironhide om to helte i Alliance](https://www.ironhidegames.com/News/Details/341) og [udviklernes erfaringer fra Genesis](https://www.ironhidegames.com/News/Details/522) | To heltetryllerier kræver flere beslutninger under kampen. I Genesis blev særskilt udvikling af hvert tårn på tværs af baner omarbejdet efter spillerfeedback. | Én helt med to selvstændige knapper. Dobbelt så mange ens tårne giver flere mulige placeringer, men stadig én aktivering af typen. Du kan prøve alle helte fra første spil. |
 
@@ -22,7 +22,7 @@ De to sider fra Bloons Wiki er spillerredigerede. Spillets navne, tal, helteevne
 
 ## Sådan udvikler helten sig
 
-Helten optager et plus. På en tagplads vokser radius med 25 %. Når du trykker på helten, viser cirklen, hvor pulsen og områdeevnen virker. Du kan skifte person inden første bølge. Prøv at flytte en allerede placeret helt mellem bølgerne med **Flyt gratis**. Erfaringen følger med.
+Helten kræver ligesom tårnene en fri flade. På en tagplads vokser radius med 25 %. Når du trykker på helten, viser cirklen, hvor pulsen og områdeevnen virker. Du kan skifte person inden første bølge. Prøv at flytte en allerede placeret helt mellem bølgerne med **Flyt gratis**. Erfaringen følger med.
 
 | Niveau | Erfaring i alt | Uden købt træning | Radius på jorden | Grundskade i pulsen | Ny virkning |
 | --- | ---: | --- | ---: | ---: | --- |

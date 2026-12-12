@@ -5,7 +5,7 @@ description: Vælg mellem faste bonusser og aktive tårnevner. Følg Ravdragen o
 tags: [game-design, economy, simulation]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T15:38:38.969Z
+    at: 2026-12-12T16:34:13.779Z
 sources:
   - id: openwiki-source-3d18fc8051c6ea9c6575b5fd
     resource: repo://research/evner.md
@@ -17,14 +17,20 @@ sources:
     resource: repo://src/build-menu.js
   - id: openwiki-source-42922f6f5023be9002456157
     resource: repo://src/evner.js
+  - id: openwiki-source-460c615c58c59b9cb25a0fd9
+    resource: repo://src/field.js
   - id: openwiki-source-945324d469a9bd5bdcf56094
     resource: repo://src/game.js
   - id: openwiki-source-523c1cdad73c7d710dbf3450
     resource: repo://src/handbook.js
   - id: openwiki-source-d108f687449b962ddcdaeba8
     resource: repo://src/main.js
+  - id: openwiki-source-af19782bf4a623a08a7984d3
+    resource: repo://src/placement.js
   - id: openwiki-source-2ac009d471a48d1ef294e16d
     resource: repo://src/quests.js
+  - id: openwiki-source-20a66b609f665f3d13096546
+    resource: repo://src/terrain.js
   - id: openwiki-source-6eee6a84301809a2ccd46dea
     resource: repo://src/ui.js
   - id: openwiki-source-f17dac415363235bca07c2b4
@@ -39,14 +45,16 @@ sources:
     resource: repo://tools/build-menu.mjs
   - id: openwiki-source-f003df9e84f32e6129d751a9
     resource: repo://tools/strategies.mjs
-generated: { by: "codex", at: "2026-12-12T15:38:38.969Z" }
+generated: { by: "codex", at: "2026-12-12T16:34:13.779Z" }
 ---
 
 # Tårne, økonomi og balance
 
 ## Hvordan bygger du?
 
-Tryk på **Byg forsvar** eller træk op i knappen. De ni kort viser, hvad hvert forsvar gør, og hvor meget det koster. Vælg et kort, så får du hele banen tilbage og kan vælge et lysende plus. Har du allerede en bestemt plads i tankerne, så tryk på den først og vælg derefter kortet. Når bølgen er i gang, kan du bruge dine evner med menuen lukket.
+Tryk på **Byg forsvar** eller træk op i knappen. De ni kort viser, hvad hvert forsvar gør, og hvor meget det koster. Vælg et kort, så lukker menuen. Placér på en grøn flade eller brug en gylden pil på et tag. Har du allerede en bestemt plads i tankerne, så tryk på den først og vælg derefter kortet. Når bølgen er i gang, kan du bruge dine evner med menuen lukket.
+
+**Gør plads til hele foden.** På en plæne eller flad belægning viser grøn farve, hvor midten af den valgte enhed kan stå. Hold lidt ekstra afstand til vejen, træer og andre enheder med et stort tårn. Prøv at bygge langs indersiden af et sving, så flere dele af ruten ligger i cirklen. Se [terrænkontrollen](../../src/terrain.js) og [reglerne om afstand](../../src/placement.js).
 
 **Bølgen venter på dig.** Når du åbner byggemenuen eller undersøger en helt eller et tårn, bliver fjenderne stående. Du kan vælge en plads, læse om begge opgraderinger eller skifte målprioritet, uden at tiden løber fra dig. Tryk på den grønne pil, luk med krydset, eller byg på pladsen for at fortsætte med samme fart.
 

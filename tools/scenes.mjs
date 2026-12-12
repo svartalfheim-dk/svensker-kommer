@@ -2,11 +2,13 @@ import {chromium} from 'playwright'
 import {maps} from '../src/game.js'
 import {mkdir,readFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
+import {fieldFor} from './field-helper.mjs'
 const dir=process.env.OUT||'/tmp/sk-screens'
 await mkdir(dir,{recursive:true})
 const browser=await chromium.launch({args:['--enable-unsafe-swiftshader']})
 const width=Number(process.env.W||1280),height=Number(process.env.H||800)
 const page=await browser.newPage({viewport:{width,height}})
+const field=fieldFor(page)
 page.setDefaultTimeout(90000)
 const errors=[]
 page.on('pageerror',e=>errors.push(String(e)))
@@ -19,24 +21,23 @@ try{
     const status=await page.evaluate(i=>{
       if(app.game.index!==i)app.load(i)
       const g=app.game
-      const rect=el=>el.getBoundingClientRect()
-      const hidden=app.hud.pads.filter(p=>{
-        const {x,y,width,height}=rect(p)
-        return document.elementFromPoint(x+width/2,y+height/2)!==p
-      }).map(p=>p.dataset.p)
       const clip=[...document.querySelectorAll('#build-toggle,#level,#actions button,.resources')].filter(el=>el.scrollWidth>el.clientWidth+1).map(el=>el.id||el.dataset.id)
-      return {name:g.map.name,hidden,clip}
+      return {name:g.map.name,clip}
     },id)
-    // Pladserne måles med fri bane. Kortene måles, mens menuen er åben.
+    // Terrænet måles med fri bane og tagene med et valgt kort.
+    assert.equal(await page.locator('[data-p]').count(),maps[id].pads.length)
+    await field.empty()
     await toggle.click()
     await deck.waitFor({state:'visible'})
     const clippedCards=await deck.locator('.card').evaluateAll(cards=>
       cards.filter(el=>el.scrollWidth>el.clientWidth+1).map(el=>el.dataset.id))
     status.clip.push(...clippedCards)
-    await toggle.click()
+    await deck.locator('[data-id="0"]').click()
     await deck.waitFor({state:'hidden'})
+    await field.placing()
+    await page.locator('#cancel-build').click()
+    await field.empty()
     console.log(id,JSON.stringify(status))
-    if(status.hidden.length)errors.push([id,status.hidden])
     await page.screenshot({path:dir+'/'+id+'.png'})
   }
   await page.close()

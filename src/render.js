@@ -1,4 +1,5 @@
 import {Pieces} from './pieces.js'
+import {framing} from './framing.js'
 import {Still} from './light.js'
 import {slotsholmen,royalSquare,ramparts,outskirts,landscape} from './city.js'
 import {drawVest} from './vest.js'
@@ -24,16 +25,14 @@ export class View{
     this.sky=new T.HemisphereLight('#e7f2ff','#d4c6cf',1.61)
   }
   load(game){
-    if(this.map){this.k.cleanMap.dispose();this.map.remove(this.sun,this.sky);disposeScene(this.map);this.pieces.dispose()}
+    if(this.map){this.k.cleanMap.dispose();this.map.remove(this.sun,this.sky);disposeScene(this.map);disposeScene(this.k.base.scene);this.pieces.dispose()}
     this.game=game
     const scene=this.map=new T.Scene()
     scene.background=new T.Color('#bfe8ec')
     scene.fog=new T.Fog('#bddbe6',64,99)
     scene.add(this.sky,this.sun)
     const k=this.k=kit(scene)
-    const bases=new T.Group()
-    scene.add(bases)
-    k.base=kit(bases)
+    k.base=supports(game)
     pavement(k,game)
     const buildings=[christiansborg,amalienborg,kastellet],parks=[slotsholmen,royalSquare,ramparts]
     if(game.index<3){
@@ -48,15 +47,14 @@ export class View{
     k.finish();k.base.finish()
     this.live=new T.Scene()
     const light=this.sun.clone();light.castShadow=false
-    this.live.add(this.sky.clone(),light)
+    this.live.add(this.sky.clone(),light,k.base.scene)
     this.pieces=new Pieces(this.live,k,game)
     this.renderer.shadowMap.needsUpdate=true
     this.reset()
   }
   reset(){
-    const map=this.game.map
-    this.zoom=1;this.panX=0;this.panY=map.panY??0
-    this.angle=map.angle;this.pitch=map.pitch
+    this.framing=null
+    this.zoom=1
     this.resize()
   }
   resize(){
@@ -64,20 +62,25 @@ export class View{
     const r=this.renderer
     const ratio=Math.min(2,Math.max(1.25,devicePixelRatio),Math.sqrt(4.5e6/this.w/this.h))
     r.setPixelRatio(ratio);r.setSize(this.w,this.h)
+    if(!this.focus){
+      const old=this.framing
+      this.framing=framing(this.game,this.w,this.h)
+      for(const field of ['angle','pitch','panX','panY']){
+        this[field]=this.framing[field]+(old?this[field]-old[field]:0)
+      }
+      this.pitch=Math.max(.48,Math.min(1.25,this.pitch))
+    }
     this.place()
   }
   place(){
-    const map=this.game.map
-    this.unit=Math.min(this.h/map.view,this.w/(map.width-(this.w<this.h?(this.game.index===0?7:2):0)))*this.zoom
-    if(this.focus)this.unit=this.focus.unit
+    this.unit=this.focus?.unit??this.framing.unit*this.zoom
     const width=this.w/this.unit,height=this.h/this.unit
     const c=this.cam, rot=this.angle, pitch=this.pitch
     Object.assign(c,{left:-width/2,right:width/2,top:height/2,bottom:-height/2})
     c.updateProjectionMatrix()
     c.position.set(sin(rot)*cos(pitch),sin(pitch),cos(rot)*cos(pitch)).multiplyScalar(59)
     c.lookAt(0,0,0)
-    const mobile=this.w<this.h*.86
-    c.translateX(this.panX-(mobile?1:0));c.translateY(-this.panY-(mobile?this.h*.02/this.unit:0))
+    c.translateX(this.panX);c.translateY(-this.panY)
     c.updateMatrixWorld()
     if(this.focus){
       const f=this.focus,p=this.project(f.x,f.y,f.z)
@@ -97,6 +100,7 @@ export class View{
     return {x:(1+p.x)*this.w/2,y:(1-p.y)*this.h/2}
   }
   draw(t=0){
+    this.k.base.update()
     this.pieces.draw(t,this.cam,this.unit);this.still.show()
     if(!this.focus){this.renderer.render(this.live,this.cam);return}
     const saved=[]
@@ -106,5 +110,28 @@ export class View{
     }
     this.renderer.render(this.live,this.cam)
     for(const obj of saved)obj.visible=true
+  }
+}
+
+// The unoccupied building should look the same as it does in Bybogen.
+// Group the existing supports by roof and show each with its occupant.
+// Keep them in the moving layer so they never mask free ground at map load.
+function supports(game){
+  const scene=new T.Group()
+  const roofs=game.pads.filter(p=>p.y>0).map(p=>{
+    const group=new T.Group()
+    scene.add(group)
+    return {p,parts:kit(group)}
+  })
+  function nearest(x,z){
+    const dist=({p})=>(p.x-x)**2+(p.z-z)**2
+    return roofs.reduce((a,b)=>dist(a)<dist(b)?a:b).parts
+  }
+  return {
+    scene,
+    tube:(color,x,y,z,...args)=>nearest(x,z).tube(color,x,y,z,...args),
+    beam:(color,a,b,r)=>nearest(a[0],a[2]).beam(color,a,b,r),
+    finish(){for(const {parts} of roofs)parts.finish()},
+    update(){for(const {parts,p} of roofs)parts.scene.visible=!!(p.hero||p.tower)}
   }
 }

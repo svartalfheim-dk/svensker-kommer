@@ -1,5 +1,6 @@
 import {chromium} from 'playwright'
 import assert from 'node:assert/strict'
+import {fieldFor} from './field-helper.mjs'
 
 // Den fulde app med lokal server. Kør npm run dev i en anden terminal.
 const browser=await chromium.launch({args:['--enable-unsafe-swiftshader']})
@@ -13,6 +14,7 @@ async function run(touch){
   const ready=()=>page.waitForFunction(()=>window.app)
   const button=s=>page.locator(s)
   const tap=s=>touch?button(s).tap():button(s).click()
+  const field=fieldFor(page,touch)
   const checkVolume=async(key,percent)=>{
     const slider=button(`[data-volume="${key}"]`)
     const b=await slider.boundingBox()
@@ -56,9 +58,11 @@ async function run(touch){
     }
   })
   await tap('#book');await tap('[data-entry="1"]');await tap('.exit')
-  await tap('#start');await tap('[data-p="1"]')
+  await tap('#start');await field.place(1,-1)
   await tap('#build-toggle')
-  await tap('[data-id="0"]');await tap('[data-p="2"]');await tap('[data-p="2"]')
+  await tap('[data-id="0"]')
+  const guard=await field.place(2,0)
+  await field.select(guard)
   await tap('#upgrade');await tap('#sell')
   for(const name of ['openBook','page','closeBook','stepA','stepB','choose','setDown','latch','coins'])
     assert.ok(await page.evaluate(id=>heard.includes(id),name),name)

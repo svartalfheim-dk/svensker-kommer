@@ -5,7 +5,7 @@ description: Begynd med øvebanen, lær at bygge under bølgens pause, og gå vi
 tags: [quickstart, denmark, tower-defense]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T15:38:38.969Z
+    at: 2026-12-12T16:34:13.779Z
 sources:
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
@@ -17,6 +17,10 @@ sources:
     resource: repo://src/build-menu.js
   - id: openwiki-source-42922f6f5023be9002456157
     resource: repo://src/evner.js
+  - id: openwiki-source-460c615c58c59b9cb25a0fd9
+    resource: repo://src/field.js
+  - id: openwiki-source-7568a58a5196694d0a798326
+    resource: repo://src/framing.js
   - id: openwiki-source-d108f687449b962ddcdaeba8
     resource: repo://src/main.js
   - id: openwiki-source-8634fadd8036282804bce28c
@@ -39,7 +43,7 @@ sources:
     resource: repo://tools/practice.mjs
   - id: openwiki-source-da38d7a15473edf5bbb0a3db
     resource: repo://tools/skills.mjs
-generated: { by: "codex", at: "2026-12-12T15:38:38.969Z" }
+generated: { by: "codex", at: "2026-12-12T16:34:13.779Z" }
 ---
 
 # Find rundt i Svenskerne Kommer!
@@ -52,11 +56,13 @@ I anden bølge bygger du Snedronningen, mens svenskerne er på vej. I tredje bø
 
 ## Spil en almindelig bølge
 
-Åbn `dist/index.html` i en browser med WebGL 2. Tryk på heltens portræt, vælg H.C. Andersen, bekræft og tryk på et lysende plus ved vejen. Tryk på **Byg forsvar** nederst til venstre. Vælg **Tivolikanonen** og tryk på et plus i svinget efter broen. Start bølgen. Når gruppen er samlet, tryk på **Ællingeflokken**. Læg mærke til, hvem der går fri af trylleriet. Brug derefter **Bybogen** for at undersøge Christiansborgs tre kroner, mens spillet venter.
+Åbn `dist/index.html` i en browser med WebGL 2. Tryk på heltens portræt, vælg H.C. Andersen, bekræft og tryk på et grønt felt ved vejen. Tryk på **Byg forsvar** nederst til venstre. Vælg **Tivolikanonen** og tryk på græsset i svinget efter broen. Start bølgen. Når gruppen er samlet, tryk på **Ællingeflokken**. Læg mærke til, hvem der går fri af trylleriet. Brug derefter **Bybogen** for at undersøge Christiansborgs tre kroner, mens spillet venter.
 
 ## Få frit udsyn
 
-Kortene er gemt, til du skal bygge. Du kan også trække knappen op, bruge **T** eller vælge kortet direkte med **1–9**. Prøv **3** for at sænke farten med **Snedronningen**. Ledige pladser lyser op, når du har valgt. Tryk på et plus for at bygge eller **Esc** for at afbryde. Vælger du et ledigt plus først, bygger du på den plads, så snart du trykker på kortet. Se [alle ni danske forsvar](spil/strategi.md).
+Kortene er gemt, til du skal bygge. Du kan også trække knappen op, bruge **T** eller vælge kortet direkte med **1–9**. Prøv **3** for at sænke farten med **Snedronningen**. Grøn viser, hvor enheden kan stå. Hold musen over terrænet eller træk med fingeren for at se rækkevidden. Klik eller slip for at bygge. På en høj plads markeret med en gylden pil vokser rækkevidden med 25 %. Vælger du jorden først, bygger du på stedet, så snart du trykker på kortet. Brug **Esc** for at afbryde.
+
+Kameraet drejer automatisk med skærmen. Prøv at vende telefonen på højkant ved Aarhus Rådhus. Du kan flytte byen, zoome med to fingre og nulstille udsnittet med sigtekornet. Se [alle ni danske forsvar](spil/strategi.md).
 
 Mens du vælger et forsvar, undersøger et tårn eller læser heltens evner, står fjenderne stille. Bølgen fortsætter automatisk, når du har bygget eller lukket panelet. Den grønne pil bringer dig også tilbage i kampen. Du kan sammenligne alle priser og opgraderinger i **Pause → De ni forsvar**.
 
@@ -78,7 +84,7 @@ Tryk på helten mellem bølgerne. Flyt gratis, eller betal for den erfaring, der
 
 ## Sådan fortsætter du
 
-Ved baneskift bliver den aktuelle kamp i fanen. Ved genindlæsning henter spillet en gemt opstilling med helteplads, erfaring og valgte tårnforbedringer. Hvis dit gamle spil mangler en helteplads, skal du vælge et plus inden næste bølge. Hvis du lukkede midt i en bølge, begynder den på ny med de køb og den saldo, du havde ved bølgens start. Den afsluttede kamp ryddes. Stjerner, stempler, kanelboller og lydvalg bliver i browserens lokale lager, hvis browseren tillader det. [Gemmekoden](../src/progress.js) afviser bl.a. forkerte banenavne eller et andet antal byggefelter.
+Ved baneskift bliver den aktuelle kamp i fanen. Ved genindlæsning henter spillet en gemt opstilling med helteplads, erfaring og valgte tårnforbedringer. Hvis dit gamle spil mangler en helteplads, skal du vælge en fri flade inden næste bølge. Hvis du lukkede midt i en bølge, begynder den på ny med de køb og den saldo, du havde ved bølgens start. Den afsluttede kamp ryddes. Stjerner, stempler, kanelboller og lydvalg bliver i browserens lokale lager, hvis browseren tillader det. [Gemmekoden](../src/progress.js) afviser bl.a. forkerte banenavne, ugyldige koordinater og overlap på nye felter.
 
 ## Hvad vil du undersøge?
 

@@ -37,7 +37,7 @@ export function drawVest(k,id){
       }
       base.tube('#62564a',x,height-.166,z,1.28,.136,1.28,18)
       base.tube(cream,x,height-.067,z,1.33,.127,1.33,18)
-    }else shadow(k,x,z,1.46,1.46,.24)
+    }
   }
 }
 // Shared scene details are instanced by kit, and scaled to suit each landmark.

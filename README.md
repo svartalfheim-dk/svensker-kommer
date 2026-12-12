@@ -2,7 +2,7 @@
 
 Kong Kanel har taget sine hurtigste fikaløbere med til Danmark. Vælg en dansk helt, byg et forsvar og se, om du kan snuppe kongens kanelbolle.
 
-Åbn **`dist/index.html`** direkte i en browser med WebGL 2. Spillet indeholder al grafik, alle skrifter, 3D-modellerne og lyden. Du kan spille offline. De valgfrie kildelinks til museer og andre faglige sider kræver internet. Brug gerne en stor skærm eller vend telefonen på langs.
+Åbn **`dist/index.html`** direkte i en browser med WebGL 2. Spillet indeholder al grafik, alle skrifter, 3D-modellerne og lyden. Du kan spille offline. De valgfrie kildelinks til museer og andre faglige sider kræver internet. Kameraet drejer og zoomer automatisk, så ruten passer til skærmen, også når telefonen er på højkant.
 
 ## Lær at spille på øvebanen
 
@@ -16,14 +16,20 @@ Tryk på **Lær at spille** ved Christiansborg, eller vælg **Øvebane** på Dan
 
 ## Byg i ro og mag
 
-Bølgen holder automatisk pause, når du åbner byggemenuen, vælger et kort med 1–9, trykker på et plus eller åbner en helt eller et tårn. Fjenderne og tiden på aktive evner står stille. Du kan læse om en opgradering og købe den, mens panelet er åbent. Byg, luk panelet, brug den grønne pil eller tryk Esc for at fortsætte med samme fart. Musikken følger pausen.
+Bølgen holder automatisk pause, når du åbner byggemenuen, vælger et kort med 1–9, vælger en fri flade eller åbner en helt eller et tårn. Fjenderne og tiden på aktive evner står stille. Du kan læse om en opgradering og købe den, mens panelet er åbent. Byg, luk panelet, brug den grønne pil eller tryk Esc for at fortsætte med samme fart. Musikken følger pausen.
+
+### Vælg et sted
+
+På de 17 baner kan du bygge overalt, hvor der er tilstrækkelig flad, fri jord. Et fint gitter hjælper dig med at placere præcist. Store tårne kræver mere plads. Den grønne farve viser, hvor midten af den valgte enhed kan stå. Hold ruten, vandet, træerne og bygningerne fri. En rød markering forklarer, hvad der er i vejen.
+
+Flyt musen for at se rækkevidden, og klik for at placere. På touch kan du trykke direkte eller trække enheden hen over terrænet og slippe den på det ønskede sted. Tryk på selve enheden for at åbne dens menu. I øvebanen viser en gylden ring, hvor du skal placere hver enhed.
 
 ## Din første bølge
 
 1. Tryk på skjoldet øverst til venstre for at åbne Danmarkskortet. Vælg landsdel og bane. Alle 17 baner er åbne fra start.
-2. Tryk på **Byg forsvar** nederst til venstre, træk knappen op, eller brug **T**. Vælg et kort, så lukker menuen. Tryk på et lysende plus for at bygge. Du kan også trykke direkte på en ledig plads og vælge et kort. Et forsvar på en tagplads får 25 % længere rækkevidde.
+2. Tryk på **Byg forsvar** nederst til venstre, træk knappen op, eller brug **T**. Vælg et kort, så lukker menuen. Vælg en grøn flade på græs eller flad belægning. Du kan også trykke på jorden først og derefter vælge et kort. En gylden pil på et tag viser, hvor du får 25 % ekstra rækkevidde.
 3. Ved Christiansborg kan du åbne med Tivolikanonen i det første sving efter broen og Livgarden på venstre slotsfløj. Du har stadig råd til Snedronningen.
-4. Tryk på heltens portræt, vælg for eksempel H.C. Andersen, og bekræft valget. Tryk på et lysende plus ved vejen for at placere ham. Hvis du beholder Holger Danske, kan du trykke **Placér helt** og vælge et plus med det samme. Tryk **Start bølge**. Brug den blå knap til din første evne. Andersen forvandler svenskerne til ællinger.
+4. Tryk på heltens portræt, vælg for eksempel H.C. Andersen, og bekræft valget. Tryk på et frit område ved vejen for at placere ham. Hvis du beholder Holger Danske, kan du trykke **Placér helt** med det samme. Tryk **Start bølge**. Brug den blå knap til din første evne. Andersen forvandler svenskerne til ællinger.
 5. Klik på en bygget enhed for at forbedre den op til niveau 3 eller sælge den for 75 % af det investerede guld, rundet ned. Den Kgl. Mønt giver 30 % tilbage. Du kan også bygge undervejs i bølgen.
 6. Forsvar byen i ti bølger. Du får tre stjerner ved 20 liv, to ved 10–19 og én ved 1–9. Tryk på bølgetælleren for at se, hvem der kommer, og hvor mange liv de koster.
 
@@ -64,9 +70,9 @@ Tryk på en lysende evne under bølgen. Du kan bruge evnerne med byggemenuen luk
 
 ## Vælg en helt
 
-Vælg frit inden første bølge. En helt optager én plads og koster intet. Tryk på helten mellem bølgerne for at flytte eller træne. Pulsen rammer automatisk op til tre fjender ad gangen i området hvert 1,65 sekund. Den blå knap kan bruges én gang pr. bølge.
+Vælg frit inden første bølge. Helten koster intet og skal have plads på samme måde som et tårn. Tryk på helten mellem bølgerne for at flytte eller træne. Pulsen rammer automatisk op til tre fjender ad gangen i området hvert 1,65 sekund. Den blå knap kan bruges én gang pr. bølge.
 
-Efter hver klaret bølge får helten 1 erfaring. Ved 3 erfaring låser du op for en fast bonus, og ved 7 kommer en særskilt områdeevne. Uden købt træning sker det før bølge 4 og 8. Betal 40 guld pr. manglende point frem til niveau 2 og 55 pr. point frem til niveau 3, hvis du vil opgradere tidligere. I ældre gemte spil er erfaringen beregnet ud fra bølgen. Vælg en ledig plads til helten, når du genoptager. Er alle pladser optaget, kan du sælge et tårn.
+Efter hver klaret bølge får helten 1 erfaring. Ved 3 erfaring låser du op for en fast bonus, og ved 7 kommer en særskilt områdeevne. Uden købt træning sker det før bølge 4 og 8. Betal 40 guld pr. manglende point frem til niveau 2 og 55 pr. point frem til niveau 3, hvis du vil opgradere tidligere. I ældre gemte spil er erfaringen beregnet ud fra bølgen. Spillet husker de frie koordinater. Enheder fra tidligere versioner bliver stående, hvor de var placeret.
 
 Alle evner er opfundet til spillet. Tabellen viser den første aktive evne. [Her står de to nye evner til hver helt](research/evner.md).
 
@@ -148,6 +154,8 @@ npm run dev
 
 Åbn [den lokale udviklingsserver](http://127.0.0.1:4180/). Startfilen i roden er en skabelon. Den færdige fil ligger i `dist`.
 
+Kameraet tilpasses i [framing.js](src/framing.js). [terrain.js](src/terrain.js) aflæser højder fra byen set lodret ovenfra og holder vand og rute fri. [placement.js](src/placement.js) kontrollerer afstanden mellem enheder og finder plads til bronzekopier. [field.js](src/field.js) viser mulige placeringer og omsætter skærmtryk til koordinater.
+
 Byggemenuen og dens genveje ligger i [build-menu.js](src/build-menu.js), [ui.js](src/ui.js) og [main.js](src/main.js). Spilregler, baner og økonomi ligger i `src/game.js`. Heltenes og tårnenes opgraderinger ligger i `src/evner.js` og vises i `src/abilities.js`. Arkitekturen ligger i `src/buildings.js`, `src/vest.js` og `src/oest.js`, terrænet i `src/ground.js` og omgivelserne i `src/city.js`. Three.js tegner animerede figurer oven på det seneste 3D-billede af byen med samme dybdekort. Når kameraet flyttes, beregnes baggrunden, lyset og skyggerne på ny. Illustrationerne til kortene er beskrevet i [Illustrationer](assets/Illustrationer.md). Se også [licenser for lyde, Three.js og skrifterne](LICENSER.md).
 
 ### SolidCraft
@@ -179,6 +187,7 @@ Spiret over Christiansborg er opbygget og kontrolleret med [SolidCraft 0.62.0](h
 - `node tools/practice.mjs` følger markeringerne gennem hele øvebanen, tjekker hjælpeteksternes placering, åbner De ni forsvar og vender tilbage til en igangværende bølge. Kør med udviklingsserveren. Brug eventuelt `SIZE=568x320` for en lille liggende telefon.
 - `node tools/soundcheck.mjs` afprøver alle 41 klip, lydstyrker og lytteknappen med udviklingsserveren kørende.
 - `node tools/lydspor.mjs MAPPE` bruger Chromium og FFmpeg til at gemme de fire arrangementer og en kampprøve i stereo.
+- `node tools/free-placement.mjs` kontrollerer placering med mus og emuleret touch, afvisning af blokeret terræn, flytning af helten, kamera og genindlæsning af 12 forsvar og en helt. Start udviklingsserveren først.
 - `node tools/skills.mjs` afprøver valg, placering, flytning, træning, Ravdrage og Lysspektrum med mus og emuleret touch i Chromium. Brug udviklingsserveren og eventuelt `SHOTS=/tmp/evner` til skærmbilleder.
 - `node tools/branches.mjs` sammenligner fem opgraderingsvalg på alle 17 baner og gentager Christiansborg ved seks andre tidspunkter.
 - `node tools/strategies.mjs` og `node tools/strategies.mjs --sekund=16` sammenligner 225 forløb pr. tidspunkt. Se antagelserne i [spildesign](research/spildesign.md).

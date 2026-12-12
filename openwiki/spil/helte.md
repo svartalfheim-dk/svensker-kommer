@@ -5,7 +5,7 @@ description: Vælg en af de 13 helte, placér den ved ruten og lås op for en bo
 tags: [heroes, progression, history]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T15:38:38.969Z
+    at: 2026-12-12T16:34:13.779Z
 sources:
   - id: openwiki-source-3d18fc8051c6ea9c6575b5fd
     resource: repo://research/evner.md
@@ -17,10 +17,14 @@ sources:
     resource: repo://src/collection.js
   - id: openwiki-source-42922f6f5023be9002456157
     resource: repo://src/evner.js
+  - id: openwiki-source-460c615c58c59b9cb25a0fd9
+    resource: repo://src/field.js
   - id: openwiki-source-945324d469a9bd5bdcf56094
     resource: repo://src/game.js
   - id: openwiki-source-1bb3d19311cd1172fc0b5a03
     resource: repo://src/helte.js
+  - id: openwiki-source-af19782bf4a623a08a7984d3
+    resource: repo://src/placement.js
   - id: openwiki-source-30ce55a69e666c089fae1867
     resource: repo://src/practice.js
   - id: openwiki-source-6eee6a84301809a2ccd46dea
@@ -33,12 +37,12 @@ sources:
     resource: repo://tests/practice.test.js
   - id: openwiki-source-c5905cd6a41500e3a102556d
     resource: repo://tests/udvidelse.test.js
-generated: { by: "codex", at: "2026-12-12T15:38:38.969Z" }
+generated: { by: "codex", at: "2026-12-12T16:34:13.779Z" }
 ---
 
 # Heltene og deres evner
 
-Tryk på **Placér helt** og vælg et lysende plus for at spille med Holger Danske. Du kan også trykke på et ledigt plus og vælge **Placér her** ved siden af den åbne byggemenu. Vælg en anden helt med **H** eller portrættet før første bølge. Pladsen er gratis og kan bruges til enten helten eller et tårn. Vælg en tagplads, hvis du vil øge radius med 25 %. Tryk på portrættet mellem bølgerne for at flytte eller træne.
+Tryk på **Placér helt** og vælg en grøn flade eller en gylden pil på et tag for at spille med Holger Danske. Du kan også trykke på et frit stykke græs eller flad belægning og vælge **Placér her** ved siden af den åbne byggemenu. Vælg en anden helt med **H** eller portrættet før første bølge. Helten er gratis. Sørg for, at hele foden kan være der. Vælg en tagplads, hvis du vil øge radius med 25 %. Tryk på portrættet mellem bølgerne for at flytte eller træne.
 
 På [øvebanen](../quickstart.md) begynder du altid med Holger. Første gang hans Kæmpeskridt kan skubbe hele gruppen, venter spillet på dit tryk. Efter anden bølge er han ét erfaringspoint fra Jernfod. Åbn hans portræt og træn ham for 40 guld. I kampagnen kan du også lade ham få det sidste point ved at klare en bølge mere.
 
@@ -74,7 +78,7 @@ En ælling bevæger sig med 35 % af det sædvanlige tempo og modtager 35 % ekstr
 
 ## Hvem giver dig en anden måde at spille på?
 
-[Det oprindelige heltekatalog](../../research/helte.md) gemmer både kilderne og de tidlige idéer. Alle ni ekstra helte kan nu vælges. Evnerne virker med ét tryk. Har du ingen ledig plads til en kopi, kan du sælge et tårn og prøve igen.
+[Det oprindelige heltekatalog](../../research/helte.md) gemmer både kilderne og de tidlige idéer. Alle ni ekstra helte kan nu vælges. Evnerne virker med ét tryk. Bronzekopien leder selv efter den nærmeste frie flade ved de forreste svenskere.
 
 | Helt | Evne | Et godt øjeblik |
 | --- | --- | --- |

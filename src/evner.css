@@ -1,4 +1,4 @@
-/* Helten står på det samme plus, som ellers kunne rumme et tårn. */
+/* Heltens portræt og rækkevidde i spillet. */
 .pad.hero-spot,.pad.hero-spot:hover,.pad.hero-spot:active{
   background:radial-gradient(#ffe197,#dc7e24 58%,#85302b 72%);border:2px solid #ffeb9e;
   box-shadow:0 0 0 2px #722c19,0 3px 4px #1215209e;translate:none;transition:none;filter:none
@@ -9,10 +9,7 @@
 .pad.eligible{background:#ffdf483b;box-shadow:0 0 0 2px #fff3ac,0 0 12px 3px #ffbf20,inset 0 0 8px #fff37c}
 .pad.eligible:is(:hover,:focus-visible){background:#99ffe977;box-shadow:0 0 0 3px white,0 0 19px 6px #62ffdc}
 #range.hero-range{border-color:#fffaab;background:#f9c14830;box-shadow:inset 0 0 20px #ffc85266}
-#placement{position:absolute;top:calc(var(--gutter) + 77px);left:50%;transform:translateX(-50%);display:flex;align-items:center;text-align:left;gap:8px;padding:3px 17px 4px 5px;max-width:92vw;white-space:nowrap;pointer-events:none;font:20px Lilita}
-#placement small{display:block;font:800 11px Nunito;letter-spacing:1px}
-#placement .art{font-size:51px}
-#hud:has(#placement:not([hidden]))+#message{top:calc(var(--gutter) + 152px)}
+
 #tools{width:min(282px,94vw);max-height:calc(100dvh - 32px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#b69a67 transparent}
 #tools h3{font-size:21px;line-height:1.15;margin:3px 6px 6px 0}
 #tools small{font-size:11px;letter-spacing:1px}
@@ -61,9 +58,6 @@
 .skill-preview b{font:16px Lilita;margin-right:3px}
 .heroes .story{grid-template-columns:4fr 5fr;gap:18px}
 @media(max-width:890px),(max-height:670px){
-  #placement{font-size:17px;top:calc(var(--gutter) + 49px);padding-right:10px}
-  #placement small{font-size:10px;letter-spacing:.6px}
-  #placement .art{font-size:43px}
   #skills{gap:7px;bottom:calc(var(--bar-h) + var(--gutter) + 17px)}
   #skills .art{font-size:34px}
   #skills button{font-size:14px;padding:3px 7px 3px 4px}
@@ -78,14 +72,9 @@
   #tools{padding:9px 13px 5px}
 }
 @media(max-width:565px) and (orientation:portrait){
-  #placement{top:120px}
-  #hud:has(#placement:not([hidden]))+#message{top:184px}
-  #placement small{font-size:clamp(8px,2.4vw,10px)}
   #tools #unpick{top:5px}
 }
 @media(max-height:520px) and (orientation:landscape){
-  #placement{top:auto;bottom:calc(var(--bar-h) + var(--gutter) + 14px)}
-  #placement .art{font-size:35px}
   #skills button>span:not(.art),#skills kbd{display:none}
   #skills button{padding:3px}
   #skills .art{font-size:29px}

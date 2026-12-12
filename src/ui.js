@@ -12,6 +12,8 @@ import {towers,troops,specs,maps,isAttack} from './game.js'
 import {practiceUI,wireCoach,coach,explainPracticeCard,practiceResult} from './coach.js'
 import {handbook,wireHandbook} from './handbook.js'
 import {holger} from './practice.js'
+import {Field} from './field.js'
+import {crowding} from './placement.js'
 
 export const $=s=>document.querySelector(s)
 const btn=(id,title,icon=id)=>`<button type="button" class="plate square" id="${id}" aria-label="${title}" title="${title}">${svg(icon)}</button>`
@@ -33,9 +35,9 @@ export class HUD{
       </header>
       <aside id="camera"><button id="bun" class="plate square" title="Kong Kanels udfordring (O)" aria-label="Kong Kanels udfordring">${fairy(8)}</button>${btn('plus','Zoom ind (+)')}${btn('minus','Zoom ud (−)')}${btn('center','Nulstil kamera (0)')}</aside>
       ${practiceUI}
-      <div id="placement" class="plate" role="status" hidden></div>
       <div id="toolbar">
         ${buildMenu()}
+        <div id="placement" class="plate" role="status" hidden></div>
         <div id="skills" aria-label="Aktive evner" hidden></div>
         <div id="actions"><button id="hero" class="plate" aria-label="Helte"></button><button id="speed" class="plate" title="Skift tempo (F)"></button>
           <button id="resume-wave" class="plate" title="Fortsæt bølgen (Esc)" aria-label="Fortsæt bølgen" hidden>${svg('play')}</button>
@@ -72,6 +74,7 @@ export class HUD{
     const g=this.app.game
     if(this.placing){this.cancel();return}
     if(g.state==='ready'&&g.heroPad<0){
+      if(this.pending)return this.commit(this.pending,-1)
       const pad=g.pads[this.spot]
       if(pad&&!pad.tower)this.deploy(pad.i)
       else this.beginPlacement()
@@ -80,13 +83,13 @@ export class HUD{
     this.cancel()
     if(g.state==='ready'){
       g.start()
-      if(!g.pads.some(p=>p.tower))this.toast('Tryk på Byg forsvar eller på et ledigt plus.',3600)
+      if(!g.pads.some(p=>p.tower))this.toast('Tryk på Byg forsvar eller direkte på en fri flade.',3600)
     }else if(g.state==='running'&&!g.rally()&&!g.used)this.toast(g.rallyBlock||'Vent på de næste svenskere.')
     this.stats()
   }
   init(){
     const g=this.app.game
-    this.g=g;this.clearToast();this.placing=false;this.trayKey=''
+    this.g=g;this.clearToast();this.placing=false;this.pending=null;this.trayKey=''
     this.spot=this.picked=this.hover=this.cardHover=-1
     $('#hud').classList.toggle('practice',!!g.practice)
     $('#bun').hidden=!!g.practice
@@ -98,17 +101,26 @@ export class HUD{
     $('#level strong').textContent=g.practice?'Øvebane':g.map.name
     $('#level').title=g.map.name+' · Vælg bane (K)'
     $('#level').setAttribute('aria-label',g.map.name+' · Vælg bane')
-    $('#points').innerHTML=`<div id="range" hidden></div>`+g.pads.map(p=>`<button class="pad" data-p="${p.i}"></button>`).join('')
-    this.pads=[...document.querySelectorAll('.pad')]
-    this.pads.forEach((el,i)=>{
+    $('#points').innerHTML='<div id="range" hidden></div><div id="ghost" hidden></div>'
+    this.pads=[]
+    this.field=new Field(this)
+    this.last='';this.heroState=''
+    this.refresh()
+  }
+  syncPads(){
+    const pads=this.g.pads
+    while(this.pads.length>pads.length)this.pads.pop().remove()
+    while(this.pads.length<pads.length){
+      const i=this.pads.length,el=document.createElement('button')
+      this.pads.push(el)
+      el.className='pad';el.dataset.p=i
       el.onclick=()=>this.select(i)
       el.onpointerenter=e=>{if(e.pointerType==='mouse'){this.hover=i;this.range()}}
       el.onpointerleave=()=>{this.hover=-1;this.range()}
       el.onfocus=()=>{if(el.matches(':focus-visible')){this.hover=i;this.range()}}
       el.onblur=()=>{this.hover=-1;this.range()}
-    })
-    this.last='';this.heroState=''
-    this.refresh()
+      $('#points').append(el)
+    }
   }
   get inspecting(){return this.g?.state==='running'&&(this.deckOpen||this.spot>=0||this.picked>=0)}
   stats(){
@@ -134,8 +146,8 @@ export class HUD{
     a.classList.toggle('rally',!ready)
     a.disabled=!ready&&g.used
     const needsHero=ready&&g.heroPad<0
-    a.innerHTML=this.placing?svg('close')+'Annullér':needsHero?svg('flag')+(g.pads[this.spot]&&!g.pads[this.spot].tower?'Placér her':'Placér helt'):ready?svg('play')+'Start bølge':g.buff>0?`${g.power.name} · ${Math.ceil(g.buff)} s`:g.used?g.powerStatus||`${g.remaining} tilbage`:svg('flag')+g.power.name
-    a.title=this.placing?'Afbryd placering (Esc)':needsHero?'Placér '+helte[g.hero].navn+' på et plus (mellemrum)':ready?'Start næste bølge (mellemrum)':g.power.describe(g.heroRank-1)+' (mellemrum)'
+    a.innerHTML=this.placing?svg('close')+'Annullér':needsHero?svg('flag')+(this.pending||g.pads[this.spot]&&!g.pads[this.spot].tower?'Placér her':'Placér helt'):ready?svg('play')+'Start bølge':g.buff>0?`${g.power.name} · ${Math.ceil(g.buff)} s`:g.used?g.powerStatus||`${g.remaining} tilbage`:svg('flag')+g.power.name
+    a.title=this.placing?'Afbryd placering (Esc)':needsHero?'Placér '+helte[g.hero].navn+' på en fri flade (mellemrum)':ready?'Start næste bølge (mellemrum)':g.power.describe(g.heroRank-1)+' (mellemrum)'
     this.cards.forEach((b,i)=>{
       const price=g.price(i)
       b.setAttribute('aria-disabled',g.coins<price)
@@ -153,34 +165,45 @@ export class HUD{
     for(const b of document.querySelectorAll('#tools [data-cost]'))b.setAttribute('aria-disabled',this.g.coins<Number(b.dataset.cost))
   }
   tip(){explainCard(this)}
-  toggleMenu(){
-    const open=!this.deckOpen
+  toggleMenu(point=null){
     this.app.audio.emit('menu')
-    this.cancel(open)
+    this.cancel(!this.deckOpen,false,point)
   }
   beginPlacement(){
     if(this.g.state!=='ready')return
     this.cancel()
-    if(!this.g.pads.some(p=>!p.hero&&!p.tower)){this.toast('Alle pladser er optaget. Sælg et forsvar for at få plads.');return}
     this.placing=true;this.refresh()
+  }
+  commit(site,type){
+    const g=this.g,p=g.site(site.x,site.z,type)
+    const i=g.locate(p,type)
+    if(i===-1){
+      if(this.pending){
+        this.pending=null
+        if(type>=0)this.choose(type)
+        else this.beginPlacement()
+      }
+      this.toast(p.reason||'Vælg en anden placering.')
+      return
+    }
+    if(type===-1)this.deploy(i)
+    else this.build(i,type)
   }
   deploy(i){
     const g=this.g
-    if(g.practice&&i!==holger){this.toast('Vælg det markerede plus ved svinget.');return}
-    if(!g.placeHero(i)){this.toast('Vælg et ledigt plus.');return}
+    if(g.practice&&i!==holger){this.toast('Tryk på den gyldne ring ved svinget.');return}
+    if(!g.placeHero(i)){this.toast('Vælg en anden placering.');return}
     this.cancel()
     if(!g.practice)this.toast(helte[g.hero].navn+' er klar! Tryk på portrættet for at træne eller flytte.',3300)
   }
   build(i,type){
     const g=this.g
-    if(g.practice&&i!==g.purchase?.pad){this.toast('Tryk på det markerede plus.');return}
-    if(g.heroPad<0&&g.pads.filter(p=>!p.tower).length===1){
-      this.beginPlacement();this.toast('Den sidste plads er reserveret til din helt.');return
-    }
+    if(g.practice&&i!==g.purchase?.pad){this.toast('Tryk på den gyldne ring.');return}
     if(g.build(i,type))this.cancel()
-    else this.toast('Du har for lidt guld.')
+    else this.toast(g.coins<g.price(type)?'Du har for lidt guld.':'Vælg en anden placering.')
   }
-  cancel(menu=false,keepToast=false){
+  cancel(menu=false,keepToast=false,pending=null){
+    this.pending=pending
     this.placing=false
     this.hover=this.spot=this.picked=-1
     showMenu(this,menu)
@@ -192,6 +215,7 @@ export class HUD{
     if(this.g.practice&&this.g.purchase?.type!==i){explainPracticeCard(this,i);return}
     if(this.picked===i){this.cancel();return}
     if(this.g.coins<this.g.price(i)){this.toast('Du mangler '+(this.g.price(i)-this.g.coins)+' guld.');return}
+    if(this.pending)return this.commit(this.pending,i)
     if(p&&!p.tower&&!p.hero){this.build(p.i,i);return}
     this.placing=false
     this.app.audio.emit('select',i)
@@ -201,6 +225,11 @@ export class HUD{
   }
   select(i){
     const p=this.g.pads[i]
+    this.pending=null
+    if(p.y>0&&!p.hero&&!p.tower&&this.field.active){
+      const reason=crowding(this.g.pads,p.x,p.z,this.field.type,this.placing)
+      if(reason){this.toast(reason);return}
+    }
     if(this.placing){this.deploy(i);return}
     if(!p.tower&&!p.hero&&this.picked>=0){this.build(i,this.picked);return}
     if(this.g.practice&&!p.tower&&!p.hero){
@@ -216,20 +245,28 @@ export class HUD{
     const g=this.g,name=helte[g.hero].navn
     const hint=$('#placement')
     hint.hidden=!this.placing&&this.picked<0
-    if(this.placing)hint.innerHTML=portrait(g.hero)+`<span><small>${g.heroPad<0?'Placér':'Flyt'} ${name} · Gratis</small>Tryk på et lysende plus</span>`
+    if(this.placing)hint.innerHTML=portrait(g.hero)+`<span><small>${g.heroPad<0?'Placér':'Flyt'} ${name} · Gratis</small>Vælg grønt felt eller tag</span>`
     if(this.picked>=0){
       const t=towers[this.picked]
-      hint.innerHTML=towerArt(this.picked)+`<span><small>${t.name} · ${g.price(this.picked)} guld</small>Tryk på et lysende plus</span>
+      hint.innerHTML=towerArt(this.picked)+`<span><small>${t.name} · ${g.price(this.picked)} guld</small>Vælg grønt felt eller tag</span>
         <button id="cancel-build" aria-label="Annullér byggeri">${svg('close')}</button>`
       $('#cancel-build').onclick=()=>this.cancel()
     }
+    this.syncPads()
+    $('#points').classList.toggle('placing',this.field.active)
     this.pads.forEach((b,i)=>{
-      const p=this.g.pads[i],t=p.tower,loc=p.y?'Tagplads med 25 % ekstra rækkevidde':'Byggeplads'
+      const p=this.g.pads[i],t=p.tower,loc=p.y?'Tagplads med 25 % ekstra rækkevidde':'Forsvar'
+      const guide=g.practice&&(this.placing?i===holger:this.picked>=0&&i===g.purchase?.pad)
+      const roof=this.field.active&&p.y>0
+      b.hidden=!p.hero&&!t&&!roof&&!guide
+      b.dataset.x=p.x;b.dataset.y=p.y;b.dataset.z=p.z
+      b.classList.toggle('roof',roof&&!t&&!p.hero)
+      b.classList.toggle('crowded',!!(roof&&!t&&!p.hero&&crowding(g.pads,p.x,p.z,this.field.type,this.placing)))
       const who=p.hero?name+' · Niveau '+g.heroRank:t?t.stats.name+' · Niveau '+t.rank:''
       b.setAttribute('aria-label',loc+' '+(i+1)+' · '+(who||(this.placing?'Placér '+name:'ledig')))
       b.classList.toggle('built',!!t);b.classList.toggle('marked',this.spot===i)
       b.classList.toggle('hero-spot',!!p.hero)
-      b.classList.toggle('eligible',(this.placing||this.picked>=0)&&!p.hero&&!t)
+      b.classList.toggle('eligible',!!((guide||roof)&&!p.hero&&!t))
       b.innerHTML=p.hero?portrait(g.hero)+`<i>${g.heroRank}</i>`:''
       b.title=[who,p.hero?'Træn og se evner':'',p.y?'Tagplads · +25 % rækkevidde':''].filter(Boolean).join(' · ')
     })
@@ -241,7 +278,7 @@ export class HUD{
   layout(){
     const view=this.app.view,s=view.unit
     this.pads.forEach((b,i)=>{
-      const p=this.g.pads[i],built=!!p.tower,v=view.project(p.x,p.y+(p.hero?2:built?1.31:.44),p.z)
+      const p=this.g.pads[i],built=!!p.tower,v=view.project(p.x,p.y+(p.hero?2:built?1.31:p.y?.21:0),p.z)
       const size=Math.max(32,Math.min(58,2.18*s))
       if(p.hero)v.y-=Math.max(0,16-s)
       b.style.cssText=`left:${v.x}px;top:${v.y}px;width:${p.hero?size:Math.max(31,2.4*s)}px;height:${p.hero?size:Math.max(29,s*(built?3:1.78))}px`
@@ -257,11 +294,13 @@ export class HUD{
       const bottom=innerWidth>=540&&room>m.offsetHeight+80?room:innerHeight-15
       m.style.top=Math.max(14,Math.min(y,bottom-m.offsetHeight))+'px'
     }
+    this.field.layout()
     this.range()
   }
   range(){
     const i=this.hover!==-1?this.hover:this.spot
-    const p=this.g.pads[i],o=$('#range'),v=this.app.view
+    const ground=this.field.preview()
+    const p=this.g.pads[i]||ground,o=$('#range'),v=this.app.view
     const type=this.picked>=0?this.picked:this.cardHover
     const hero=p&&(p.hero||this.placing&&!p.tower)
     const t=hero?{range:this.g.heroRangeAt(p.i)}:p&&(p.tower?.stats||(type>=0?specs(type,1,p.y>0):null))
@@ -269,7 +308,7 @@ export class HUD{
     const bell=!hero&&(p?.tower?p.tower.type===4:type===4)
     this.pads.forEach((b,j)=>{
       const q=this.g.pads[j]
-      b.classList.toggle('linked',!!(bell&&t&&p!==q&&!q.hero&&Math.hypot(p.x-q.x,p.z-q.z)<=t.range&&(!q.tower||isAttack(q.tower.type))))
+      b.classList.toggle('linked',!!(bell&&t&&p!==q&&q.tower&&Math.hypot(p.x-q.x,p.z-q.z)<=t.range&&isAttack(q.tower.type)))
     })
     o.hidden=!t?.range
     if(t){
@@ -321,9 +360,9 @@ export class HUD{
       guide:()=>`<h2>Svenskerne Kommer!</h2>
       <p>Hold svenskerne væk i ti bølger. Du vinder, hvis du har mindst ét liv tilbage.</p>
       <p>Åbn øvebanen fra Danmarkskortet for at prøve tre korte bølger med Holger Danske.</p>
-      <p>Tryk på <b>Byg forsvar</b> eller brug T. Vælg et kort og derefter et lysende plus. Du kan også trykke direkte på en ledig plads. På en bygning rækker forsvaret 25 % længere. Klik på en figur for at sælge eller opgradere den.</p>
+      <p>Tryk på <b>Byg forsvar</b> eller brug T. Vælg et kort, og tryk på en grøn flade. Du kan også vælge et sted på jorden først. På en telefon kan du trække enheden og se rækkevidden, inden du slipper. Store tårne kræver mere plads. På en gylden tagplads får du 25 % ekstra rækkevidde. Klik på en figur for at sælge eller opgradere den.</p>
       <p>Bølgen holder pause, mens du vælger et forsvar eller undersøger et tårn eller din helt. Byg, luk panelet eller tryk på den grønne pil for at fortsætte med samme fart.</p>
-      <p>Vælg din helt på portrættet. Tryk på Placér helt, og vælg et plus ved vejen. Pulsen rammer automatisk op til tre i cirklen. Brug den blå knap én gang pr. bølge.</p>
+      <p>Vælg din helt på portrættet. Tryk på Placér helt, og vælg en fri flade tæt på vejen. Pulsen rammer automatisk op til tre i cirklen. Brug den blå knap én gang pr. bølge.</p>
       <p>Tryk på helten mellem bølgerne for at flytte eller træne. Du får 1 erfaring pr. bølge. Ved 3 får du en fast bonus og ved 7 en ekstra områdeevne. Du kan betale med guld for at nå næste niveau tidligere.</p>
       <p>På niveau 3 vælger du en fast bonus eller en aktiv evne til tårnet. Når knappen til evnen lyser og viser Klar, er der et mål. Tryk for at bruge den. Tårne af samme type deler én aktivering pr. bølge.</p>
       <p>Rådhusklokken styrker tårnene omkring sig. Den Kgl. Mønt giver guld efter hver hel bølge. Du kan vælge målprioritet for Livgarden, Tivolikanonen, Ørsteds lyn, Solvognen og Jellingstenen.</p>

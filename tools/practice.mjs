@@ -1,7 +1,8 @@
-// Kør med udviklingsserveren på port 4180. Alle handlinger bruger spillets egne knapper.
+// Kør med udviklingsserveren på port 4180. Brug spillets egne knapper og terræn.
 import {chromium} from 'playwright'
 import assert from 'node:assert/strict'
 import {mkdir} from 'node:fs/promises'
+import {fieldFor} from './field-helper.mjs'
 const shots=process.env.SHOTS
 if(shots)await mkdir(shots,{recursive:true})
 const browser=await chromium.launch({args:['--enable-unsafe-swiftshader']})
@@ -12,6 +13,7 @@ async function run(width,height,touch){
   page.on('pageerror',e=>{errors.push(e.message);console.error(e.message)})
   const on=s=>page.locator(s)
   const click=s=>touch?on(s).tap():on(s).click()
+  const field=fieldFor(page,touch)
   const capture=async name=>{
     if(!shots)return
     await page.waitForTimeout(215)
@@ -97,8 +99,9 @@ async function run(width,height,touch){
     await click('[data-page="leave"]')
     assert.equal(await page.evaluate(()=>app.speed),1)
     assert.equal(await on('#waves em').innerText(),'/10')
+    await field.empty()
     // En kamp, der stadig kører, skal kunne genoptages præcis hvor øvelsen begyndte.
-    await click('#start');await click('[data-p="1"]');await click('#speed');await click('#start')
+    await click('#start');await field.place(1,-1);await click('#speed');await click('#start')
     await page.waitForFunction(()=>app.game.time>.1)
     await click('#pause')
     const live=await page.evaluate(()=>[app.game.time,app.game.spent,app.game.enemies[0].d,app.speed])

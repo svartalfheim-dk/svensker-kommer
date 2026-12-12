@@ -5,7 +5,7 @@ description: Hør banens melodi i pausen og find de 41 optagelser, deres kilder 
 tags: [audio, music, web-audio, performance]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T15:38:38.969Z
+    at: 2026-12-12T16:34:13.779Z
 sources:
   - id: openwiki-source-4a06cca645fd77f106b3ba64
     resource: repo://research/lyd.md
@@ -29,7 +29,7 @@ sources:
     resource: repo://tests/audio.test.js
   - id: openwiki-source-3763285c7792f227f692030e
     resource: repo://tests/replikker.test.js
-generated: { by: "codex", at: "2026-12-12T15:38:38.969Z" }
+generated: { by: "codex", at: "2026-12-12T16:34:13.779Z" }
 ---
 
 # Fire melodier og lyden af en bølge
@@ -53,7 +53,7 @@ Tryk for eksempel på **Byg forsvar** for at starte lyden. Tryk **P** og vælg *
 
 ## Når der sker meget
 
-Ved første tryk eller tast aktiverer [spillet](../../src/main.js) browserens lyd. En skjult fane bliver stille. Musikken følger bølgens pause, også når du læser om et tårn eller vælger en byggeplads. Du kan stadig høre kvitteringen for et korrekt svar i Bybogen. Sejr og nederlag har hver sin afslutning.
+Ved første tryk eller tast aktiverer [spillet](../../src/main.js) browserens lyd. En skjult fane bliver stille. Musikken følger bølgens pause, også når du læser om et tårn eller vælger et sted på banen. Du kan stadig høre kvitteringen for et korrekt svar i Bybogen. Sejr og nederlag har hver sin afslutning.
 
 De syv angribende forsvar har hver deres lyd. Tårnets placering på banen bidrager til placeringen i stereobilledet. Korte intervaller pr. type og en fælles grænse for gentagelser giver plads til [heltenes 13 signaler](../spil/helte.md). Ved træning og særlige evner sænker [lydmotoren](../../src/audio.js) musikken et øjeblik. En kompressor dæmper spidser i den samlede lyd.
 

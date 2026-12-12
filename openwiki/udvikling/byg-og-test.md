@@ -5,7 +5,7 @@ description: Saml og afprøv spillets geometri, regler, brugerflade og lyd i bro
 tags: [solidcraft, webgl, build, testing]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T15:38:38.969Z
+    at: 2026-12-12T16:38:27.987Z
 sources:
   - id: openwiki-source-cbb06d97ba6060270bf5d3dc
     resource: repo://cad/enheder.mjs
@@ -37,12 +37,18 @@ sources:
     resource: repo://tools/browser.mjs
   - id: openwiki-source-522bdb7681740c200ac9c44d
     resource: repo://tools/build-menu.mjs
+  - id: openwiki-source-b8ad925ff8608957375ba38a
+    resource: repo://tools/build.mjs
   - id: openwiki-source-be7bb1b64256359470c2bd3f
     resource: repo://tools/campaign.mjs
   - id: openwiki-source-dd768c0829ca393b94a7a10b
     resource: repo://tools/collection.mjs
   - id: openwiki-source-74d41a998af602e93effa063
     resource: repo://tools/expedition.mjs
+  - id: openwiki-source-4065ffeb0908a3476508c857
+    resource: repo://tools/field-helper.mjs
+  - id: openwiki-source-077d4d7195a7846a799bd0cd
+    resource: repo://tools/free-placement.mjs
   - id: openwiki-source-1efcfb0a3db77f4de98f5382
     resource: repo://tools/geometry.mjs
   - id: openwiki-source-2a1353e915e65b85f7fadd4e
@@ -55,7 +61,7 @@ sources:
     resource: repo://tools/skills.mjs
   - id: openwiki-source-b84498e76fda2eb9dea2d981
     resource: repo://tools/soundcheck.mjs
-generated: { by: "codex", at: "2026-12-12T15:38:38.969Z" }
+generated: { by: "codex", at: "2026-12-12T16:38:27.987Z" }
 ---
 
 # Fra SolidCraft til en afprøvet browserfil
@@ -81,7 +87,7 @@ Installér først Playwrights Chromium med `npx playwright install chromium`, hv
 
 Geometrien er kontrolleret til visning i en miniatureverden. De farvede legemer kan overlappe, og den samlede volumen er en sum på tværs af dem. Ingen fysisk model er afprøvet.
 
-[Den fælles indlæser](../../src/kit.js) omdanner de malede GLB-dele til genbrugelig geometri med farve pr. toppunkt. [Spilfigurerne](../../src/pieces.js) og de to nye grupper af baner deler metoden. Møllevingerne får deres egen rotationsakse. Byens lys og dybde ligger i en separat [gengivelse af den faste scene](../../src/light.js). Kameraet får den genberegnet ved en ny vinkel. [Bybogen](../danmark/bybogen.md) bruger dette til at skifte til en belægning uden pile og skjule byggepladserne. Undersøg begge visninger ved ændringer i tagene, især hvis et flag eller en sokkel kommer foran detaljen.
+[Den fælles indlæser](../../src/kit.js) omdanner de malede GLB-dele til genbrugelig geometri med farve pr. toppunkt. [Spilfigurerne](../../src/pieces.js) og de to nye grupper af baner deler metoden. Møllevingerne får deres egen rotationsakse. Byens lys og dybde ligger i en separat [gengivelse af den faste scene](../../src/light.js). Kameraet får den genberegnet ved en ny vinkel. De høje sokler følger deres enhed i [det bevægelige lag](../../src/render.js), så et tomt tag står frit. [Bybogen](../danmark/bybogen.md) bruger dette til at skifte til en belægning uden pile og skjule enheder og tagpladser. Undersøg begge visninger ved ændringer i tagene, især hvis et flag eller en sokkel kommer foran detaljen.
 
 ## Vælg den relevante prøve
 
@@ -92,14 +98,15 @@ Geometrien er kontrolleret til visning i en miniatureverden. De farvede legemer 
 | Helten på banen | `node tools/skills.mjs` | Placering, flytning, træning, Lysspektrum og Ravdrage med normal økonomi på Christiansborg |
 | Faste og aktive tårne | `node tools/branches.mjs` | Fem strategier på alle 17 steder og seks ekstra tidspunkter på Christiansborg |
 | Øvebane | `node tools/practice.mjs` | Følg alle markeringer, aktivér begge evner og vend tilbage til en afbrudt kamp. `SIZE=568x320` vælger en lille telefon. |
-| Byggemenu | `node tools/build-menu.mjs` | Træk og tryk på mobil, valg med tal, alle ni priser, ledige pladser, køb i kamp og opgradering med stillestående fjender og uændret tid på evner |
+| Byggemenu | `node tools/build-menu.mjs` | Træk og tryk på mobil, valg med tal, alle ni priser, terræn, tagpladser, køb i kamp og opgradering med stillestående fjender og uændret tid på evner |
 | Knapper eller offlinefil | `node tools/browser.mjs` | Filåbning uden net, køb, salg, quiz, heltevalg og en bølge med mus og emuleret touch |
 | Bybogen | `node tools/collection.mjs` | Placering af fokus, alle 51 svar, pause, gendannet kamera og stempler ved genindlæsning |
-| Bane eller sejrsmenu | `node tools/campaign.mjs` | Alle 170 bølger i simulation og skift via resultatmenuen |
+| Bane eller sejrsmenu | `node tools/campaign.mjs` | Alle 170 bølger med forsvar på frie flader eller høje pladser og skift via resultatmenuen |
 | Genoptagelse og opgaver | `node tools/expedition.mjs` | Saldo, gemt opstilling, lydvalg, kanelbolle på Rubjerg og bronzekopi på Hammershus |
-| Kamera og plads | `node tools/scenes.mjs` | Skærmbilleder og midterpunktet på hver knap til en byggeplads |
+| Kamera og plads | `node tools/scenes.mjs` | Skærmbilleder, frit terræn og høje pladser i byggetilstand |
+| Fri placering | `node tools/free-placement.mjs` | Træk på telefon, byggeri efter zoom og drejning, overlap, helteflytning, tagkøb og salg samt genindlæsning af 12 forsvar |
 | [Musik og signaler](lyd.md) | `node --test tests/audio.test.js` | Klangvalg, kapacitet, scener og lydkontakter |
 | Lyd i browseren | `node tools/soundcheck.mjs` | Lydklip, pauser, lytteknap, lydstyrker og bevarede valg med mus og emuleret touch |
 | Prøvelytning | `node tools/lydspor.mjs MAPPE` | Fire musikstykker og ét kampeksempel gemmes som WAV med Chromium og FFmpeg |
 
-Prøverne af øvebanen, byggemenuen, lydprøven i browseren, helteprøven, Bybogen, kampagneprøven, genoptagelse og skærmbilleder bruger `npm run dev` i en anden terminal. Den server lytter lokalt på port 4180. Ved ændret arkitektur kan `node tools/thumbs.mjs` opdatere billederne til banevælgeren. Byg offlinefilen igen efter ændringen. De automatiske prøver måler ikke oplevelsen på en fysisk telefon eller spillerens udbytte af historierne.
+Prøverne af øvebanen, fri placering, byggemenuen, lydprøven i browseren, helteprøven, Bybogen, kampagneprøven, genoptagelse og skærmbilleder bruger `npm run dev` i en anden terminal. Den server lytter lokalt på port 4180. Ved ændret arkitektur kan `node tools/thumbs.mjs` opdatere billederne til banevælgeren. Byg offlinefilen igen efter ændringen. De automatiske prøver måler ikke oplevelsen på en fysisk telefon eller spillerens udbytte af historierne.

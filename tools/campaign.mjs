@@ -15,14 +15,39 @@ try{
     const result=await page.evaluate(({index,order})=>{
       const {game:g,view:v,hud:h}=app
       if(g.index!==index)throw Error('Wrong map')
-      if(!g.placeHero(order.pop()))throw Error('Mangler helt')
+      // Keep the original tactics, but find the closest legal place on
+      // the actual terrain. Upgrades must follow the tower's new index.
+      const indices=new Map()
+      function place(ref,type){
+        if(type>=0&&g.coins<g.price(type))return false
+        const base=g.pads[ref]
+        let i=ref
+        if(!base.y){
+          let choice,dist=Infinity
+          for(let x=-25;x<=25;x+=.5)for(let z=-20;z<=20;z+=.5){
+            const d=(x-base.x)**2+(z-base.z)**2
+            if(d>=dist)continue
+            const site=g.site(x,z,type)
+            if(!site.ok||!h.field.visible(x,z))continue
+            const screen=v.project(x,0,z)
+            if(!document.elementFromPoint(screen.x,screen.y)?.closest('#view'))continue
+            choice=site;dist=d
+          }
+          if(!choice)throw Error('No visible area on '+g.map.name)
+          i=g.locate(choice,type)
+        }
+        const ok=type===-1?g.placeHero(i):g.build(i,type)
+        if(ok)indices.set(ref,i)
+        return ok
+      }
+      if(!place(order.pop(),-1))throw Error('Mangler helt')
       const plans=order.flatMap((p,i)=>[[p,[1,0,2,3][i%4]],[p],[p]])
       let waves=0
       while(!g.done&&waves<11){
         waves++
         for(let i=0;i<plans.length;){
           const [p,t]=plans[i]
-          if(t===undefined?g.upgrade(p):g.build(p,t))plans.splice(i,1)
+          if(t===undefined?indices.has(p)&&g.upgrade(indices.get(p)):place(p,t))plans.splice(i,1)
           else i++
         }
         h.refresh()

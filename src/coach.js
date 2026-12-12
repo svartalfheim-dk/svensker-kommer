@@ -55,12 +55,12 @@ function advice(h){
   }
   if(h.deckOpen&&!buy)return ['Kend dine forsvar','Hvert kort viser pris og evne. Luk menuen for at fortsætte øvelsen.','#build-toggle']
   if(task==='hero')return h.placing?
-    ['Sæt Holger i svinget','Tryk på det markerede plus. Holgers puls rammer op til tre ad gangen.',pad(holger)]:
-    ['Placér Holger Danske','Tryk på Placér helt. Din helt er gratis og bruger én byggeplads.','#start']
+    ['Sæt Holger i svinget','Tryk på den gyldne ring. Holgers puls rammer op til tre ad gangen.',pad(holger)]:
+    ['Placér Holger Danske','Tryk på Placér helt. I øvelsen viser en gylden ring, hvor du skal trykke.','#start']
   if(buy){
     if(h.picked===buy.type)return task==='guard'?
-      ['Op på taget','Tryk på det markerede plus. Herfra rækker Livgarden 25 % længere.',pad(buy.pad)]:
-      ['Frost ved broen','Byg på det markerede plus. Så fortsætter bølgen automatisk.',pad(buy.pad)]
+      ['Op på taget','Tryk på den gyldne ring. Herfra rækker Livgarden 25 % længere.',pad(buy.pad)]:
+      ['Frost ved broen','Byg på den gyldne ring. Så fortsætter bølgen automatisk.',pad(buy.pad)]
     if(h.deckOpen)return task==='guard'?
       ['Vælg Livgarden','75 guld giver hurtige skud mod ét mål ad gangen.','[data-id="0"]']:
       ['Vælg Snedronningen','Frosten bremser alle i nærheden.','[data-id="2"]']

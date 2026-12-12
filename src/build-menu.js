@@ -78,7 +78,7 @@ export function showMenu(h,open){
 }
 
 export function explainCard(h){
-  const i=h.cardHover,p=h.g.pads[h.spot]
+  const i=h.cardHover,p=h.g.pads[h.spot]||h.pending
   const tip=document.getElementById('tip')
   tip.hidden=!h.deckOpen||i<0&&!p
   if(tip.hidden)return

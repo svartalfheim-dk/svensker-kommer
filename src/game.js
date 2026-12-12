@@ -1,5 +1,6 @@
 export {heroSkills,towerSkills} from './evner.js'
 import {pressBurst,pressTower,startSkills,endSkills,tickSkills,defeatBonus} from './evner.js'
+import {groundSite,locateGround,claimPad,copyPad} from './placement.js'
 import {vestData} from "./vest-data.js"
 import {oestData} from "./oest-data.js"
 export const towers = [
@@ -142,6 +143,7 @@ export class Game {
     this.event=onEvent;this.wave=1;this.coins=350;this.lives=20
     this.state='ready';this.time=0;this.nextId=0;this.enemies=[];this.kills=0
     this.pads=this.map.pads.map(([x,z,y=0],i)=>({x,z,y,i,tower:null,hero:false}))
+    this.pendingSite=null
     this.heroPad=-1;this.heroXP=0
     this.queue=[];this.hero=0;this.used=false;this.payout=0
     this.resetPower()
@@ -153,9 +155,12 @@ export class Game {
   get trainCost(){
     return this.heroXP<3?(3-this.heroXP)*40:this.heroXP<7?(7-this.heroXP)*55:0
   }
+  site(x,z,type){return groundSite(this,x,z,type)}
+  locate(site,type){return locateGround(this,site,type)}
   placeHero(i){
-    const p=this.pads[i]
-    if(this.state!=='ready'||!Number.isInteger(i)||!p||p.hero||p.tower)return false
+    if(this.state!=='ready')return false
+    const p=claimPad(this,i,-1)
+    if(!p)return false
     if(this.heroPad!==-1)this.pads[this.heroPad].hero=false
     this.heroPad=i;p.hero=true
     this.syncSupport()
@@ -229,8 +234,9 @@ export class Game {
   get remaining(){return this.queue.length+this.enemies.length}
   get done(){return this.state==='won'||this.state==='lost'}
   build(i,type){
-    const p=this.pads[i],t=towers[type]
-    if(this.done||!p||p.hero||p.tower||!t||!Number.isInteger(type)||this.coins<this.price(type))return false
+    if(this.done||!Number.isInteger(type)||!towers[type]||this.coins<this.price(type))return false
+    const p=claimPad(this,i,type)
+    if(!p)return false
     const cost=this.price(type)
     this.coins-=cost
     if(isAttack(type))this.discount=0
@@ -269,6 +275,7 @@ export class Game {
   }
   start(){
     if(this.state!=='ready')return
+    this.pendingSite=null
     startSkills(this)
     this.state='running'
     this.queue=[...this.preview]
@@ -310,10 +317,9 @@ export class Game {
       if(!affected.length&&!this.furrows)return reject('Kong Kanel springer over furerne.')
       for(const e of affected)e.furrow=6+2*i
     }else if(id===5){
-      const free=this.pads.filter(p=>!p.tower&&!p.hero)
-      if(!free.length)return reject('Bronzekopien kræver en ledig plads.')
-      const p=free.sort((a,b)=>distance(a,front[0])-distance(b,front[0]))[0]
       const source=attackers[0].tower
+      const p=copyPad(this,front[0],source.type)
+      if(!p)return reject('Bronzekopien kræver en ledig plads.')
       p.tower=makeTower(p,source.type,this.heroRank,true)
       p.tower.aim=source.aim
       this.syncSupport()
