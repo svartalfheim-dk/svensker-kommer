@@ -5,7 +5,7 @@ description: Bybogens 51 fortællinger, kamera, quizzer og personlige stempler.
 tags: [learning, history, quiz, camera]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T16:38:27.987Z
+    at: 2026-12-12T17:10:19.903Z
 sources:
   - id: openwiki-source-94799c4e01d976ae4e795b96
     resource: repo://src/collection.js
@@ -15,6 +15,8 @@ sources:
     resource: repo://src/main.js
   - id: openwiki-source-fb11b2153ceb9e68041e2646
     resource: repo://src/render.js
+  - id: openwiki-source-875b22b6abb228b5a11bf1bb
+    resource: repo://src/saves.js
   - id: openwiki-source-e212e26a03ac8026ae182d90
     resource: repo://src/steder.js
   - id: openwiki-source-9cc4ea7cbd0f2f976e4f6550
@@ -25,7 +27,7 @@ sources:
     resource: repo://tests/collection.test.js
   - id: openwiki-source-dd768c0829ca393b94a7a10b
     resource: repo://tools/collection.mjs
-generated: { by: "codex", at: "2026-12-12T16:38:27.987Z" }
+generated: { by: "codex", at: "2026-12-12T17:10:19.903Z" }
 ---
 
 # Læring midt i spillet
@@ -56,7 +58,7 @@ Under læsningen ser man den samme by med en anden overflade. Den gemmes før ru
 
 ## Hvad får spilleren?
 
-Quizzen skjuler fortællingen og dens titel. Et forkert svar kan prøves om. Det rigtige svar føjer ét stempel til samlingen. Man kan høre papiret, når man bladrer, og et ekstra dunk, når man får et nyt stempel. Den samme kombination af bane og kort kan kun give ét stempel. Stempler giver ingen guld eller ekstra liv. De gemmes under `kbh-stempler`, hvis browseren tillader lokal lagring. Når siden genindlæses under en kamp, genskaber spillet [opstillingen ved bølgens start](../../src/progress.js).
+Quizzen skjuler fortællingen og dens titel. Et forkert svar kan prøves om. Det rigtige svar føjer ét stempel til samlingen. Man kan høre papiret, når man bladrer, og et ekstra dunk, når man får et nyt stempel. Den samme kombination af bane og kort kan kun give ét stempel. Stempler giver ingen guld eller ekstra liv. De gemmes under `kbh-stempler`, hvis browseren tillader lokal lagring. Brug **Pause → App og gemte spil → Flyt dit spil eller gem en kopi** for at tage stemplerne med, når du skifter enhed. Når siden genindlæses under en kamp, genskaber spillet [opstillingen ved bølgens start](../../src/progress.js).
 
 Når et stop ændres, skal man sammenholde kortet med kamerakoordinaterne og den gemte nøgle. Begge følger rækkefølgen. En ny rækkefølge uden flytning af de gamle nøgler kan give et stempel for et andet spørgsmål.
 

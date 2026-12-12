@@ -1,4 +1,6 @@
 import {mission} from './quests.js'
+import {WebApp} from './pwa.js'
+import {savesPage,wireSaves} from './saves.js'
 import {svg,art} from './icons.js'
 import {district,tour,numberFor} from './tour.js'
 import {campaign,wireCampaign,stars} from './campaign.js'
@@ -22,6 +24,7 @@ export class HUD{
   constructor(app){
     this.app=app;this.picked=-1;this.spot=-1;this.hover=-1;this.cardHover=-1
     this.collection=new Collection(this)
+    this.web=new WebApp(this)
     $('#hud').innerHTML=`
       <header class="top">
         <button id="level" aria-label="Vælg bane" title="Vælg bane" class="plate">${art(4)}<div><small></small><strong></strong></div>${svg('chevron')}</button>
@@ -54,7 +57,11 @@ export class HUD{
     $('#pause').onclick=()=>this.open('pause')
     $('#sound').onclick=()=>{app.audio.toggle();this.sound()}
     $('#waves').onclick=()=>this.open('army')
-    $('#speed').onclick=()=>{app.speed=app.speed===3?1:app.speed+1;this.stats()}
+    $('#speed').onclick=()=>{
+      app.speed=app.speed===3?1:app.speed+1
+      if(!this.g.practice)try{localStorage.setItem('sk-tempo',String(app.speed))}catch{}
+      this.stats()
+    }
     $('#start').onclick=()=>this.action()
     $('#plus').onclick=()=>app.zoom(1.22)
     $('#minus').onclick=()=>app.zoom(1/1.22)
@@ -354,7 +361,9 @@ export class HUD{
       heroes:()=>this.collection.heroMenu(),
       book:()=>this.collection.story(),
       atlas:()=>this.collection.atlas(),
-      pause:()=>`<small>Pause · Bølge ${g.wave} af ${g.waveCount}</small><h2>Svenskerne Kommer!</h2>${close}${practice}${choose}${item('handbook','De ni forsvar','help')}${item('book','Bybogen','map')}${item('heroes','Danske helte','star')}${g.practice?'':item('quest','Kong Kanels udfordring','star')}${item('guide','Sådan spiller du','help')}${g.practice?item('practice','Start øvebanen forfra','restart'):again}
+      app:()=>this.web.page(),
+      saves:()=>savesPage(this),
+      pause:()=>`<small>Pause · Bølge ${g.wave} af ${g.waveCount}</small><h2>Svenskerne Kommer!</h2>${close}${this.web.pauseRow()}${practice}${choose}${item('handbook','De ni forsvar','help')}${item('book','Bybogen','map')}${item('heroes','Danske helte','star')}${g.practice?'':item('quest','Kong Kanels udfordring','star')}${item('guide','Sådan spiller du','help')}${g.practice?item('practice','Start øvebanen forfra','restart'):again}
       ${mixer(audio)}`,
       handbook,
       guide:()=>`<h2>Svenskerne Kommer!</h2>
@@ -367,7 +376,7 @@ export class HUD{
       <p>På niveau 3 vælger du en fast bonus eller en aktiv evne til tårnet. Når knappen til evnen lyser og viser Klar, er der et mål. Tryk for at bruge den. Tårne af samme type deler én aktivering pr. bølge.</p>
       <p>Rådhusklokken styrker tårnene omkring sig. Den Kgl. Mønt giver guld efter hver hel bølge. Du kan vælge målprioritet for Livgarden, Tivolikanonen, Ørsteds lyn, Solvognen og Jellingstenen.</p>
       <p>Åbn Bybogen for at opdage tre detaljer pr. bane. Saml stempler ved at svare på spørgsmål. Spillet venter på dig.</p>
-      <p>Træk for at flytte byen, og zoom med hjul eller to fingre. Træk med højre museknap for at dreje kameraet. Brug 1–9 til at vælge forsvar direkte, K til Danmarkskort, O til opgave, H til helte, B til Bybogen, mellemrum til bølge eller helteevne, E til områdeevne, R til første tårnevne, F til tempo og Esc til pause.</p>${close}`,
+      <p>Træk for at flytte byen, og zoom med hjul eller to fingre. Drej med to fingre eller træk med højre museknap. Brug 1–9 til at vælge forsvar direkte, K til Danmarkskort, O til opgave, H til helte, B til Bybogen, mellemrum til bølge eller helteevne, E til områdeevne, R til første tårnevne, F til tempo og Esc til pause.</p>${close}`,
       maps:()=>campaign(this),
       army:()=>`<small>Den svenske hær · ${g.formation}</small><h2>Bølge ${g.wave} af ${g.waveCount}</h2>${Object.entries(troops).map(([id,t],i)=>{
         const count=g.preview.split(id).length-1
@@ -392,6 +401,8 @@ export class HUD{
     })
     if(page==='handbook')wireHandbook(modal)
     if(page==='pause')this.syncMixer=wireMixer(this,modal)
+    if(page==='saves')wireSaves(this,modal)
+    if(page==='pause'||page==='app')this.web.bind(page)
     if(!modal.open)modal.showModal()
     modal.scrollTop=0
     if(page==='maps')wireCampaign(this,modal)

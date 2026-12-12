@@ -5,7 +5,7 @@ description: De fire landsdele, alle 17 steder og deres opgaver i sidste bølge.
 tags: [level-design, architecture, landmarks, campaign]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T16:38:27.987Z
+    at: 2026-12-12T17:10:19.903Z
 sources:
   - id: openwiki-source-fa7dd566ce666c98ed26d300
     resource: repo://research/steder.md
@@ -35,7 +35,9 @@ sources:
     resource: repo://tests/framing.test.js
   - id: openwiki-source-7cd02529226e48ae271d6f6c
     resource: repo://tests/quests.test.js
-generated: { by: "codex", at: "2026-12-12T16:38:27.987Z" }
+  - id: openwiki-source-4e276734d0f7a365e7e8ad2b
+    resource: repo://tests/touch.test.js
+generated: { by: "codex", at: "2026-12-12T17:10:19.903Z" }
 ---
 
 # Danmarks 17 baner og deres vartegn
@@ -46,7 +48,7 @@ Tryk på skjoldet i spillet eller brug **K**. Vælg et område på kortet. Alle 
 
 ### Find en placering
 
-På tværs af banerne kan helte og tårne stå frit på græs og flad belægning med plads til hele foden. Mens du placerer, viser en gylden pil et højt sted med ekstra rækkevidde. Sælger du enheden, forsvinder soklen igen. [Kameraet](../../src/framing.js) tager højde for skærmens form og pladsen til knapperne. På en høj telefon drejer ruten i Rådhusparken ned langs skærmen. Tryk 0 for at få standardudsnittet tilbage efter et træk eller zoom.
+På tværs af banerne kan helte og tårne stå frit på græs og flad belægning med plads til hele foden. Mens du placerer, viser en gylden pil et højt sted med ekstra rækkevidde. Sælger du enheden, forsvinder soklen igen. [Kameraet](../../src/framing.js) tager højde for skærmens form, pladsen til knapperne og enhedens skærmhak. Flyt, drej og zoom med [to fingre](../../src/touch.js). På en høj telefon drejer ruten i Rådhusparken ned langs skærmen. Tryk 0 for at få standardudsnittet tilbage efter et træk eller zoom.
 
 ## Fra Slotsholmen til Bornholm
 

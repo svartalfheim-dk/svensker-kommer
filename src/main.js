@@ -6,6 +6,9 @@ import './mixer.css'
 import './byg.css'
 import './practice.css'
 import './field.css'
+import './pwa.css'
+import './saves.css'
+import './mobile.css'
 import {createTerrain} from './terrain.js'
 import {Practice} from './practice.js'
 import {heroSkills,towerSkills} from './evner.js'
@@ -14,6 +17,7 @@ import {loadVest} from './vest.js'
 import {loadOest} from './oest.js'
 import {readProgress,loadRound,checkpoint} from './progress.js'
 import {View} from './render.js'
+import {pinchCamera,watchViewport} from './touch.js'
 import {getSpire} from './kit.js'
 import {HUD,$} from './ui.js'
 import {AudioFX,decodeClips} from './audio.js'
@@ -30,6 +34,10 @@ class App{
     this.fx=new Effects(this.view)
     this.banter=new Banter()
     this.sessions=[];this.best=[];this.speed=1
+    try{
+      const n=Number(localStorage.getItem('sk-tempo'))
+      if([1,2,3].includes(n))this.speed=n
+    }catch{}
     try{this.best=JSON.parse(localStorage.getItem('kbh-defense-stars'))||[]}catch{}
     this.seals=new Set()
     try{this.seals=new Set(JSON.parse(localStorage.getItem('kbh-stempler')||'[]'))}catch{}
@@ -39,8 +47,9 @@ class App{
     this.hud=new HUD(this)
     this.progress=readProgress()
     let last=0
-    try{const id=Number(localStorage.getItem('sk-senest'));if(this.progress[id])last=id}catch{}
+    try{const id=Number(localStorage.getItem('sk-senest'));if(Number.isInteger(id)&&id>=0&&id<this.progress.length)last=id}catch{}
     this.load(last);this.controls()
+    this.hud.web.start()
     this.last=performance.now();this.clock=0;this.next=0
     requestAnimationFrame(t=>this.loop(t))
   }
@@ -83,7 +92,10 @@ class App{
   save(){
     const g=this.game
     if(g.practice)return
-    if(g.done||g.state==='ready'||!g.spent)this.progress[g.index]=checkpoint(g)
+    if(g.done||g.state==='ready'||!g.spent){
+      this.progress[g.index]=checkpoint(g)
+      this.hud.web.sync()
+    }
   }
   score(){const g=this.game;return g.state==='won'?(g.lives===20?3:g.lives>=10?2:1):0}
   event(type,data){
@@ -177,7 +189,22 @@ class App{
   }
   controls(){
     const v=this.view,el=$('#view'),h=this.hud
-    addEventListener('resize',()=>{if(h.collection.camera)return h.collection.focus();v.resize();h.layout();h.tip();this.redrawIfStopped()})
+    const fingers=new Map()
+    let moving=false,pinch=false,motion=0
+    // Both touch points may move within one frame. Only bake the city once.
+    const moveCamera=()=>{
+      if(!motion)motion=requestAnimationFrame(()=>{motion=0;this.move()})
+    }
+    watchViewport(v,()=>{
+      cancelAnimationFrame(motion);motion=0
+      fingers.clear();h.field.leave()
+      if(h.collection.camera){
+        v.focus=null
+        h.collection.focus()
+        return
+      }
+      v.resize();h.layout();h.tip();this.redrawIfStopped()
+    })
     document.addEventListener('visibilitychange',()=>{
       if(document.hidden&&this.game.state==='running'&&!this.stopped)h.open('pause')
     })
@@ -190,9 +217,8 @@ class App{
     // click on the newly created tower, which would immediately pause again.
     el.addEventListener('touchstart',e=>{if(e.cancelable)e.preventDefault()},{passive:false})
     el.oncontextmenu=e=>e.preventDefault()
-    let fingers=new Map(),moving=false,pinch=false
-    const dist=()=>{const [a,b]=[...fingers.values()];return Math.hypot(a.x-b.x,a.y-b.y)}
     el.onpointerdown=e=>{
+      if(fingers.size>=2)return
       if(!fingers.size)moving=pinch=false
       else {pinch=moving=true;h.field.leave()}
       el.setPointerCapture(e.pointerId)
@@ -206,14 +232,17 @@ class App{
         if(!fingers.size&&e.pointerType==='mouse')h.field.move(e.clientX,e.clientY)
         return
       }
-      if(p.preview&&!pinch)return h.field.move(e.clientX,e.clientY)
-      let x=e.clientX,y=e.clientY,dx=x-p.x,dy=y-p.y
+      const x=e.clientX,y=e.clientY,dx=x-p.x,dy=y-p.y
+      if(p.preview&&!pinch){
+        p.x=x;p.y=y
+        return h.field.move(x,y)
+      }
       if(!moving&&Math.abs(dx)+Math.abs(dy)<5)return
       moving=true;h.field.leave()
       if(fingers.size===2){
-        const d=dist();fingers.set(e.pointerId,{x,y})
-        v.panX-=dx/(2*v.unit);v.panY-=dy/(2*v.unit)
-        if(d>2)this.zoom(dist()/d)
+        const before=[...fingers.values()]
+        fingers.set(e.pointerId,{...p,x,y})
+        pinchCamera(v,before,[...fingers.values()])
       }else{
         if(p.orbit){
           const a=v.framing?.angle??v.game.map.angle
@@ -222,8 +251,9 @@ class App{
         }else{
           v.panX-=dx/v.unit;v.panY-=dy/v.unit
         }
-        fingers.set(e.pointerId,{x,y,orbit:p.orbit});this.move()
+        p.x=x;p.y=y
       }
+      moveCamera()
     }
     el.onpointerup=e=>{
       const p=fingers.get(e.pointerId)
@@ -241,7 +271,9 @@ class App{
       }
     }
     el.onpointerleave=()=>{if(!fingers.size)h.field.leave()}
-    el.onpointercancel=e=>{fingers.delete(e.pointerId);h.field.leave()}
+    el.onpointercancel=el.onlostpointercapture=e=>{
+      if(fingers.delete(e.pointerId)){moving=true;h.field.leave()}
+    }
     addEventListener('keydown',e=>{
       this.audio.unlock()
       if(this.paused||e.ctrlKey||e.altKey||e.metaKey||e.repeat)return

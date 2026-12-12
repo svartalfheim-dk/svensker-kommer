@@ -2,7 +2,31 @@
 
 Kong Kanel har taget sine hurtigste fikaløbere med til Danmark. Vælg en dansk helt, byg et forsvar og se, om du kan snuppe kongens kanelbolle.
 
-Åbn **`dist/index.html`** direkte i en browser med WebGL 2. Spillet indeholder al grafik, alle skrifter, 3D-modellerne og lyden. Du kan spille offline. De valgfrie kildelinks til museer og andre faglige sider kræver internet. Kameraet drejer og zoomer automatisk, så ruten passer til skærmen, også når telefonen er på højkant.
+[Spil i browseren](https://svenskerne.mikkelkrogsholm.dk/) på telefon, tablet eller computer med WebGL 2. Kom i gang uden konto eller installation. Du kan også åbne den færdige fil **`dist/index.html`** direkte. Spillet indeholder al grafik, alle skrifter, 3D-modellerne og lyden. De valgfrie kildelinks til museer og andre faglige sider kræver internet.
+
+## Spil fra hjemmeskærmen
+
+Du vælger selv, om du vil installere spillet som en webapp. Se **Pause → App og gemte spil** for hjælp på netop din enhed.
+
+- På [iPhone](https://support.apple.com/da-dk/guide/iphone/iphea86e5236/ios) og [iPad](https://support.apple.com/da-dk/guide/ipad/ipad8f1f7a29/27/ipados/27) skal du åbne spillet i Safari. Tryk på **Del → Føj til hjemmeskærm**. Kig under **Vis mere**, hvis valget er skjult. Slå **Åbn som webapp** til, hvis du ser valget, og tryk **Tilføj**.
+- På [Android](https://support.google.com/chrome/answer/9658361?co=GENIE.Platform%3DAndroid&hl=da) kan du trykke **Installer spillet**, når knappen vises, eller bruge **⋮ → Installer og opret genvej → Installer** i Chrome. I nogle udgaver hedder menupunktet **Føj til startskærm**.
+- Åbn fra hjemmeskærmen med netforbindelse første gang. Når appmenuen viser **Klar til offlinebrug**, kan spillet åbnes uden net, så længe enheden beholder offlinekopien.
+
+Skærmen følger telefonen, når du drejer den. Flyt, drej og zoom ind på banen med to fingre. Fuld skærm i pausemenuen og lås til liggende format i appmenuen vises på enheder med de relevante browserfunktioner.
+
+Spillet leder efter opdateringer ved åbning, når du vender tilbage, når forbindelsen kommer igen og hvert tiende minut, mens spillet er synligt. En gul prik ved pauseknappen gør dig opmærksom på nyt. Brug **Pause → Ny version klar → Åbn ny version** mellem bølgerne. Du kan også spille videre og få den hentede udgave, næste gang du åbner spillet. Den aktuelle kamp fortsætter uafbrudt, mens filerne hentes og kontrolleres.
+
+## Tag dit spil med dig
+
+Spillet gemmer lokalt på enheden. Det husker din seneste bane, opstilling, helt, opgraderinger, guld, liv, stjerner, stempler, kanelboller, tempo og lydvalg. Lukker du midt i en bølge, fortsætter du fra bølgens begyndelse.
+
+Safari og hjemmeskærmsappen kan have hvert sit lager. Brug også disse trin, hvis du skifter enhed eller vil sikre dine fremskridt, før du sletter browserdata.
+
+1. Åbn **Pause → App og gemte spil → Flyt dit spil eller gem en kopi**. Vælg **Kopiér kode** eller **Gem som fil**.
+2. Åbn samme menu i den anden udgave. Indsæt koden og vælg **Tjek kode**, eller brug **Vælg fil**.
+3. Tjek oversigten, før du vælger **Erstat mit spil**. Handlingen erstatter alle lokale baner og indstillinger på den modtagende enhed. Tag eventuelt en kopi af dem først.
+
+Der er ingen automatisk synkronisering mellem enheder. I en downloadet HTML-fil hedder menupunktet **Gemte spil**.
 
 ## Lær at spille på øvebanen
 
@@ -112,7 +136,7 @@ Alle evner er opfundet til spillet. Tabellen viser den første aktive evne. [Her
 | Skift mellem 1×, 2× og 3× | Tempoknap eller F |
 | Flyt byen | Træk i baggrunden eller brug piletaster |
 | Zoom | Hjul, to fingre, plus eller minus |
-| Drej og vip kameraet | Træk med højre museknap, eller hold Skift nede, mens du trækker |
+| Drej og vip kameraet | Drej med to fingre. Træk med højre museknap, eller hold Skift nede, mens du trækker |
 | Gå tilbage til startvinklen | Sigtekorn eller 0 |
 | Lyd og pause | M og P. Escape annullerer et valg eller åbner pausen |
 
@@ -152,7 +176,9 @@ npm run build
 npm run dev
 ```
 
-Åbn [den lokale udviklingsserver](http://127.0.0.1:4180/). Startfilen i roden er en skabelon. Den færdige fil ligger i `dist`.
+Åbn [den lokale udviklingsserver](http://127.0.0.1:4180/). Startfilen i roden er en skabelon. Den færdige udgave ligger i `dist`.
+
+Udgiv hele `dist` samlet over HTTPS med genvalidering af `sw.js`. [Byggescriptet](tools/build.mjs) beregner en version ud fra spillet, [service workeren](src/service-worker.js), manifestet og ikonerne. Offlinekopien aktiveres først, når de enkelte filer har de forventede kontrolsummer. Udviklingsserveren bruger ingen service worker. Tilpas om nødvendigt ikonerne med `node tools/app-icons.mjs` inden bygning.
 
 Kameraet tilpasses i [framing.js](src/framing.js). [terrain.js](src/terrain.js) aflæser højder fra byen set lodret ovenfra og holder vand og rute fri. [placement.js](src/placement.js) kontrollerer afstanden mellem enheder og finder plads til bronzekopier. [field.js](src/field.js) viser mulige placeringer og omsætter skærmtryk til koordinater.
 
@@ -183,6 +209,8 @@ Spiret over Christiansborg er opbygget og kontrolleret med [SolidCraft 0.62.0](h
 ### Kontrol
 
 - `npm test` afprøver økonomi, de ni forsvar, de 13 helte, kanelopgaver, lyd, quizdata, ruter, byggepladser samt sejr og nederlag på hver bane.
+- `node tools/pwa.mjs` afprøver installationsegnethed, en beskadiget opdatering, et versionsskift under en kamp, offlineåbning og flytning af et spil til en anden profil i Chromium. Den starter sin egen lokale server.
+- `node tools/apple.mjs` tester touch, drejning, pause og genindlæsning med iPhone- og iPad-profiler i Playwright WebKit. Start udviklingsserveren først. Brug `npx playwright install webkit`, hvis browseren mangler.
 - `node tools/build-menu.mjs` afprøver alle kort, priser, træk, genveje, begge måder at bygge på og automatisk pause under en bølge. Start udviklingsserveren først.
 - `node tools/practice.mjs` følger markeringerne gennem hele øvebanen, tjekker hjælpeteksternes placering, åbner De ni forsvar og vender tilbage til en igangværende bølge. Kør med udviklingsserveren. Brug eventuelt `SIZE=568x320` for en lille liggende telefon.
 - `node tools/soundcheck.mjs` afprøver alle 41 klip, lydstyrker og lytteknappen med udviklingsserveren kørende.

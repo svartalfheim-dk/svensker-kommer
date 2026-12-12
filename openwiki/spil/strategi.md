@@ -5,7 +5,7 @@ description: Vælg mellem faste bonusser og aktive tårnevner. Følg Ravdragen o
 tags: [game-design, economy, simulation]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T16:34:13.779Z
+    at: 2026-12-12T17:10:19.903Z
 sources:
   - id: openwiki-source-3d18fc8051c6ea9c6575b5fd
     resource: repo://research/evner.md
@@ -45,7 +45,7 @@ sources:
     resource: repo://tools/build-menu.mjs
   - id: openwiki-source-f003df9e84f32e6129d751a9
     resource: repo://tools/strategies.mjs
-generated: { by: "codex", at: "2026-12-12T16:34:13.779Z" }
+generated: { by: "codex", at: "2026-12-12T17:10:19.903Z" }
 ---
 
 # Tårne, økonomi og balance
@@ -55,6 +55,8 @@ generated: { by: "codex", at: "2026-12-12T16:34:13.779Z" }
 Tryk på **Byg forsvar** eller træk op i knappen. De ni kort viser, hvad hvert forsvar gør, og hvor meget det koster. Vælg et kort, så lukker menuen. Placér på en grøn flade eller brug en gylden pil på et tag. Har du allerede en bestemt plads i tankerne, så tryk på den først og vælg derefter kortet. Når bølgen er i gang, kan du bruge dine evner med menuen lukket.
 
 **Gør plads til hele foden.** På en plæne eller flad belægning viser grøn farve, hvor midten af den valgte enhed kan stå. Hold lidt ekstra afstand til vejen, træer og andre enheder med et stort tårn. Prøv at bygge langs indersiden af et sving, så flere dele af ruten ligger i cirklen. Se [terrænkontrollen](../../src/terrain.js) og [reglerne om afstand](../../src/placement.js).
+
+På telefonen kan du [dreje og zoome med to fingre](../../src/touch.js), så du får plads til at se det ønskede sving, mens du bygger.
 
 **Bølgen venter på dig.** Når du åbner byggemenuen eller undersøger en helt eller et tårn, bliver fjenderne stående. Du kan vælge en plads, læse om begge opgraderinger eller skifte målprioritet, uden at tiden løber fra dig. Tryk på den grønne pil, luk med krydset, eller byg på pladsen for at fortsætte med samme fart.
 

@@ -1,0 +1,66 @@
+#app-shortcuts{display:flex;gap:8px;grid-column:1}
+#app-shortcuts button{
+  margin-top:8px;background:linear-gradient(115deg,#246d78,#164964);color:#fff3cb;
+  box-shadow:inset 0 0 0 1px #5298a7,0 2px 0 #071220
+}
+#app-shortcuts #fullscreen{flex:none;width:50px}
+#fullscreen svg{width:22px}
+#pause.has-news{position:relative}
+#pause.has-news:after{
+  content:'';position:absolute;top:-5px;right:-5px;width:13px;height:13px;border-radius:50%;
+  border:2px solid #342435;background:#ffca38;box-shadow:0 0 0 1px #fff3bb,0 1px 5px #10142a99
+}
+#app-shortcuts #app-menu.has-update{color:#fff2b1;box-shadow:inset 0 0 0 2px #ffd474}
+#modal.app{width:min(466px,94vw)}
+.dialog-body.app{padding:21px 22px 14px;text-align:left}
+.app-name{display:flex;align-items:center;gap:13px;margin:0 24px 12px 0}
+.app-name .art{font-size:64px}
+.app-name h2{margin:0;font-size:26px}
+.app section{
+  padding:13px 15px;margin-bottom:10px;background:#0b1c34ad;border:1px solid #455d78;border-radius:12px
+}
+.app section h3{margin:0;font:21px/1.12 Lilita}
+.app p{margin:5px 0;font:800 14px/1.36 Nunito;color:#d4e5f7}
+.app .save-error{color:#ffd590}
+.app p:empty{display:none}
+.app button:not(.exit){
+  font:17px Lilita;display:flex;gap:8px;min-height:42px;width:100%;margin-top:10px;padding:7px;
+  border-radius:9px;box-shadow:inset 0 0 0 1px #5b7ba3,0 2px 0 #08142a;background:linear-gradient(#3c5a7e,#253b5b)
+}
+.app button.buy:not(.exit){background:linear-gradient(#298a83,#0b5b58);box-shadow:inset 0 0 0 1px #78d6bf,0 2px 0 #08142a}
+.app button svg{width:19px;height:19px}
+.app button.app-back:not(.exit){background:none;color:#f5d894;min-height:32px;box-shadow:none;margin-top:3px}
+.app .app-back svg{transform:rotate(90deg)}
+.release-title{display:flex;align-items:center;justify-content:space-between}
+.release-title span{font-size:11px;color:#b8cce1;letter-spacing:1px}
+.app #orientation{font-size:16px}
+@media(max-height:805px),(max-width:560px){
+  #app-shortcuts button{margin-top:6px}
+  .dialog-body.app{padding:16px}
+  .app-name h2{font-size:clamp(20px,5.9vw,25px)}
+  .app-name .art{font-size:49px}
+  .app section{padding:11px 12px}
+  .app section h3{font-size:19px}
+  .app p{font-size:13px}
+}
+@media(max-height:575px) and (min-width:630px){
+  #app-shortcuts{grid-row:4}
+  .pause.dialog-body .menurow[data-page="maps"]{grid-row:5}
+  #modal.app{width:min(720px,94vw)}
+  .dialog-body.app{display:grid;grid-template-columns:1fr 1fr;column-gap:12px}
+  .app-name{grid-column:1/-1}
+  #app-install{grid-column:1;grid-row:2}
+  .app button.app-back{grid-column:1/-1}
+}
+@media(max-height:520px) and (min-width:630px){
+  .dialog-body.app{padding:10px 16px}
+  .app-name{gap:9px;margin:0 40px 6px 0}
+  .app-name .art{font-size:38px}
+  .app-name header{display:flex;align-items:center;gap:12px}
+  .app-name h2{font-size:21px}
+  .app section{padding:8px 11px;margin-bottom:6px}
+  .app section h3{font-size:17px}
+  .app p{font-size:12px;margin:3px 0}
+  .app button:not(.exit){min-height:36px;padding:4px 6px;font-size:15px;margin-top:5px}
+  .app button.app-back:not(.exit){min-height:26px;padding:0;margin:0}
+}

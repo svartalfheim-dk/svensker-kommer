@@ -5,7 +5,7 @@ description: Hør banens melodi i pausen og find de 41 optagelser, deres kilder 
 tags: [audio, music, web-audio, performance]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T16:34:13.779Z
+    at: 2026-12-12T17:10:19.903Z
 sources:
   - id: openwiki-source-4a06cca645fd77f106b3ba64
     resource: repo://research/lyd.md
@@ -19,6 +19,8 @@ sources:
     resource: repo://src/mixer.js
   - id: openwiki-source-cb46fc3b77d8bf858bdde4ad
     resource: repo://src/replikker.js
+  - id: openwiki-source-875b22b6abb228b5a11bf1bb
+    resource: repo://src/saves.js
   - id: openwiki-source-fbd01915606a0377d7901a18
     resource: repo://src/score.js
   - id: openwiki-source-9cc4ea7cbd0f2f976e4f6550
@@ -29,12 +31,12 @@ sources:
     resource: repo://tests/audio.test.js
   - id: openwiki-source-3763285c7792f227f692030e
     resource: repo://tests/replikker.test.js
-generated: { by: "codex", at: "2026-12-12T16:34:13.779Z" }
+generated: { by: "codex", at: "2026-12-12T17:10:19.903Z" }
 ---
 
 # Fire melodier og lyden af en bølge
 
-Tryk for eksempel på **Byg forsvar** for at starte lyden. Tryk **P** og vælg **Lyt** for at høre musikken, mens spillet står stille. Brug [de to skydere](../../src/mixer.js) til at afstemme musikken og effekterne. Musik starter på 65 % og effekterne på 75 %. Når du slipper skyderen til effekter, kan du høre mønterne. **M** og højttaleren i spillets hjørne styrer al lyd. Spillet gemmer valgene i browseren.
+Tryk for eksempel på **Byg forsvar** for at starte lyden. Tryk **P** og vælg **Lyt** for at høre musikken, mens spillet står stille. Brug [de to skydere](../../src/mixer.js) til at afstemme musikken og effekterne. Musik starter på 65 % og effekterne på 75 %. Når du slipper skyderen til effekter, kan du høre mønterne. **M** og højttaleren i spillets hjørne styrer al lyd. Spillet gemmer valgene i browseren. Både kontakter og lydstyrker følger med, når du [flytter et gemt spil](../../src/saves.js) til en anden enhed.
 
 ## Fire stykker i 6/8
 

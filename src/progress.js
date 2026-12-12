@@ -1,19 +1,27 @@
 import {Game,specs,powers,towers,total,maps} from './game.js'
 import {crowding,footprint,freePad,inBounds} from './placement.js'
 
-const key=id=>'sk-kampagne-1-'+id
+export const roundKey=id=>'sk-kampagne-1-'+id
+const failed=new Set(),corrupt=new Set()
+export function storageWarning(){
+  if(failed.size)return 'Spillet kunne ikke gemme lokalt. Gem en kopi, før du lukker.'
+  if(corrupt.size)return 'En lokal runde kunne ikke læses. Kopien indeholder kun de runder, der kan åbnes.'
+  return ''
+}
 const valid=(n,min,max)=>Number.isInteger(n)&&n>=min&&n<=max
 const coordinate=n=>Number.isFinite(n)&&Number.isInteger(n*2)
+const only=(o,fields)=>o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).every(k=>fields.includes(k))
 function validTower(t){
-  return t===null||!!t&&valid(t.type,0,towers.length-1)&&valid(t.rank,1,3)
+  return t===null||only(t,['type','rank','path','invested','aim','cd','angle'])&&valid(t.type,0,towers.length-1)&&valid(t.rank,1,3)
     &&(t.path===undefined||valid(t.path,0,t.rank===3?1:0))
     &&valid(t.aim,0,2)&&valid(t.invested,0,5000)
     &&(t.cd===undefined||Number.isFinite(t.cd))
     &&(t.angle===undefined||Number.isFinite(t.angle))
 }
 
-function validRound(map,data){
-  if(!data||data.name!==map.name||!valid(data.wave,1,total)||!valid(data.hero,0,powers.length-1)
+export function validRound(map,data){
+  if(!only(data,['name','wave','coins','lives','kills','hero','heroPad','heroXP','pads','sites'])
+    ||data.name!==map.name||!valid(data.wave,1,total)||!valid(data.hero,0,powers.length-1)
     ||!valid(data.lives,1,20)||!valid(data.coins,0,100000)||!valid(data.kills,0,1000)
     ||data.heroXP!==undefined&&!valid(data.heroXP,0,17))return false
   const {pads,heroPad=-1,sites=[]}=data,base=map.pads.length
@@ -34,19 +42,29 @@ function validRound(map,data){
 
 export function readProgress(){
   return maps.map((m,i)=>{
+    let raw
+    try{raw=localStorage.getItem(roundKey(i))}catch{failed.add(i);return null}
+    corrupt.delete(i)
+    if(raw===null)return null
     try{
-      const data=JSON.parse(localStorage.getItem(key(i)))
+      const data=JSON.parse(raw)
       if(validRound(m,data))return data
     }catch{}
+    corrupt.add(i)
     return null
   })
 }
 // A reload during a wave returns the player to the exact purchase state before it started.
 export function checkpoint(game){
-  if(game.done){
-    try{localStorage.removeItem(key(game.index))}catch{}
-    return null
-  }
+  const i=game.index,data=game.done?null:roundState(game)
+  try{
+    if(game.done)localStorage.removeItem(roundKey(i))
+    else localStorage.setItem(roundKey(i),JSON.stringify(data))
+    failed.delete(i);corrupt.delete(i)
+  }catch{failed.add(i)}
+  return data
+}
+function roundState(game){
   const {wave,coins,lives,kills,hero,heroXP}=game
   // De gamle indeks bevares. Gem kun ekstra koordinater for besatte felter,
   // og giv helten det tilsvarende indeks i den kompakte liste.
@@ -63,7 +81,6 @@ export function checkpoint(game){
   }
   const data={name:game.map.name,wave,coins,lives,kills,hero,heroPad,heroXP,pads}
   if(sites.length)data.sites=sites
-  try{localStorage.setItem(key(game.index),JSON.stringify(data))}catch{}
   return data
 }
 export function loadRound(id,saved,event){

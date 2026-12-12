@@ -5,7 +5,7 @@ description: Saml og afprøv spillets geometri, regler, brugerflade og lyd i bro
 tags: [solidcraft, webgl, build, testing]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T16:38:27.987Z
+    at: 2026-12-12T17:10:19.903Z
 sources:
   - id: openwiki-source-cbb06d97ba6060270bf5d3dc
     resource: repo://cad/enheder.mjs
@@ -27,12 +27,16 @@ sources:
     resource: repo://src/pieces.js
   - id: openwiki-source-fb11b2153ceb9e68041e2646
     resource: repo://src/render.js
+  - id: openwiki-source-fc5213eb4c357daf822d8f61
+    resource: repo://src/service-worker.js
   - id: openwiki-source-f4b9ece17b2f45ea11f3e9e3
     resource: repo://src/vest.js
   - id: openwiki-source-405f6d1366493412ba81b97d
     resource: repo://tests/practice.test.js
   - id: openwiki-source-ac5f69d150c5035873f4e722
     resource: repo://tests/progress.test.js
+  - id: openwiki-source-ef01788c81069b491a6ef2b0
+    resource: repo://tools/apple.mjs
   - id: openwiki-source-13cd06e6e26d2d0eb696b204
     resource: repo://tools/browser.mjs
   - id: openwiki-source-522bdb7681740c200ac9c44d
@@ -55,13 +59,15 @@ sources:
     resource: repo://tools/lydspor.mjs
   - id: openwiki-source-c49672d6172a61529c9775d7
     resource: repo://tools/practice.mjs
+  - id: openwiki-source-d2dd4476d6c710a7f63a7a9a
+    resource: repo://tools/pwa.mjs
   - id: openwiki-source-bbec25c7e272162253fb16b9
     resource: repo://tools/scenes.mjs
   - id: openwiki-source-da38d7a15473edf5bbb0a3db
     resource: repo://tools/skills.mjs
   - id: openwiki-source-b84498e76fda2eb9dea2d981
     resource: repo://tools/soundcheck.mjs
-generated: { by: "codex", at: "2026-12-12T16:38:27.987Z" }
+generated: { by: "codex", at: "2026-12-12T17:10:19.903Z" }
 ---
 
 # Fra SolidCraft til en afprøvet browserfil
@@ -78,6 +84,12 @@ node tools/browser.mjs
 ```
 
 Installér først Playwrights Chromium med `npx playwright install chromium`, hvis browseren mangler. [Byggescriptet](../../tools/build.mjs) bruger esbuild med `src/main.js` som indgang. JavaScript, stilark, licenser, skrifter, billeder, WAV-lyde og GLB-data kommer i samme HTML-fil. Åbn `dist/index.html` direkte i en browser med WebGL 2. Den lille fil i projektroden er en skabelon.
+
+## Udgiv webappen
+
+Læg hele `dist` på samme HTTPS-adresse, og lad browseren genvalidere `sw.js`. [Manifestet](../../public/manifest.webmanifest) tillader begge skærmretninger. Spillets skjold bruges som ikon. [Byggescriptet](../../tools/build.mjs) beregner versionen ud fra spillet, ikonerne, manifestet og [service workeren](../../src/service-worker.js). En manglende eller beskadiget fil får installationen til at stoppe, så den gamle offlinekopi stadig virker. En ny version overtager efter kontrol af alle filerne. Spillet i den åbne fane kører videre, indtil spilleren selv åbner den nye version.
+
+[Appmenuen](../../src/pwa.js) viser, om spillet er klar til offlinebrug, og om der er en opdatering. [Gemte spil](../../src/saves.js) kan flyttes mellem profiler med fil eller kode. En kontrolsum afviser beskadigede kopier. Kontrollér både annullering, bekræftelse og det gendannede spil efter genindlæsning.
 
 ## Fra form til scene
 
@@ -99,6 +111,8 @@ Geometrien er kontrolleret til visning i en miniatureverden. De farvede legemer 
 | Faste og aktive tårne | `node tools/branches.mjs` | Fem strategier på alle 17 steder og seks ekstra tidspunkter på Christiansborg |
 | Øvebane | `node tools/practice.mjs` | Følg alle markeringer, aktivér begge evner og vend tilbage til en afbrudt kamp. `SIZE=568x320` vælger en lille telefon. |
 | Byggemenu | `node tools/build-menu.mjs` | Træk og tryk på mobil, valg med tal, alle ni priser, terræn, tagpladser, køb i kamp og opgradering med stillestående fjender og uændret tid på evner |
+| Webapp og gemte spil | `node tools/pwa.mjs` | Egen testserver med tre udgaver, fejl i et ikon, ny version under kampen, offlineåbning og flytning til en anden profil |
+| iPhone og iPad | `node tools/apple.mjs` | Touch, skift mellem højformat og bredformat, pause og genindlæsning i Playwright WebKit |
 | Knapper eller offlinefil | `node tools/browser.mjs` | Filåbning uden net, køb, salg, quiz, heltevalg og en bølge med mus og emuleret touch |
 | Bybogen | `node tools/collection.mjs` | Placering af fokus, alle 51 svar, pause, gendannet kamera og stempler ved genindlæsning |
 | Bane eller sejrsmenu | `node tools/campaign.mjs` | Alle 170 bølger med forsvar på frie flader eller høje pladser og skift via resultatmenuen |
@@ -109,4 +123,4 @@ Geometrien er kontrolleret til visning i en miniatureverden. De farvede legemer 
 | Lyd i browseren | `node tools/soundcheck.mjs` | Lydklip, pauser, lytteknap, lydstyrker og bevarede valg med mus og emuleret touch |
 | Prøvelytning | `node tools/lydspor.mjs MAPPE` | Fire musikstykker og ét kampeksempel gemmes som WAV med Chromium og FFmpeg |
 
-Prøverne af øvebanen, fri placering, byggemenuen, lydprøven i browseren, helteprøven, Bybogen, kampagneprøven, genoptagelse og skærmbilleder bruger `npm run dev` i en anden terminal. Den server lytter lokalt på port 4180. Ved ændret arkitektur kan `node tools/thumbs.mjs` opdatere billederne til banevælgeren. Byg offlinefilen igen efter ændringen. De automatiske prøver måler ikke oplevelsen på en fysisk telefon eller spillerens udbytte af historierne.
+Prøverne af iPhone og iPad, øvebanen, fri placering, byggemenuen, lydprøven i browseren, helteprøven, Bybogen, kampagneprøven, genoptagelse og skærmbilleder bruger `npm run dev` i en anden terminal. Den server lytter lokalt på port 4180. Ved ændret arkitektur kan `node tools/thumbs.mjs` opdatere billederne til banevælgeren. Byg offlinefilen igen efter ændringen. De automatiske prøver måler ikke oplevelsen på en fysisk telefon eller spillerens udbytte af historierne.

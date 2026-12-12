@@ -1,0 +1,38 @@
+{
+  "name": "Svenskerne Kommer!",
+  "short_name": "Svenskerne!",
+  "description": "Forsvar Danmark i et dansk tower defense-spil med 17 baner, 13 helte og ni forsvar.",
+  "lang": "da",
+  "dir": "ltr",
+  "id": "./",
+  "scope": "./",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#12243b",
+  "theme_color": "#12243b",
+  "categories": [
+    "games",
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "icons/shield-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/shield-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/shield-mask.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

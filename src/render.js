@@ -1,5 +1,6 @@
 import {Pieces} from './pieces.js'
 import {framing} from './framing.js'
+import {safeArea} from './touch.js'
 import {Still} from './light.js'
 import {slotsholmen,royalSquare,ramparts,outskirts,landscape} from './city.js'
 import {drawVest} from './vest.js'
@@ -59,12 +60,13 @@ export class View{
   }
   resize(){
     this.w=this.el.clientWidth;this.h=this.el.clientHeight
+    this.safe=safeArea()
     const r=this.renderer
     const ratio=Math.min(2,Math.max(1.25,devicePixelRatio),Math.sqrt(4.5e6/this.w/this.h))
     r.setPixelRatio(ratio);r.setSize(this.w,this.h)
     if(!this.focus){
       const old=this.framing
-      this.framing=framing(this.game,this.w,this.h)
+      this.framing=framing(this.game,this.w,this.h,this.safe)
       for(const field of ['angle','pitch','panX','panY']){
         this[field]=this.framing[field]+(old?this[field]-old[field]:0)
       }
@@ -73,7 +75,8 @@ export class View{
     this.place()
   }
   place(){
-    this.unit=this.focus?.unit??this.framing.unit*this.zoom
+    const focus=this.focus&&this.bookView()
+    this.unit=focus?.unit??this.framing.unit*this.zoom
     const width=this.w/this.unit,height=this.h/this.unit
     const c=this.cam, rot=this.angle, pitch=this.pitch
     Object.assign(c,{left:-width/2,right:width/2,top:height/2,bottom:-height/2})
@@ -82,8 +85,8 @@ export class View{
     c.lookAt(0,0,0)
     c.translateX(this.panX);c.translateY(-this.panY)
     c.updateMatrixWorld()
-    if(this.focus){
-      const f=this.focus,p=this.project(f.x,f.y,f.z)
+    if(focus){
+      const f=focus,p=this.project(f.x,f.y,f.z)
       c.translateX((p.x-f.left)/this.unit);c.translateY((f.top-p.y)/this.unit)
       c.updateMatrixWorld()
     }
@@ -94,6 +97,12 @@ export class View{
       this.renderer.shadowMap.needsUpdate=true
     }
     this.still.bake(this.map,this.cam);this.draw()
+  }
+  bookView(){
+    const {left,right,top,bottom}=this.safe,f=this.focus
+    const w=2*f.left,h=2*f.top
+    const width=Math.max(1,w-left-right),height=Math.max(1,h-top-bottom+this.h-innerHeight)
+    return {...f,left:left+width/2,top:top+height/2,unit:f.unit*Math.min(width,height)/Math.min(w,h)}
   }
   project(x,y,z){
     const p=new T.Vector3(x,y,z).project(this.cam)

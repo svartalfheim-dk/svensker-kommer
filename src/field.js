@@ -27,6 +27,14 @@ export class Field{
   get type(){return this.h.placing?-1:this.h.picked}
   layout(){
     const h=this.h,v=h.app.view
+    // Floating tower panels follow map coordinates. Clamp only these panels,
+    // leaving the placement canvas aligned to the full-bleed WebGL surface.
+    const tools=document.getElementById('tools')
+    if(!tools.hidden&&!h.g.practice){
+      const s=v.safe
+      if(s.left||s.right)tools.style.left=Math.max(s.left+8,Math.min(tools.offsetLeft,v.w-s.right-tools.offsetWidth-8))+'px'
+      if(s.top||s.bottom||v.h<innerHeight)tools.style.top=Math.max(s.top+8,Math.min(tools.offsetTop,v.h-s.bottom-tools.offsetHeight-8))+'px'
+    }
     this.plane=plane(v)
     this.visible=h.g.terrain.sight(v.angle,v.pitch)
     this.canvas.hidden=!this.active

@@ -1,15 +1,43 @@
 import {build} from 'esbuild'
-import {mkdir,readFile,writeFile} from 'node:fs/promises'
+import {createHash} from 'node:crypto'
+import {mkdir,readFile,writeFile,cp} from 'node:fs/promises'
+import {pathToFileURL} from 'node:url'
+
+const digest=data=>createHash('sha256').update(data).digest('hex')
 export async function make(development=false){
-  let {outputFiles} = await build({entryPoints:['src/main.js'],bundle:true,format:'iife',target:'es2020',minify:!development,write:false,outfile:'game.js',loader:{'.png':'dataurl','.glb':'binary','.wav':'binary','.woff2':'dataurl','.webp':'dataurl'}, define:{'DEBUG':String(development)}})
+  const {outputFiles}=await build({entryPoints:['src/main.js'],bundle:true,format:'iife',target:'es2020',minify:!development,write:false,outfile:'game.js',loader:{'.png':'dataurl','.glb':'binary','.wav':'binary','.woff2':'dataurl','.webp':'dataurl'}, define:{'DEBUG':String(development)}})
   const js=outputFiles.find(o=>o.path.endsWith('.js')).text, css=outputFiles.find(o=>o.path.endsWith('.css'))?.text||''
   const licenses=await readFile('LICENSER.md','utf8')
-  const html=(await readFile('index.html','utf8')).replace('</head>',()=>'<script type="text/plain" id="licenses">'+licenses+'</script></head>')
+  let html=(await readFile('index.html','utf8')).replace('</head>',()=>'<script type="text/plain" id="licenses">'+licenses+'</script></head>')
+  if(development)html=withoutAppLinks(html)
   return html.replace('</head>',()=>'<style>'+css+'</style></head>').replace('</body>',()=>'<script>'+js.replace(/<\/script/gi,'<\\/script')+'</script></body>')
 }
-if(!process.argv[1].endsWith('dev.mjs')){
-  await mkdir('dist',{recursive:true})
+
+// The dev server and the downloadable single file need no network requests.
+export function withoutAppLinks(html){
+  return html.replace(/^  <link rel="(?:manifest|apple-touch-icon|icon)"[^>]+>\n/gm,'')
+    .replace('  <title>', '  <link rel="icon" href="data:,">\n  <title>')
+}
+
+export async function release(html,dir='dist'){
+  const worker=await readFile('src/service-worker.js','utf8')
+  const manifest='manifest.webmanifest'
+  const {icons}=JSON.parse(await readFile('public/'+manifest,'utf8'))
+  const assets=[manifest,'icons/apple-touch-icon.png',...icons.map(i=>i.src)]
+  const checksums={}
+  for(const file of assets)checksums[file]=digest(await readFile('public/'+file))
+  const version=digest(digest(html)+worker+JSON.stringify(checksums)).slice(0,12)
+  const page=html.replace('__APP_RELEASE__',version)
+  checksums['./']=digest(page)
+  const sw=worker.replace('__RELEASE__',version).replace('__CHECKSUMS__',JSON.stringify(checksums))
+  await mkdir(dir,{recursive:true})
+  await cp('public',dir,{recursive:true})
+  await writeFile(dir+'/index.html',page)
+  await writeFile(dir+'/sw.js',sw)
+  return version
+}
+if(import.meta.url===pathToFileURL(process.argv[1]||'').href){
   const html=await make()
-  await writeFile('dist/index.html',html)
-  console.log('Selvstændigt spil i dist/index.html',Math.round(html.length/1024)+' kB')
+  const version=await release(html)
+  console.log('Svenskerne Kommer! · '+version+' · dist/index.html og webapp · '+Math.round(html.length/1024)+' kB')
 }

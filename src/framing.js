@@ -25,19 +25,19 @@ const landmarks={
 
 // Clear the permanent HUD. Short phones have a single row of controls along
 // each edge, tall phones put zoom controls and skills on their own rows.
-export function gameWindow(w,h,practice=false){
+export function gameWindow(w,h,practice=false,safe={}){
   const phone=w<=565&&h>=w,small=w<=740||h<=520
   const gap=small?10:w<=1030||h<=700?14:Math.min(32,Math.max(14,.017*w))
   const bar=phone?45:h<=520?43:w<=1030||h<=540?48:w<=1260||h<=700?54:64
   const header=phone?110:small?39:w<=1030||h<=700?56:70
   const coach=practice?(phone?109:small?58:90):0
-  const top=gap+header+9+coach
-  const bottom=h-gap-bar-12-(w<=790&&h>w?54:0)
-  return {left:4,right:w-(phone?4:gap+(small?37:49)),top,bottom}
+  const top=gap+header+9+coach+(safe.top||0)
+  const bottom=h-gap-bar-12-(w<=790&&h>w?54:0)-(safe.bottom||0)
+  return {left:4+(safe.left||0),right:w-(phone?4:gap+(small?37:49))-(safe.right||0),top,bottom}
 }
 
-export function framing(game,w,h){
-  const {left,right,top,bottom}=gameWindow(w,h,game.practice)
+export function framing(game,w,h,safe={}){
+  const {left,right,top,bottom}=gameWindow(w,h,game.practice,safe)
   const width=Math.max(1,right-left),height=Math.max(1,bottom-top)
   const aspect=width/height
   const turn=Math.min(1,Math.max(0,(2.25-aspect)/1.62))
@@ -53,11 +53,12 @@ export function framing(game,w,h){
   const v=(x*Math.sin(angle)+z*Math.cos(angle))*Math.sin(pitch)-y*Math.cos(pitch)
   const extraLeft=Math.max(0,a.left-u+2.5),extraRight=Math.max(0,u+2.5-a.right)
   const widthFit=width/(a.right-a.left+extraLeft+extraRight)
-  const topFit=(bottom-h*.04)/(a.bottom-v)
+  const skyline=h*.04+(safe.top||0)
+  const topFit=(bottom-skyline)/(a.bottom-v)
   const unit=Math.max(roadUnit*.9,Math.min(roadUnit,widthFit,topFit))
   const freeX=width/unit-(a.right-a.left),freeY=height/unit-(a.bottom-a.top)
   const shift=Math.max(-freeX/2,Math.min(freeX/2,(extraRight-extraLeft)/2))
-  const sky=Math.min(freeY,Math.max(freeY*.84,(h*.04-top)/unit+a.top-v))
+  const sky=Math.min(freeY,Math.max(freeY*.84,(skyline-top)/unit+a.top-v))
   return {angle,pitch,unit,panX:(a.left+a.right)/2+shift+(w-left-right)/(2*unit),
     panY:a.top-sky+(h/2-top)/unit}
 }

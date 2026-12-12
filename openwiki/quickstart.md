@@ -5,7 +5,7 @@ description: Begynd med øvebanen, lær at bygge under bølgens pause, og gå vi
 tags: [quickstart, denmark, tower-defense]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T16:34:13.779Z
+    at: 2026-12-12T17:10:19.903Z
 sources:
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
@@ -29,8 +29,12 @@ sources:
     resource: repo://src/practice.js
   - id: openwiki-source-caa3fdb5e9a561a0df6032be
     resource: repo://src/progress.js
+  - id: openwiki-source-1e45618076b7b7a063aaa73f
+    resource: repo://src/pwa.js
   - id: openwiki-source-cb46fc3b77d8bf858bdde4ad
     resource: repo://src/replikker.js
+  - id: openwiki-source-875b22b6abb228b5a11bf1bb
+    resource: repo://src/saves.js
   - id: openwiki-source-6eee6a84301809a2ccd46dea
     resource: repo://src/ui.js
   - id: openwiki-source-f17dac415363235bca07c2b4
@@ -43,10 +47,18 @@ sources:
     resource: repo://tools/practice.mjs
   - id: openwiki-source-da38d7a15473edf5bbb0a3db
     resource: repo://tools/skills.mjs
-generated: { by: "codex", at: "2026-12-12T16:34:13.779Z" }
+generated: { by: "codex", at: "2026-12-12T17:10:19.903Z" }
 ---
 
 # Find rundt i Svenskerne Kommer!
+
+[Spil i browseren](https://svenskerne.mikkelkrogsholm.dk/) eller føj spillet til hjemmeskærmen. Se [vejledningen til iPhone, iPad og Android](../README.md).
+
+## Få spillet med på mobilen
+
+Åbn **Pause → App og gemte spil**. Her kan du se, hvordan du installerer spillet, og hvornår det er klar til offlinebrug. Åbn appen med internet første gang. Den kontrollerer selv, om der er en ny version ved åbning, og tjekker igen hvert tiende minut, mens spillet er synligt. En gul prik ved pauseknappen viser, at der er nyt. Du kan vælge **Åbn ny version**, når alle aktive bølger er færdige.
+
+Safari og hjemmeskærmsappen kan have hvert sit lager. Vælg **Flyt dit spil eller gem en kopi**. Tag koden eller filen med til den anden udgave. Tjek antal runder og stjerner, før du bekræfter. Det erstatter det gemte spil på den modtagende enhed. Der er ingen løbende synkronisering.
 
 ## Prøv øvebanen
 
@@ -62,7 +74,7 @@ I anden bølge bygger du Snedronningen, mens svenskerne er på vej. I tredje bø
 
 Kortene er gemt, til du skal bygge. Du kan også trække knappen op, bruge **T** eller vælge kortet direkte med **1–9**. Prøv **3** for at sænke farten med **Snedronningen**. Grøn viser, hvor enheden kan stå. Hold musen over terrænet eller træk med fingeren for at se rækkevidden. Klik eller slip for at bygge. På en høj plads markeret med en gylden pil vokser rækkevidden med 25 %. Vælger du jorden først, bygger du på stedet, så snart du trykker på kortet. Brug **Esc** for at afbryde.
 
-Kameraet drejer automatisk med skærmen. Prøv at vende telefonen på højkant ved Aarhus Rådhus. Du kan flytte byen, zoome med to fingre og nulstille udsnittet med sigtekornet. Se [alle ni danske forsvar](spil/strategi.md).
+Kameraet drejer automatisk med skærmen. Prøv at vende telefonen på højkant ved Aarhus Rådhus. Du kan flytte byen, dreje og zoome med to fingre og nulstille udsnittet med sigtekornet. Se [alle ni danske forsvar](spil/strategi.md).
 
 Mens du vælger et forsvar, undersøger et tårn eller læser heltens evner, står fjenderne stille. Bølgen fortsætter automatisk, når du har bygget eller lukket panelet. Den grønne pil bringer dig også tilbage i kampen. Du kan sammenligne alle priser og opgraderinger i **Pause → De ni forsvar**.
 
@@ -84,7 +96,7 @@ Tryk på helten mellem bølgerne. Flyt gratis, eller betal for den erfaring, der
 
 ## Sådan fortsætter du
 
-Ved baneskift bliver den aktuelle kamp i fanen. Ved genindlæsning henter spillet en gemt opstilling med helteplads, erfaring og valgte tårnforbedringer. Hvis dit gamle spil mangler en helteplads, skal du vælge en fri flade inden næste bølge. Hvis du lukkede midt i en bølge, begynder den på ny med de køb og den saldo, du havde ved bølgens start. Den afsluttede kamp ryddes. Stjerner, stempler, kanelboller og lydvalg bliver i browserens lokale lager, hvis browseren tillader det. [Gemmekoden](../src/progress.js) afviser bl.a. forkerte banenavne, ugyldige koordinater og overlap på nye felter.
+Ved baneskift bliver den aktuelle kamp i fanen. Ved genindlæsning henter spillet en gemt opstilling med helteplads, erfaring og valgte tårnforbedringer. Hvis dit gamle spil mangler en helteplads, skal du vælge en fri flade inden næste bølge. Hvis du lukkede midt i en bølge, begynder den på ny med de køb og den saldo, du havde ved bølgens start. Den afsluttede kamp ryddes. Stjerner, stempler, kanelboller, tempo og lydvalg bliver i browserens lokale lager, hvis browseren tillader det. [Gemmekoden](../src/progress.js) afviser bl.a. forkerte banenavne, ugyldige koordinater og overlap på nye felter.
 
 ## Hvad vil du undersøge?
 
