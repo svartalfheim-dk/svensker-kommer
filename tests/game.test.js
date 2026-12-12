@@ -17,7 +17,7 @@ test('Byg, opgradér og sælg uden at kunne bruge samme guld to gange',()=>{
   assert.ok(g.build(7,3))
   assert.equal(g.pads[7].tower.stats.range,towers[3].range*1.25)
 })
-test('Kongens kald udløber efter seks sekunder og kan ikke gentages i samme bølge',()=>{
+test('En helteevne kan kun aktiveres én gang i samme bølge',()=>{
   const g=new Game()
   assert.ok(!g.rally())
   g.start()

@@ -1,4 +1,4 @@
-import {towers} from './game.js'
+import {towers,powers} from './game.js'
 
 export class AudioFX{
   constructor(){
@@ -52,6 +52,11 @@ export class Effects{
   clear(){this.items=[];this.ctx.clearRect(0,0,this.ctx.canvas.width,this.ctx.canvas.height)}
   emit(name,d){
     const puff=(o,life=.46)=>this.items.push({...o,life,t:0})
+    if(name==='income')puff({name,x:d.x,y:d.y+2.6,z:d.z,text:'+'+d.value},1.6)
+    if(name==='buff'){
+      const spots=d.hero===3?this.view.game.pads.filter(p=>p.tower?.type<4):d.affected
+      puff({name,hero:d.hero,spots:spots.map(o=>({x:o.x,z:o.z,y:(o.y||0)+1.2}))},.91)
+    }
     if(name==='quip')puff({name,actor:d},1.95)
     if(name==='coin'||name==='build'||name==='sell')puff({name,x:d.x,y:d.y||.25,z:d.z,text:name==='coin'?'+'+d.stats.bounty:''},.74)
     if(name==='shot'){
@@ -88,6 +93,27 @@ export class Effects{
         const toe=Math.max(left+12,Math.min(left+w-12,x))
         ctx.beginPath();ctx.moveTo(toe-6,y-7);ctx.lineTo(toe,y+4);ctx.lineTo(toe+6,y-7);ctx.stroke();ctx.fill()
         ctx.fillStyle='#182a42';ctx.fillText(str,left+w*.5,y-15)
+      }else if(q.name==='buff'){
+        const col=powers[q.hero].color
+        const pts=q.spots.map(at)
+        ctx.shadowBlur=12;ctx.shadowColor=col;ctx.globalAlpha=(1-t)**.7
+        if(q.hero===1&&pts.length>1){
+          path(pts,col,6);path(pts,'#ffffff',2.2)
+          const s=t*(pts.length-1),a=pts[Math.floor(s)],b=pts[Math.ceil(s)],f=s%1
+          dot(a.x+(b.x-a.x)*f,a.y+(b.y-a.y)*f,u*.36,'#fff')
+        }
+        pts.forEach(({x,y},i)=>{
+          const r=u*(.28+1.18*t)
+          ctx.lineWidth=3.1*(1-t)+.3;ctx.strokeStyle=col
+          ctx.beginPath();ctx.ellipse(x,y,r,r*.75,0,0,tau);ctx.stroke()
+          if(q.hero===0){
+            path([{x:x-u*.52,y:y-u*.24},{x,y:y+u*.44},{x:x+u*.52,y:y-u*.24}],col,5)
+          }
+          for(let j=0;j<7;j++){
+            const a=j*tau/7+i*.034+t
+            dot(x+r*Math.cos(a),y+r*Math.sin(a)-t*.64*u,u*(1-t)*.116,j%2?col:'#fff')
+          }
+        })
       }else if(q.name==='shot'){
         let a=at(q.from)
         for(let pt of q.to){

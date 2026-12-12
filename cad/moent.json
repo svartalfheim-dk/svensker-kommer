@@ -1,0 +1,737 @@
+{
+  "commands": [
+    {
+      "command": "solid.cone",
+      "params": {
+        "operation": "new",
+        "name": "Part1",
+        "body_name": "Part1",
+        "radius": 98,
+        "base": [
+          0,
+          0,
+          0
+        ],
+        "height": 19,
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "top_radius": 91
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "operation": "new",
+        "name": "Part2",
+        "body_name": "Part2",
+        "radius": 91,
+        "base": [
+          0,
+          0,
+          17
+        ],
+        "height": 9,
+        "axis": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "operation": "new",
+        "name": "Part3",
+        "body_name": "Part3",
+        "radius": 76,
+        "base": [
+          0,
+          0,
+          24
+        ],
+        "height": 106,
+        "axis": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "operation": "new",
+        "name": "Part4",
+        "body_name": "Part4",
+        "radius": 39,
+        "base": [
+          0,
+          -77,
+          63
+        ],
+        "height": 3,
+        "axis": [
+          0,
+          -1,
+          0
+        ]
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "operation": "new",
+        "name": "Part5",
+        "body_name": "Part5",
+        "radius": 11,
+        "base": [
+          70.2148444708578,
+          29.083940859746825,
+          22
+        ],
+        "height": 101,
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "top_radius": 9
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "operation": "new",
+        "name": "Part6",
+        "body_name": "Part6",
+        "radius": 15,
+        "base": [
+          70.2148444708578,
+          29.083940859746825,
+          112
+        ],
+        "height": 12,
+        "axis": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "operation": "new",
+        "name": "Part7",
+        "body_name": "Part7",
+        "radius": 11,
+        "base": [
+          29.08394085974683,
+          70.2148444708578,
+          22
+        ],
+        "height": 101,
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "top_radius": 9
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "operation": "new",
+        "name": "Part8",
+        "body_name": "Part8",
+        "radius": 15,
+        "base": [
+          29.08394085974683,
+          70.2148444708578,
+          112
+        ],
+        "height": 12,
+        "axis": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "operation": "new",
+        "name": "Part9",
+        "body_name": "Part9",
+        "radius": 11,
+        "base": [
+          -29.083940859746818,
+          70.2148444708578,
+          22
+        ],
+        "height": 101,
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "top_radius": 9
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "operation": "new",
+        "name": "Part10",
+        "body_name": "Part10",
+        "radius": 15,
+        "base": [
+          -29.083940859746818,
+          70.2148444708578,
+          112
+        ],
+        "height": 12,
+        "axis": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "operation": "new",
+        "name": "Part11",
+        "body_name": "Part11",
+        "radius": 11,
+        "base": [
+          -70.2148444708578,
+          29.083940859746832,
+          22
+        ],
+        "height": 101,
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "top_radius": 9
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "operation": "new",
+        "name": "Part12",
+        "body_name": "Part12",
+        "radius": 15,
+        "base": [
+          -70.2148444708578,
+          29.083940859746832,
+          112
+        ],
+        "height": 12,
+        "axis": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "operation": "new",
+        "name": "Part13",
+        "body_name": "Part13",
+        "radius": 11,
+        "base": [
+          -70.2148444708578,
+          -29.08394085974681,
+          22
+        ],
+        "height": 101,
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "top_radius": 9
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "operation": "new",
+        "name": "Part14",
+        "body_name": "Part14",
+        "radius": 15,
+        "base": [
+          -70.2148444708578,
+          -29.08394085974681,
+          112
+        ],
+        "height": 12,
+        "axis": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "operation": "new",
+        "name": "Part15",
+        "body_name": "Part15",
+        "radius": 11,
+        "base": [
+          -29.083940859746864,
+          -70.21484447085777,
+          22
+        ],
+        "height": 101,
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "top_radius": 9
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "operation": "new",
+        "name": "Part16",
+        "body_name": "Part16",
+        "radius": 15,
+        "base": [
+          -29.083940859746864,
+          -70.21484447085777,
+          112
+        ],
+        "height": 12,
+        "axis": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "operation": "new",
+        "name": "Part17",
+        "body_name": "Part17",
+        "radius": 11,
+        "base": [
+          29.08394085974684,
+          -70.21484447085778,
+          22
+        ],
+        "height": 101,
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "top_radius": 9
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "operation": "new",
+        "name": "Part18",
+        "body_name": "Part18",
+        "radius": 15,
+        "base": [
+          29.08394085974684,
+          -70.21484447085778,
+          112
+        ],
+        "height": 12,
+        "axis": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "operation": "new",
+        "name": "Part19",
+        "body_name": "Part19",
+        "radius": 11,
+        "base": [
+          70.21484447085777,
+          -29.08394085974687,
+          22
+        ],
+        "height": 101,
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "top_radius": 9
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "operation": "new",
+        "name": "Part20",
+        "body_name": "Part20",
+        "radius": 15,
+        "base": [
+          70.21484447085777,
+          -29.08394085974687,
+          112
+        ],
+        "height": 12,
+        "axis": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "operation": "new",
+        "name": "Part21",
+        "body_name": "Part21",
+        "radius": 91,
+        "base": [
+          0,
+          0,
+          121
+        ],
+        "height": 13,
+        "axis": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "operation": "new",
+        "name": "Part22",
+        "body_name": "Part22",
+        "radius": 96,
+        "base": [
+          0,
+          0,
+          134
+        ],
+        "height": 53,
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "top_radius": 23
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "operation": "new",
+        "name": "Part23",
+        "body_name": "Part23",
+        "radius": 96,
+        "base": [
+          0,
+          0,
+          132
+        ],
+        "height": 9,
+        "axis": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "operation": "new",
+        "name": "Part24",
+        "body_name": "Part24",
+        "radius": 30,
+        "base": [
+          0,
+          0,
+          177
+        ],
+        "height": 8,
+        "axis": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "operation": "new",
+        "name": "Part25",
+        "body_name": "Part25",
+        "radius": 43,
+        "base": [
+          0,
+          -8,
+          215
+        ],
+        "height": 15,
+        "axis": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "operation": "new",
+        "name": "Part26",
+        "body_name": "Part26",
+        "radius": 34,
+        "base": [
+          0,
+          -11,
+          215
+        ],
+        "height": 4,
+        "axis": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Part27",
+        "body_name": "Part27",
+        "center": [
+          0,
+          -14,
+          215
+        ],
+        "length": 36,
+        "width": 6,
+        "height": 9
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Part28",
+        "body_name": "Part28",
+        "center": [
+          -4,
+          -14,
+          215
+        ],
+        "length": 9,
+        "width": 6,
+        "height": 43
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "operation": "new",
+        "name": "Part29",
+        "body_name": "Part29",
+        "radius": 19,
+        "base": [
+          -9,
+          -78,
+          9
+        ],
+        "height": 9,
+        "axis": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "operation": "new",
+        "name": "Part30",
+        "body_name": "Part30",
+        "radius": 19,
+        "base": [
+          -9,
+          -78,
+          18
+        ],
+        "height": 9,
+        "axis": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "operation": "new",
+        "name": "Part31",
+        "body_name": "Part31",
+        "radius": 19,
+        "base": [
+          -9,
+          -78,
+          27
+        ],
+        "height": 9,
+        "axis": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#4f375d",
+        "bodies": [
+          "Part1"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#ffb920",
+        "bodies": [
+          "Part2",
+          "Part5",
+          "Part7",
+          "Part9",
+          "Part11",
+          "Part13",
+          "Part15",
+          "Part17",
+          "Part19",
+          "Part24",
+          "Part25",
+          "Part29",
+          "Part31"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#294fc8",
+        "bodies": [
+          "Part3"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#121949",
+        "bodies": [
+          "Part4"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#ffed87",
+        "bodies": [
+          "Part6",
+          "Part8",
+          "Part10",
+          "Part12",
+          "Part14",
+          "Part16",
+          "Part18",
+          "Part20",
+          "Part27",
+          "Part28"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#ece4be",
+        "bodies": [
+          "Part21"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#ca1f29",
+        "bodies": [
+          "Part22"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#ef7a2c",
+        "bodies": [
+          "Part23"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#ed8510",
+        "bodies": [
+          "Part26"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#e98c12",
+        "bodies": [
+          "Part30"
+        ]
+      }
+    }
+  ]
+}

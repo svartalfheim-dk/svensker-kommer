@@ -128,6 +128,9 @@ export function pavement(k,game){
     berm(k,1.255,1.31,-.82,-.006,'#548330')
     k.box('#7e6a51',-19.3,-.54,.4,12.5,.98,3.56)
   }
+  // Keep the square and the grass before applying the gameplay route.
+  const clean=canvas(1536)
+  clean.drawImage(ctx.canvas,0,0,1536,1536)
   const a=ctx
   a.lineJoin=a.lineCap='round'
   trace(a,route.line,false)
@@ -197,7 +200,12 @@ export function pavement(k,game){
     }
     k.panel(new T.MeshLambertMaterial({map:texture(sea)}),0,-.83,0,64,64,0,-PI/2)
   }
-  k.panel(new T.MeshLambertMaterial({map:texture(ctx),alphaTest:.5}),0,0,0,64,64,0,-PI/2)
+  clean.globalCompositeOperation='destination-in'
+  clean.drawImage(ctx.canvas,0,0,1536,1536)
+  k.cleanMap=texture(clean)
+  k.routeMap=texture(ctx)
+  k.surface=new T.MeshLambertMaterial({map:k.routeMap,alphaTest:.5})
+  k.panel(k.surface,0,0,0,64,64,0,-PI/2)
   k.box(id===1?'#ccbfb1':'#62a039',0,-1.76,0,150,1,150)
 }
 

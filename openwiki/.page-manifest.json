@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "pages": {
+    "/openwiki/danmark/bybogen.md": {
+      "pageVersion": "sha256:99601a7ce7b7118805f4afec680ef70857cd6371bb10082a6d3097d98dfd3cc6",
+      "completedBy": "codex",
+      "completedRunId": "cb04a106-6a0b-4c2f-a42d-f71c843f97ce",
+      "gitHead": "cdc054b2f479d0678e6d0c04beb66c90bb466a16",
+      "sourceFingerprint": "sha256:a1059a25fa87e41c4b532db45930c821a2963e6db00e616fb430c019e5e07025"
+    },
+    "/openwiki/danmark/nye-baner.md": {
+      "pageVersion": "sha256:67158c499f0ac3b6c793ea5b4fec802f7f034105539a33db0190f713d576bba6",
+      "completedBy": "codex",
+      "completedRunId": "cb04a106-6a0b-4c2f-a42d-f71c843f97ce",
+      "gitHead": "cdc054b2f479d0678e6d0c04beb66c90bb466a16",
+      "sourceFingerprint": "sha256:a1059a25fa87e41c4b532db45930c821a2963e6db00e616fb430c019e5e07025"
+    },
+    "/openwiki/quickstart.md": {
+      "pageVersion": "sha256:d64d70986c27f40c85bbf5681975e8211eb0ea66f70047160091f2c5ec2945d4",
+      "completedBy": "codex",
+      "completedRunId": "cb04a106-6a0b-4c2f-a42d-f71c843f97ce",
+      "gitHead": "cdc054b2f479d0678e6d0c04beb66c90bb466a16",
+      "sourceFingerprint": "sha256:a1059a25fa87e41c4b532db45930c821a2963e6db00e616fb430c019e5e07025"
+    },
+    "/openwiki/spil/helte.md": {
+      "pageVersion": "sha256:cb0f396c0b5a895afcee6fd805a86bc952c66f15c5a4deb6db034c0d686ab211",
+      "completedBy": "codex",
+      "completedRunId": "cb04a106-6a0b-4c2f-a42d-f71c843f97ce",
+      "gitHead": "cdc054b2f479d0678e6d0c04beb66c90bb466a16",
+      "sourceFingerprint": "sha256:a1059a25fa87e41c4b532db45930c821a2963e6db00e616fb430c019e5e07025"
+    },
+    "/openwiki/spil/strategi.md": {
+      "pageVersion": "sha256:64dfd613c2359ec30d422c351aafaaa87981857d611ea96dc600465eafcf9f42",
+      "completedBy": "codex",
+      "completedRunId": "cb04a106-6a0b-4c2f-a42d-f71c843f97ce",
+      "gitHead": "cdc054b2f479d0678e6d0c04beb66c90bb466a16",
+      "sourceFingerprint": "sha256:a1059a25fa87e41c4b532db45930c821a2963e6db00e616fb430c019e5e07025"
+    },
+    "/openwiki/udvikling/byg-og-test.md": {
+      "pageVersion": "sha256:2b4635ecbf4a837332d86de7bea096d358bfa6a8f4b3e45e91ef5de4cb80c71a",
+      "completedBy": "codex",
+      "completedRunId": "cb04a106-6a0b-4c2f-a42d-f71c843f97ce",
+      "gitHead": "cdc054b2f479d0678e6d0c04beb66c90bb466a16",
+      "sourceFingerprint": "sha256:a1059a25fa87e41c4b532db45930c821a2963e6db00e616fb430c019e5e07025"
+    }
+  }
+}

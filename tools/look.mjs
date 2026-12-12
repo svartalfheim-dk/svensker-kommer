@@ -7,7 +7,7 @@ const t=Date.now()
 page.setDefaultNavigationTimeout(90000)
 await page.goto(process.env.URL||'http://127.0.0.1:4180/')
 try{
- await page.waitForFunction(()=>window.view||window.app,{},{timeout:75000})
+ await page.waitForFunction(()=>window.app||!document.querySelector('#loading')||document.querySelector('#loading').hidden,{},{timeout:75000})
  console.log('load',Date.now()-t)
  for(let s of process.argv.slice(2)){
   if(s.startsWith('!')){console.log(await page.evaluate(s.slice(1)));continue}

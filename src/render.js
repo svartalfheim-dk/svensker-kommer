@@ -22,19 +22,22 @@ export class View{
     this.sky=new T.HemisphereLight('#e7f2ff','#d4c6cf',1.61)
   }
   load(game){
-    if(this.map){this.map.remove(this.sun,this.sky);disposeScene(this.map);this.pieces.dispose()}
+    if(this.map){this.k.cleanMap.dispose();this.map.remove(this.sun,this.sky);disposeScene(this.map);this.pieces.dispose()}
     this.game=game
     const scene=this.map=new T.Scene()
     scene.background=new T.Color('#bfe8ec')
     scene.fog=new T.Fog('#bddbe6',64,99)
     scene.add(this.sky,this.sun)
     const k=this.k=kit(scene)
+    const bases=new T.Group()
+    scene.add(bases)
+    k.base=kit(bases)
     pavement(k,game)
     const buildings=[christiansborg,amalienborg,kastellet],parks=[slotsholmen,royalSquare,ramparts]
     buildings[game.index](k,this.spire)
     parks[game.index](k)
     outskirts(k)
-    k.finish()
+    k.finish();k.base.finish()
     this.live=new T.Scene()
     const light=this.sun.clone();light.castShadow=false
     this.live.add(this.sky.clone(),light)
@@ -56,6 +59,7 @@ export class View{
   place(){
     const map=this.game.map
     this.unit=Math.min(this.h/map.view,this.w/(map.width-(this.w<this.h?(this.game.index===0?7:2):0)))*this.zoom
+    if(this.focus)this.unit=this.focus.unit
     const width=this.w/this.unit,height=this.h/this.unit
     const c=this.cam, rot=this.angle, pitch=this.pitch
     Object.assign(c,{left:-width/2,right:width/2,top:height/2,bottom:-height/2})
@@ -65,11 +69,32 @@ export class View{
     const mobile=this.w<this.h*.86
     c.translateX(this.panX-(mobile?1:0));c.translateY(-this.panY-(mobile?this.h*.02/this.unit:0))
     c.updateMatrixWorld()
+    if(this.focus){
+      const f=this.focus,p=this.project(f.x,f.y,f.z)
+      c.translateX((p.x-f.left)/this.unit);c.translateY((f.top-p.y)/this.unit)
+      c.updateMatrixWorld()
+    }
+    const gameMode=!this.focus
+    if(this.k.base.scene.visible!==gameMode){
+      this.k.base.scene.visible=gameMode
+      this.k.surface.map=gameMode?this.k.routeMap:this.k.cleanMap
+      this.renderer.shadowMap.needsUpdate=true
+    }
     this.still.bake(this.map,this.cam);this.draw()
   }
   project(x,y,z){
     const p=new T.Vector3(x,y,z).project(this.cam)
     return {x:(1+p.x)*this.w/2,y:(1-p.y)*this.h/2}
   }
-  draw(t=0){this.pieces.draw(t,this.cam,this.unit);this.still.show();this.renderer.render(this.live,this.cam)}
+  draw(t=0){
+    this.pieces.draw(t,this.cam,this.unit);this.still.show()
+    if(!this.focus){this.renderer.render(this.live,this.cam);return}
+    const saved=[]
+    for(const obj of this.live.children){
+      if(obj.isLight||this.pieces.mills.some(m=>m.parent===obj)||this.pieces.flags.includes(obj)&&obj!==this.pieces.swedish)continue
+      if(obj.visible){saved.push(obj);obj.visible=false}
+    }
+    this.renderer.render(this.live,this.cam)
+    for(const obj of saved)obj.visible=true
+  }
 }

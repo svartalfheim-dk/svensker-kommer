@@ -4,7 +4,7 @@ const browser=await chromium.launch({args:['--enable-unsafe-swiftshader']})
 const page=await browser.newPage({viewport:{width:1140,height:840}})
 page.setDefaultTimeout(90000)
 await page.goto('http://127.0.0.1:4180/')
-await page.waitForFunction(()=>window.view)
+await page.waitForFunction(()=>window.app)
 for(let i=0;i<3;i++){
   const data=await page.evaluate(i=>{
     if(i)window.app.load(i)

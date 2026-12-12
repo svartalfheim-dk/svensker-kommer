@@ -1,4 +1,6 @@
 import './style.css'
+import './collection.css'
+import {loadPieces} from './pieces.js'
 import {Game} from './game.js'
 import {View} from './render.js'
 import {getSpire} from './kit.js'
@@ -11,6 +13,8 @@ class App{
     this.fx=new Effects(this.view)
     this.sessions=[];this.best=[];this.speed=1
     try{this.best=JSON.parse(localStorage.getItem('kbh-defense-stars'))||[]}catch{}
+    this.seals=new Set()
+    try{this.seals=new Set(JSON.parse(localStorage.getItem('kbh-stempler')||'[]'))}catch{}
     this.audio=new AudioFX()
     this.hud=new HUD(this)
     this.load(0);this.controls()
@@ -18,6 +22,7 @@ class App{
     requestAnimationFrame(t=>this.loop(t))
   }
   load(index,fresh=false){
+    this.hud.collection.end()
     $('#modal').close()
     this.paused=false
     if(!this.sessions[index]||fresh)this.sessions[index]=new Game(index,(type,detail)=>this.event(type,detail))
@@ -33,13 +38,16 @@ class App{
     const g=this.game
     this.fx.emit(type,data)
     this.audio.emit(type,data)
-    if(type==='clear')this.hud.toast(`Bølge ${g.wave-1} klaret!  +${data} guld`)
+    if(type==='clear'){
+      const extra=(g.wave===4||g.wave===8)?' · Helten når niveau '+g.heroRank:''
+      this.hud.toast(`Bølge ${g.wave-1} klaret!  +${data} guld`+extra,2500)
+    }
     if(type==='leak')this.hud.toast(`${data.stats.name} slap igennem!  −${data.stats.cost} liv`,1200)
     if(type==='start'&&g.wave>1){
       let next=g.preview.includes('b')?'Kong Kanel angriber!':g.preview.includes('v')?'Skjoldbærere på vej!':'Her kommer fikaløberne!'
       this.hud.toast(next)
     }
-    if(type==='buff')this.hud.toast('Kongens kald! Forsvaret angriber dobbelt så hurtigt.',1850)
+    if(type==='buff')this.hud.toast(g.power.name+'! '+g.power.role+'.',1400)
     if(type==='end'){
       this.best[g.index]=Math.max(this.best[g.index]||0,this.score())
       try{localStorage.setItem('kbh-defense-stars',JSON.stringify(this.best))}catch{}
@@ -78,7 +86,7 @@ class App{
   }
   controls(){
     const v=this.view,el=$('#view'),h=this.hud
-    addEventListener('resize',()=>{v.resize();h.layout();h.tip()})
+    addEventListener('resize',()=>{if(h.collection.camera)return h.collection.focus();v.resize();h.layout();h.tip()})
     document.addEventListener('visibilitychange',()=>{
       if(document.hidden&&this.game.state==='running'&&!this.paused)h.open('pause')
     })
@@ -127,7 +135,9 @@ class App{
       }else if(k===' '){
         if(e.target.matches('button:focus-visible'))return
         e.preventDefault();h.action()
-      }else if('1234'.includes(k)&&k.length===1)h.choose(+k-1)
+      }else if(k==='h')h.open('heroes')
+      else if(k==='b')h.open('book')
+      else if('123456'.includes(k)&&k.length===1)h.choose(+k-1)
       else if(k==='+'||k==='=')this.zoom(1.18)
       else if(k==='-')this.zoom(1/1.18)
       else if(k==='0')$('#center').click()
@@ -142,7 +152,8 @@ class App{
   }
 }
 async function main(){
-  const app=new App(await getSpire())
+  const [spire]=await Promise.all([getSpire(),loadPieces()])
+  const app=new App(spire)
   $('#loading').hidden=true
   if(DEBUG){window.app=app;window.view=app.view}
 }

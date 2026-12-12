@@ -1,5 +1,6 @@
 import {svg,art} from './icons.js'
-import {towers,troops,specs,maps,total} from './game.js'
+import {Collection,icon} from './collection.js'
+import {towers,targets,troops,specs,maps,total} from './game.js'
 
 export const $=s=>document.querySelector(s)
 const cost=n=>`<span class="cost">${art(6)}${n}</span>`
@@ -11,9 +12,11 @@ const stars=n=>`<span class="stars" aria-label="${n} stjerner">${[1,2,3].map(i=>
 export class HUD{
   constructor(app){
     this.app=app;this.picked=-1;this.spot=-1;this.hover=-1;this.cardHover=-1
+    this.collection=new Collection(this)
     $('#hud').innerHTML=`
       <header class="top">
         <button id="level" aria-label="Vælg bane" title="Vælg bane" class="plate">${art(4)}<div><small></small><strong></strong></div>${svg('chevron')}</button>
+        <button id="book" class="plate" aria-label="Åbn Bybogen"></button>
         <div class="plate resources">
           <span title="Liv">${art(5)}<b id="health"></b></span><i></i>
           <span title="Guld">${art(6)}<b id="balance"></b></span><i></i>
@@ -24,12 +27,12 @@ export class HUD{
       <aside id="camera">${btn('plus','Zoom ind (+)')}${btn('minus','Zoom ud (−)')}${btn('center','Nulstil kamera (0)')}</aside>
       <div id="deck" aria-label="Vælg forsvar">${towers.map((t,i)=>`
         <button class="card" data-id="${i}" style="--glow:${t.color}a3" aria-label="${t.name}, ${t.cost} guld" aria-keyshortcuts="${i+1}">
-          <span class="portrait">${art(i)}</span><kbd>${i+1}</kbd>
+          <span class="portrait">${i<4?art(i):icon(i)}</span><kbd>${i+1}</kbd>
           <strong>${t.name}</strong>${cost(t.cost)}
         </button>`).join('')}
         <div id="tip" class="bubble" hidden></div>
       </div>
-      <div id="actions"><button id="speed" class="plate" title="Skift tempo (F)"></button><button id="start" class="action"></button></div>
+      <div id="actions"><button id="hero" class="plate" aria-label="Helte"></button><button id="speed" class="plate" title="Skift tempo (F)"></button><button id="start" class="action"></button></div>
       <div id="tools" class="plate" hidden></div>`
     this.cards=[...document.querySelectorAll('.card')]
     this.cards.forEach((card,i)=>{
@@ -39,6 +42,8 @@ export class HUD{
       card.onfocus=()=>{if(card.matches(':focus-visible')){this.cardHover=i;this.tip()}}
       card.onblur=()=>{this.cardHover=-1;this.tip()}
     })
+    $('#hero').onclick=()=>this.open('heroes')
+    $('#book').onclick=()=>this.open('book')
     $('#level').onclick=()=>this.open('maps')
     $('#pause').onclick=()=>this.open('pause')
     $('#sound').onclick=()=>{app.audio.toggle();this.sound()}
@@ -64,7 +69,7 @@ export class HUD{
     if(g.state==='ready'){
       g.start()
       if(!g.pads.some(p=>p.tower))this.toast('Vælg et forsvar og tryk på et plus på banen.',3600)
-    }else if(g.state==='running')g.rally()
+    }else if(g.state==='running'&&!g.rally()&&!g.used)this.toast('Vent på de næste svenskere.')
     this.stats()
   }
   init(){
@@ -83,7 +88,7 @@ export class HUD{
       el.onfocus=()=>{if(el.matches(':focus-visible')){this.hover=i;this.range()}}
       el.onblur=()=>{this.hover=-1;this.range()}
     })
-    this.last=''
+    this.last='';this.heroState=''
     this.stats();this.refresh()
   }
   stats(){
@@ -91,6 +96,9 @@ export class HUD{
     const key=[g.lives,g.coins,g.wave,g.state,s,Math.ceil(g.buff),g.used,g.remaining].join()
     if(this.last===key)return
     this.last=key
+    const heroState=[g.hero,g.canChoose,g.heroRank].join()
+    if(this.heroState!==heroState){this.collection.refresh();this.heroState=heroState}
+    if(this.g.hero===3)this.range()
     $('#health').textContent=g.lives
     $('#balance').textContent=g.coins
     $('#waves span:last-child').innerHTML=`Bølge ${g.wave}<em>/${total}</em>`
@@ -98,8 +106,8 @@ export class HUD{
     const a=$('#start'),ready=g.state==='ready'
     a.classList.toggle('rally',!ready)
     a.disabled=!ready&&g.used
-    a.innerHTML=ready?svg('play')+'Start bølge':g.buff>0?`Dobbelt fart · ${Math.ceil(g.buff)} s`:g.used?`${g.remaining} tilbage`:svg('flag')+'Kongens kald'
-    a.title=ready?'Start næste bølge (mellemrum)':'Dobbelt angrebstempo i 6 sekunder, én gang pr. bølge'
+    a.innerHTML=ready?svg('play')+'Start bølge':g.buff>0?`${g.power.name} · ${Math.ceil(g.buff)} s`:g.used?`${g.remaining} tilbage`:svg('flag')+g.power.name
+    a.title=ready?'Start næste bølge (mellemrum)':g.power.describe(g.heroRank-1)+' (mellemrum)'
     this.cards.forEach((b,i)=>b.setAttribute('aria-disabled',g.coins<towers[i].cost))
     const up=$('#upgrade')
     if(up)up.setAttribute('aria-disabled',this.g.coins<Number(up.dataset.cost))
@@ -111,10 +119,11 @@ export class HUD{
     tip.hidden=i<0&&!open
     if(tip.hidden)return
     let x=i>=0?this.cards[i].offsetLeft:0
-    tip.style.left=Math.min(x,innerWidth-tip.offsetWidth-38)+'px'
+
     const where=p?.y?'Tagplads · +25 % rækkevidde':'Vælg et forsvar'
     tip.innerHTML=i<0?`<strong>${where}</strong>Tryk på et kort for at bygge her.`:
-      `<strong>${towers[i].name}</strong>${towers[i].desc}<small>${open?'Byg her for '+towers[i].cost+' guld':this.picked===i?'Tryk på et plus på banen':'Rækkevidde '+pretty(towers[i].range)+' · Skade '+towers[i].hit}</small>`
+      `<strong>${towers[i].name}</strong>${towers[i].desc}<small>${open?'Byg her for '+towers[i].cost+' guld':this.picked===i?'Tryk på et plus på banen':i>=4?(i===4?'Radius 8 · Støtte':'Ingen angreb · Indtægt'):'Rækkevidde '+pretty(towers[i].range)+' · Skade '+towers[i].hit}</small>`
+    tip.style.left=Math.min(x,innerWidth-tip.offsetWidth-38)+'px'
   }
   cancel(){
     this.cardHover=this.hover=this.spot=this.picked=-1
@@ -156,9 +165,13 @@ export class HUD{
       let t=a.stats
       panel.innerHTML=`<button id="unpick" aria-label="Luk">${svg('close')}</button><small>Niveau ${a.rank}${p.y?' · Tagplads':''}</small>
         <h3>${t.name}</h3>
-        <p>Skade ${t.hit} · Rækkevidde ${pretty(t.range)}</p>
+        <p>${a.type===5?`+${t.income} guld pr. hel bølge<br>${this.g.state==='running'?'Denne bølge giver '+a.deposit+' guld.':'Salgsværdi 30 %.'}`:
+          a.type===4?`+${Math.round(100*t.aura)} % tempo · Radius ${pretty(t.range)}<br>${a.neighbours} forsvar inden for rækkevidde`:
+          `Skade ${t.hit} · Rækkevidde ${pretty(this.g.range(a))}${a.boost?'<br>Klokketårn giver +'+Math.round(a.boost*100)+' % tempo':''}`}</p>
+        ${[0,1,3].includes(a.type)?`<button id="aim" title="Skift målprioritet">Mål · ${targets[a.aim]} ${svg('restart')}</button>`:''}
         ${a.rank===3?'<p>'+t.max+'</p>':`<button class="buy" id="upgrade" data-cost="${t.upgrade}" aria-disabled="${this.g.coins<t.upgrade}">Opgradér ${cost(t.upgrade)}</button>`}
         <button id="sell">Sælg ${cost(this.g.refund(p.i))}</button>`
+      if($('#aim'))$('#aim').onclick=()=>{this.g.cycleAim(p.i);this.refresh()}
       $('#unpick').onclick=()=>this.cancel()
       $('#sell').onclick=()=>{this.g.sell(p.i);this.cancel()}
       if($('#upgrade'))$('#upgrade').onclick=()=>{
@@ -190,9 +203,14 @@ export class HUD{
     const p=this.g.pads[i],o=$('#range'),v=this.app.view
     const type=this.picked>=0?this.picked:this.cardHover
     const t=p&&(p.tower?.stats||(type>=0?specs(type,1,p.y>0):null))
-    o.hidden=!t
+    const bell=p?.tower?p.tower.type===4:type===4
+    this.pads.forEach((b,j)=>{
+      const q=this.g.pads[j]
+      b.classList.toggle('linked',!!(bell&&t&&p!==q&&Math.hypot(p.x-q.x,p.z-q.z)<=t.range&&(!q.tower||q.tower.type<4)))
+    })
+    o.hidden=!t?.range
     if(t){
-      const c=v.project(p.x,.17,p.z),size=t.range*v.unit*2
+      const c=v.project(p.x,.17,p.z),size=(p.tower?this.g.range(p.tower):t.range)*v.unit*2
       o.style.cssText=`left:${c.x}px;top:${c.y}px;width:${size}px;height:${size*Math.sin(v.pitch)}px`
     }
   }
@@ -203,19 +221,26 @@ export class HUD{
   }
   clearToast(){clearTimeout(this.timeout);$('#message').textContent=''}
   open(page){
+    if(page!=='book')this.collection.end()
+    if(page==='heroes'&&this.page!=='heroes')this.collection.choice=this.g.hero
     this.cancel()
     this.app.paused=true;this.page=page
     const modal=$('#modal'),g=this.g
     const item=(id,title,icon,cls="")=>`<button class="menurow ${cls}" data-page="${id}">${svg(icon)} ${title}</button>`
     const close=item('close','Fortsæt','play','buy'),choose=item('maps','Vælg bane','map'),again=item('retry','Start forfra','restart')
     const body={
-      pause:()=>`<small>Bølge ${g.wave} af ${total}</small><h2>Spillet er sat på pause</h2>${close}${choose}${item('guide','Sådan spiller du','help')}${again}`,
+      heroes:()=>this.collection.heroMenu(),
+      book:()=>this.collection.story(),
+      atlas:()=>this.collection.atlas(),
+      pause:()=>`<small>Bølge ${g.wave} af ${total}</small><h2>Spillet er sat på pause</h2>${close}${choose}${item('book','Bybogen','map')}${item('heroes','Danske helte','star')}${item('guide','Sådan spiller du','help')}${again}`,
       guide:()=>`<h2>Københavns Forsvar</h2>
       <p>Hold svenskerne væk i ti bølger. Du vinder, hvis du har mindst ét liv tilbage.</p>
       <p>Vælg et kort, og klik på et plus. På en bygning rækker forsvaret 25 % længere. Klik på en figur for at sælge eller opgradere den.</p>
-      <p>Brug Kongens kald én gang pr. bølge. Alle forsvar angriber dobbelt så hurtigt i seks sekunder.</p>
-      <p>Træk for at flytte byen, og zoom med hjul eller to fingre. Træk med højre museknap for at dreje kameraet. Brug 1–4 til kort, mellemrum til bølge eller kald, F til tempo og Esc til pause.</p>${close}`,
-      maps:()=>`<small>Københavns Forsvar</small><h2>Vælg bane</h2>${maps.map((map,i)=>`<button data-map="${i}" class="maprow ${i===g.index?'current':''}"><span class="preview m${i}"></span><span><small>0${i+1} · ${labels[i]}</small><b>${map.name}</b>${stars(this.app.best[i]||0)}</span></button>`).join('')}<p>Du kan skifte mellem banerne og fortsætte dit spil her i vinduet.</p>`,
+      <p>Før første bølge kan du vælge en helt. Brug den blå knap til heltens evne én gang pr. bølge. Evnen bliver stærkere i bølge 4 og 8.</p>
+      <p>Klokketårne styrker forsvaret omkring dem. Møntgården giver guld efter hver hel bølge. Tryk på garderen, kanonen eller lynspiret for at skifte målprioritet.</p>
+      <p>Åbn Bybogen for at opdage tre detaljer pr. bane. Saml stempler ved at svare på spørgsmål. Spillet venter på dig.</p>
+      <p>Træk for at flytte byen, og zoom med hjul eller to fingre. Træk med højre museknap for at dreje kameraet. Brug 1–6 til kort, H til helte, B til Bybogen, mellemrum til bølge eller helteevne, F til tempo og Esc til pause.</p>${close}`,
+      maps:()=>`<small>Københavns Forsvar</small><h2>Vælg bane</h2>${maps.map((map,i)=>`<button data-map="${i}" class="maprow ${i===g.index?'current':''}"><span class="preview m${i}"></span><span><small>0${i+1} · ${labels[i]}</small><b>${map.name}</b><span class="merits">${stars(this.app.best[i]||0)} ${icon(7)} ${this.collection.count(i)}/3</span></span></button>`).join('')}<p>Du kan skifte mellem banerne og fortsætte dit spil her i vinduet.</p>`,
       army:()=>`<small>Den svenske hær</small><h2>Bølge ${g.wave} af ${total}</h2>${Object.entries(troops).map(([id,t])=>{
         const count=g.preview.split(id).length-1
         return `<div class="enemy ${count?'':'dim'}">${art(8)}<div><b>${t.name} · ${t.cost} liv</b><em>“${t.quip}”</em></div><strong>×${count}</strong></div>`
@@ -223,6 +248,7 @@ export class HUD{
       retry:()=>`<small>${g.map.name}</small><h2>Start forfra?</h2><p>Du mister dine fremskridt på denne bane. Optjente stjerner beholder du.</p>${item('reset','Ja, start forfra','restart','buy')}${item('close','Fortsæt spillet','play')}`,
       result:()=>`${art(g.state==='won'?4:8)}<h2>${g.state==='won'?'Byen er reddet!':'Svensken slap igennem'}</h2>${stars(this.app.score())}<p>${g.map.name} · Bølge ${g.wave}/10<br>${g.kills} svenskere vendte om.</p>${g.state==='won'&&g.index<2?item('next','Næste bane','play','buy'):''}${item('reset','Spil igen','restart',g.state==='lost'?'buy':'')}${choose}`
     }
+    modal.className=page
     modal.innerHTML=`<div class="dialog-body ${page}">${page!=='result'?`<button class="exit" aria-label="Luk" data-page="close">${svg('close')}</button>`:''}${body[page]()}</div>`
     modal.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{
       const dest=b.dataset.page
@@ -235,9 +261,12 @@ export class HUD{
       if(id===g.index)this.close();else this.app.load(id)
     })
     if(!modal.open)modal.showModal()
+    modal.scrollTop=0
+    this.collection.wire(modal,page)
   }
   close(){
+    this.collection.end()
     if(this.g.done){if(this.page!=='result')this.open('result');return}
-    $('#modal').close();this.app.paused=false
+    $('#modal').close();this.app.paused=false;this.page=null;this.app.last=performance.now()
   }
 }
