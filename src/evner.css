@@ -41,7 +41,7 @@
 #tools .next-rank:before{content:'Niveau 2 · '}
 #tools button[aria-disabled=true]{filter:none}
 #tools button[aria-disabled=true] .cost{color:#ffaea5}
-#skills{position:absolute;right:var(--gutter);bottom:calc(var(--deck-h) + var(--gutter) + 21px);display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;max-width:80vw}
+#skills{position:absolute;right:var(--gutter);bottom:calc(var(--bar-h) + var(--gutter) + 21px);display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;max-width:80vw}
 #skills button{position:relative;gap:6px;padding:3px 12px 4px 5px;background:linear-gradient(#64488f,#281d53);font:17px Lilita;border-color:#ffc979}
 #skills button[data-skill="-1"]{background:linear-gradient(#166785,#102f5e)}
 #skills .art{font-size:42px}
@@ -64,7 +64,7 @@
   #placement{font-size:17px;top:calc(var(--gutter) + 49px);padding-right:10px}
   #placement small{font-size:10px;letter-spacing:.6px}
   #placement .art{font-size:43px}
-  #skills{gap:7px;bottom:calc(var(--deck-h) + var(--gutter) + 17px)}
+  #skills{gap:7px;bottom:calc(var(--bar-h) + var(--gutter) + 17px)}
   #skills .art{font-size:34px}
   #skills button{font-size:14px;padding:3px 7px 3px 4px}
   #tools .step{font-size:12px}
@@ -72,7 +72,7 @@
 }
 @media(max-width:650px) and (orientation:portrait){
   .heroes .story{grid-template-columns:1fr;gap:7px}
-  #skills{bottom:calc(2 * var(--card-h,45px) + 88px);max-width:94vw}
+  #skills{max-width:94vw}
   #skills:has(button:nth-child(3)) button>span:not(.art),#skills kbd{display:none}
   #skills:has(button:nth-child(3)) button{padding:3px}
   #tools{padding:9px 13px 5px}
@@ -84,7 +84,7 @@
   #tools #unpick{top:5px}
 }
 @media(max-height:520px) and (orientation:landscape){
-  #placement{top:auto;bottom:calc(var(--deck-h) + var(--gutter) + 14px)}
+  #placement{top:auto;bottom:calc(var(--bar-h) + var(--gutter) + 14px)}
   #placement .art{font-size:35px}
   #skills button>span:not(.art),#skills kbd{display:none}
   #skills button{padding:3px}

@@ -48,18 +48,8 @@ small,.caps{color:var(--gold);font:800 12px/1.4 Nunito;letter-spacing:1.7px;text
 #camera .square{width:43px;height:44px;border-radius:11px;border:1px solid #ddbd7b;background:linear-gradient(#2c4054ed,#15273eea);box-shadow:0 2px 4px #0005,inset 0 0 0 1px #192c45}
 #camera svg{width:22px;height:22px}
 #camera .square:not(:last-child) svg{stroke-width:3.2}
-#deck{position:absolute;bottom:calc(var(--gutter) + 2px);left:var(--gutter);display:flex;align-items:flex-end;gap:12px}
-.card{position:relative;width:clamp(104px,8.15vw,138px);height:clamp(132px,16vh,162px);flex-direction:column;justify-content:flex-end;padding:6px;isolation:isolate;border-color:#deb472}
-.card:before{content:'';border-radius:11px 11px 4px 4px;position:absolute;inset:4px 4px 55px;z-index:-1;background:radial-gradient(ellipse at 55% 78%,var(--glow),transparent 82%),linear-gradient(#172435,#283d55);box-shadow:0 2px #f7ce7f3b}
-.card .art:first-of-type{position:absolute;height:calc(100% - 41px);top:-11px;width:108%;filter:drop-shadow(0 4px 3px #0006);background-clip:content-box}
-.card .portrait{position:absolute;bottom:52px;left:50%;transform:translateX(-50%);height:calc(100% - 35px);aspect-ratio:1;max-width:100%}
-.card .portrait .art{inset:0;width:100%;height:100%}
-.card kbd{font:800 12px/19px Nunito;text-align:center;position:absolute;top:6px;left:6px;border-radius:5px;height:20px;width:19px;color:#ffe9b7;background:#0f1a2ed9;border:1px solid #ab946e}
-.card strong{font:400 19px/1.19 Lilita;z-index:1}
 .cost{display:flex;align-items:center;gap:4px;font:400 18px/1.4 Lilita;color:var(--gold);white-space:nowrap}
 .cost .art.a6{position:static;font-size:21px;width:1em;height:1em;filter:drop-shadow(0 1px 1px #090e1e)}
-.card:hover,.card.selected{translate:0 -7px}
-.card.selected{border-color:#fff8ce;box-shadow:inset 0 0 0 2px #c2892e,inset 0 0 19px #eda5216e,0 0 0 2px #ffae00,0 0 26px #ffdd57,var(--drop)}
 #actions{position:absolute;bottom:calc(var(--gutter) + 2px);right:var(--gutter);display:flex;align-items:center;gap:14px}
 #speed{width:68px;height:64px;font:24px/1 Lilita;gap:1px}
 #speed svg{width:17px;stroke-width:4}
@@ -113,10 +103,9 @@ dialog::backdrop{background:#07122596;backdrop-filter:blur(4px)}
 .result .stars{justify-content:center;gap:12px}
 .result .stars svg{width:30px;height:30px}
 #effects{position:absolute;inset:0;pointer-events:none}
-@media(min-width:1650px){#deck{gap:16px}.card strong{font-size:21px}}
 @media(max-width:1030px),(max-height:700px){
   :root{--gutter:14px}
-  .top,#deck,#actions{gap:10px}
+  .top,#actions{gap:10px}
   #level{min-height:56px;padding:7px 12px 8px 55px;gap:6px}
   #level .art{font-size:67px;left:-16px;top:-6px}
   #level strong{font-size:21px}
@@ -126,13 +115,8 @@ dialog::backdrop{background:#07122596;backdrop-filter:blur(4px)}
   .resources .art,#waves .art{font-size:29px}
   .square{width:49px;height:50px}
   .square svg{width:23px}
-  .card{width:88px;height:113px}
-  .card .portrait{bottom:44px}
-  .card:before{bottom:46px}
-  .card strong{font-size:16px}
   .cost{font-size:15px}
   .cost .art.a6{font-size:17px}
-  .card kbd{font-size:10px;left:4px;top:4px;height:16px;width:15px;line-height:15px}
   .action{min-width:170px;min-height:55px;font-size:21px;padding:10px 12px}
   #speed{width:56px;height:52px;font-size:21px}
   #camera{gap:6px}
@@ -152,11 +136,6 @@ dialog::backdrop{background:#07122596;backdrop-filter:blur(4px)}
   #waves{font-size:15px}
   .square{width:38px;height:39px}
   .square svg{width:19px}
-  .card{width:67px;height:82px;padding:4px}
-  .card .portrait{bottom:36px;height:calc(100% - 24px)}
-  .card:before{bottom:37px}
-  .card strong{font-size:13px}
-  .card kbd{display:none}
   .cost{font-size:13px}
   .cost .art.a6{font-size:14px}
   .action{font-size:17px;gap:6px;min-width:130px;min-height:44px;padding:7px 10px}
@@ -167,27 +146,15 @@ dialog::backdrop{background:#07122596;backdrop-filter:blur(4px)}
   #camera{top:43%}
   #camera svg{width:18px}
   #message,.bubble{font-size:13px}
-  .bubble{bottom:calc(100% + 15px);max-width:210px}
-  .top,#deck,#actions{gap:7px}
+  .top,#actions{gap:7px}
 }
 @media(max-width:565px) and (orientation:portrait){
   .top{flex-wrap:wrap}
   #level{margin-right:auto;min-width:148px}
   .resources{order:5;position:absolute;left:0;top:52px}
-  #deck{right:var(--gutter);justify-content:space-between}
-  .card{width:23%;height:clamp(92px,25vw,120px)}
-  .card strong{font-size:clamp(13px,3.8vw,16px)}
-  .card .portrait{bottom:38px}
-  #actions{bottom:calc(clamp(92px,25vw,120px) + 35px)}
-  #camera{left:10px;right:auto;flex-direction:row;bottom:calc(clamp(92px,25vw,120px) + 39px);top:auto;transform:none}
-  .bubble{bottom:calc(100% + 86px)}
   #message{top:17%}
 }
 @media(max-height:520px){
-  .card{height:68px;width:60px}
-  .card .portrait{bottom:30px;height:calc(100% - 17px)}
-  .card strong{font-size:12px}
-  .card .cost{line-height:1;font-size:12px}
   #camera .square{width:30px;height:30px}
   #camera{top:47%}
 }

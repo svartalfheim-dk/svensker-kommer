@@ -3,15 +3,33 @@ import {pressBurst,pressTower,startSkills,endSkills,tickSkills,defeatBonus} from
 import {vestData} from "./vest-data.js"
 import {oestData} from "./oest-data.js"
 export const towers = [
-  {name:'Garder',cost:75,range:5.7,hit:12,delay:.54,color:'#f44840',desc:'Ram én svensker ad gangen med hurtige skud.',max:'Dobbeltvagt giver ekstra fart.'},
-  {name:'Kanon',cost:125,range:6.5,hit:43,delay:1.69,color:'#ff9934',desc:'Ram en hel gruppe med én eksplosion.',max:'Større eksplosioner rammer flere.'},
-  {name:'Frosttårn',cost:100,range:5.2,hit:5,delay:1.23,color:'#61deff',desc:'Sænk farten på alle i nærheden med 40 %.',max:'Iskulde sænker farten med 60 %.'},
-  {name:'Lynspir',cost:175,range:6.0,hit:34,delay:1.02,color:'#c184ff',desc:'Send lyn gennem op til tre fjender i træk.',max:'Lynet springer til fem fjender.'},
-  {name:'Klokketårn',cost:125,range:8,hit:0,color:'#4ed098',desc:'Giver forsvar i nærheden 25 % højere angrebstempo. Kun den stærkeste klokke tæller.',max:'Styrker naboforsvar med 60 %.'},
-  {name:'Møntgård',cost:150,range:0,hit:0,color:'#ffca32',desc:'Tjen 25 guld pr. hel bølge. Sælges til 30 %. Har ingen angreb.',max:'Giver 95 guld pr. hel bølge.'},
-  {name:'Solspejl',cost:150,range:6.7,hit:12,delay:.47,color:'#ffdb57',desc:'Hvert nyt træf på samme fjende gør strålen 25 % stærkere, op til dobbelt styrke.',max:'Strålen kan nå tredobbelt styrke.'},
-  {name:'Runesten',cost:100,range:6.3,hit:14,delay:1.04,color:'#ff72b5',desc:'Tegn en rune på én fjende i 3 sekunder. Efterfølgende træf gør 35 % mere skade.',max:'Runen øger skaden med 65 %.'},
-  {name:'Vindmølle',cost:125,range:5.8,hit:26,delay:2.08,color:'#6ce8cd',desc:'Et vindstød rammer de tre forreste i området og puster dem tilbage. Kong Kanel står fast.',max:'Vinden når fem og skubber længere.'}
+  {name:'Livgarden',cost:75,range:5.7,hit:12,delay:.54,color:'#f44840',
+    role:'Hurtige skud',origin:'Garderen fra Amalienborg skyder i marchtakt.',
+    desc:'Rammer ét mål ad gangen næsten to gange i sekundet.',max:'Der går 33 % kortere tid mellem skuddene.'},
+  {name:'Tivolikanonen',cost:125,range:6.5,hit:43,delay:1.69,color:'#ff9934',
+    role:'Rammer grupper',origin:'Tivolis fyrværkeri sender konfetti over hele flokken.',
+    desc:'Alle tæt på nedslaget mister 43 livspoint hver.',max:'Eksplosionens radius vokser fra 1,7 til 2,45.'},
+  {name:'Snedronningen',cost:100,range:5.2,hit:5,delay:1.23,color:'#61deff',
+    role:'Frost · −40 %',origin:'H.C. Andersens snedronning fryser selv fikaløbernes tæer.',
+    desc:'Hver frostbølge rammer alle i området og sænker deres fart med 40 %.',max:'Kulden sænker farten med 60 %.'},
+  {name:'Ørsteds lyn',cost:175,range:6.0,hit:34,delay:1.02,color:'#c184ff',
+    role:'Lyn til 3 mål',origin:'H.C. Ørsteds strøm tager en smutvej gennem flokken.',
+    desc:'Lynet rammer op til tre mål tæt på hinanden. Det mister 16 % styrke for hvert spring.',max:'Lynet når op til fem mål.'},
+  {name:'Rådhusklokken',cost:125,range:8,hit:0,color:'#4ed098',
+    role:'+25 % tempo',origin:'Når klokken på Københavns Rådhus slår, går det stærkt.',
+    desc:'Tårne i området angriber 25 % hurtigere. Kun den stærkeste klokke tæller.',max:'Tårne i området angriber 60 % hurtigere.'},
+  {name:'Den Kgl. Mønt',cost:150,range:0,hit:0,color:'#ffca32',
+    role:'+25 guld/bølge',origin:'Den Kongelige Mønt slår guld, hver gang du holder stand.',
+    desc:'Tjen 25 guld pr. hel bølge. Angriber ikke. Du får 30 % af prisen ved salg.',max:'Giver 95 guld pr. hel bølge.'},
+  {name:'Solvognen',cost:150,range:6.7,hit:12,delay:.47,color:'#ffdb57',
+    role:'Op til 2× skade',origin:'Bronzealderens sol lyser stærkere for hvert træf.',
+    desc:'Skaden stiger fra 12 til 24 i trin på 3, så længe strålen rammer samme mål.',max:'Strålen kan nå tredobbelt styrke.'},
+  {name:'Jellingstenen',cost:100,range:6.3,hit:14,delay:1.04,color:'#ff72b5',
+    role:'Rune +35 % skade',origin:'Runerne fra Jelling får skjoldene til at slå revner.',
+    desc:'En rune mærker ét mål i 3 sekunder. Dine tårne gør 35 % mere skade på det.',max:'Runen øger skaden fra tårne med 65 %.'},
+  {name:'Dybbøl Mølle',cost:125,range:5.8,hit:26,delay:2.08,color:'#6ce8cd',
+    role:'Skubber 3 mål',origin:'Vingerne på Dybbøl Banke blæser svenskerne baglæns.',
+    desc:'Vinden rammer de tre forreste i området og skubber dem tilbage. Kong Kanel står fast.',max:'Vinden når op til fem mål og skubber længere.'}
 ]
 export const isAttack=type=>Number.isInteger(type)&&!!towers[type]?.hit
 export const canAim=type=>[0,1,3,6,7].includes(type)

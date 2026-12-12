@@ -5,7 +5,7 @@ description: Saml og afprøv spillets geometri, regler, brugerflade og lyd i bro
 tags: [solidcraft, webgl, build, testing]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T14:29:12.702Z
+    at: 2026-12-12T15:17:25.567Z
 sources:
   - id: openwiki-source-cbb06d97ba6060270bf5d3dc
     resource: repo://cad/enheder.mjs
@@ -33,6 +33,8 @@ sources:
     resource: repo://tests/progress.test.js
   - id: openwiki-source-13cd06e6e26d2d0eb696b204
     resource: repo://tools/browser.mjs
+  - id: openwiki-source-522bdb7681740c200ac9c44d
+    resource: repo://tools/build-menu.mjs
   - id: openwiki-source-be7bb1b64256359470c2bd3f
     resource: repo://tools/campaign.mjs
   - id: openwiki-source-dd768c0829ca393b94a7a10b
@@ -49,7 +51,7 @@ sources:
     resource: repo://tools/skills.mjs
   - id: openwiki-source-b84498e76fda2eb9dea2d981
     resource: repo://tools/soundcheck.mjs
-generated: { by: "codex", at: "2026-12-12T14:29:12.702Z" }
+generated: { by: "codex", at: "2026-12-12T15:17:25.567Z" }
 ---
 
 # Fra SolidCraft til en afprøvet browserfil
@@ -69,7 +71,7 @@ Installér først Playwrights Chromium med `npx playwright install chromium`, hv
 
 ## Fra form til scene
 
-[SolidCraft-scriptet](../../cad/enheder.mjs) beskriver de farvede legemer i Klokketårn, Møntgård, solspejl, runesten, vindmølle, det separate vingesæt og ællingen. Kommandoen `node cad/enheder.mjs` overskriver deres genererede filer. Før eksport undersøger `solidcraft-cli eval` ydermål, antal legemer, eventuelle åbne legemer og summen af volumenerne. Klokketårnet består af 27 legemer, Møntgården af 31 og ællingen af 15. Spiret på Christiansborg har et [særskilt script](../../cad/spir.mjs). De inkluderede eksportfiler er tilstrækkelige ved almindelige ændringer i spillet.
+[SolidCraft-scriptet](../../cad/enheder.mjs) beskriver de farvede legemer i Rådhusklokken, Den Kgl. Mønt, Solvognen, Jellingstenen, Dybbøl Mølle, det separate vingesæt og ællingen. Kommandoen `node cad/enheder.mjs` overskriver deres genererede filer. Før eksport undersøger `solidcraft-cli eval` ydermål, antal legemer, eventuelle åbne legemer og summen af volumenerne. Rådhusklokken består af 27 legemer, Den Kgl. Mønt af 31 og ællingen af 15. Spiret på Christiansborg har et [særskilt script](../../cad/spir.mjs). De inkluderede eksportfiler er tilstrækkelige ved almindelige ændringer i spillet.
 
 [Vestserien](../../cad/vest.mjs) og [østserien](../../cad/oest.mjs) leverer hver syv former til de nye steder. [Ravdragen, podiet og kronerne](../../cad/rav.mjs) tilføjer ni modeller. Hoved, vinger og hale følger deres egne akser under flyvningen. [Tabellen over geometri](../../research/geometri.md) knytter 31 kildefiler til mål og i alt 587 legemer. Kør `node tools/geometry.mjs` med SolidCraft CLI for at gentage gennemgangen.
 
@@ -85,6 +87,7 @@ Geometrien er kontrolleret til visning i en miniatureverden. De farvede legemer 
 | Tal for styrke og økonomi | `node tools/strategies.mjs --sekund=16` | [Faste indkøbsplaner og starttidspunkter](../spil/strategi.md) |
 | Helten på banen | `node tools/skills.mjs` | Placering, flytning, træning, Lysspektrum og Ravdrage med normal økonomi på Christiansborg |
 | Faste og aktive tårne | `node tools/branches.mjs` | Fem strategier på alle 17 steder og seks ekstra tidspunkter på Christiansborg |
+| Byggemenu | `node tools/build-menu.mjs` | Træk og tryk på mobil, valg med tal, alle ni priser, ledige pladser, køb i kamp og opgradering |
 | Knapper eller offlinefil | `node tools/browser.mjs` | Filåbning uden net, køb, salg, quiz, heltevalg og en bølge med mus og emuleret touch |
 | Bybogen | `node tools/collection.mjs` | Placering af fokus, alle 51 svar, pause, gendannet kamera og stempler ved genindlæsning |
 | Bane eller sejrsmenu | `node tools/campaign.mjs` | Alle 170 bølger i simulation og skift via resultatmenuen |
@@ -94,4 +97,4 @@ Geometrien er kontrolleret til visning i en miniatureverden. De farvede legemer 
 | Lyd i browseren | `node tools/soundcheck.mjs` | Lydklip, pauser, lytteknap, lydstyrker og bevarede valg med mus og emuleret touch |
 | Prøvelytning | `node tools/lydspor.mjs MAPPE` | Fire musikstykker og ét kampeksempel gemmes som WAV med Chromium og FFmpeg |
 
-Lydprøven i browseren, helteprøven, Bybogen, kampagneprøven, genoptagelse og skærmbilleder bruger `npm run dev` i en anden terminal. Den server lytter lokalt på port 4180. Ved ændret arkitektur kan `node tools/thumbs.mjs` opdatere billederne til banevælgeren. Byg offlinefilen igen efter ændringen. De automatiske prøver måler ikke oplevelsen på en fysisk telefon eller spillerens udbytte af historierne.
+Prøven af byggemenuen, lydprøven i browseren, helteprøven, Bybogen, kampagneprøven, genoptagelse og skærmbilleder bruger `npm run dev` i en anden terminal. Den server lytter lokalt på port 4180. Ved ændret arkitektur kan `node tools/thumbs.mjs` opdatere billederne til banevælgeren. Byg offlinefilen igen efter ændringen. De automatiske prøver måler ikke oplevelsen på en fysisk telefon eller spillerens udbytte af historierne.

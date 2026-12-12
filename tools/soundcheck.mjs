@@ -57,6 +57,7 @@ async function run(touch){
   })
   await tap('#book');await tap('[data-entry="1"]');await tap('.exit')
   await tap('#start');await tap('[data-p="1"]')
+  await tap('#build-toggle')
   await tap('[data-id="0"]');await tap('[data-p="2"]');await tap('[data-p="2"]')
   await tap('#upgrade');await tap('#sell')
   for(const name of ['openBook','page','closeBook','stepA','stepB','choose','setDown','latch','coins'])

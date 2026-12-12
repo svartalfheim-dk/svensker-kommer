@@ -48,6 +48,7 @@ async function run(mobile){
     await pad(8);await pad(8)
     assert.equal(await page.evaluate(()=>app.game.heroRadius),7.75)
     await click('#moveHero');await pad(0)
+    await click('#build-toggle')
     await click('[data-id="6"]');await pad(2);await pad(2);await click('#upgrade')
     assert.match(await on('#specialize').textContent(),/Ravdrage/)
     await click('#unpick')
@@ -66,7 +67,7 @@ async function run(mobile){
     }
     console.log(name,'Efter tre bølger',await info())
     assert.equal((await info())[4],20)
-    await pad(2);await see('Solspejl')
+    await pad(2);await see('Solvognen')
     await click('#specialize');await click('#unpick')
     assert.equal((await info())[6],1)
     await click('#start');await advance(1)

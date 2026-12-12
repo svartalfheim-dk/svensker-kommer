@@ -1,0 +1,172 @@
+/* Samme frie udsyn under byggeri og kamp. Kun de to hjørner har faste kontroller. */
+:root{--bar-h:64px;--bar-gap:18px;--card-gap:clamp(7px,.8vw,14px)}
+#toolbar{
+  position:absolute;bottom:calc(var(--gutter) + 2px);left:var(--gutter);right:var(--gutter);
+  height:var(--bar-h);display:grid;grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;gap:12px;pointer-events:none
+}
+#toolbar>*{pointer-events:auto}
+#actions{position:static;grid-column:3}
+#actions button{height:var(--bar-h);min-height:0}
+#hero{max-width:244px}
+#start{max-width:250px;padding-block:4px}
+#start.rally{line-height:1.04}
+#tools .origin{color:#ffe0a2;font-size:13px;font-style:italic;line-height:1.25}
+#placement:has(#cancel-build){padding-right:7px}
+#cancel-build{pointer-events:auto;width:34px;height:34px;border-radius:8px;color:#ffe8b7;background:#09162885}
+#cancel-build svg{width:18px}
+#build-toggle{
+  grid-column:1;height:var(--bar-h);width:3.72em;font-size:var(--bar-h);
+  padding:0 .22em 0 .11em;justify-content:space-between;gap:.07em;
+  touch-action:none;background:linear-gradient(#365a79,#192e4e 65%,#102136);
+}
+#build-toggle .castle{flex:none;width:1em;height:1.04em;margin-top:-.14em;filter:drop-shadow(0 3px 1px #0006)}
+#build-toggle span{font:.353em/1.05 Lilita;white-space:nowrap}
+#build-toggle svg:last-child{flex:none;width:.36em;height:.36em;stroke-width:3.6;color:var(--gold);transform:rotate(180deg);transition:transform .14s}
+#build-toggle[aria-expanded=true]{border-color:#ffdd85;background:linear-gradient(#315576,#11243c)}
+#build-toggle[aria-expanded=true] svg:last-child{transform:rotate(0)}
+#deck{
+  position:absolute;z-index:2;left:0;right:0;
+  bottom:calc(100% + var(--bar-gap));max-width:1550px;
+  display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:var(--card-gap);
+  --card-h:clamp(122px,17vh,164px);--caption:65px;
+  animation:show-deck .16s ease-out;
+}
+@keyframes show-deck{from{transform:translateY(14px);opacity:0}}
+.card{
+  position:relative;isolation:isolate;min-width:0;height:var(--card-h);flex-direction:column;
+  justify-content:flex-end;padding:4px 1px;border-color:#deb472;white-space:nowrap;
+}
+.card:before{
+  content:'';border-radius:11px 11px 4px 4px;position:absolute;inset:4px 4px var(--caption);z-index:-1;
+  background:radial-gradient(ellipse at 55% 78%,var(--glow),transparent 82%),linear-gradient(#172435,#283d55);box-shadow:0 2px #f7ce7f3b;
+}
+.card .portrait{position:absolute;bottom:var(--caption);aspect-ratio:1;height:calc(100% - var(--caption) + 7px);max-width:95%}
+.card .portrait .art{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 4px 3px #0006)}
+.card kbd{font:800 11px/17px Nunito;position:absolute;top:6px;left:6px;border-radius:5px;width:18px;color:#ffe9b7;background:#0f1a2ed9;border:1px solid #ab946e}
+.card strong{font:clamp(12px,1.34vw,21px)/1.12 Lilita}
+.card .role{font:800 clamp(10px,.92vw,14px)/1.3 Nunito;color:#c5d9f0}
+.card .cost{margin-top:2px;line-height:1.1}
+.card[aria-disabled=true] .cost{color:#ffb8a4}
+@media(hover:hover){
+  .card:hover{translate:0 -5px;border-color:#fff8ce}
+}
+#tip{width:min(270px,86vw);bottom:calc(100% + 17px)}
+#tip small{text-transform:none;letter-spacing:0;font-size:13px}
+
+/* Aktive evner ligger i den frie plads mellem de to knapgrupper. */
+#skills{position:static;grid-column:2;max-width:100%;margin-inline:auto}
+@media(min-width:791px) and (max-width:1279px){
+  #skills:has(button:nth-child(3)) button>span:not(.art){display:none}
+  #skills:has(button:nth-child(3)) button{padding:3px}
+  #skills .art{font-size:35px}
+}
+@media(min-width:791px){
+  #skills{align-self:end;align-items:flex-end}
+  #skills.compact:has(button:nth-child(7)){gap:6px}
+  #skills.compact:has(button:nth-child(7)) .art{font-size:25px}
+}
+@media(max-width:1260px),(max-height:700px){
+  :root{--bar-h:54px;--bar-gap:16px}
+  #actions{gap:10px}
+  #start{min-width:180px;max-width:200px;font-size:20px;padding:4px 10px}
+  #start.rally{font-size:17px}
+  #hero{max-width:195px}
+  #hero .art{font-size:55px}
+  #hero b{font-size:16px}
+  #hero small{font-size:9px;letter-spacing:.5px}
+  #hero{padding-left:54px;padding-right:10px}
+  #speed{width:54px;font-size:20px}
+  #deck{--card-h:clamp(107px,16vh,137px);--caption:55px}
+  .card .cost{font-size:15px}
+  .card .cost .art{font-size:16px}
+  .card kbd{display:none}
+}
+@media(max-width:1030px),(max-height:540px){
+  :root{--bar-h:48px;--card-gap:6px}
+  #actions{gap:8px}
+  #hero{width:48px;padding:0}
+  #hero .art{font-size:49px;left:-2px}
+  #hero>span:not(.art){display:none}
+  #speed{width:46px;font-size:18px}
+  #speed svg{width:13px}
+  #start{font-size:18px;min-width:154px}
+  #deck{--card-h:106px;--caption:50px}
+  .card strong{font-size:clamp(11px,1.36vw,14px)}
+  .card .role{font-size:clamp(9px,1.05vw,11px)}
+  .card .cost{font-size:14px}
+}
+@media(max-width:790px){
+  #skills{position:absolute;grid-column:auto;bottom:calc(100% + 13px);right:0}
+  #toolbar:has(#deck:not([hidden])) #skills{bottom:auto;top:calc(-100dvh + var(--gutter) + var(--bar-h) + 123px)}
+}
+@media(max-height:520px){
+  :root{--bar-h:43px;--bar-gap:13px}
+  #deck{--card-h:92px;--caption:45px}
+  #tip{bottom:calc(100% + 9px);font-size:12px;padding:6px 10px}
+  #tip strong{font-size:16px;margin-bottom:1px}
+  #tip small{font-size:11px;margin-top:3px}
+}
+@media(max-width:790px) and (min-width:566px),(max-width:565px) and (orientation:landscape){
+  #deck{grid-template-columns:repeat(3,minmax(0,1fr));--card-h:clamp(51px,14vh,82px);gap:6px;right:46px}
+  #toolbar:has(#deck:not([hidden])) #skills{top:calc(-100dvh + var(--gutter) + var(--bar-h) + 60px);right:47px;max-width:calc(100% - 47px)}
+  .card{border-radius:11px}
+  .card .role{font-size:10px}
+  .card{padding-left:calc(.85 * var(--card-h) + 6px);align-items:flex-start;justify-content:center}
+  .card .portrait{left:2px;width:calc(.85 * var(--card-h));bottom:50%;transform:translateY(50%);height:auto}
+  .card:before{inset:3px auto 3px 3px;width:calc(.85 * var(--card-h));border-radius:8px}
+  .card strong{font-size:clamp(13px,2.1vw,16px)}
+  .card .cost{margin-top:0;font-size:13px}
+}
+@media(max-width:660px) and (orientation:landscape){
+  .resources{position:static;gap:6px;padding-inline:6px}
+  #waves .wave-label{display:none}
+  #level strong{max-width:18vw;font-size:13px}
+}
+@media(max-height:360px) and (orientation:landscape){
+  #deck{--card-h:48px;gap:5px}
+  #skills .art{font-size:23px}
+}
+@media(max-width:565px) and (orientation:portrait){
+  :root{--bar-h:45px;--bar-gap:14px;--card-gap:7px}
+  #deck{grid-template-columns:repeat(3,minmax(0,1fr));--card-h:clamp(86px,12.4vh,113px);--caption:54px}
+  #toolbar{grid-template-columns:minmax(0,1fr) 0 auto;gap:6px}
+  #deck .portrait{height:calc(100% - var(--caption) + 4px)}
+  .resources{gap:5px;padding-inline:6px}
+  .resources>span,.resources button{gap:3px}
+  #waves .wave-label{display:none}
+  #waves .art{display:inline-block}
+  .card strong{font-size:clamp(13px,3.8vw,18px)}
+  .card .role{font-size:clamp(10px,2.8vw,13px)}
+  .card .cost{font-size:14px}
+  #camera{flex-direction:row;gap:6px;transform:none;top:calc(var(--gutter) + 57px)}
+  #camera .square{width:36px;height:37px}
+  #actions{gap:7px}
+  #hero{width:43px}
+  #hero .art{font-size:45px}
+  #speed{width:40px;font-size:16px}
+  #speed svg{display:none}
+  #start,#start.rally{min-width:0;width:32vw;padding:4px;font-size:clamp(13px,3.95vw,18px);gap:4px}
+  #start svg{width:16px}
+  #build-toggle{width:100%;max-width:175px;font-size:clamp(31px,8.35vw,45px);padding-right:6px}
+  #build-toggle span{font-size:clamp(12px,3.65vw,17px)}
+  #tip{bottom:calc(100% + 10px);padding:6px 10px}
+  #tip strong{font-size:16px}
+  #tip small{font-size:11px}
+}
+@media(max-width:370px) and (orientation:portrait){
+  :root{--gutter:8px;--card-gap:5px}
+  #camera .square{width:29px;height:32px}
+  #camera{gap:4px;top:calc(var(--gutter) + 59px)}
+  #actions{gap:5px}
+  #speed{width:33px}
+  #hero{width:39px}
+  #hero .art{font-size:39px}
+  .resources{font-size:15px;gap:4px;padding-inline:5px}
+  .resources .art,#waves .art{font-size:19px}
+  #build-toggle{font-size:28px}
+  #build-toggle span{font-size:12px}
+  #build-toggle svg:last-child{display:none}
+  .card strong{font-size:12px}
+  .card .role{font-size:9px}
+}

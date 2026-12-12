@@ -14,6 +14,7 @@ const ids=process.argv.length>2?process.argv.slice(2).map(Number):maps.map((_,i)
 try{
   await page.goto('http://127.0.0.1:4180/')
   await page.waitForFunction(()=>window.app)
+  const toggle=page.locator('#build-toggle'),deck=page.locator('#deck')
   for(const id of ids){
     const status=await page.evaluate(i=>{
       if(app.game.index!==i)app.load(i)
@@ -23,9 +24,17 @@ try{
         const {x,y,width,height}=rect(p)
         return document.elementFromPoint(x+width/2,y+height/2)!==p
       }).map(p=>p.dataset.p)
-      const clip=[...document.querySelectorAll('.card,#level,#actions button,.resources')].filter(el=>el.scrollWidth>el.clientWidth+1).map(el=>el.id||el.dataset.id)
+      const clip=[...document.querySelectorAll('#build-toggle,#level,#actions button,.resources')].filter(el=>el.scrollWidth>el.clientWidth+1).map(el=>el.id||el.dataset.id)
       return {name:g.map.name,hidden,clip}
     },id)
+    // Pladserne måles med fri bane. Kortene måles, mens menuen er åben.
+    await toggle.click()
+    await deck.waitFor({state:'visible'})
+    const clippedCards=await deck.locator('.card').evaluateAll(cards=>
+      cards.filter(el=>el.scrollWidth>el.clientWidth+1).map(el=>el.dataset.id))
+    status.clip.push(...clippedCards)
+    await toggle.click()
+    await deck.waitFor({state:'hidden'})
     console.log(id,JSON.stringify(status))
     if(status.hidden.length)errors.push([id,status.hidden])
     await page.screenshot({path:dir+'/'+id+'.png'})

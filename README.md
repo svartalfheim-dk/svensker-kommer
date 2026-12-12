@@ -7,10 +7,10 @@ Kong Kanel har taget sine hurtigste fikaløbere med til Danmark. Vælg en dansk 
 ## Din første bølge
 
 1. Tryk på skjoldet øverst til venstre for at åbne Danmarkskortet. Vælg landsdel og bane. Alle 17 baner er åbne fra start.
-2. Vælg et forsvar, og tryk på et plus. Du kan også vælge pladsen først. Et forsvar på en tagplads får 25 % længere rækkevidde.
-3. Ved Christiansborg kan du åbne med en kanon i det første sving efter broen og en garder på venstre slotsfløj. Du har stadig råd til et frosttårn.
+2. Tryk på **Byg forsvar** nederst til venstre, træk knappen op, eller brug **T**. Vælg et kort, så lukker menuen. Tryk på et lysende plus for at bygge. Du kan også trykke direkte på en ledig plads og vælge et kort. Et forsvar på en tagplads får 25 % længere rækkevidde.
+3. Ved Christiansborg kan du åbne med Tivolikanonen i det første sving efter broen og Livgarden på venstre slotsfløj. Du har stadig råd til Snedronningen.
 4. Tryk på heltens portræt, vælg for eksempel H.C. Andersen, og bekræft valget. Tryk på et lysende plus ved vejen for at placere ham. Hvis du beholder Holger Danske, kan du trykke **Placér helt** og vælge et plus med det samme. Tryk **Start bølge**. Brug den blå knap til din første evne. Andersen forvandler svenskerne til ællinger.
-5. Klik på en bygget enhed for at forbedre den op til niveau 3 eller sælge den for 75 % af det investerede guld, rundet ned. Møntgården giver 30 % tilbage. Du kan også bygge undervejs i bølgen.
+5. Klik på en bygget enhed for at forbedre den op til niveau 3 eller sælge den for 75 % af det investerede guld, rundet ned. Den Kgl. Mønt giver 30 % tilbage. Du kan også bygge undervejs i bølgen.
 6. Forsvar byen i ti bølger. Du får tre stjerner ved 20 liv, to ved 10–19 og én ved 1–9. Tryk på bølgetælleren for at se, hvem der kommer, og hvor mange liv de koster.
 
 Når du skifter bane, venter resten af kampene i fanen. Ved genindlæsning genoptager du den seneste gemte opstilling. Midt i en bølge går du tilbage til bølgens start. Browseren gemmer fremskridt, stjerner, stempler, kanelboller og lydvalg lokalt, hvis den tillader det. Onlineudgaven og en downloadet fil har hvert sit lager.
@@ -24,29 +24,29 @@ Når du skifter bane, venter resten af kampene i fanen. Ved genindlæsning genop
 | Fyn og Storebælt | Egeskov Slot, H.C. Andersens Hus, Storebæltsforbindelsen og Trelleborg |
 | Sjælland og øerne | Kronborg, Roskilde Domkirke, Møns Klint og Hammershus |
 
-Hvert sted har sin egen frivillige udfordring. Tryk på kanelbollen ved zoomknapperne, brug **O** eller find **Kong Kanels udfordring** i pausen. Ved Jelling skal du have to runesten på mindst niveau 2, når sidste bølge starter. Holder du opgaven opfyldt gennem hele bølgen og vinder banen, får du én kanelbolle til samlingen. På nogle baner kræver opgaven en bestemt helt, så kig gerne før første bølge.
+Hvert sted har sin egen frivillige udfordring. Tryk på kanelbollen ved zoomknapperne, brug **O** eller find **Kong Kanels udfordring** i pausen. Ved Jelling skal du have to af typen Jellingstenen på mindst niveau 2, når sidste bølge starter. Holder du opgaven opfyldt gennem hele bølgen og vinder banen, får du én kanelbolle til samlingen. På nogle baner kræver opgaven en bestemt helt, så kig gerne før første bølge.
 
 ## Ni slags forsvar
 
 | Forsvar | Guld | Særlig styrke |
 | --- | ---: | --- |
-| Garder | 75 | Hurtige skud mod den forreste svensker i området |
-| Kanon | 125 | Rammer grupper, når de kommer tæt sammen |
-| Frosttårn | 100 | Sænker fjenderne, så de andre forsvar får mere tid |
-| Lynspir | 175 | Sender lyn videre mellem flere fjender |
-| Klokketårn | 125 | Hæver angrebstempoet i nærheden med 25, 40 eller 60 %. Kun det bedste tårn tæller |
-| Møntgård | 150 | Giver 25, 55 eller 95 guld pr. hel bølge. Den er uden angreb og får ingen gevinst af at stå på et tag |
-| Solspejl | 150 | Samler styrke ved flere træf på det samme mål |
-| Runesten | 100 | Mærker en fjende, så alle efterfølgende træf gør ekstra skade i tre sekunder |
-| Vindmølle | 125 | Skubber grupper tilbage. Kong Kanel bliver stående |
+| Livgarden | 75 | Hurtige skud mod den forreste svensker i området |
+| Tivolikanonen | 125 | Rammer grupper, når de kommer tæt sammen |
+| Snedronningen | 100 | H.C. Andersens snedronning rammer alle i nærheden med frost og sænker farten med 40 % |
+| Ørsteds lyn | 175 | Sender lyn videre mellem flere fjender |
+| Rådhusklokken | 125 | Hæver angrebstempoet i nærheden med 25, 40 eller 60 %. Kun det bedste tårn tæller |
+| Den Kgl. Mønt | 150 | Giver 25, 55 eller 95 guld pr. hel bølge. Den er uden angreb og får ingen gevinst af at stå på et tag |
+| Solvognen | 150 | Samler styrke ved flere træf på det samme mål |
+| Jellingstenen | 100 | Mærker en fjende, så alle efterfølgende træf gør ekstra skade i tre sekunder |
+| Dybbøl Mølle | 125 | Skubber grupper tilbage. Kong Kanel bliver stående |
 
-Tryk på en garder, en kanon, et lynspir, et solspejl eller en runesten for at skifte mellem den forreste, den stærkeste og den hurtigste svensker. Den stærkeste er den med flest livspoint lige nu.
+Tryk på Livgarden, Tivolikanonen, Ørsteds lyn, Solvognen eller Jellingstenen for at skifte mellem den forreste, den stærkeste og den hurtigste svensker. Den stærkeste er den med flest livspoint lige nu.
 
 ### Vælg en fast bonus eller en aktiv evne
 
-Niveau 2 gør tårnet stærkere. På niveau 3 giver den grønne knap en fast bonus. Den lilla knap giver en evne, du selv bruger. Begge veje har samme pris, grundskade og rækkevidde. Den aktive vej beholder tårnets særlige virkning fra niveau 2. Den aktive Møntgård giver derfor 55 guld pr. hel bølge og har Guldregn som ekstra indtægtskilde.
+Niveau 2 gør tårnet stærkere. På niveau 3 giver den grønne knap en fast bonus. Den lilla knap giver en evne, du selv bruger. Begge veje har samme pris, grundskade og rækkevidde. Den aktive vej beholder tårnets særlige virkning fra niveau 2. Vælger du Guldregn til Den Kgl. Mønt, får du derfor stadig 55 guld pr. hel bølge.
 
-Tryk på en lysende evne over kortene under bølgen. Tårne af samme type deler én aktivering i hver bølge. Solspejlets **Ravdrage** flyver i syv sekunder og søger tætte flokke langs hele ruten. [Oversigten over alle evner](research/evner.md) viser priserne, de 18 valg og en afprøvet åbning ved Christiansborg.
+Tryk på en lysende evne under bølgen. Du kan bruge evnerne med byggemenuen lukket. Tårne af samme type deler én aktivering i hver bølge. Solvognens **Ravdrage** flyver i syv sekunder og søger tætte flokke langs hele ruten. [Oversigten over alle evner](research/evner.md) viser priserne, de 18 valg og en afprøvet åbning ved Christiansborg.
 
 ## Vælg en helt
 
@@ -84,11 +84,11 @@ Alle evner er opfundet til spillet. Tabellen viser den første aktive evne. [Her
 
 | Handling | Mus, tastatur og berøring |
 | --- | --- |
-| Vælg forsvar | Tryk på kortet eller brug 1–9 |
+| Vælg forsvar | Byg forsvar eller T åbner og lukker menuen. Vælg direkte med 1–9. Esc afbryder. |
 | Danmarkskort, helte, Bybogen og udfordring | K, H, B og O |
 | Placér helt, start bølge eller brug heltens første evne | Rød eller blå knap, eller mellemrum |
-| Heltens områdeevne på niveau 3 | E eller knappen med portræt over kortene |
-| Første aktive tårnevne | R eller den ønskede knap over kortene |
+| Heltens områdeevne på niveau 3 | E eller knappen med heltens portræt |
+| Første aktive tårnevne | R eller den ønskede knap med den aktive evne |
 | Skift mellem 1×, 2× og 3× | Tempoknap eller F |
 | Flyt byen | Træk i baggrunden eller brug piletaster |
 | Zoom | Hjul, to fingre, plus eller minus |
@@ -98,7 +98,7 @@ Alle evner er opfundet til spillet. Tabellen viser den første aktive evne. [Her
 
 ## Hør orkestret
 
-Hver landsdel har sit eget stykke i 6/8. Tryk på et kort for at få lyd. I **Pause** kan du bruge **Lyt** til at høre banens melodi, mens du justerer **Musik** og **Effekter** hver for sig. Højttaleren i spillets hjørne styrer al lyd. Dine valg huskes i browseren.
+Hver landsdel har sit eget stykke i 6/8. Tryk på en knap for at få lyd. I **Pause** kan du bruge **Lyt** til at høre banens melodi, mens du justerer **Musik** og **Effekter** hver for sig. Højttaleren i spillets hjørne styrer al lyd. Dine valg huskes i browseren.
 
 Harpe og cello følger indkøbene, og orkestret tager fat, når en bølge starter. [Se lydbiblioteker, licenser og lytteguide](research/lyd.md). [Instrumentoversigten](assets/orchestra/Kilder.md) henviser til hver optagelse. De fire arrangementer ligger i [score.js](src/score.js). Du kan ændre noder og tempo uden at hente nye lydklip.
 
@@ -134,7 +134,7 @@ npm run dev
 
 Åbn [den lokale udviklingsserver](http://127.0.0.1:4180/). Startfilen i roden er en skabelon. Den færdige fil ligger i `dist`.
 
-Spilregler, baner og økonomi ligger i `src/game.js`. Heltenes og tårnenes opgraderinger ligger i `src/evner.js` og vises i `src/abilities.js`. Arkitekturen ligger i `src/buildings.js`, `src/vest.js` og `src/oest.js`, terrænet i `src/ground.js` og omgivelserne i `src/city.js`. Three.js tegner animerede figurer oven på det seneste 3D-billede af byen med samme dybdekort. Når kameraet flyttes, beregnes baggrunden, lyset og skyggerne på ny. Illustrationerne til kortene er beskrevet i [Illustrationer](assets/Illustrationer.md). Se også [licenser for lyde, Three.js og skrifterne](LICENSER.md).
+Byggemenuen og dens genveje ligger i [build-menu.js](src/build-menu.js), [ui.js](src/ui.js) og [main.js](src/main.js). Spilregler, baner og økonomi ligger i `src/game.js`. Heltenes og tårnenes opgraderinger ligger i `src/evner.js` og vises i `src/abilities.js`. Arkitekturen ligger i `src/buildings.js`, `src/vest.js` og `src/oest.js`, terrænet i `src/ground.js` og omgivelserne i `src/city.js`. Three.js tegner animerede figurer oven på det seneste 3D-billede af byen med samme dybdekort. Når kameraet flyttes, beregnes baggrunden, lyset og skyggerne på ny. Illustrationerne til kortene er beskrevet i [Illustrationer](assets/Illustrationer.md). Se også [licenser for lyde, Three.js og skrifterne](LICENSER.md).
 
 ### SolidCraft
 
@@ -146,12 +146,12 @@ Spiret over Christiansborg er opbygget og kontrolleret med [SolidCraft 0.62.0](h
 
 | Model | Mål i mm | Farvede legemer |
 | --- | --- | ---: |
-| Klokketårn | 202 × 202 × 265 | 27 |
-| Møntgård | 196 × 196 × 258 | 31 |
+| Rådhusklokken | 202 × 202 × 265 | 27 |
+| Den Kgl. Mønt | 196 × 196 × 258 | 31 |
 | Ælling | 86 × 122 × 138 | 15 |
-| Solspejl | 226 × 188 × 306 | 28 |
-| Runesten | 196 × 197 × 267 | 21 |
-| Vindmølle | 188 × 188 × 283 | 20 |
+| Solvognen | 226 × 188 × 306 | 28 |
+| Jellingstenen | 196 × 197 × 267 | 21 |
+| Dybbøl Mølle | 188 × 188 × 283 | 20 |
 | Vinger | 248 × 42 × 248 | 17 |
 
 `node cad/rav.mjs` bygger ni SolidCraft-aktiver til ravdragen, heltepodiet og tårnkronerne. Vinger, hoved og hale har egne drejepunkter. Helteportrættet står stille over podiet.
@@ -161,6 +161,7 @@ Spiret over Christiansborg er opbygget og kontrolleret med [SolidCraft 0.62.0](h
 ### Kontrol
 
 - `npm test` afprøver økonomi, de ni forsvar, de 13 helte, kanelopgaver, lyd, quizdata, ruter, byggepladser samt sejr og nederlag på hver bane.
+- `node tools/build-menu.mjs` afprøver alle kort, priser, træk, genveje, begge måder at bygge på og køb under en bølge. Start udviklingsserveren først.
 - `node tools/soundcheck.mjs` afprøver alle 41 klip, lydstyrker og lytteknappen med udviklingsserveren kørende.
 - `node tools/lydspor.mjs MAPPE` bruger Chromium og FFmpeg til at gemme de fire arrangementer og en kampprøve i stereo.
 - `node tools/skills.mjs` afprøver valg, placering, flytning, træning, Ravdrage og Lysspektrum med mus og emuleret touch i Chromium. Brug udviklingsserveren og eventuelt `SHOTS=/tmp/evner` til skærmbilleder.

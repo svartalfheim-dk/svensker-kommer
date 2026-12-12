@@ -5,12 +5,14 @@ description: Vælg en af de 13 helte, placér den ved ruten og lås op for en bo
 tags: [heroes, progression, history]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T14:45:51.596Z
+    at: 2026-12-12T15:17:25.567Z
 sources:
   - id: openwiki-source-3d18fc8051c6ea9c6575b5fd
     resource: repo://research/evner.md
   - id: openwiki-source-b7cf32026f92c22fe884c5ac
     resource: repo://src/abilities.js
+  - id: openwiki-source-22f83320e9e1f59e596cde64
+    resource: repo://src/build-menu.js
   - id: openwiki-source-94799c4e01d976ae4e795b96
     resource: repo://src/collection.js
   - id: openwiki-source-42922f6f5023be9002456157
@@ -19,18 +21,20 @@ sources:
     resource: repo://src/game.js
   - id: openwiki-source-1bb3d19311cd1172fc0b5a03
     resource: repo://src/helte.js
+  - id: openwiki-source-6eee6a84301809a2ccd46dea
+    resource: repo://src/ui.js
   - id: openwiki-source-f17dac415363235bca07c2b4
     resource: repo://tests/collection.test.js
   - id: openwiki-source-c1e49d3acc0d26972a2e5b40
     resource: repo://tests/evner.test.js
   - id: openwiki-source-c5905cd6a41500e3a102556d
     resource: repo://tests/udvidelse.test.js
-generated: { by: "codex", at: "2026-12-12T14:45:51.596Z" }
+generated: { by: "codex", at: "2026-12-12T15:17:25.567Z" }
 ---
 
 # Heltene og deres evner
 
-Tryk på **Placér helt** og vælg et lysende plus for at spille med Holger Danske. Vælg en anden med **H** eller portrættet før første bølge. Pladsen er gratis og kan bruges til enten helten eller et tårn. Vælg en tagplads, hvis du vil øge radius med 25 %. Tryk på portrættet mellem bølgerne for at flytte eller træne.
+Tryk på **Placér helt** og vælg et lysende plus for at spille med Holger Danske. Du kan også trykke på et ledigt plus og vælge **Placér her** ved siden af den åbne byggemenu. Vælg en anden helt med **H** eller portrættet før første bølge. Pladsen er gratis og kan bruges til enten helten eller et tårn. Vælg en tagplads, hvis du vil øge radius med 25 %. Tryk på portrættet mellem bølgerne for at flytte eller træne.
 
 ## Hvor kommer idéen fra?
 

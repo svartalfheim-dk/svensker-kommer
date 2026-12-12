@@ -5,7 +5,7 @@ description: Start din første bølge, placér en helt og hør musikken fra fire
 tags: [quickstart, denmark, tower-defense]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T14:45:51.596Z
+    at: 2026-12-12T15:17:25.567Z
 sources:
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
@@ -13,6 +13,8 @@ sources:
     resource: repo://research/lyd.md
   - id: openwiki-source-b599c75cc50874dab9fc7073
     resource: repo://research/spildesign.md
+  - id: openwiki-source-22f83320e9e1f59e596cde64
+    resource: repo://src/build-menu.js
   - id: openwiki-source-42922f6f5023be9002456157
     resource: repo://src/evner.js
   - id: openwiki-source-d108f687449b962ddcdaeba8
@@ -31,14 +33,18 @@ sources:
     resource: repo://tests/evner.test.js
   - id: openwiki-source-da38d7a15473edf5bbb0a3db
     resource: repo://tools/skills.mjs
-generated: { by: "codex", at: "2026-12-12T14:45:51.596Z" }
+generated: { by: "codex", at: "2026-12-12T15:17:25.567Z" }
 ---
 
 # Find rundt i Svenskerne Kommer!
 
 ## Spil en bølge
 
-Åbn `dist/index.html` i en browser med WebGL 2. Tryk på heltens portræt, vælg H.C. Andersen, bekræft og tryk på et lysende plus ved vejen. Byg en kanon i svinget efter broen. Start bølgen. Når gruppen er samlet, tryk på **Ællingeflokken**. Læg mærke til, hvem der går fri af trylleriet. Brug derefter **Bybogen** for at undersøge Christiansborgs tre kroner, mens spillet venter.
+Åbn `dist/index.html` i en browser med WebGL 2. Tryk på heltens portræt, vælg H.C. Andersen, bekræft og tryk på et lysende plus ved vejen. Tryk på **Byg forsvar** nederst til venstre. Vælg **Tivolikanonen** og tryk på et plus i svinget efter broen. Start bølgen. Når gruppen er samlet, tryk på **Ællingeflokken**. Læg mærke til, hvem der går fri af trylleriet. Brug derefter **Bybogen** for at undersøge Christiansborgs tre kroner, mens spillet venter.
+
+## Få frit udsyn
+
+Kortene er gemt, til du skal bygge. Du kan også trække knappen op, bruge **T** eller vælge kortet direkte med **1–9**. Prøv **3** for at sænke farten med **Snedronningen**. Ledige pladser lyser op, når du har valgt. Tryk på et plus for at bygge eller **Esc** for at afbryde. Vælger du et ledigt plus først, bygger du på den plads, så snart du trykker på kortet. Se [alle ni danske forsvar](spil/strategi.md).
 
 Skjoldet eller **K** åbner Danmarkskortet med 17 baner fordelt på fire områder. Alle har ti bølger. I pausen står Kong Kanels frivillige udfordring. Skal du bruge en bestemt helt, skal du vælge den før første bølge.
 
@@ -48,11 +54,11 @@ I første bølge kan du se to svenskere svare hinanden. I anden bølge kommenter
 
 ## Hør musikken
 
-Tryk på et kort, åbn **Pause** og tryk **Lyt**. Her kan du justere styrken på musik og effekter hver for sig. Prøv at lytte før og efter start på bølge 5. Der kommer ekstra horn og rytme i kampen. [Lytteguiden](../research/lyd.md) viser, hvor de gratis optagelser kommer fra.
+Tryk på **Byg forsvar**, åbn **Pause** og tryk **Lyt**. Her kan du justere styrken på musik og effekter hver for sig. Prøv at lytte før og efter start på bølge 5. Der kommer ekstra horn og rytme i kampen. [Lytteguiden](../research/lyd.md) viser, hvor de gratis optagelser kommer fra.
 
 ## Hvordan får du en ravdrage?
 
-Byg et Solspejl, og opgradér det til niveau 2. Tryk på det igen og vælg **Ravdrage**. Når en bølge er i gang, er der en ekstra knap over kortene. Hold øje med ordet **Klar**. Tryk, når en tæt gruppe nærmer sig. Du har én flyvning pr. bølge.
+Byg Solvognen, og opgradér den til niveau 2. Tryk på den igen og vælg **Ravdrage**. Når en bølge er i gang, kan du bruge den ekstra knap med byggemenuen lukket. Hold øje med ordet **Klar**. Tryk, når en tæt gruppe nærmer sig. Du har én flyvning pr. bølge.
 
 Tryk på helten mellem bølgerne. Flyt gratis, eller betal for den erfaring, der mangler til næste niveau. Efter tre bølger får du automatisk en bonus og efter syv en områdeevne, hvis du ikke allerede har trænet. Brug **E** eller tryk på den nye knap, når fjenderne er i cirklen.
 
@@ -66,7 +72,7 @@ Ved baneskift bliver den aktuelle kamp i fanen. Ved genindlæsning henter spille
 | --- | --- | --- |
 | Hvilken helt passer til situationen? | [Tretten helte og deres niveauer](spil/helte.md) | [13 historiske personer og sagnfigurer med kilder](../research/helte.md) |
 | Hvad får jeg på niveau 3? | [Alle helte, tårne og Ravdragen](../research/evner.md) | [Områdeevner og flyvning](../src/evner.js) |
-| Hvornår betaler Møntgården sig? | [Strategi og balance](spil/strategi.md) | [Seks spilreferencer og simuleringer](../research/spildesign.md) |
+| Hvornår betaler Den Kgl. Mønt sig? | [Strategi og balance](spil/strategi.md) | [Seks spilreferencer og simuleringer](../research/spildesign.md) |
 | Hvad kan man lære på banerne? | [Bybogens 51 stop](danmark/bybogen.md) | [Alle tekster, spørgsmål og kildehenvisninger](../src/steder.js) |
 | Hvor findes de enkelte steder? | [Danmarks 17 baner](danmark/nye-baner.md) | [Kilder, tvivlsspørgsmål og idéer til prototyper](../research/steder.md) |
 | Hvorfor ændrer musikken sig? | [Fire melodier og lyden af en bølge](udvikling/lyd.md) | [Noder](../src/score.js) og [afspilning](../src/audio.js) |
@@ -77,4 +83,4 @@ Ved baneskift bliver den aktuelle kamp i fanen. Ved genindlæsning henter spille
 
 Researchnotaterne skelner mellem oplysninger fra eksterne kilder, forslag og erfaringer fra spillet. Følg en bestemt beslutning fra notatet til den relevante wikiside og koden. Et eksempel er Tycho Brahes rækkevidde. [Målingerne](../research/spildesign.md) forklarer, hvorfor styrken blev sat ned, [spilreglerne](../src/game.js) bestemmer den aktuelle effekt, og [prøverne](../tests/collection.test.js) undersøger hvilke tårne der påvirkes.
 
-Vælg en konkret prøve til den næste ændring. Hvis en ny bygning kan genkendes på et nærbillede, bør man også undersøge, om man kan genkende den i normal spillehøjde med de ni kort foran sig.
+Vælg en konkret prøve til den næste ændring. Hvis en ny bygning kan genkendes på et nærbillede, bør man også undersøge, om man kan genkende den i normal spillehøjde med byggemenuen både åben og lukket.

@@ -13,7 +13,7 @@ const planer=[
 ]
 const forsøg=[
   {navn:'Uden støtte'},
-  {navn:'Klokketårn', klokke:true},
+  {navn:'Rådhusklokken', klokke:true},
   {navn:'Tidlig mønt', mønt:1},
   {navn:'Sen mønt', mønt:5},
   {navn:'Tidlig mønt + klokke', mønt:1, klokke:true}

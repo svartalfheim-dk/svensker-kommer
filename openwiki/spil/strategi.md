@@ -5,7 +5,7 @@ description: Vælg mellem faste bonusser og aktive tårnevner. Følg Ravdragen o
 tags: [game-design, economy, simulation]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T14:45:51.596Z
+    at: 2026-12-12T15:17:25.567Z
 sources:
   - id: openwiki-source-3d18fc8051c6ea9c6575b5fd
     resource: repo://research/evner.md
@@ -13,12 +13,16 @@ sources:
     resource: repo://research/spildesign.md
   - id: openwiki-source-b7cf32026f92c22fe884c5ac
     resource: repo://src/abilities.js
+  - id: openwiki-source-22f83320e9e1f59e596cde64
+    resource: repo://src/build-menu.js
   - id: openwiki-source-42922f6f5023be9002456157
     resource: repo://src/evner.js
   - id: openwiki-source-945324d469a9bd5bdcf56094
     resource: repo://src/game.js
   - id: openwiki-source-2ac009d471a48d1ef294e16d
     resource: repo://src/quests.js
+  - id: openwiki-source-6eee6a84301809a2ccd46dea
+    resource: repo://src/ui.js
   - id: openwiki-source-f17dac415363235bca07c2b4
     resource: repo://tests/collection.test.js
   - id: openwiki-source-7cd02529226e48ae271d6f6c
@@ -29,14 +33,30 @@ sources:
     resource: repo://tools/branches.mjs
   - id: openwiki-source-f003df9e84f32e6129d751a9
     resource: repo://tools/strategies.mjs
-generated: { by: "codex", at: "2026-12-12T14:08:25.406Z" }
+generated: { by: "codex", at: "2026-12-12T15:17:25.567Z" }
 ---
 
 # Tårne, økonomi og balance
 
+## Hvordan bygger du?
+
+Tryk på **Byg forsvar** eller træk op i knappen. De ni kort viser, hvad hvert forsvar gør, og hvor meget det koster. Vælg et kort, så får du hele banen tilbage og kan vælge et lysende plus. Har du allerede en bestemt plads i tankerne, så tryk på den først og vælg derefter kortet. Når bølgen er i gang, kan du bruge dine evner med menuen lukket.
+
+| Tast | Forsvar | Hvad får du for pengene? |
+| --- | --- | --- |
+| 1 | Livgarden | Hurtige skud mod et enkelt mål |
+| 2 | Tivolikanonen | Træffer hele flokken ved nedslaget |
+| 3 | Snedronningen | H.C. Andersens frost sænker farten med 40 % |
+| 4 | Ørsteds lyn | Et lyn springer mellem op til tre mål |
+| 5 | Rådhusklokken | 25 % højere angrebstempo hos naboerne |
+| 6 | Den Kgl. Mønt | 25 guld pr. hel bølge |
+| 7 | Solvognen | Stadig større skade mod samme fjende |
+| 8 | Jellingstenen | En rune giver andre tårne 35 % ekstra skade på målet |
+| 9 | Dybbøl Mølle | Vinden puster de tre forreste i området tilbage |
+
 ## Hvad køber du for de sidste 150 guld?
 
-En kanon og en garder bruger 200 af de 350 guld, man åbner med. Køber man et frosttårn, bliver de næste fjender længere i svinget. En klokke giver mere fart til de andre forsvar. En Møntgård bruger hele resten af beløbet og en byggeplads på at tjene guld til senere. Alle tre valg kan vendes ved salg, men man får kun en del af pengene tilbage.
+Tivolikanonen og Livgarden koster tilsammen 200 af de 350 guld, du starter med. Vælger du Snedronningen, opholder fjenderne sig længere i svinget. Rådhusklokken giver de andre tårne mere fart. Den Kgl. Mønt bruger hele resten af beløbet og en byggeplads på at tjene guld til senere. Du kan sælge igen, men får kun en del af pengene tilbage.
 
 ## Hvor kommer valgene fra?
 
@@ -51,23 +71,23 @@ En kanon og en garder bruger 200 af de 350 guld, man åbner med. Køber man et f
 
 ## Regler der ændrer placeringen
 
-- **Målvalg.** Garder, kanon, lynspir, solspejl og runesten kan prioritere den forreste, den med flest aktuelle livspoint eller den med højest grundfart. Ved samme værdi vælges den, der er længst fremme. Frosttårnet påvirker allerede alle inden for rækkevidde.
-- **Klokketårn.** Det faste klokketårn giver 25, 40 eller 60 % mere tempo. Kimning beholder de 40 % og kan fordoble tempoet i syv sekunder. To klokker kan dække den samme nabo, men kun højeste bonus gælder. Tårnenes grundflader måles i det vandrette plan. En klokke på et tag når længere.
-- **Møntgård.** Bølgestarten låser den mulige indtægt. En opgradering midt i bølgen kan først øge næste bølges indtægt. Salg inden afslutning afbryder udbetalingen. Møntgården sælges for 30 % af investeringen, andre forsvar normalt for 75 %. Arne Jacobsens evne giver undtagelsesvis fuld pris ved ét salg af et angribende forsvar.
+- **Målvalg.** Livgarden, Tivolikanonen, Ørsteds lyn, Solvognen og Jellingstenen kan prioritere den forreste, den med flest aktuelle livspoint eller den med højest grundfart. Ved samme værdi vælges den, der er længst fremme. Snedronningen påvirker allerede alle inden for rækkevidde.
+- **Rådhusklokken** med faste opgraderinger giver 25, 40 eller 60 % mere tempo. Kimning beholder de 40 % og kan fordoble tempoet i syv sekunder. To klokker kan dække den samme nabo, men kun højeste bonus gælder. Tårnenes grundflader måles i det vandrette plan. En klokke på et tag når længere.
+- **Den Kgl. Mønt** får fastsat sin indtægt ved bølgens start. En opgradering midt i bølgen kan først øge næste bølges indtægt. Salg inden afslutning afbryder udbetalingen. Den Kgl. Mønt sælges for 30 % af investeringen, andre forsvar normalt for 75 %. Arne Jacobsens evne giver undtagelsesvis fuld pris ved ét salg af et angribende forsvar.
 
-En Møntgård til 150 giver 25 pr. hel bølge og 45 ved salg. Køber man inden første bølge og sælger inden tiende, bliver det 9 × 25 + 45 − 150 = **120 guld ekstra**, hvis de øvrige indtægter er ens. Køb før bølge 6 ender i stedet på −5. Se [spillets regler](../../src/game.js) og [prøver af opgradering og salg](../../tests/collection.test.js).
+Den Kgl. Mønt koster 150 guld og giver 25 pr. hel bølge og 45 ved salg. Køber man inden første bølge og sælger inden tiende, bliver det 9 × 25 + 45 − 150 = **120 guld ekstra**, hvis de øvrige indtægter er ens. Køb før bølge 6 ender i stedet på −5. Se [spillets regler](../../src/game.js) og [prøver af opgradering og salg](../../tests/collection.test.js).
 
 ## En fast bonus eller en ekstra knap?
 
-På niveau 3 koster de to veje det samme. Vil du have en fast bonus som Middagssol, der lader Solspejlet nå tredobbelt styrke? Eller Ravdrage, der i syv sekunder søger tætte flokke over hele banen? Den aktive vej beholder grundskade og rækkevidde fra niveau 3 og den særlige virkning fra niveau 2.
+På niveau 3 koster de to veje det samme. Vil du have en fast bonus som Middagssol, der lader Solvognen nå tredobbelt styrke? Eller Ravdrage, der i syv sekunder søger tætte flokke over hele banen? Den aktive vej beholder grundskade og rækkevidde fra niveau 3 og den særlige virkning fra niveau 2.
 
-Tryk på tårnets knap, når den lyser. Du har én aktivering pr. tårntype pr. bølge. Hvis to frosttårne har Vintertid, bestemmer du, ved hvilket af dem fjenderne skal fryse. Et forsøg uden mål koster ingenting. Se [alle ni valg og priser](../../research/evner.md), [aktiveringerne i koden](../../src/evner.js) og [tårnmenuen](../../src/abilities.js).
+Tryk på tårnets knap, når den lyser. Du har én aktivering pr. tårntype pr. bølge. Hvis to Snedronninger har Vintertid, bestemmer du, ved hvilket af dem fjenderne skal fryse. Et forsøg uden mål koster ingenting. Se [alle ni valg og priser](../../research/evner.md), [aktiveringerne i koden](../../src/evner.js) og [tårnmenuen](../../src/abilities.js).
 
-[Spilprøven med fem opstillinger](../../tools/branches.mjs) bruger én indkøbsplan pr. bane. Faste bonusser overalt gav alle liv på 16 af 17 baner. Ved kun at skifte Solspejlet til Ravdrage og bruge den fra sekund 5 i hver bølge blev det til 17 af 17. Ved Utzon Center faldt slutresultatet fra 20 til 16 liv, når dragen blev hjemme. Med aktive valg overalt kostede manglende aktivering sejren på Egeskov og i H.C. Andersens Hus.
+[Spilprøven med fem opstillinger](../../tools/branches.mjs) bruger én indkøbsplan pr. bane. Faste bonusser overalt gav alle liv på 16 af 17 baner. Ved kun at skifte Solvognen til Ravdrage og bruge den fra sekund 5 i hver bølge blev det til 17 af 17. Ved Utzon Center faldt slutresultatet fra 20 til 16 liv, når dragen blev hjemme. Med aktive valg overalt kostede manglende aktivering sejren på Egeskov og i H.C. Andersens Hus.
 
 ## De sidste tre kort
 
-**Solspejlet** bygger styrke op mod samme mål. Skift til *Stærkest*, når du skal holde lyset på Kong Kanel. En **runesten** giver et mærke i tre sekunder. Stil den dér, hvor flere andre tårne kan udnytte mærket. En **vindmølle** giver flokken et skub tilbage. De samme fjender får et kort pusterum mellem vindstødene, og Kong Kanel bliver stående. Se [reglerne for træf](../../src/game.js) og [tårnprøverne](../../tests/udvidelse.test.js).
+**Solvognen** bygger styrke op mod samme mål. Skift til *Stærkest*, når du skal holde lyset på Kong Kanel. **Jellingstenen** giver et mærke i tre sekunder. Stil den dér, hvor flere andre tårne kan udnytte mærket. **Dybbøl Mølle** giver flokken et skub tilbage. De samme fjender får et kort pusterum mellem vindstødene, og Kong Kanel bliver stående. Se [reglerne for træf](../../src/game.js) og [tårnprøverne](../../tests/udvidelse.test.js).
 
 Bølgetælleren viser, hvem der kommer. På de nye baner kan fikaløbere, ryttere eller skjoldbærere komme forrest. En hurtig afslutning belønner en gemt helteevne. Marchordenen ændrer hverken antallet af svenskere eller deres samlede dusør.
 
@@ -77,8 +97,8 @@ Kør `node tools/strategies.mjs` og `node tools/strategies.mjs --sekund=16`. Hve
 
 Ved aktivering efter 16 sekunder beholdt Tycho Brahe oprindeligt alle liv i 44 af 45 opstillinger. I den nye prøve med helte på banen, lavere tempo og mindre rækkevidde nåede han 38. De øvrige tre klarede hver 37. Ved 8 sekunder klarede Holger 38, Bohr 36, Andersen 40 og Brahe 39. Forsøgene måler både den valgte helts automatiske virkninger og den blå knap.
 
-[Simulatoren](../../tools/strategies.mjs) bruger de samme regler som browseren. Den viser effekten af konkrete valg. Den kan ikke forudsige en ny spillers sejrsrate. En god næste prøve er at se, om en spiller efter to forsøg kan udpege nabotårnene og regne ud, hvornår en Møntgård er for sent købt.
+[Simulatoren](../../tools/strategies.mjs) bruger de samme regler som browseren. Den viser effekten af konkrete valg. Den kan ikke forudsige en ny spillers sejrsrate. En god næste prøve er at se, om en spiller efter to forsøg kan udpege nabotårnene og regne ud, hvornår det er for sent at købe Den Kgl. Mønt.
 
 ## Hvad viser de nye prøver?
 
-[Hver kanelopgave](../../src/quests.js) har sit eget gennemløb i [prøverne af sidste bølge](../../tests/quests.test.js). De bruger det normale budget, genindlæser opstillingen i bølge 6 og skal vinde med det lokale krav opfyldt gennem bølge 10. Fx kræver Roskilde to fuldt opgraderede lynspir, mens man ved Hammershus højst må have fem permanente forsvar og skal bruge mindst én høj plads. Se også [rejsen gennem landet](../danmark/nye-baner.md).
+[Hver kanelopgave](../../src/quests.js) har sit eget gennemløb i [prøverne af sidste bølge](../../tests/quests.test.js). De bruger det normale budget, genindlæser opstillingen i bølge 6 og skal vinde med det lokale krav opfyldt gennem bølge 10. Fx kræver Roskilde to tårne af typen Ørsteds lyn på niveau 3, mens man ved Hammershus højst må have fem permanente forsvar og skal bruge mindst én høj plads. Se også [rejsen gennem landet](../danmark/nye-baner.md).

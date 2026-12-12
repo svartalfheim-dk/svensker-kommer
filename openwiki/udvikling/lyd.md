@@ -5,7 +5,7 @@ description: Hør banens melodi i pausen og find de 41 optagelser, deres kilder 
 tags: [audio, music, web-audio, performance]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T14:45:51.596Z
+    at: 2026-12-12T15:17:25.567Z
 sources:
   - id: openwiki-source-4a06cca645fd77f106b3ba64
     resource: repo://research/lyd.md
@@ -27,12 +27,12 @@ sources:
     resource: repo://tests/audio.test.js
   - id: openwiki-source-3763285c7792f227f692030e
     resource: repo://tests/replikker.test.js
-generated: { by: "codex", at: "2026-12-12T14:45:51.596Z" }
+generated: { by: "codex", at: "2026-12-12T15:17:25.567Z" }
 ---
 
 # Fire melodier og lyden af en bølge
 
-Tryk på et kort for at starte lyden. Tryk **P** og vælg **Lyt** for at høre musikken, mens spillet står stille. Brug [de to skydere](../../src/mixer.js) til at afstemme musikken og effekterne. Musik starter på 65 % og effekterne på 75 %. Når du slipper skyderen til effekter, kan du høre mønterne. **M** og højttaleren i spillets hjørne styrer al lyd. Spillet gemmer valgene i browseren.
+Tryk for eksempel på **Byg forsvar** for at starte lyden. Tryk **P** og vælg **Lyt** for at høre musikken, mens spillet står stille. Brug [de to skydere](../../src/mixer.js) til at afstemme musikken og effekterne. Musik starter på 65 % og effekterne på 75 %. Når du slipper skyderen til effekter, kan du høre mønterne. **M** og højttaleren i spillets hjørne styrer al lyd. Spillet gemmer valgene i browseren.
 
 ## Fire stykker i 6/8
 
@@ -69,4 +69,4 @@ Placering og de to træningstrin har hver deres korte signal. Pulsen kan gentage
 
 ## Afprøvning
 
-`node --test tests/audio.test.js` kontrollerer valg af toner, pauser, samtidige hændelser og lagrede indstillinger. [Browserprøven ved Rubjerg](../../tools/expedition.mjs) skifter musik og lyd, genindlæser og udløser både vindmølle og solspejl. Med udviklingsserveren kørende afprøver `node tools/soundcheck.mjs` lydklip og betjening. Kør `node tools/lydspor.mjs MAPPE` for at gemme de fire stykker og et kort kampeksempel som WAV. Vurder også balancen på den konkrete højttaler eller med hovedtelefoner. [Øvrige prøver](byg-og-test.md) dækker bygning og offlinebrug.
+`node --test tests/audio.test.js` kontrollerer valg af toner, pauser, samtidige hændelser og lagrede indstillinger. [Browserprøven ved Rubjerg](../../tools/expedition.mjs) skifter musik og lyd, genindlæser og udløser både Dybbøl Mølle og Solvognen. Med udviklingsserveren kørende afprøver `node tools/soundcheck.mjs` lydklip og betjening. Kør `node tools/lydspor.mjs MAPPE` for at gemme de fire stykker og et kort kampeksempel som WAV. Vurder også balancen på den konkrete højttaler eller med hovedtelefoner. [Øvrige prøver](byg-og-test.md) dækker bygning og offlinebrug.

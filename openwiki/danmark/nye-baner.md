@@ -5,7 +5,7 @@ description: De fire landsdele, alle 17 steder og deres opgaver i sidste bølge.
 tags: [level-design, architecture, landmarks, campaign]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T14:29:12.702Z
+    at: 2026-12-12T15:17:25.567Z
 sources:
   - id: openwiki-source-fa7dd566ce666c98ed26d300
     resource: repo://research/steder.md
@@ -29,7 +29,7 @@ sources:
     resource: repo://src/vest.js
   - id: openwiki-source-7cd02529226e48ae271d6f6c
     resource: repo://tests/quests.test.js
-generated: { by: "codex", at: "2026-12-12T14:29:12.702Z" }
+generated: { by: "codex", at: "2026-12-12T15:17:25.567Z" }
 ---
 
 # Danmarks 17 baner og deres vartegn
@@ -40,10 +40,10 @@ Tryk på skjoldet i spillet eller brug **K**. Vælg et område på kortet. Alle 
 
 | Område | Steder | Et valg på banen |
 | --- | --- | --- |
-| København | Christiansborg, Amalienborg, Kastellet, Rundetårn | Stil helten ved broen og brug gardere på begge tagpladser på Christiansborg. På Rundetårn kræver opgaven Tycho Brahe og et fuldt opgraderet solspejl. |
-| Jylland | Aarhus Rådhus, Ribe Domkirke, Rubjerg Knude Fyr, Utzon Center, Jellingmonumenterne | I Aarhus skal arkitekten Arne Jacobsen med. I Ribe skal begge klokketårne stå, så de hjælper et forsvar. |
+| København | Christiansborg, Amalienborg, Kastellet, Rundetårn | Stil helten ved broen og sæt Livgarden på begge tagpladser på Christiansborg. På Rundetårn kræver opgaven Tycho Brahe og Solvognen på niveau 3. |
+| Jylland | Aarhus Rådhus, Ribe Domkirke, Rubjerg Knude Fyr, Utzon Center, Jellingmonumenterne | I Aarhus skal arkitekten Arne Jacobsen med. I Ribe skal du bygge Rådhusklokken mindst to gange, så hver klokke hjælper et angribende tårn. |
 | Fyn og Storebælt | Egeskov Slot, H.C. Andersens Hus, Storebæltsforbindelsen, Trelleborg | Egeskov belønner to ens forsvar på de høje pladser. På Trelleborg er opgaven at bygge præcis fire forskellige typer. |
-| Sjælland og øerne | Kronborg, Roskilde Domkirke, Møns Klint, Hammershus | På Kronborg skal Holger klare sig med højst seks forsvar. Roskildes tvillingespir inspirerede kravet om to fuldt opgraderede lynspir. |
+| Sjælland og øerne | Kronborg, Roskilde Domkirke, Møns Klint, Hammershus | På Kronborg skal Holger klare sig med højst seks forsvar. Roskildes tvillingespir inspirerede kravet om to tårne af typen Ørsteds lyn på niveau 3. På Møns Klint kræver **Kridt og is** mindst to Snedronninger og ingen Tivolikanon. |
 
 Se [alle opgaver](../../src/quests.js), [reglerne for forsvaret](../spil/strategi.md) og [vinderprøverne](../../tests/quests.test.js).
 

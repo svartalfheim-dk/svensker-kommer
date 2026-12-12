@@ -3,6 +3,7 @@ import './collection.css'
 import './campaign.css'
 import './evner.css'
 import './mixer.css'
+import './byg.css'
 import {heroSkills,towerSkills} from './evner.js'
 import {loadPieces} from './pieces.js'
 import {loadVest} from './vest.js'
@@ -181,12 +182,13 @@ class App{
       const k=e.key.toLowerCase()
       if(k==='escape'){
         e.preventDefault()
-        if(h.placing||h.picked!==-1||h.spot!==-1)h.cancel()
+        if(h.deckOpen||h.placing||h.picked!==-1||h.spot!==-1)h.cancel()
         else h.open('pause')
       }else if(k===' '){
         if(e.target.matches('button:focus-visible'))return
         e.preventDefault();h.action()
-      }else if(k==='h')h.open('heroes')
+      }else if(k==='t')h.toggleMenu()
+      else if(k==='h')h.open('heroes')
       else if(k==='e')$('#skills [data-skill="-1"]')?.click()
       else if(k==='r')$('#skills [data-skill]:not([data-skill="-1"])')?.click()
       else if(k==='b')h.open('book')

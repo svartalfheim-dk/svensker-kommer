@@ -198,7 +198,7 @@ export function pressTower(g,i){
   if(g.casts.has(t.type))return reject('Denne type har brugt sin evne i bølgen.')
   let affected=skillTargets(g,i)
   if(!affected.length){
-    if(t.type===4)return reject('Placér et angribende forsvar inden for klokkens rækkevidde.')
+    if(t.type===4)return reject('Placér et angribende tårn inden for Rådhusklokkens rækkevidde.')
     return reject(t.type===5||t.type===6?'Vent på de næste svenskere.':'Vent på svenskere i området.')
   }
   g.castBlock=''
@@ -265,7 +265,7 @@ function flock(swarm){
   return best
 }
 
-// Flyv fra solspejlet til vejen, følg flokken og slå skiftevis et sving til
+// Flyv fra Solvognen til vejen, følg flokken og slå skiftevis et sving til
 // hver side. Vinklen følger den faktiske bevægelse også rundt i skarpe sving.
 function fly(g,dt){
   const d=g.dragon

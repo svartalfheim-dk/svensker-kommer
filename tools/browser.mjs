@@ -8,6 +8,10 @@ async function check(mobile){
   const page=await b.newPage({viewport:mobile?{width:390,height:844}:{width:1366,height:768},hasTouch:mobile,isMobile:mobile,offline:true})
   const on=s=>page.locator(s)
   const click=async s=>{if(mobile)await on(s).tap();else await on(s).click()}
+  const pick=async id=>{
+    if(await on('#deck').isHidden())await click('#build-toggle')
+    await click(`[data-id="${id}"]`)
+  }
   page.on('pageerror',e=>errors.push(String(e)))
   page.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(-600))})
   page.on('request',req=>{if(req.url().startsWith('http'))errors.push(req.url())})
@@ -27,6 +31,7 @@ async function check(mobile){
   await padsVisible()
   await gold(350)
   await click('[data-p="8"]')
+  await on('#deck').waitFor({state:'visible'})
   await click('[data-id="0"]')
   await gold(275)
   await click('[data-p="8"]')
@@ -40,7 +45,7 @@ async function check(mobile){
   await on('#level strong').getByText('Amalienborg').waitFor()
   await padsVisible()
   await gold(350)
-  await click('[data-id="1"]');await click('[data-p="1"]');await gold(225)
+  await pick(1);await click('[data-p="1"]');await gold(225)
   await click('#level');await click('[data-map="2"]')
   await on('#level strong').getByText('Kastellet').waitFor()
   await padsVisible()
@@ -57,8 +62,8 @@ async function check(mobile){
   await click('#pause');await click('[data-page="guide"]');await click('.menurow[data-page="close"]')
   await click('#waves');await click('.menurow[data-page="close"]')
   await click('#pause');await click('[data-page="retry"]');await click('[data-page="reset"]');await gold(350)
-  await click('[data-id="1"]');await click('[data-p="2"]')
-  await click('[data-id="3"]');await click('[data-p="3"]')
+  await pick(1);await click('[data-p="2"]')
+  await pick(3);await click('[data-p="3"]')
   await gold(50)
   await click('#hero');await click('[data-person="2"]');await click('[data-pick="2"]')
   assert.match(await on('#hero').textContent(),/Andersen/)

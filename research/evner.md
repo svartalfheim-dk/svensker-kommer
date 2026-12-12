@@ -3,9 +3,9 @@
 ## Prøv det ved Christiansborg
 
 1. Tryk på heltens portræt nederst til højre. Vælg **Niels Bohr** og derefter **Placér Niels Bohr**. Vælg plusset lige ved den svenske bro. Vil du beholde Holger Danske, kan du gå direkte til **Placér helt**.
-2. Sæt **Solspejl** i det næste sving og opgradér det til niveau 2. Det koster 150 + 180 guld. Du har 20 af de oprindelige 350 tilbage.
+2. Tryk på **Byg forsvar**, vælg **Solvognen** og sæt den i det næste sving. Opgradér den til niveau 2. Det koster 150 + 180 guld. Du har 20 af de oprindelige 350 tilbage.
 3. Start bølgen. Bohrs puls rammer automatisk omkring hans plads. Prøv den blå **Kvantespring** efter cirka tre sekunder i hver af de første tre bølger. Det er en særskilt evne, der kan ramme længere væk.
-4. I browserprøven stod vi nu før bølge 4 med 20 liv og 427 guld. Tryk på Solspejlet og vælg **Ravdrage** for 270. Den lilla knap over kortene dukker op, når bølgen starter. Vent, til en flok står tæt, og tryk på den.
+4. I browserprøven stod vi nu før bølge 4 med 20 liv og 427 guld. Tryk på Solvognen og vælg **Ravdrage** for 270. Den lilla knap til evnen dukker op, når bølgen starter. Vent, til en flok står tæt, og tryk på den.
 5. Dragen flyver i syv spilsekunder. Den opsøger tætte grupper langs hele ruten. Op til ti solglimt rammer højst fem svenskere hver for 48 skade pr. træf. Tiden går tre gange så hurtigt ved 3×.
 6. Efter bølge 4 har Bohr 4 erfaring. Tryk på hans portræt og vælg **Træn til niveau 3** for 165 guld, eller vent tre bølger. Nu kan du gemme **Lysspektrum** til de få stærke, der slipper tæt på. Skaden deles mellem alle i cirklen.
 
@@ -15,7 +15,7 @@
 | --- | --- | --- |
 | [Ninja Kiwi om Bloons TD 6](https://store.steampowered.com/app/960090/Bloons_TD_6/?l=english) | De almindelige tårne har tre udviklingsveje. Beskrivelsen fremhæver 20 forbedringer og to særlige evner til helte. | En bane varer ti bølger. Tre niveauer og ét afgørende valg giver tid til at bruge det, man har købt. |
 | [Bloons Wiki om helte](https://bloons.fandom.com/wiki/Heroes_%28BTD6%29) | I et almindeligt solospil placerer man én helt. Helten får erfaring, og prisen for at købe næste niveau falder undervejs. | Én gratis helteplads blandt de ledige plusser. Hver gennemført bølge sænker træningsprisen. Man kan flytte helten mellem bølgerne. |
-| [Bloons Wiki om Summon Phoenix](https://bloons.fandom.com/wiki/Activated_Abilities_%28BTD6%29) og [Ironhide om Kingdom Rush](https://store.steampowered.com/app/246420/Kingdom_Rush___Tower_Defense/) | Wizard Monkey kan tilkalde en flyvende føniks i en begrænset periode. Kingdom Rush har blandt andet troldmænd, som tilkalder jordelementarer. | Solspejlet kan tilkalde en flyvende ravdrage. Et glimt søger en tæt flok, og den næste flok kan ligge et andet sted. |
+| [Bloons Wiki om Summon Phoenix](https://bloons.fandom.com/wiki/Activated_Abilities_%28BTD6%29) og [Ironhide om Kingdom Rush](https://store.steampowered.com/app/246420/Kingdom_Rush___Tower_Defense/) | Wizard Monkey kan tilkalde en flyvende føniks i en begrænset periode. Kingdom Rush har blandt andet troldmænd, som tilkalder jordelementarer. | Solvognen kan tilkalde en flyvende ravdrage. Et glimt søger en tæt flok, og den næste flok kan ligge et andet sted. |
 | [Ironhide om to helte i Alliance](https://www.ironhidegames.com/News/Details/341) og [udviklernes erfaringer fra Genesis](https://www.ironhidegames.com/News/Details/522) | To heltetryllerier kræver flere beslutninger under kampen. I Genesis blev særskilt udvikling af hvert tårn på tværs af baner omarbejdet efter spillerfeedback. | Én helt med to selvstændige knapper. Dobbelt så mange ens tårne giver flere mulige placeringer, men stadig én aktivering af typen. Du kan prøve alle helte fra første spil. |
 
 De to sider fra Bloons Wiki er spillerredigerede. Spillets navne, tal, helteevner og balanceforsøg herunder er vores egne. De historiske personer er skildret med faste portrætter. Evnerne er opdigtede.
@@ -74,19 +74,19 @@ Den blå evne bliver også stærkere på niveau 2 og 3. Første kolonne med evne
 
 ## Ni tårne med to veje til niveau 3
 
-Tryk på tårnet. Første opgradering er fælles. Næste gang køber du enten den grønne faste bonus eller den lilla aktive evne. Begge har samme pris, grundskade og rækkevidde på niveau 3. Den aktive vej beholder tårnets særlige virkning fra niveau 2. For eksempel leverer Møntgården med Guldregn 55 guld pr. hel bølge plus det, du får ved at bruge evnen.
+Tryk på tårnet. Første opgradering er fælles. Næste gang køber du enten den grønne faste bonus eller den lilla aktive evne. Begge har samme pris, grundskade og rækkevidde på niveau 3. Den aktive vej beholder tårnets særlige virkning fra niveau 2. For eksempel leverer Den Kgl. Mønt med Guldregn 55 guld pr. hel bølge plus det, du får ved at bruge evnen.
 
 | Forsvar | Byg / opgradér til 2 / opgradér til 3 | Niveau 2 | Niveau 3 · Fast bonus | Niveau 3 · Aktiv evne |
 | --- | --- | --- | --- | --- |
-| **Garder** | 75 / 90 / 135 | 22 skade pr. træf og længere rækkevidde. | **Dobbeltvagt** · Skyder omtrent 49 % oftere end på niveau 2. | **Vagtskifte** · Ram de seks forreste i området for 140 skade og stop dem i 2 sekunder. |
-| **Kanon** | 125 / 150 / 225 | 80 skade pr. træf og længere rækkevidde. | **Festfyrværk** · Eksplosionens radius vokser fra 1,7 til 2,45. | **Konfettiregn** · Lav et farvebrag på 220 skade på hver af de otte forreste i området. |
-| **Frosttårn** | 100 / 120 / 180 | 9 skade pr. træf og større område. | **Iskulde** · Sænker farten med 60 % i stedet for 40 %. | **Vintertid** · Frys alle i området i 5 sekunder og giv hver 50 skade. |
-| **Lynspir** | 175 / 210 / 315 | 63 skade på første mål og længere rækkevidde. | **Fem gnister** · Lynet kan ramme fem i stedet for tre. | **Nordlys** · Et lysbånd springer fra den forreste i området til op til 11 naboer. Hver mister 120 livspoint. |
-| **Klokketårn** | 125 / 150 / 225 | Giver 40 % højere tempo og større radius. | **Klokkespil** · Angribende naboer får 60 % højere tempo. | **Kimning** · Alle angribende forsvar i området angriber dobbelt så hurtigt i 7 sekunder. |
-| **Møntgård** | 150 / 180 / 270 | 55 guld pr. hel bølge. | **Kongemønt** · Giver 95 guld pr. hel bølge. | **Guldregn** · De syv forreste på hele banen giver hver 10 ekstra guld, hvis de vender om. |
-| **Solspejl** | 150 / 180 / 270 | 22 skade ved første træf og længere rækkevidde. | **Middagssol** · Strålen kan nå tredobbelt styrke. | **Ravdrage** · I 7 sekunder opsøger dragen tætte flokke over hele banen og rammer med solglimt. |
-| **Runesten** | 100 / 120 / 180 | Runen øger skaden med 50 %. | **Runemester** · Runen øger skaden med 65 %. | **Runekreds** · Alle i området tager dobbelt skade fra tårnene i 7 sekunder. |
-| **Vindmølle** | 125 / 150 / 225 | Vinden skubber fire ad gangen. | **Vestenvind** · Vinden når fem og skubber længere. | **Stormstød** · Ram alle i området for 75 skade og skub dem 8 skridt tilbage. Kong Kanel står fast. |
+| **Livgarden** | 75 / 90 / 135 | 22 skade pr. træf og længere rækkevidde. | **Dobbeltvagt** · Skyder omtrent 49 % oftere end på niveau 2. | **Vagtskifte** · Ram de seks forreste i området for 140 skade og stop dem i 2 sekunder. |
+| **Tivolikanonen** | 125 / 150 / 225 | 80 skade pr. træf og længere rækkevidde. | **Festfyrværk** · Eksplosionens radius vokser fra 1,7 til 2,45. | **Konfettiregn** · Lav et farvebrag på 220 skade på hver af de otte forreste i området. |
+| **Snedronningen** | 100 / 120 / 180 | 9 skade pr. træf og større område. | **Iskulde** · Sænker farten med 60 % i stedet for 40 %. | **Vintertid** · Frys alle i området i 5 sekunder og giv hver 50 skade. |
+| **Ørsteds lyn** | 175 / 210 / 315 | 63 skade på første mål og længere rækkevidde. | **Fem gnister** · Lynet kan ramme fem i stedet for tre. | **Nordlys** · Et lysbånd springer fra den forreste i området til op til 11 naboer. Hver mister 120 livspoint. |
+| **Rådhusklokken** | 125 / 150 / 225 | Giver 40 % højere tempo og større radius. | **Klokkespil** · Angribende naboer får 60 % højere tempo. | **Kimning** · Alle angribende forsvar i området angriber dobbelt så hurtigt i 7 sekunder. |
+| **Den Kgl. Mønt** | 150 / 180 / 270 | 55 guld pr. hel bølge. | **Kongemønt** · Giver 95 guld pr. hel bølge. | **Guldregn** · De syv forreste på hele banen giver hver 10 ekstra guld, hvis de vender om. |
+| **Solvognen** | 150 / 180 / 270 | 22 skade ved første træf og længere rækkevidde. | **Middagssol** · Strålen kan nå tredobbelt styrke. | **Ravdrage** · I 7 sekunder opsøger dragen tætte flokke over hele banen og rammer med solglimt. |
+| **Jellingstenen** | 100 / 120 / 180 | Runen øger skaden med 50 %. | **Runemester** · Runen øger skaden med 65 %. | **Runekreds** · Alle i området tager dobbelt skade fra tårnene i 7 sekunder. |
+| **Dybbøl Mølle** | 125 / 150 / 225 | Vinden skubber fire ad gangen. | **Vestenvind** · Vinden når fem og skubber længere. | **Stormstød** · Ram alle i området for 75 skade og skub dem 8 skridt tilbage. Kong Kanel står fast. |
 
 **R** bruger den første tårnevne i rækken. Du kan også trykke på den ønskede knap eller på tårnet og derefter **Aktivér**. Knapperne lyser, når der er mål. Venter du på Kimning, skal der være et angribende forsvar inden for klokkens rækkevidde. Ravdrage og Guldregn søger mål over hele banen.
 
@@ -94,7 +94,7 @@ To tårne af samme type deler én aktivering pr. bølge. Vælg det tårn, hvor e
 
 ## Hvornår betaler det sig at trykke?
 
-I en sammenligning af fem strategier begyndte alle 17 baner med almindelige priser og 350 guld. Hver bane brugte den samme helt og de samme planlagte pladser i de fem forsøg. Kanon og Solspejl blev købt først. Solspejlet blev opgraderet først. Helten fik erfaring uden købt træning. Hovedevnen og områdeevnen blev forsøgt fra sekund 8 og 11. Tårnevner blev forsøgt fra sekund 5 og dernæst, så snart der var et gyldigt mål.
+I en sammenligning af fem strategier begyndte alle 17 baner med almindelige priser og 350 guld. Hver bane brugte den samme helt og de samme planlagte pladser i de fem forsøg. Tivolikanonen og Solvognen blev købt først. Solvognen blev opgraderet først. Helten fik erfaring uden købt træning. Hovedevnen og områdeevnen blev forsøgt fra sekund 8 og 11. Tårnevner blev forsøgt fra sekund 5 og dernæst, så snart der var et gyldigt mål.
 
 | Valg af sidste opgradering | Vundne baner | Baner med alle 20 liv |
 | --- | ---: | ---: |

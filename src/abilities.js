@@ -6,7 +6,7 @@ import {portrait,icon,fairy} from './collection.js'
 
 export const cost=n=>`<span class="cost">${art(6)}${n}</span>`
 export const pretty=n=>n.toFixed(1).replace('.',',')
-const towerArt=i=>i<4?art(i):i<6?icon(i):fairy(i-6)
+export const towerArt=i=>i<4?art(i):i<6?icon(i):fairy(i-6)
 const close=`<button id="unpick" aria-label="Luk">${svg('close')}</button>`
 const action=(id,label,used)=>`<button id="${id}" class="magic" ${used?'disabled':''}>${svg('star')} ${used?'Brugt i denne bølge':label}</button>`
 
@@ -32,7 +32,11 @@ function towerPanel(g,p){
     <span><small>${label}</small>${cost(t.upgrade)}</span><b>${name}</b>${desc}</button>`
   const stats=a.type===5?`+${t.income} guld pr. hel bølge · ${live?'Nu +'+a.deposit:'Salgsværdi 30 %'}`:
     a.type===4?`+${Math.round(100*t.aura)} % tempo · Radius ${pretty(t.range)}<br>${a.neighbours} forsvar inden for rækkevidde`:
-    `Skade ${t.hit} · Rækkevidde ${pretty(g.range(a))}${a.boost?'<br>Klokketårn giver +'+Math.round(a.boost*100)+' % tempo':''}`
+    `Skade ${t.hit} · Rækkevidde ${pretty(g.range(a))}${a.boost?'<br>Rådhusklokken giver +'+Math.round(a.boost*100)+' % tempo':''}`
+  const effect=a.type===2?'Frost · −'+Math.round(100*(1-t.slow))+' % fart':
+    a.type===3?'Lyn til '+t.jumps+' mål':
+    a.type===7?'Rune · +'+Math.round(t.rune*100)+' % skade':
+    a.type===8?'Skubber op til '+(t.tier+2)+' mål':''
   const choice=a.rank===1?`<p class="next-rank">${s.second}</p>
     <button class="buy" id="upgrade" data-cost="${t.upgrade}">Opgradér til niveau 2 ${cost(t.upgrade)}</button>`:
     a.rank===2?`<small>Vælg én vej til niveau 3</small>
@@ -41,7 +45,7 @@ function towerPanel(g,p){
     a.path===1?`<small>Aktiv · 1 pr. type pr. bølge</small><h3>${s.active}</h3><p>${s.activeDesc}</p>
       ${live?action('castNow','Aktivér '+s.active,!g.canCast(p.i)):''}`:
     `<small>Fast bonus · ${s.master}</small><p>${t.max}</p>`
-  return `${close}<small>Niveau ${a.rank}${p.y?' · Tagplads':''}</small><h3>${t.name}</h3><p>${stats}</p>
+  return `${close}<small>Niveau ${a.rank}${p.y?' · Tagplads':''}</small><h3>${t.name}</h3><p class="origin">${t.origin}</p><p>${effect?effect+'<br>':''}${stats}</p>
     ${canAim(a.type)?`<button id="aim" title="Skift målprioritet">Mål · ${targets[a.aim]} ${svg('restart')}</button>`:''}
     ${a.copy?'<small>Bronzekopi · Forsvinder efter bølgen</small>':choice+`<button id="sell">Sælg ${cost(g.refund(p.i))}</button>`}`
 }
@@ -74,7 +78,7 @@ export function activate(h,i){
   const g=h.g
   if(g.state!=='running')return
   const ok=i<0?g.burst():g.castTower(i)
-  if(ok){h.spot=h.picked=h.hover=-1;h.refresh()}
+  if(ok)h.cancel(false,true)
   else h.toast((i<0?g.burstBlock:g.castBlock)||'Vent på et mål i området.')
 }
 

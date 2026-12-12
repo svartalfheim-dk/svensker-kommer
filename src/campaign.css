@@ -8,88 +8,15 @@
 #level svg{flex-shrink:0}
 #hero b{white-space:normal;line-height:1.04}
 #hero small{white-space:nowrap;display:block;margin-bottom:3px}
-#deck .card[data-price]{height:clamp(115px,16vh,151px);width:100%;max-width:138px}
-#deck .card[data-price] strong{font-size:clamp(12px,1.27vw,21px)}
-#deck .card[data-price] .portrait{height:auto;aspect-ratio:1;width:min(95%,calc(16vh - 33px));max-height:calc(100% - 35px);bottom:50px}
-#deck .card:nth-child(n+5)[data-price] .portrait{bottom:53px;max-height:calc(100% - 49px);width:min(86%,calc(16vh - 51px))}
-#deck .card[data-price] .art{aspect-ratio:1;object-fit:contain}
-#deck .card[data-price] .cost{margin-top:0}
-#deck .card[data-price] kbd{font-size:11px;width:17px}
-@media(min-width:566px),(orientation:landscape){
-  :root{--action-w:clamp(206px,20vw,306px);--deck-h:clamp(115px,16vh,151px)}
-  #actions{display:grid;width:var(--action-w);grid-template-columns:1fr 24%;height:var(--deck-h);grid-template-rows:44% 47%;gap:9% 4.5%}
-  #actions button{height:100%;width:100%;min-height:0;min-width:0}
-  #actions #start{grid-column:span 2;padding:4px 10px}
-  #actions #hero{padding:0 5px 0 33%;justify-content:start}
-  #actions #hero .art{font-size:min(4.55vw,7.8vh);left:-2px}
-  #actions #hero b{font-size:clamp(13px,1.22vw,19px)}
-  #deck{right:calc(var(--gutter) + var(--action-w) + 1.6vw);gap:clamp(6px,.78vw,14px)}
-  #deck .card[data-price]{height:var(--deck-h);min-width:0;flex:1}
-}
-@media(max-width:1100px),(max-height:714px){
-  :root{--deck-h:clamp(89px,14.2vh,116px);--action-w:clamp(147px,21vw,218px)}
-  #deck .card[data-price] .portrait{bottom:41px;width:min(100%,calc(var(--deck-h) - 27px))}
-  #deck .card:nth-child(n+5)[data-price] .portrait{bottom:42px;width:min(86%,calc(var(--deck-h) - 40px));max-height:calc(100% - 35px)}
-  #deck .card:before{bottom:41px}
-  #deck .card[data-price] strong{font-size:clamp(10px,1.31vw,16px)}
-  #deck .card[data-price] .cost{font-size:14px}
-  #actions #start{font-size:clamp(14px,1.9vw,21px)}
-  #actions #hero .art{font-size:min(4.7vw,7.1vh)}
-  #actions #hero b{font-size:clamp(11px,1.3vw,16px)}
-  #actions #hero>span:not(.art){display:block}
-  #actions #hero small{font-size:9px;letter-spacing:.3px}
-  #actions #speed{font-size:18px}
-  #actions #speed svg{width:13px}
-}
-@media(max-width:890px),(max-height:520px){
-  :root{--deck-h:81px;--action-w:clamp(124px,20vw,180px)}
-  #deck .card[data-price] .portrait{bottom:34px;width:min(98%,55px)}
-  #deck .card:nth-child(n+5)[data-price] .portrait{bottom:35px;width:min(88%,46px)}
-  #deck .card[data-price] .cost{font-size:12px}
-  #deck .card[data-price] strong{font-size:clamp(10px,1.34vw,14px)}
-  #deck .card:before{bottom:34px}
-  #deck .card kbd{display:none}
-  #deck{gap:5px}
-  #actions #hero .art{font-size:38px}
-  #actions #hero{padding-left:33px;padding-right:2px}
-  #actions #hero small{font-size:8px;margin-bottom:0}
-  #actions #hero b{font-size:11px}
-  #actions #start{font-size:15px;gap:4px;padding-inline:5px}
-  #actions #speed{font-size:15px}
-  #actions #speed svg{display:none}
-}
-@media(max-width:690px) and (orientation:landscape){
-  #deck .card[data-price] strong{display:none}
-  #deck .card[data-price]:before{bottom:21px}
-  #deck .card[data-price] .portrait,#deck .card:nth-child(n+5)[data-price] .portrait{bottom:24px;width:92%}
-  :root{--deck-h:67px}
-  #actions #hero small{display:none}
-  #actions #hero .art{font-size:30px}
-  #actions #start{font-size:13px}
-}
 @media(max-width:565px) and (orientation:portrait){
-  :root{--card-h:clamp(63px,18vw,82px);--gutter:11px}
+  :root{--gutter:11px}
   #level{min-width:0;margin-right:auto}
   #level strong{max-width:38vw;font-size:clamp(13px,3.8vw,16px);text-wrap:balance}
-  #deck{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 5px}
-  #deck .card[data-price]{height:var(--card-h);width:calc(20% - 4.1px);max-width:95px}
-  #deck .card[data-price] .portrait{bottom:32px;width:min(92%,12vw);max-height:calc(100% - 23px)}
-  #deck .card:nth-child(n+5)[data-price] .portrait{bottom:33px;width:min(91%,10vw);max-height:calc(100% - 30px)}
-  #deck .card[data-price] strong{font-size:clamp(10px,3vw,14px)}
-  #actions{bottom:calc(2 * var(--card-h) + 31px)}
-  #actions #hero{padding:0;width:44px}
-  #actions #hero .art{font-size:44px}
-  #actions #hero>span:not(.art){display:none}
-  #actions #start{min-width:116px;max-width:36vw}
-  #camera{bottom:calc(2 * var(--card-h) + 35px);gap:5px;left:var(--gutter)}
-  .bubble{bottom:calc(100% + 73px);max-width:90vw}
   .resources{top:56px}
   #book{flex-shrink:0}
 }
 @media(max-width:363px) and (orientation:portrait){
-  #actions #start{min-width:95px;font-size:13px}
   #camera .square{width:28px;height:30px}
-  #actions #speed{width:34px}
   #level strong{max-width:33vw}
 }
 dialog.heroes{width:min(898px,95vw)}
