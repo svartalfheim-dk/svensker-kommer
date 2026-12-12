@@ -40,7 +40,7 @@ test('De fire forsvar har forskellige effekter på en samlet gruppe',()=>{
     assert.ok(specs(type,3).hit>specs(type,1).hit)
   }
 })
-const strategies=[[2,3,5,0,4,7,8,1,6],[3,6,2,1,5,0,4,8,7],[1,6,0,3,7,2,5,8,9,4]]
+import {strategies} from '../tools/plans.mjs'
 for(let i=0;i<maps.length;i++){
   const name=maps[i].name
   test(name+' har tilgængelige byggepladser og en sammenhængende rute',()=>{

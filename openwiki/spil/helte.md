@@ -1,14 +1,12 @@
 ---
 type: concept
 title: Heltene og deres evner
-description: Fire spilbare helte med kilder, progression og evner samt ni kandidater til fremtidige kort.
+description: Alle 13 helte og sagnfigurer, deres kilder, progression og bedste tidspunkt for aktivering.
 tags: [heroes, progression, history]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T12:44:50.518Z
+    at: 2026-12-12T13:33:51.124Z
 sources:
-  - id: openwiki-source-58d597f318e38c25586ab97e
-    resource: repo://research/helte.md
   - id: openwiki-source-94799c4e01d976ae4e795b96
     resource: repo://src/collection.js
   - id: openwiki-source-945324d469a9bd5bdcf56094
@@ -17,7 +15,9 @@ sources:
     resource: repo://src/helte.js
   - id: openwiki-source-f17dac415363235bca07c2b4
     resource: repo://tests/collection.test.js
-generated: { by: "codex", at: "2026-12-12T12:44:50.518Z" }
+  - id: openwiki-source-c5905cd6a41500e3a102556d
+    resource: repo://tests/udvidelse.test.js
+generated: { by: "codex", at: "2026-12-12T13:33:51.124Z" }
 ---
 
 # Heltene og deres evner
@@ -48,8 +48,20 @@ Helten stiger automatisk i bølge 4 og 8. Niveauet er en del af den aktuelle ban
 
 En ælling bevæger sig med 35 % af det sædvanlige tempo og modtager 35 % ekstra skade. De svenskere, der kommer efter trylleriet, går fri. Stjernekort giver 50 % ekstra rækkevidde og 35 % ekstra angrebstempo. Det udvider ikke klokkens område. [Regeltestene](../../tests/collection.test.js) dækker varighed, låsning og udvalgte grænsetilfælde.
 
-## Hvem er den næste?
+## Hvem giver dig en anden måde at spille på?
 
-[Hele kataloget med 13 kandidater, kilder og begrænsninger](../../research/helte.md) peger først på billedhuggeren **Anne Marie Carl Nielsen**, der kunne lave en midlertidig afstøbning af et eksisterende tårn. **Gefion** kunne pløje en kort omvej ved Kastellet, mens **Arne Jacobsen** kunne flytte en fejlanbragt bygning. Dronning Dagmar, Anna Ancher, Inge Lehmann, Margrete 1., H.C. Ørsted og Carl Nielsen er også beskrevet i kataloget. De ni er idéer til senere versioner.
+[Det oprindelige heltekatalog](../../research/helte.md) gemmer både kilderne og de tidlige idéer. Alle ni ekstra helte kan nu vælges. Evnerne virker med ét tryk. Har du ingen ledig plads til en kopi, kan du sælge et tårn og prøve igen.
 
-Læs [målingerne af helte og tårne](strategi.md) og [forslag til næste by](../danmark/nye-baner.md).
+| Helt | Evne | Et godt øjeblik |
+| --- | --- | --- |
+| Gefion | Plovfuren | De forreste er i sikker afstand, men der kommer flere lige efter. De bageste bremses først. |
+| Anne Marie Carl-Nielsen | Bronzekopi | Du har en dyr angriber og en ledig plads nær fronten. Kopien forsvinder, når bølgen slutter. Du kan hverken sælge eller opgradere den. |
+| Arne Jacobsen | Ny tegning | Sælg en angriber til fuld pris, og køb en anden med rabat i samme bølge. |
+| Dronning Dagmar | Nådegaven | En fjende er ved porten. Skjoldet tager kun det næste tab af liv. |
+| Anna Ancher | Solstrejf | Du kan snart vende flere af de forreste. De giver ekstra guld i sollyset. |
+| Inge Lehmann | Ekko | Mange er lige på vej ind i forsvarets rækkevidde. Første træf på hver bliver kraftigere. |
+| Margrete 1. | Tre riger | Samme svensker er inden for rækkevidde af tre forskellige slags forsvar. |
+| H.C. Ørsted | Kompasnålen | En hårdfør svensker står tæt på andre. De nærmeste naboer får også gnister. |
+| Carl Nielsen | Paukeslag | Begge dine dyreste angribere har fjender tæt på og kan bruge de ekstra ture. |
+
+[Prøverne af de ni evner](../../tests/udvidelse.test.js) dækker også afviste aktiveringer, effekter på efternølere og salg mellem to slag. Se [samspillet med tårnene](strategi.md), [heltenes lyde](../udvikling/lyd.md) og [de stedbundne opgaver](../danmark/nye-baner.md).

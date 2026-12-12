@@ -4,7 +4,7 @@ okf_version: "0.2"
 
 # Filer
 
-- [Find rundt i Københavns Forsvar](quickstart.md) - Spil en bølge, slå et sted op, eller find dokumentation, forskning, kilder og prøver til næste ændring.
+- [Find rundt i Svenskerne Kommer!](quickstart.md) - Start Svenskerne Kommer!, rejs mellem 17 baner, og find vej til spilregler, kilder, kode, lyd og prøver.
 
 # Mapper
 

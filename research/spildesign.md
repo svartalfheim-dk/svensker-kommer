@@ -1,6 +1,6 @@
 # Hvornår er en klokke mere værd end endnu et forsvar?
 
-Københavns Forsvar har ti bølger på hver bane. Spillerens vigtigste valg er derfor, hvad der skal beskytte byen nu, og hvad der først får værdi senere. En aktiv helteevne giver spilleren en opgave midt i bølgen. En støttebygning giver en grund til at kigge på afstanden mellem husene. En økonomibygning gør det risikabelt at spare op. De tre valg kan prøves af hver for sig.
+Svenskerne Kommer! har ti bølger på hver bane. Spillerens vigtigste valg er derfor, hvad der skal beskytte byen nu, og hvad der først får værdi senere. En aktiv helteevne giver spilleren en opgave midt i bølgen. En støttebygning giver en grund til at kigge på afstanden mellem husene. En økonomibygning gør det risikabelt at spare op. De tre valg kan prøves af hver for sig.
 
 ## Seks spil med forskellige svar
 
@@ -93,3 +93,9 @@ Dette er faste, reproducerbare strategier. Den samme spiller kan træffe langt f
 | 3 | Sammenlign et sidste niveau med fast bonus med et valg mellem hurtig enkeltvirkning og længere rækkevidde for ét af de nuværende forsvar. | Kan spilleren forklare, hvorfor valget ændrer sig mellem den lange rute ved Amalienborg og svinget ved Christiansborg? Vent med flere grene og permanente bonusser mellem baner. |
 
 Se også [forslag til flere danske helte](helte.md) og [steder til nye baner](steder.md).
+
+## Prøve på tværs af hele Danmark
+
+Det oprindelige forsøg ovenfor fastholder de første tre kort og fire helte for at bevare sammenligningen. [De nye spilprøver](../tests/quests.test.js) gennemfører hver af de 17 baner med sin egen opgave opfyldt gennem sidste bølge. Hvert gennemløb henter en gemt opstilling i bølge 6. [Banetesten](../tests/game.test.js) bruger desuden en blandet standardstyrke og lader en ubeskyttet bane tabe.
+
+En fejlet prøve ved Roskilde illustrerer, hvorfor rækkefølgen gør en forskel. De dyre lynspir kræver tidlige investeringer. En opstilling med to spir samlet på samme del af ruten kunne tabe i sidste bølge. Testens vindende opstilling fordeler dem mellem plads 2 og 7. Det viser én mulig vej gennem udfordringen. Hvor hurtigt nye spillere lærer at læse banen, kræver afprøvning med mennesker.

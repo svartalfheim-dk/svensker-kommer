@@ -1,5 +1,6 @@
 import * as T from 'three'
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
+import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import tower from '../assets/spir.glb'
 export const {PI,sin,cos}=Math, TAU=2*PI
 export const stone='#ded0ad', gold='#efac2e',teal='#43877d',green='#558923', red='#dc1628',ink='#213039', milk='#fff3d4'
@@ -22,6 +23,28 @@ export function shapeOf(points){
 }
 export async function getSpire(){
   return (await new GLTFLoader().parseAsync(tower.buffer.slice(tower.byteOffset,tower.byteOffset+tower.byteLength),'')).scene
+}
+// SolidCraft exports metres. Each 100 mm in the model represents one map unit.
+// Bake each body's paint into the vertices so a landmark takes a single draw call.
+export async function paintedModel(bytes){
+  const buffer=bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength)
+  const {scene}=await new GLTFLoader().parseAsync(buffer,'')
+  scene.scale.multiplyScalar(10)
+  scene.updateMatrixWorld(true)
+  const parts=[]
+  scene.traverse(m=>{
+    if(!m.isMesh)return
+    const g=m.geometry.index?m.geometry.toNonIndexed():m.geometry.clone()
+    g.applyMatrix4(m.matrixWorld)
+    for(const key of Object.keys(g.attributes))if(key!=='position'&&key!=='normal')g.deleteAttribute(key)
+    const n=g.attributes.position.count,colors=new Float32Array(n*3)
+    for(let j=0;j<n;j++)m.material.color.toArray(colors,3*j)
+    g.setAttribute('color',new T.BufferAttribute(colors,3))
+    parts.push(g)
+  })
+  const geometry=mergeGeometries(parts)
+  geometry.userData.keep=true
+  return geometry
 }
 const baseGeos=new Map(),plain=new T.MeshLambertMaterial()
 function geo(key,f){

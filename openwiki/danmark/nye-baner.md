@@ -1,57 +1,59 @@
 ---
 type: roadmap
-title: Hvilken by skal vi bygge næste gang?
-description: Fjorten stedforslag med kilder og spilmuligheder samt vejen til en fjerde bane.
-tags: [roadmap, landmarks, level-design]
+title: Danmarks 17 baner og deres vartegn
+description: Alle baner, deres særpræg og kanelopgaver samt krav til nye steders geometri, spilrute og kamera.
+tags: [level-design, architecture, landmarks, campaign]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T12:44:50.518Z
+    at: 2026-12-12T13:33:51.124Z
 sources:
   - id: openwiki-source-fa7dd566ce666c98ed26d300
     resource: repo://research/steder.md
+  - id: openwiki-source-c2c49edc99514948b55f74ad
+    resource: repo://src/campaign.js
   - id: openwiki-source-94799c4e01d976ae4e795b96
     resource: repo://src/collection.js
   - id: openwiki-source-945324d469a9bd5bdcf56094
     resource: repo://src/game.js
+  - id: openwiki-source-d108f687449b962ddcdaeba8
+    resource: repo://src/main.js
+  - id: openwiki-source-685cf0bb7ff861124f5cce5d
+    resource: repo://src/oest.js
+  - id: openwiki-source-2ac009d471a48d1ef294e16d
+    resource: repo://src/quests.js
   - id: openwiki-source-fb11b2153ceb9e68041e2646
     resource: repo://src/render.js
-  - id: openwiki-source-e212e26a03ac8026ae182d90
-    resource: repo://src/steder.js
-generated: { by: "codex", at: "2026-12-12T12:44:50.518Z" }
+  - id: openwiki-source-9cc4ea7cbd0f2f976e4f6550
+    resource: repo://src/tour.js
+  - id: openwiki-source-f4b9ece17b2f45ea11f3e9e3
+    resource: repo://src/vest.js
+  - id: openwiki-source-7cd02529226e48ae271d6f6c
+    resource: repo://tests/quests.test.js
+generated: { by: "codex", at: "2026-12-12T13:33:51.124Z" }
 ---
 
-# Hvilken by skal vi bygge næste gang?
+# Danmarks 17 baner og deres vartegn
 
-I **Bybogen → Danmark rundt** kan man læse om fjorten steder. De er oplæg til fremtidige baner. De tre spilbare baner er fortsat Christiansborg, Amalienborg og Kastellet.
+Tryk på skjoldet i spillet eller brug **K**. Vælg et område på kortet. Alle steder er åbne fra begyndelsen. På mindre skærme erstatter fire områdeknapper kortet. En sejr med den lokale opgave opfyldt gennem hele sidste bølge giver en kanelbolle. Du finder kravet i pausen eller med **O**.
 
-## Hvilke tre bør prøves først?
+## Fra Slotsholmen til Bornholm
 
-**Aarhus Rådhus** giver et enkelt forsøg. [Aarhus Stadsarkiv](https://stadsarkiv.aarhus.dk/nyheder/2019/hvad-var-byraadets-bedste-beslutning-i-1940-erne) fortæller om debatten, der førte til tårnet og marmoret. Lad spilleren vælge en side af uret før bølgen. Når klokken slår, arbejder forsvarene på den side hurtigere. Kan man genkende tårnet fra spillets kamera og forudsige, hvilke pladser der får hjælp?
+| Område | Steder | Et valg på banen |
+| --- | --- | --- |
+| København | Christiansborg, Amalienborg, Kastellet, Rundetårn | Brug gardere på begge tagpladser på Christiansborg. På Rundetårn kræver opgaven Tycho Brahe og et fuldt opgraderet solspejl. |
+| Jylland | Aarhus Rådhus, Ribe Domkirke, Rubjerg Knude Fyr, Utzon Center, Jellingmonumenterne | I Aarhus skal arkitekten Arne Jacobsen med. I Ribe skal begge klokketårne stå, så de hjælper et forsvar. |
+| Fyn og Storebælt | Egeskov Slot, H.C. Andersens Hus, Storebæltsforbindelsen, Trelleborg | Egeskov belønner to ens forsvar på de høje pladser. På Trelleborg er opgaven at bygge præcis fire forskellige typer. |
+| Sjælland og øerne | Kronborg, Roskilde Domkirke, Møns Klint, Hammershus | På Kronborg skal Holger klare sig med højst seks forsvar. Roskildes tvillingespir inspirerede kravet om to fuldt opgraderede lynspir. |
 
-**Ribe Domkirke** har et fladtoppet [Borgertårn med to gamle klokker](https://www.ribe-domkirke.dk/besoeg/borgertaarnet). Giv dem hver en funktion. Den ene redder et liv, den anden bremser flokken. Prøv først med et valg mellem bølgerne, så spilleren kun skal betjene helten midt i kampen.
+Se [alle opgaver](../../src/quests.js), [reglerne for forsvaret](../spil/strategi.md) og [vinderprøverne](../../tests/quests.test.js).
 
-**Kronborg** binder [sagnet om Holger](https://kronborg.dk/viden/holger-danske) til en genkendelig slotsgård. Skal kæmpen vågne nu, eller skal han sove endnu en bølge og blive stærkere? En stedbonus bør kunne anvendes med alle helte.
+## Sådan blev stederne valgt
 
-## Resten af Danmark
+De første udvidelser var Aarhus Rådhus, Ribe Domkirke og Kronborg. Et sted skulle kunne genkendes, rumme en historie og inspirere til en beslutning. [Det oprindelige notat](../../research/steder.md) gemmer kilder og alternativer. Idéen om at lade klokken styre tempoet i Aarhus er stadig et forslag. I det færdige spil er det rådhusets arkitekt og tagpladser, der indgår i udfordringen.
 
-| Sted | Forslag, der bygger på stedets form eller historie |
-| --- | --- |
-| Egeskov Slot | Spejl to tårne ved søen, så de deler en forbedring. |
-| Rubjerg Knude Fyr | Ryk én plads ind i landet, før sandet flytter sig. |
-| Utzon Center | Vælg mellem læ i gården og skiftende vind på kajen. |
-| Jellingmonumenterne | Brug en glød, der vandrer fra høj til høj. |
-| H.C. Andersens Hus | Fold en eventyrsti ud af et papirklip. |
-| Storebæltsforbindelsen | Fordel forsyninger mellem tog og biler. |
-| Trelleborg | Drej hjælperne mellem voldens fire porte. |
-| Roskilde Domkirke | Åbn pladser i samme rækkefølge som kapellerne kom til. |
-| Rundetårn | Vælg, hvilken omgang af sneglegangen et tårn skal dække. |
-| Møns Klint | Saml fossilpar og vælg, hvornår de skal bruges. |
-| Hammershus | Byg murene op undervejs. |
+## Tilføj et sted
 
-[Kilder for alle fjorten steder og usikkerheder i målene](../../research/steder.md) hører til designarbejdet. De korte tekster til spillet findes i [stedkataloget](../../src/steder.js).
-
-## Fra forslag til spilbar bane
-
-En ny post i listen over udflugter giver kun et opslag. En spilbar bane skal have et kort med rute, pladser, kamera og sværhedsgrad i [spilreglerne](../../src/game.js). [Visningen](../../src/render.js) vælger bygninger og omgivelser ud fra samme indeks. Tilføj terræn, miniature, tre kildetjekkede stop og udsnit i [Bybogen](bybogen.md). Tilpas faste antal i menuer, kameravalg og prøver, især de ni stempler. Bevar rækkefølgen af de eksisterende baner, så deres lokale stjerner og stempler stadig passer.
-
-Afprøv først, om man kan se ruten hele vejen rundt. Test dernæst et gennemspil med almindelig økonomi og et uden forsvar. Se [bygning og kontrol](../udvikling/byg-og-test.md).
+1. Modellér de karakteristiske former i SolidCraft. Brug [geometrioversigten](../../research/geometri.md) til at sammenligne størrelser. Afkort afstande med omtanke, så eksempelvis tårnene kan skelnes fra den normale spilvinkel.
+2. Lad stedets interne indeks være stabilt. [Rækkefølgen på kortet](../../src/tour.js) er separat. Det gør det muligt at flytte en bane mellem kapitler og bevare dens stempler. Københavns tre oprindelige scener har egne funktioner. De næste fjorten fordeles mellem [vest](../../src/vest.js) og [øst](../../src/oest.js). Vælg den rigtige gruppe, og kontrollér forskydningen fra det globale nummer til gruppens lokale indeks.
+3. Beskriv terræn, rute, pladser, perspektiv og tre kildebelagte kort med kameramål som i [vestdata](../../src/vest-data.js) eller [østdata](../../src/oest-data.js). Bygninger og [Bybog](bybogen.md) skal vise samme sted.
+4. Afprøv [ruten](../../tests/game.test.js), alle byggefelter og den særlige opgave. Tjek billederne på telefon og computer. En gavl kan dække et ellers gyldigt plus. Gem det opdaterede miniaturebillede, og [byg den selvstændige fil](../udvikling/byg-og-test.md).

@@ -1,0 +1,315 @@
+{
+  "commands": [
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Part1",
+        "body_name": "Part1",
+        "center": [
+          0,
+          -235,
+          29
+        ],
+        "length": 133,
+        "width": 103,
+        "height": 58
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Part2",
+        "body_name": "Part2",
+        "center": [
+          0,
+          -235,
+          89
+        ],
+        "length": 116,
+        "width": 82,
+        "height": 70
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Part3",
+        "body_name": "Part3",
+        "center": [
+          0,
+          -235,
+          391
+        ],
+        "length": 95,
+        "width": 64,
+        "height": 672
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Part4",
+        "body_name": "Part4",
+        "center": [
+          0,
+          -235,
+          783
+        ],
+        "length": 84,
+        "width": 59,
+        "height": 398
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Part5",
+        "body_name": "Part5",
+        "center": [
+          0,
+          -235,
+          988
+        ],
+        "length": 89,
+        "width": 63,
+        "height": 12
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Part6",
+        "body_name": "Part6",
+        "center": [
+          0,
+          -235,
+          1002
+        ],
+        "length": 24,
+        "width": 24,
+        "height": 18
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Part7",
+        "body_name": "Part7",
+        "center": [
+          0,
+          235,
+          29
+        ],
+        "length": 133,
+        "width": 103,
+        "height": 58
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Part8",
+        "body_name": "Part8",
+        "center": [
+          0,
+          235,
+          89
+        ],
+        "length": 116,
+        "width": 82,
+        "height": 70
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Part9",
+        "body_name": "Part9",
+        "center": [
+          0,
+          235,
+          391
+        ],
+        "length": 95,
+        "width": 64,
+        "height": 672
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Part10",
+        "body_name": "Part10",
+        "center": [
+          0,
+          235,
+          783
+        ],
+        "length": 84,
+        "width": 59,
+        "height": 398
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Part11",
+        "body_name": "Part11",
+        "center": [
+          0,
+          235,
+          988
+        ],
+        "length": 89,
+        "width": 63,
+        "height": 12
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Part12",
+        "body_name": "Part12",
+        "center": [
+          0,
+          235,
+          1002
+        ],
+        "length": 24,
+        "width": 24,
+        "height": 18
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Part13",
+        "body_name": "Part13",
+        "center": [
+          0,
+          0,
+          371
+        ],
+        "length": 62,
+        "width": 455,
+        "height": 39
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Part14",
+        "body_name": "Part14",
+        "center": [
+          0,
+          0,
+          675
+        ],
+        "length": 62,
+        "width": 455,
+        "height": 39
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Part15",
+        "body_name": "Part15",
+        "center": [
+          0,
+          0,
+          929
+        ],
+        "length": 62,
+        "width": 455,
+        "height": 39
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#868993",
+        "bodies": [
+          "Part1",
+          "Part7"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#c0c5bf",
+        "bodies": [
+          "Part2",
+          "Part8"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#d5d8d1",
+        "bodies": [
+          "Part3",
+          "Part9"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#e9e9df",
+        "bodies": [
+          "Part4",
+          "Part10"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#948f85",
+        "bodies": [
+          "Part5",
+          "Part11"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#db3723",
+        "bodies": [
+          "Part6",
+          "Part12"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#e1e7de",
+        "bodies": [
+          "Part13",
+          "Part14",
+          "Part15"
+        ]
+      }
+    }
+  ]
+}

@@ -23,7 +23,7 @@ test('Historiekort og quizzer har en navngiven kilde og ét korrekt svar',()=>{
 test('Helt låses, når bølgen starter. Evnen stiger ved bølge fire og otte',()=>{
   const g=new Game()
   assert.equal(g.hero,0)
-  assert.ok(g.chooseHero(1));assert.ok(g.chooseHero(3));assert.ok(!g.chooseHero(9))
+  assert.ok(g.chooseHero(1));assert.ok(g.chooseHero(3));assert.ok(!g.chooseHero(powers.length))
   g.start();assert.ok(!g.chooseHero(2))
   assert.equal(g.hero,3);assert.equal(g.heroRank,1)
   g.wave=4;assert.equal(g.heroRank,2)

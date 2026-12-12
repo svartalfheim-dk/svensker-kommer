@@ -1,5 +1,5 @@
 import {chromium} from 'playwright'
-import {steder,udflugter} from '../src/steder.js'
+import {steder} from '../src/steder.js'
 import {helte} from '../src/helte.js'
 import assert from 'node:assert/strict'
 const browser=await chromium.launch({args:['--enable-unsafe-swiftshader']})
@@ -43,7 +43,7 @@ try{
       await page.locator('.seal').waitFor()
     }
     await click('[data-page="atlas"]')
-    assert.equal(await page.locator('.places details').count(),udflugter.length)
+    assert.equal(await page.locator('.places details').count(),steder.length)
     await click('[data-page="book"]')
     const after=await page.evaluate(()=>{
       const g=app.game,v=app.view
@@ -54,9 +54,9 @@ try{
     console.log(id,after)
   }
   await page.reload();await ready()
-  assert.equal(await page.evaluate(()=>app.seals.size),9)
+  assert.equal(await page.evaluate(()=>app.seals.size),steder.length*3)
   assert.deepEqual(errors,[])
-  console.log('Alle ni stempler bevaret ved genindlæsning')
+  console.log('Alle stempler bevaret ved genindlæsning')
 }finally{
   await browser.close()
 }

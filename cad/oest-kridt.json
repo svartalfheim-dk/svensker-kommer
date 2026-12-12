@@ -1,0 +1,273 @@
+{
+  "commands": [
+    {
+      "command": "solid.cone",
+      "params": {
+        "operation": "new",
+        "name": "Part1",
+        "body_name": "Part1",
+        "radius": 195,
+        "base": [
+          0,
+          0,
+          0
+        ],
+        "height": 94,
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "top_radius": 164
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "operation": "new",
+        "name": "Part2",
+        "body_name": "Part2",
+        "radius": 164,
+        "base": [
+          0,
+          0,
+          94
+        ],
+        "height": 45,
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "top_radius": 158
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "operation": "new",
+        "name": "Part3",
+        "body_name": "Part3",
+        "radius": 158,
+        "base": [
+          0,
+          0,
+          139
+        ],
+        "height": 156,
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "top_radius": 141
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "operation": "new",
+        "name": "Part4",
+        "body_name": "Part4",
+        "radius": 142,
+        "base": [
+          0,
+          0,
+          295
+        ],
+        "height": 8,
+        "axis": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "operation": "new",
+        "name": "Part5",
+        "body_name": "Part5",
+        "radius": 142,
+        "base": [
+          0,
+          0,
+          303
+        ],
+        "height": 203,
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "top_radius": 138
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "operation": "new",
+        "name": "Part6",
+        "body_name": "Part6",
+        "radius": 138,
+        "base": [
+          0,
+          0,
+          506
+        ],
+        "height": 33,
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "top_radius": 134
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "operation": "new",
+        "name": "Part7",
+        "body_name": "Part7",
+        "radius": 134,
+        "base": [
+          0,
+          0,
+          539
+        ],
+        "height": 91,
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "top_radius": 128
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "operation": "new",
+        "name": "Part8",
+        "body_name": "Part8",
+        "radius": 130,
+        "base": [
+          0,
+          0,
+          630
+        ],
+        "height": 16,
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "top_radius": 128
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "operation": "new",
+        "name": "Part9",
+        "body_name": "Part9",
+        "radius": 128,
+        "base": [
+          0,
+          0,
+          646
+        ],
+        "height": 24,
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "top_radius": 108
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#d9ccb2",
+        "bodies": [
+          "Part1"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#e8e1c4",
+        "bodies": [
+          "Part2"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#fff6de",
+        "bodies": [
+          "Part3"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#aaa191",
+        "bodies": [
+          "Part4"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#fff6df",
+        "bodies": [
+          "Part5"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#e2d9bf",
+        "bodies": [
+          "Part6"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#f8ebd3",
+        "bodies": [
+          "Part7"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#6b6d38",
+        "bodies": [
+          "Part8"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#80a63e",
+        "bodies": [
+          "Part9"
+        ]
+      }
+    }
+  ]
+}

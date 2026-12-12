@@ -1,0 +1,350 @@
+{
+  "commands": [
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Part1",
+        "body_name": "Part1",
+        "center": [
+          0,
+          0,
+          14
+        ],
+        "length": 690,
+        "width": 224,
+        "height": 28
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Part2",
+        "body_name": "Part2",
+        "center": [
+          0,
+          0,
+          91
+        ],
+        "length": 666,
+        "width": 206,
+        "height": 125
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Part3",
+        "body_name": "Part3",
+        "center": [
+          0,
+          0,
+          155
+        ],
+        "length": 707,
+        "width": 237,
+        "height": 19
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Part4",
+        "body_name": "Part4",
+        "center": [
+          0,
+          0,
+          253
+        ],
+        "length": 696,
+        "width": 24,
+        "height": 17
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Part5",
+        "body_name": "Part5",
+        "center": [
+          -297,
+          -115,
+          92
+        ],
+        "length": 17,
+        "width": 14,
+        "height": 144
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Part6",
+        "body_name": "Part6",
+        "center": [
+          -198,
+          -115,
+          92
+        ],
+        "length": 17,
+        "width": 14,
+        "height": 144
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Part7",
+        "body_name": "Part7",
+        "center": [
+          -99,
+          -115,
+          92
+        ],
+        "length": 17,
+        "width": 14,
+        "height": 144
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Part8",
+        "body_name": "Part8",
+        "center": [
+          0,
+          -115,
+          92
+        ],
+        "length": 17,
+        "width": 14,
+        "height": 144
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Part9",
+        "body_name": "Part9",
+        "center": [
+          99,
+          -115,
+          92
+        ],
+        "length": 17,
+        "width": 14,
+        "height": 144
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Part10",
+        "body_name": "Part10",
+        "center": [
+          198,
+          -115,
+          92
+        ],
+        "length": 17,
+        "width": 14,
+        "height": 144
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Part11",
+        "body_name": "Part11",
+        "center": [
+          297,
+          -115,
+          92
+        ],
+        "length": 17,
+        "width": 14,
+        "height": 144
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Part12",
+        "body_name": "Part12",
+        "center": [
+          -297,
+          115,
+          92
+        ],
+        "length": 17,
+        "width": 14,
+        "height": 144
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Part13",
+        "body_name": "Part13",
+        "center": [
+          -198,
+          115,
+          92
+        ],
+        "length": 17,
+        "width": 14,
+        "height": 144
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Part14",
+        "body_name": "Part14",
+        "center": [
+          -99,
+          115,
+          92
+        ],
+        "length": 17,
+        "width": 14,
+        "height": 144
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Part15",
+        "body_name": "Part15",
+        "center": [
+          0,
+          115,
+          92
+        ],
+        "length": 17,
+        "width": 14,
+        "height": 144
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Part16",
+        "body_name": "Part16",
+        "center": [
+          99,
+          115,
+          92
+        ],
+        "length": 17,
+        "width": 14,
+        "height": 144
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Part17",
+        "body_name": "Part17",
+        "center": [
+          198,
+          115,
+          92
+        ],
+        "length": 17,
+        "width": 14,
+        "height": 144
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Part18",
+        "body_name": "Part18",
+        "center": [
+          297,
+          115,
+          92
+        ],
+        "length": 17,
+        "width": 14,
+        "height": 144
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#43312c",
+        "bodies": [
+          "Part1"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#915d38",
+        "bodies": [
+          "Part2"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#65432c",
+        "bodies": [
+          "Part3"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#4f392e",
+        "bodies": [
+          "Part4"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#462e24",
+        "bodies": [
+          "Part5",
+          "Part6",
+          "Part7",
+          "Part8",
+          "Part9",
+          "Part10",
+          "Part11",
+          "Part12",
+          "Part13",
+          "Part14",
+          "Part15",
+          "Part16",
+          "Part17",
+          "Part18"
+        ]
+      }
+    }
+  ]
+}

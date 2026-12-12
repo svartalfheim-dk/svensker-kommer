@@ -6,6 +6,7 @@ import assert from 'node:assert/strict'
 // Hver del er et farvet legeme. Der udføres ingen samlinger eller booleske snit.
 const red='#ca1f29',gold='#ffb920',light='#ffed87',blue='#294fc8',dark='#20243b'
 function model(file,expected,draw){
+  if(process.argv.length>2&&!process.argv.slice(2).includes(file))return
   const commands=[],paint=new Map()
   let volume=0
   function part(c,type,params,v){
@@ -87,4 +88,68 @@ model('aelling',[86,122,138],(c,b,o)=>{
   b('#ff780e',0,-54,73,36,26,10)
   c(blue,104,38,11,36,0,-19);c(gold,112,38,5,38,0,-19)
   c(blue,117,28,21,30,0,-19)
+})
+
+model('solspejl',[226,188,306],(c,b,o)=>{
+  const clay='#bc7e53'
+  c(clay,0,94,31,86);c(gold,18,91,9,90)
+  c('#ffdfa2',24,74,56,62)
+  c(gold,74,78,13);c(clay,84,66,8)
+  for(let i=0;i<8;i++){
+    const a=2*Math.PI*i/8,x=Math.cos(a),z=Math.sin(a)
+    c(clay,26,10,49,9,x*69,z*69)
+    c(gold,193+z*61,18,52,1,x*61,0,[x,0,z])
+  }
+  c('#975028',88,18,81);o(light,0,0,116,22)
+  for(let [r,d,col] of [[70,28,'#dd7900'],[63,31,gold],[51,34,'#f3711b'],[45,36,'#ffe333']]){
+    c(col,193,r,d,r,0,-d/2,[0,1,0])
+  }
+  o(light,-13,-18,206,15)
+})
+model('runesten',[196,197,267],(c,b,o)=>{
+  const grey='#50445d',pink='#ff26a9',shine='#fff1ff'
+  c('#29484e',0,98,28,92)
+  c('#629d37',24,90,9,82)
+  b(grey,0,0,106,144,74,153)
+  c('#685976',24,77,144,68)
+  c(grey,167,71,100,10)
+  for(const s of [-1,1]){
+    o('#69717f',s*59,0,49,37)
+    o('#80c741',s*44,-48,42,19)
+    for(const v of [-1,1]){
+      const len=Math.hypot(49,62)
+      c(pink,142+62*v,9,len,9,0,-74,[s*49/len,0,-v*62/len])
+      c(shine,142+62*v,3,len,3,0,-81,[s*49/len,0,-v*62/len])
+    }
+    o(pink,0,-68,142+79*s,8)
+  }
+  o(pink,0,-77,142,18);o(shine,0,-90,142,9)
+})
+model('vindmoelle',[188,188,283],(c,b,o)=>{
+  c('#a55535',0,94,20)
+  c('#fae6b6',18,87,174,62)
+  c('#a65729',181,87,17)
+  c(red,198,89,65,21)
+  c('#850f33',207,82,9,76)
+  o(gold,0,0,267,16)
+  b('#844022',0,-81,48,44,12,70)
+  b('#40212b',0,-88,48,32,8,66)
+  for(let i=0;i<6;i++){
+    const a=i*Math.PI/3
+    c(dark,101,12,31,12,Math.cos(a)*69,Math.sin(a)*69)
+    c('#e87035',94,16,9,16,Math.cos(a)*69,Math.sin(a)*69)
+  }
+})
+// Vingerne får deres egen rotationsakse i spillet.
+model('vinger',[248,42,248],(c,b,o)=>{
+  for(let s of [-1,1]){
+    for(let i=0;i<2;i++){
+      const blade=(color,offset,depth,width,length)=>b(color,i?offset*s:0,depth,i?0:offset*s,i?length:width,8,i?width:length)
+      blade('#7c4728',63,0,15,122)
+      blade('#efad49',77,-4,40,94)
+      blade('#33ceb6',77,-9,32,86)
+      blade('#aaffcf',75,-14,31,5)
+    }
+  }
+  o(gold,0,0,0,21)
 })

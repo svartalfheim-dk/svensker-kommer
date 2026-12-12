@@ -2,33 +2,22 @@ import * as T from 'three'
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import {kit,PI,TAU,sin,cos,ink,red,milk,gold,stone,canvas,texture} from './kit.js'
 
-import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
+import {paintedModel} from './kit.js'
 import bell from '../assets/klokke.glb'
 import mint from '../assets/moent.glb'
 import duck from '../assets/aelling.glb'
+import sun from '../assets/solspejl.glb'
+import rune from '../assets/runesten.glb'
+import mill from '../assets/vindmoelle.glb'
+import wings from '../assets/vinger.glb'
 
 const navy='#12213c',yellow='#ffcf21',blue='#0863e9',skin='#ffb075',dark='#201b23'
 const painted=new T.MeshLambertMaterial({vertexColors:true})
 const assets=new Map()
 // Reuse each coloured SolidCraft export as one drawable mesh, including the flock.
 export async function loadPieces(){
-  await Promise.all([bell,mint,duck].map(async (bytes,id)=>{
-    const {scene}=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'')
-    scene.scale.multiplyScalar(10)
-    scene.updateMatrixWorld(true)
-    const parts=[]
-    scene.traverse(m=>{
-      if(!m.isMesh)return
-      const g=m.geometry.index?m.geometry.toNonIndexed():m.geometry.clone()
-      g.applyMatrix4(m.matrixWorld)
-      for(const key of Object.keys(g.attributes))if(key!=='position'&&key!=='normal')g.deleteAttribute(key)
-      const n=g.attributes.position.count,colors=new Float32Array(n*3)
-      for(let j=0;j<n;j++)m.material.color.toArray(colors,3*j)
-      g.setAttribute('color',new T.BufferAttribute(colors,3))
-      parts.push(g)
-    })
-    assets.set('cad'+id,mergeGeometries(parts))
-  }))
+  const shapes=await Promise.all([bell,mint,sun,rune,mill,wings,duck].map(paintedModel))
+  shapes.forEach((model,id)=>{assets.set('cad'+id,model)})
 }
 function figure(key,draw) {
   if(!assets.has(key)){
@@ -201,6 +190,7 @@ function shade(){
 }
 const bodyScale={s:.94,r:.87,v:1.13,b:1.37,h:.94}
 const disk=new T.PlaneGeometry().rotateX(-PI/2)
+const bronze=new T.MeshStandardMaterial({color:'#e6924d',metalness:.22,roughness:.5})
 const bar=new T.PlaneGeometry(1,.119)
 export class Pieces{
   constructor(scene,k,game){
@@ -213,7 +203,7 @@ export class Pieces{
     })
     this.flags.push(this.swedish);this.swedish.scale.setScalar(2.07)
     this.scene.add(this.post)
-    this.mats=['#282234','#9bf237','#54eaff','#fc5039'].map(color=>new T.MeshBasicMaterial({color,depthTest:false,depthWrite:false,transparent:true}))
+    this.mats=['#282234','#9bf237','#54eaff','#fc5039','#ff72b5','#ffe35b','#ce8746','#44f7dd'].map(color=>new T.MeshBasicMaterial({color,depthTest:false,depthWrite:false,transparent:true}))
     this.pads=game.pads.map(p=>{
       let o=new T.Mesh(disk,this.shade);o.position.set(p.x,p.y+.062,p.z+.05);o.scale.setScalar(3.55)
       scene.add(o);return {p,mesh:null,t:null,lv:-1}
@@ -249,20 +239,25 @@ export class Pieces{
     const g=this.game,players=g.state==='ready'?this.idle:g.enemies
     for(const o of this.pads){
       const p=o.p,a=p.tower,lv=a?.rank||0
-      if(o.lv!==lv||o.type!==a?.type){
+      if(o.lv!==lv||o.type!==a?.type||o.copy!==a?.copy){
         if(o.mesh)this.scene.remove(o.mesh)
         if(o.t)this.scene.remove(o.t)
         const mesh=figure('platform'+lv,k=>platform(k,lv))
         mesh.position.set(p.x,p.y+.044,p.z);mesh.rotation.y=g.map.angle
         this.scene.add(mesh)
-        o.mesh=mesh;o.lv=lv;o.type=a?.type
+        o.mesh=mesh;o.lv=lv;o.type=a?.type;o.copy=a?.copy;o.wings=null
         if(a){
           const m=a.type>=4?figure('cad'+(a.type-4)):figure('tower'+a.type+'-'+lv,k=>tower(k,a.type,lv))
+          if(a.type===8){
+            o.wings=figure('cad5');o.wings.position.set(0,1.63,.98);m.add(o.wings)
+          }
+          if(a.copy)m.traverse(obj=>{if(obj.isMesh)obj.material=bronze})
           m.position.set(p.x,p.y+.47,p.z);m.scale.setScalar(1+(lv-1)*.067);this.scene.add(m);o.t=m
         }else o.t=null
       }
       if(a){
-        o.t.rotation.y=a.type<2?a.angle:0
+        o.t.rotation.y=a.type<2?a.angle:a.type>=6?g.map.angle:0
+        if(o.wings)o.wings.rotation.z=.67+t*(g.state==='running'?1.47:.47)
         if(!a.type)o.t.position.y=p.y+.47+.035*cos(t*4)
       }
     }
@@ -278,7 +273,7 @@ export class Pieces{
       if(!m){m=this.unit(e);this.items.set(e.id,m)}
       const transformed=e.duck>0
       if(transformed&&!m.duck){
-        m.duck=figure('cad2')
+        m.duck=figure('cad6')
         m.duck.scale.setScalar(1.16/bodyScale[e.type])
         m.group.add(m.duck)
       }
@@ -298,7 +293,7 @@ export class Pieces{
         const b=m.bars[j],ratio=j?Math.max(.001,e.hp/e.max):1
         b.visible=walk&&e.hp<e.max
         if(!b.visible)continue
-        if(j)b.material=this.mats[e.slow>0?2:ratio<.25?3:1]
+        if(j)b.material=this.mats[e.mark>0?4:e.echo>0||e.magnet>0?7:e.furrow>0?6:e.sun>0?5:e.slow>0?2:ratio<.25?3:1]
         b.quaternion.copy(cam.quaternion)
         b.position.copy(m.group.position);b.position.y+=transformed?1.82:(m.rider?2.54:2.08)*bodyScale[e.type]
         b.translateX((ratio-1)*.55);b.scale.set(1.1*ratio+.07*(1-j),j?1:1.56,1)

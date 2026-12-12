@@ -1,4 +1,4 @@
 # Filer
 
-- [Heltene og deres evner](helte.md) - Fire spilbare helte med kilder, progression og evner samt ni kandidater til fremtidige kort.
-- [Tårne, økonomi og balance](strategi.md) - Seks inspirationsspil, to støttebygninger, tre målvalg og et reproducerbart forsøg med fire helte.
+- [Heltene og deres evner](helte.md) - Alle 13 helte og sagnfigurer, deres kilder, progression og bedste tidspunkt for aktivering.
+- [Tårne, økonomi og balance](strategi.md) - Ni forsvar, tre målvalg, to slags støtte og forsøg med helte, økonomi og kanelopgaver.

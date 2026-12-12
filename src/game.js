@@ -1,18 +1,34 @@
+import {vestData} from "./vest-data.js"
+import {oestData} from "./oest-data.js"
 export const towers = [
   {name:'Garder',cost:75,range:5.7,hit:12,delay:.54,color:'#f44840',desc:'Ram én svensker ad gangen med hurtige skud.',max:'Dobbeltvagt giver ekstra fart.'},
   {name:'Kanon',cost:125,range:6.5,hit:43,delay:1.69,color:'#ff9934',desc:'Ram en hel gruppe med én eksplosion.',max:'Større eksplosioner rammer flere.'},
   {name:'Frosttårn',cost:100,range:5.2,hit:5,delay:1.23,color:'#61deff',desc:'Sænk farten på alle i nærheden med 40 %.',max:'Iskulde sænker farten med 60 %.'},
   {name:'Lynspir',cost:175,range:6.0,hit:34,delay:1.02,color:'#c184ff',desc:'Send lyn gennem op til tre fjender i træk.',max:'Lynet springer til fem fjender.'},
   {name:'Klokketårn',cost:125,range:8,hit:0,color:'#4ed098',desc:'Giver forsvar i nærheden 25 % højere angrebstempo. Kun den stærkeste klokke tæller.',max:'Styrker naboforsvar med 60 %.'},
-  {name:'Møntgård',cost:150,range:0,hit:0,color:'#ffca32',desc:'Tjen 25 guld pr. hel bølge. Sælges til 30 %. Har ingen angreb.',max:'Giver 95 guld pr. hel bølge.'}
+  {name:'Møntgård',cost:150,range:0,hit:0,color:'#ffca32',desc:'Tjen 25 guld pr. hel bølge. Sælges til 30 %. Har ingen angreb.',max:'Giver 95 guld pr. hel bølge.'},
+  {name:'Solspejl',cost:150,range:6.7,hit:12,delay:.47,color:'#ffdb57',desc:'Hvert nyt træf på samme fjende gør strålen 25 % stærkere, op til dobbelt styrke.',max:'Strålen kan nå tredobbelt styrke.'},
+  {name:'Runesten',cost:100,range:6.3,hit:14,delay:1.04,color:'#ff72b5',desc:'Tegn en rune på én fjende i 3 sekunder. Efterfølgende træf gør 35 % mere skade.',max:'Runen øger skaden med 65 %.'},
+  {name:'Vindmølle',cost:125,range:5.8,hit:26,delay:2.08,color:'#6ce8cd',desc:'Et vindstød rammer de tre forreste i området og puster dem tilbage. Kong Kanel står fast.',max:'Vinden når fem og skubber længere.'}
 ]
+export const isAttack=type=>Number.isInteger(type)&&!!towers[type]?.hit
+export const canAim=type=>[0,1,3,6,7].includes(type)
 export const targets=['Forrest','Stærkest','Hurtigst']
-// The four powers below describe the same hero order as helte.js. One use per wave.
+// Keep this order in sync with helte.js. Each power is available once per wave.
 export const powers=[
   {name:'Kæmpeskridt',color:'#f06834',role:'Pres fronten tilbage',describe:i=>`Skubber de ${[5,7,9][i]} forreste svenskere ${[6,8,10][i]} skridt tilbage. De står stille i ${i+2} sekunder.`},
   {name:'Kvantespring',color:'#56d7ff',role:'Ram en lang kolonne',describe:i=>`Et lysglimt springer mellem op til ${[6,9,12][i]} svenskere. Hver mister ${[50,105,185][i]} livspoint.`},
   {name:'Ællingeflokken',color:'#ffdf4f',role:'Sink hele flokken',describe:i=>`Alle svenskere på banen bliver til ællinger i ${[5,7,9][i]} sekunder. De går 65 % langsommere og tager 35 % mere skade.`},
-  {name:'Stjernekort',color:'#d2a7ff',role:'Nå de fjerne sving',describe:i=>`Alle angribende forsvar får 50 % længere rækkevidde og 35 % højere tempo i ${[6,8,10][i]} sekunder.`}
+  {name:'Stjernekort',color:'#d2a7ff',role:'Nå de fjerne sving',describe:i=>`Alle angribende forsvar får 50 % længere rækkevidde og 35 % højere tempo i ${[6,8,10][i]} sekunder.`},
+  {name:'Plovfuren',color:'#f8a542',role:'Forsink forfølgerne',describe:i=>`Sænk farten 75 % i ${6+i*2} sekunder for de ${4+i*2} bageste. Ledige furer fanger nyankomne. Kong Kanel går fri.`},
+  {name:'Bronzekopi',color:'#f5ad7f',role:'Få et ekstra forsvar',describe:i=>`Kopiér dit dyreste angribende forsvar på en ledig plads nær fronten. Kopien er på niveau ${i+1} og forsvinder efter bølgen.`},
+  {name:'Ny tegning',color:'#8bcdff',role:'Byg om uden tab',describe:i=>`Få fuld pris ved ét salg og ${15+10*i} guld i rabat på ét nybyggeri i bølgen. Begge dele gælder angribende forsvar.`},
+  {name:'Nådegaven',color:'#ff91b5',role:'Skærm porten',describe:i=>`Spar op til ${2+2*i} liv på den næste svensker, der slipper igennem. Beskyttelsen gælder kun i denne bølge.`},
+  {name:'Solstrejf',color:'#ffe56d',role:'Få guld i sollyset',describe:i=>`De ${5+2*i} forreste på banen bades i sol. Tjen ${2+i} ekstra guld for hver, der vender om inden ${6+i*2} sekunder.`},
+  {name:'Ekko',color:'#65edc8',role:'Forstærk næste træf',describe:i=>`Sæt et ekko på alle svenskere på banen i ${6+i*2} sekunder. Næste træf på hver af dem gør ${24+26*i} ekstra skade.`},
+  {name:'Tre riger',color:'#ffcc72',role:'Saml forskellige forsvar',describe:i=>`Op til tre forskellige forsvar, som kan nå samme fjende, tager ${i?i+1+' ekstra ture':'én ekstra tur'} hver. Flest mulige typer vælges.`},
+  {name:'Kompasnålen',color:'#5ad6ff',role:'Saml kræfterne',describe:i=>`Markér den stærkeste svensker i ${6+2*i} sekunder. Tårne med målvalg prioriterer den og sender gnister videre til to naboer med ${25+10*i} % af skaden.`},
+  {name:'Paukeslag',color:'#f098fc',role:'Angrib i takt',describe:i=>`To af dine dyreste angribende forsvar skiftes til at tage en ekstra tur hvert sekund i ${4+2*i} sekunder. Uden mål går slaget tabt.`}
 ]
 export const troops = {
   s:{name:'Blåfrakke',hp:50,speed:2.08,bounty:4,cost:1,quip:'Vi tog bron!'},
@@ -27,19 +43,41 @@ const waves = [
   'hrhhsvvvshhrssvhhhrrvvhhrr','vhhsvvrrhhhvsvvrrhhvbhhvvhrr','vvhhhrrvvvhhhrrrvvbhhhrvvvbhhhrrrr'
 ]
 export const maps = [
-  {name:'Christiansborg', subtitle:'Forsvar porten på Slotsholmen.',angle:-.27,pitch:.72,view:34.79, width:48,
+  {name:'Christiansborg', subtitle:'Forsvar porten på Slotsholmen.',angle:-.27,pitch:.72,view:34.79,panY:-1.34,width:48,
     route:[[-22.28,4.7],[-11.3,4.7],[-9.8,.1],[-5,.1],[-4.3,9.3],[10.9,9.3],[13,7.2],[13,-.7],[0,-.7],[0,-4.1]],
     pads:[[-13.3,1.35],[-8,7.35],[-7.45,3.22],[-1.3,6.6],[6.8,6.4],[9.8,2.1],[16,5.1],[8.45,-3.808,5.12],[-8.45,-3.808,5.12]],
     statue:[1.03,4.05], factor:.949, terrain:'slot'},
-  {name:'Amalienborg',subtitle:'Hold den kongelige plads i Frederiksstaden.',angle:-.04,pitch:.858,view:39.6,width:47,
+  {name:'Amalienborg',subtitle:'Hold den kongelige plads i Frederiksstaden.',angle:-.04,pitch:.858,view:39.6,panY:-1.83,width:47,
     route:[[-22,0],[-10,0],[-7.9,6.7],[-3.4,9.4],[4.7,9.4],[9.3,5.2],[9.3,-4.1],[4.8,-8.6],[-4.3,-8.6],[-8.3,-4.8],[-4,-2.3],[3.3,-2.3],[3.3,3.2],[0,3.2],[0,.85]],
     pads:[[-13.44,-4.42,3.564],[-6,2.6],[-2,6.18],[6.35,1.7],[13.44,4.42,3.564],[3.6,-5.5],[-3.7,-5.6],[-.7,-11.55],[12.22,-7.874,4.53]],
     statue:[0,0],factor:1.255,terrain:'plads'},
   {name:'Kastellet',subtitle:'Beskyt kommandantgården bag voldene.',angle:-.13,pitch:.90,view:39.5,width:55,
     route:[[-24.5,.4],[-12.1,.4],[-8.9,8.4],[-1,11.1],[7.6,8.4],[11.4,1.5],[10.7,-6.8],[5.3,-9.6],[-5.7,-9.6],[-8.9,-5.9],[-8.9,-1.7],[0,-1.7],[0,-4.8]],
     pads:[[-13.65,4.0,1.03],[-6.65,4.56,2.443],[-3,7.42],[4.25,7.08],[12.46,8.23],[7.78,-2.68],[2.126,-5.7,3.95],[-6.2,-4.38],[-3.78,1.58,2.443],[-12.73,-5.73]],
-    factor:1.20,terrain:'vold'}
+    factor:1.20,terrain:'vold'},
+  ...vestData,...oestData
 ]
+// Nye baner ændrer rækkefølgen, men har samme samlede antal og belønning.
+const mønstre=['Blandet flok','Fikaløbere forrest','Skjoldbærere forrest','Rytterne først','Hurtig afslutning']
+function formationFor(bane,bølge){
+  if(bane<3||bølge===1)return 0
+  if(bølge===2)return bane%2?1:4
+  if(bølge===3)return bane%3===0?2:1
+  const foretrukket=(bane+bølge)%4+1
+  if(foretrukket===2&&!waves[bølge-1].includes('v'))return 3
+  if(foretrukket===3&&!waves[bølge-1].includes('h'))return 2
+  return foretrukket
+}
+function lineUp(bane,bølge){
+  const n=formationFor(bane,bølge)
+  const kø=waves[bølge-1]
+  if(!n)return kø
+  const type=['','r','v','h','r'][n]
+  // Flyt en del af gruppen frem eller tilbage. Resten holder rækkefølgen.
+  const fløj=[],rest=[]
+  for(const id of kø)(id===type&&fløj.length<4?fløj:rest).push(id)
+  return (n===4?[...rest,...fløj]:[...fløj,...rest]).join('')
+}
 export const total=waves.length
 export function pathFor(map){
   const pts=map.route, line=[]
@@ -69,9 +107,12 @@ export function pathFor(map){
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)
 export function specs(type,rank=1,roof=false){
   const t=towers[type], last=rank===3
-  return {...t,aura:[.25,.4,.6][rank-1],income:[25,55,95][rank-1],range:(type===5?0:t.range+(type===4?.9:.52)*(rank-1))*(roof?1.25:1),hit:Math.round(t.hit*[1,1.86,3.06][rank-1]),
+  return {...t,rune:[.35,.5,.65][rank-1],aura:[.25,.4,.6][rank-1],income:[25,55,95][rank-1],range:(type===5?0:t.range+(type===4?.9:.52)*(rank-1))*(roof?1.25:1),hit:Math.round(t.hit*[1,1.86,3.06][rank-1]),
     upgrade:Math.round(t.cost*(rank===1?1.2:1.8)),delay:t.delay*(last&&type===0?.67:1),slow:last?.40:.60,
     radius:last?2.45:1.7, jumps:last?5:3}
+}
+function makeTower(p,type,rank,copy=false){
+  return {type,rank,copy,aim:0,deposit:0,invested:0,cd:0,stats:specs(type,rank,p.y>0),angle:0,focus:null,heat:0}
 }
 export class Game {
   constructor(index=0,onEvent=()=>{}){
@@ -79,7 +120,8 @@ export class Game {
     this.event=onEvent;this.wave=1;this.coins=350;this.lives=20
     this.state='ready';this.time=0;this.nextId=0;this.enemies=[];this.kills=0
     this.pads=this.map.pads.map(([x,z,y=0],i)=>({x,z,y,i,tower:null}))
-    this.queue=[];this.hero=0;this.buff=0;this.used=false;this.payout=0
+    this.queue=[];this.hero=0;this.used=false;this.payout=0
+    this.resetPower()
   }
   get heroRank(){return this.wave>=8?3:this.wave>=4?2:1}
   get power(){return powers[this.hero]}
@@ -90,37 +132,59 @@ export class Game {
   }
   cycleAim(i){
     const t=this.pads[i]?.tower
-    if(this.done||!t||![0,1,3].includes(t.type))return false
+    if(this.done||!t||!canAim(t.type))return false
     t.aim=(t.aim+1)%targets.length;return true
   }
-  range(t){return t.stats.range*(this.hero===3&&this.buff>0&&t.type<4?1.5:1)}
+  range(t){return t.stats.range*(this.hero===3&&this.buff>0&&isAttack(t.type)?1.5:1)}
   // Re-evaluate only on construction changes. Two bells never compound their effect.
   syncSupport(){
     const bells=this.pads.filter(p=>p.tower?.type===4)
     for(const p of this.pads)if(p.tower){
       p.tower.boost=0;p.tower.neighbours=0
-      if(p.tower.type>=4)continue
+      if(!isAttack(p.tower.type))continue
       for(const b of bells)if(distance(p,b)<=b.tower.stats.range){
         p.tower.boost=Math.max(p.tower.boost,b.tower.stats.aura)
       }
     }
-    for(const b of bells)b.tower.neighbours=this.pads.filter(p=>p.tower?.type<4&&distance(p,b)<=b.tower.stats.range).length
+    for(const b of bells)b.tower.neighbours=this.pads.filter(p=>isAttack(p.tower?.type)&&distance(p,b)<=b.tower.stats.range).length
   }
-  get preview(){return waves[this.wave-1]}
+  resetPower(){
+    this.fullRefund=false
+    this.discount=0
+    this.shield=0
+    this.furrows=0
+    this.orchestra=null
+    this.buff=0
+    this.rallyBlock=''
+  }
+  get powerStatus(){
+    if(this.furrows)return this.furrows===1?'1 fure tilbage':this.furrows+' furer tilbage'
+    if(this.shield)return 'Skjold · '+this.shield+' liv'
+    if(this.discount)return 'Rabat · '+this.discount+' guld'
+    if(this.fullRefund)return 'Fuld salgspris'
+    if(this.hero===5&&this.used&&this.state==='running')return 'Bronzekopi i spil'
+    return ''
+  }
+  price(type){return towers[type].cost-(isAttack(type)?this.discount:0)}
+  get formation(){return mønstre[formationFor(this.index,this.wave)]}
+  get preview(){return lineUp(this.index,this.wave)}
   get remaining(){return this.queue.length+this.enemies.length}
   get done(){return this.state==='won'||this.state==='lost'}
   build(i,type){
     const p=this.pads[i],t=towers[type]
-    if(this.done||!p||p.tower||!t||this.coins<t.cost)return false
-    this.coins-=t.cost
-    p.tower={type,rank:1,aim:0,deposit:0,invested:t.cost,cd:0,stats:specs(type,1,p.y>0),angle:0}
+    if(this.done||!p||p.tower||!t||!Number.isInteger(type)||this.coins<this.price(type))return false
+    const cost=this.price(type)
+    this.coins-=cost
+    if(isAttack(type))this.discount=0
+    p.tower=makeTower(p,type,1)
+    p.tower.invested=cost
     this.syncSupport()
     this.event('build',p)
     return true
   }
   upgrade(i){
     const p=this.pads[i],a=p?.tower
-    if(this.done||!a||a.rank>=3||a.stats.upgrade>this.coins)return false
+    if(this.done||!a||a.copy||a.rank>=3||a.stats.upgrade>this.coins)return false
     a.invested+=a.stats.upgrade
     this.coins-=a.stats.upgrade
     a.stats=specs(a.type,++a.rank,p.y>0)
@@ -128,11 +192,17 @@ export class Game {
     this.event('build',p)
     return true
   }
-  refund(i){const t=this.pads[i].tower;return Math.floor(t.invested*(t.type===5?.30:.75))}
+  refund(i){
+    const t=this.pads[i]?.tower
+    if(!t||t.copy)return 0
+    if(this.fullRefund&&isAttack(t.type))return t.invested
+    return Math.floor(t.invested*(t.type===5?.30:.75))
+  }
   sell(i){
     const p=this.pads[i]
-    if(this.done||!p?.tower)return false
+    if(this.done||!p?.tower||p.tower.copy)return false
     this.coins+=this.refund(i)
+    if(isAttack(p.tower.type))this.fullRefund=false
     p.tower=null;this.syncSupport()
     this.event('sell',p)
     return true
@@ -151,37 +221,110 @@ export class Game {
   rally(){
     if(this.state!=='running'||this.used)return false
     const front=this.enemies.filter(e=>e.hp>0).sort((a,b)=>b.d-a.d)
-    if(!front.length&&this.hero!==3)return false
-    const i=this.heroRank-1
-    this.used=true
+    const attackers=this.pads.filter(p=>isAttack(p.tower?.type)).sort((a,b)=>b.tower.invested-a.tower.invested)
+    const reject=why=>{this.rallyBlock=why;return false}
+    const id=this.hero,i=this.heroRank-1
+    if([5,10,12].includes(id)&&!attackers.length)return reject('Byg først et angribende forsvar.')
+    if(!front.length&&![3,4,6,7,12].includes(id))return reject('Vent på de næste svenskere.')
     let affected=front
-    if(this.hero===0){
+    this.rallyBlock=''
+    if(id===0){
       affected=front.slice(0,5+2*i)
       for(const e of affected){
         e.stop=2+i;e.push=Math.min(e.d,6+2*i)
       }
-    }else if(this.hero===1){
+    }else if(id===1){
       affected=front.slice(0,6+3*i)
       for(const e of affected){e.hp-=[50,105,185][i];e.flash=.25}
-    }else if(this.hero===2){
+    }else if(id===2){
       this.buff=5+2*i
       for(const e of affected)e.duck=this.buff
-    }else this.buff=6+2*i
-    this.event('buff',{hero:this.hero,affected})
+    }else if(id===3){
+      this.buff=6+2*i
+      affected=attackers
+    }else if(id===4){
+      // De bageste fanges først. Ubrugte furer møder de næste nyankomne.
+      affected=front.filter(e=>e.type!=='b').slice(-4-2*i)
+      this.furrows=Math.min(4+2*i-affected.length,this.queue.filter(type=>type!=='b').length)
+      if(!affected.length&&!this.furrows)return reject('Kong Kanel springer over furerne.')
+      for(const e of affected)e.furrow=6+2*i
+    }else if(id===5){
+      const free=this.pads.filter(p=>!p.tower)
+      if(!free.length)return reject('Bronzekopien kræver en ledig plads.')
+      const p=free.sort((a,b)=>distance(a,front[0])-distance(b,front[0]))[0]
+      const source=attackers[0].tower
+      p.tower=makeTower(p,source.type,this.heroRank,true)
+      p.tower.aim=source.aim
+      this.syncSupport()
+      affected=[p]
+    }else if(id===6){
+      this.fullRefund=true
+      this.discount=15+10*i
+      affected=attackers
+    }else if(id===7){
+      this.shield=2+2*i
+      affected=[this.route.at(this.route.length)]
+    }else if(id===8){
+      this.buff=6+2*i
+      affected=front.slice(0,5+2*i)
+      for(const e of affected)e.sun=this.buff
+    }else if(id===9){
+      this.buff=6+2*i
+      for(const e of affected)e.echo=this.buff
+    }else if(id===10){
+      // Vælg den forreste fjende med flest forskellige forsvar i nærheden.
+      affected=[]
+      for(const e of front){
+        const group=[]
+        for(const p of attackers){
+          if(distance(p,e)<this.range(p.tower)&&!group.some(q=>q.tower.type===p.tower.type))group.push(p)
+          if(group.length===3)break
+        }
+        if(group.length>affected.length)affected=group
+        if(affected.length===3)break
+      }
+      if(!affected.length)return reject('Vent til et forsvar kan nå en svensker.')
+      for(let j=0;j<=i;j++)for(const p of affected)this.strike(p,true)
+    }else if(id===11){
+      const strongest=front.reduce((a,b)=>a.hp>=b.hp?a:b)
+      this.buff=6+2*i
+      strongest.magnet=this.buff
+      affected=[strongest]
+    }else if(id===12){
+      affected=attackers.slice(0,2)
+      this.buff=4+2*i
+      // Gem både plads og bygning. Et nysolgt tårn må ikke spille videre.
+      this.orchestra={seats:affected.map(p=>({p,tower:p.tower})),beat:0,wait:0}
+    }
+    this.used=true
+    this.event('buff',{hero:id,affected})
     return true
+  }
+  finishPower(){
+    this.resetPower()
+    for(const p of this.pads)if(p.tower?.copy){
+      p.tower=null
+      this.syncSupport()
+      this.event('dissolve',p)
+    }
   }
   spawn(d=0){
     const type=this.queue.shift(), stats=troops[type]
     const hp=Math.round(stats.hp*this.map.factor*(1+.102*(this.wave-1)+.0065*(this.wave-1)**2)*(type==='b'&&this.wave===5?.55:1))
-    const e={id:this.nextId++,type,stats,hp,max:hp,d,slow:0,stop:0,push:0,duck:0,flash:0,...this.route.at(d)}
+    const e={id:this.nextId++,type,stats,hp,max:hp,d,slow:0,stop:0,push:0,duck:0,flash:0,mark:0,echo:0,magnet:0,furrow:0,gust:0,sun:0,...this.route.at(d)}
+    if(this.furrows>0&&type!=='b'){e.furrow=4+2*this.heroRank;this.furrows--}
     this.enemies.push(e)
     if(this.speaker===type){this.speaker=null;this.event('quip',e)}
   }
-  strike(p){
-    const a=p.tower,t=a.stats
-    let list=this.enemies.filter(e=>e.hp>0&&distance(e,p)<this.range(a))
-    if(!list.length)return
-    list.sort((l,r)=>(a.aim===1?r.hp-l.hp:a.aim===2?r.stats.speed-l.stats.speed:0)||r.d-l.d)
+  strike(p,extra=false){
+    const a=p.tower
+    if(!isAttack(a?.type))return
+    const t=a.stats
+    const list=this.enemies.filter(e=>e.hp>0&&distance(e,p)<this.range(a))
+    if(!list.length){a.focus=null;a.heat=0;return}
+    const aimable=canAim(a.type)
+    list.sort((l,r)=>(aimable?r.magnet-l.magnet:0)||
+      (a.aim===1?r.hp-l.hp:a.aim===2?r.stats.speed-l.stats.speed:0)||r.d-l.d)
     const first=list[0]
     a.angle=Math.atan2(first.x-p.x,first.z-p.z)
     let hit=[first]
@@ -194,12 +337,39 @@ export class Game {
       if(!next)break
       hit.push(next)
     }
-    for(const [j,e] of hit.entries()){
-      e.hp-=t.hit*(a.type===3?Math.pow(.84,j):1)*(e.duck>0?1.35:1)
-      e.flash=.095
-      if(a.type===2){e.slow=1.48;e.mult=Math.min(e.mult||1,t.slow)}
+    if(a.type===6){
+      a.heat=first.id===a.focus?Math.min(a.heat+1,a.rank===3?8:4):0
+      a.focus=first.id
     }
-    a.cd=t.delay
+    if(a.type===8)hit=list.slice(0,a.rank+2)
+    const energy=t.hit*(1+.25*a.heat)
+    const hurt=(e,amount)=>{
+      const echo=e.echo>0?24+26*(this.heroRank-1):0
+      e.hp-=amount*(e.duck>0?1.35:1)*(e.mark>0?1+e.rune:1)+echo
+      e.echo=0;e.flash=.095
+    }
+    for(const [j,e] of hit.entries()){
+      hurt(e,energy*(a.type===3?Math.pow(.84,j):1))
+      if(a.type===2){e.slow=1.48;e.mult=Math.min(e.mult||1,t.slow)}
+      if(a.type===7&&(!e.mark||t.rune>=e.rune)){
+        e.mark=3;e.rune=t.rune
+      }
+      if(a.type===8&&e.type!=='b'&&e.gust<=0){
+        // Kort læ efter hvert pust forhindrer, at en række møller låser ruten.
+        e.gust=2.1
+        e.push=Math.max(e.push,Math.min(e.d,a.rank===3?1.85:1.2))
+        e.stop=Math.max(.12,e.stop)
+      }
+    }
+    if(aimable&&first.magnet>0){
+      const nearby=this.enemies.filter(e=>e!==first&&e.hp>0&&distance(first,e)<3.35)
+        .sort((a,b)=>distance(first,a)-distance(first,b)).slice(0,2)
+      for(const e of nearby){
+        hurt(e,energy*(.25+.1*(this.heroRank-1)))
+        if(!hit.includes(e))hit.push(e)
+      }
+    }
+    if(!extra)a.cd=t.delay
     this.event('shot',{p,first,hit})
   }
   tick(dt){
@@ -211,24 +381,56 @@ export class Game {
       e.flash-=dt;e.slow-=dt
       if(e.slow<=0)e.mult=1
       e.duck=Math.max(0,e.duck-dt)
+      e.furrow=Math.max(0,e.furrow-dt)
+      e.mark=Math.max(0,e.mark-dt)
+      e.echo=Math.max(0,e.echo-dt)
+      e.magnet=Math.max(0,e.magnet-dt)
+      e.sun=Math.max(0,e.sun-dt)
+      e.gust=Math.max(0,e.gust-dt)
       if(e.stop>0){
         const step=Math.min(e.push,20*dt)
         e.d=Math.max(0,e.d-step);e.push-=step;e.stop-=dt
-      }else e.d+=dt*e.stats.speed*e.mult*(e.duck>0?.35:1)
+      }else e.d+=dt*e.stats.speed*e.mult*(e.duck>0?.35:e.furrow>0?.25:1)
       Object.assign(e,this.route.at(e.d))
+    }
+    if(this.orchestra){
+      const o=this.orchestra
+      o.wait-=dt
+      if(o.wait<=0&&o.beat<4+2*(this.heroRank-1)){
+        const {p,tower}=o.seats[o.beat%o.seats.length]
+        if(p.tower===tower)this.strike(p,true)
+        o.beat++
+        o.wait+=1
+      }
     }
     const tempo=this.hero===3&&this.buff>0?1.35:1
     for(const p of this.pads){
       const t=p.tower
-      if(t?.type<4&&(t.cd-=dt*tempo*(1+t.boost))<=0)this.strike(p)
+      if(isAttack(t?.type)&&(t.cd-=dt*tempo*(1+t.boost))<=0)this.strike(p)
     }
     this.enemies=this.enemies.filter(e=>{
-      if(e.hp<=0){this.coins+=e.stats.bounty;this.kills++;this.event('coin',e);return false}
-      if(e.d>=this.route.length){this.lives=Math.max(0,this.lives-e.stats.cost);this.event('leak',e);return false}
+      if(e.hp<=0){
+        this.coins+=e.stats.bounty;this.kills++;this.event('coin',e)
+        if(e.sun>0){
+          const value=1+this.heroRank
+          this.coins+=value
+          this.event('income',{x:e.x,y:0,z:e.z,value})
+        }
+        if(e.magnet>0)this.buff=0
+        return false
+      }
+      if(e.d>=this.route.length){
+        e.loss=Math.max(0,e.stats.cost-this.shield);this.shield=0
+        this.lives=Math.max(0,this.lives-e.loss)
+        if(e.magnet>0)this.buff=0
+        this.event('leak',e)
+        return false
+      }
       return true
     })
-    if(!this.lives){this.state='lost';this.event('end');return}
+    if(!this.lives){this.state='lost';this.finishPower();this.event('end');return}
     if(this.remaining)return
+    this.finishPower()
     for(const p of this.pads)if(p.tower?.deposit){
       this.payout+=p.tower.deposit
       this.event('income',{...p,value:p.tower.deposit})

@@ -116,6 +116,12 @@ export function pavement(k,game){
       trace(ctx,[[0,0],[cos(i*PI/8)*16,sin(i*PI/8)*16]],false);ctx.stroke()
     }
     k.box('#c1b19b',0,-.55,0,96,.98,96)
+  }else if(id>=3){
+    ctx.fillStyle=lawn;ctx.fillRect(-32,-32,64,64)
+    ctx.save()
+    game.map.paint(ctx,cobble,lawn,road)
+    ctx.restore()
+    k.box('#677054',0,-.55,0,63.96,1,63.96)
   }else{
     outline=star
     ctx.fillStyle=lawn;ctx.fillRect(-32,-32,64,64)
@@ -205,7 +211,13 @@ export function pavement(k,game){
   k.cleanMap=texture(clean)
   k.routeMap=texture(ctx)
   k.surface=new T.MeshLambertMaterial({map:k.routeMap,alphaTest:.5})
-  k.panel(k.surface,0,0,0,64,64,0,-PI/2)
+  // Continue the coastline to the horizon on maps without a cutout mesh.
+  const extent=id>=3?160:64
+  if(extent>64)for(const tex of [k.routeMap,k.cleanMap]){
+    tex.repeat.setScalar(extent/64)
+    tex.offset.setScalar((1-extent/64)/2)
+  }
+  k.panel(k.surface,0,0,0,extent,extent,0,-PI/2)
   k.box(id===1?'#ccbfb1':'#62a039',0,-1.76,0,150,1,150)
 }
 

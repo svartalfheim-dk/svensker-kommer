@@ -1,0 +1,331 @@
+{
+  "commands": [
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Part1",
+        "body_name": "Part1",
+        "center": [
+          0,
+          0,
+          -63
+        ],
+        "length": 15,
+        "width": 8,
+        "height": 122
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Part2",
+        "body_name": "Part2",
+        "center": [
+          0,
+          -4,
+          -77
+        ],
+        "length": 40,
+        "width": 8,
+        "height": 94
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Part3",
+        "body_name": "Part3",
+        "center": [
+          0,
+          -9,
+          -77
+        ],
+        "length": 32,
+        "width": 8,
+        "height": 86
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Part4",
+        "body_name": "Part4",
+        "center": [
+          0,
+          -14,
+          -75
+        ],
+        "length": 31,
+        "width": 8,
+        "height": 5
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Part5",
+        "body_name": "Part5",
+        "center": [
+          -63,
+          0,
+          0
+        ],
+        "length": 122,
+        "width": 8,
+        "height": 15
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Part6",
+        "body_name": "Part6",
+        "center": [
+          -77,
+          -4,
+          0
+        ],
+        "length": 94,
+        "width": 8,
+        "height": 40
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Part7",
+        "body_name": "Part7",
+        "center": [
+          -77,
+          -9,
+          0
+        ],
+        "length": 86,
+        "width": 8,
+        "height": 32
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Part8",
+        "body_name": "Part8",
+        "center": [
+          -75,
+          -14,
+          0
+        ],
+        "length": 5,
+        "width": 8,
+        "height": 31
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Part9",
+        "body_name": "Part9",
+        "center": [
+          0,
+          0,
+          63
+        ],
+        "length": 15,
+        "width": 8,
+        "height": 122
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Part10",
+        "body_name": "Part10",
+        "center": [
+          0,
+          -4,
+          77
+        ],
+        "length": 40,
+        "width": 8,
+        "height": 94
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Part11",
+        "body_name": "Part11",
+        "center": [
+          0,
+          -9,
+          77
+        ],
+        "length": 32,
+        "width": 8,
+        "height": 86
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Part12",
+        "body_name": "Part12",
+        "center": [
+          0,
+          -14,
+          75
+        ],
+        "length": 31,
+        "width": 8,
+        "height": 5
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Part13",
+        "body_name": "Part13",
+        "center": [
+          63,
+          0,
+          0
+        ],
+        "length": 122,
+        "width": 8,
+        "height": 15
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Part14",
+        "body_name": "Part14",
+        "center": [
+          77,
+          -4,
+          0
+        ],
+        "length": 94,
+        "width": 8,
+        "height": 40
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Part15",
+        "body_name": "Part15",
+        "center": [
+          77,
+          -9,
+          0
+        ],
+        "length": 86,
+        "width": 8,
+        "height": 32
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Part16",
+        "body_name": "Part16",
+        "center": [
+          75,
+          -14,
+          0
+        ],
+        "length": 5,
+        "width": 8,
+        "height": 31
+      }
+    },
+    {
+      "command": "solid.sphere",
+      "params": {
+        "operation": "new",
+        "name": "Part17",
+        "body_name": "Part17",
+        "center": [
+          0,
+          0,
+          0
+        ],
+        "radius": 21
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#7c4728",
+        "bodies": [
+          "Part1",
+          "Part5",
+          "Part9",
+          "Part13"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#efad49",
+        "bodies": [
+          "Part2",
+          "Part6",
+          "Part10",
+          "Part14"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#33ceb6",
+        "bodies": [
+          "Part3",
+          "Part7",
+          "Part11",
+          "Part15"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#aaffcf",
+        "bodies": [
+          "Part4",
+          "Part8",
+          "Part12",
+          "Part16"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#ffb920",
+        "bodies": [
+          "Part17"
+        ]
+      }
+    }
+  ]
+}

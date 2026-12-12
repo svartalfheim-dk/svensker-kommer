@@ -1,11 +1,17 @@
 import './style.css'
 import './collection.css'
+import './campaign.css'
 import {loadPieces} from './pieces.js'
-import {Game} from './game.js'
+import {loadVest} from './vest.js'
+import {loadOest} from './oest.js'
+import {readProgress,loadRound,checkpoint} from './progress.js'
 import {View} from './render.js'
 import {getSpire} from './kit.js'
 import {HUD,$} from './ui.js'
-import {AudioFX,Effects} from './fx.js'
+import {AudioFX} from './audio.js'
+import {district} from './tour.js'
+import {trackMission} from './quests.js'
+import {Effects} from './fx.js'
 
 class App{
   constructor(spire){
@@ -15,40 +21,62 @@ class App{
     try{this.best=JSON.parse(localStorage.getItem('kbh-defense-stars'))||[]}catch{}
     this.seals=new Set()
     try{this.seals=new Set(JSON.parse(localStorage.getItem('kbh-stempler')||'[]'))}catch{}
-    this.audio=new AudioFX()
+    this.buns=new Set()
+    try{this.buns=new Set(JSON.parse(localStorage.getItem('sk-kanel')||'[]'))}catch{}
+    this.audio=new AudioFX(district)
     this.hud=new HUD(this)
-    this.load(0);this.controls()
+    this.progress=readProgress()
+    let last=0
+    try{const id=Number(localStorage.getItem('sk-senest'));if(this.progress[id])last=id}catch{}
+    this.load(last);this.controls()
     this.last=performance.now();this.clock=0;this.next=0
     requestAnimationFrame(t=>this.loop(t))
   }
   load(index,fresh=false){
     this.hud.collection.end()
+    this.hud.page=null
     $('#modal').close()
     this.paused=false
-    if(!this.sessions[index]||fresh)this.sessions[index]=new Game(index,(type,detail)=>this.event(type,detail))
+    if(!this.sessions[index]||fresh)this.sessions[index]=loadRound(index,fresh?null:this.progress[index],(type,detail)=>this.event(type,detail))
     this.game=this.sessions[index]
+    if(fresh)this.save()
+    try{localStorage.setItem('sk-senest',index)}catch{}
     this.fx.clear()
     this.view.load(this.game)
     this.hud.init()
+    this.soundScene()
     if(this.game.done)this.hud.open('result')
     this.last=performance.now()
+  }
+  soundScene(){this.audio.scene(this.game.index,this.game.state,this.paused)}
+  save(){
+    const g=this.game
+    if(g.done||g.state==='ready'||!g.spent)this.progress[g.index]=checkpoint(g)
   }
   score(){const g=this.game;return g.state==='won'?(g.lives===20?3:g.lives>=10?2:1):0}
   event(type,data){
     const g=this.game
+    if(type==='start'||type==='clear'||type==='end')this.soundScene()
+    trackMission(g,type)
     this.fx.emit(type,data)
     this.audio.emit(type,data)
+    if(type==='clear'||type==='start'||type==='end'||g.state==='ready'&&(type==='build'||type==='sell'))this.save()
+    if(type==='dissolve'||type==='buff'&&[5,6].includes(data.hero))this.hud.refresh()
     if(type==='clear'){
       const extra=(g.wave===4||g.wave===8)?' · Helten når niveau '+g.heroRank:''
       this.hud.toast(`Bølge ${g.wave-1} klaret!  +${data} guld`+extra,2500)
     }
-    if(type==='leak')this.hud.toast(`${data.stats.name} slap igennem!  −${data.stats.cost} liv`,1200)
+    if(type==='leak')this.hud.toast(data.loss===0?'Dronning Dagmar reddede dine liv!':`${data.stats.name} slap igennem!  −${data.loss??data.stats.cost} liv`,1200)
     if(type==='start'&&g.wave>1){
       let next=g.preview.includes('b')?'Kong Kanel angriber!':g.preview.includes('v')?'Skjoldbærere på vej!':'Her kommer fikaløberne!'
       this.hud.toast(next)
     }
     if(type==='buff')this.hud.toast(g.power.name+'! '+g.power.role+'.',1400)
     if(type==='end'){
+      if(g.challenge){
+        this.buns.add(g.index)
+        try{localStorage.setItem('sk-kanel',JSON.stringify([...this.buns]))}catch{}
+      }
       this.best[g.index]=Math.max(this.best[g.index]||0,this.score())
       try{localStorage.setItem('kbh-defense-stars',JSON.stringify(this.best))}catch{}
       this.audio.fanfare(this.score()>0)
@@ -137,7 +165,9 @@ class App{
         e.preventDefault();h.action()
       }else if(k==='h')h.open('heroes')
       else if(k==='b')h.open('book')
-      else if('123456'.includes(k)&&k.length===1)h.choose(+k-1)
+      else if('123456789'.includes(k)&&k.length===1)h.choose(+k-1)
+      else if(k==='k')h.open('maps')
+      else if(k==='o')h.open('quest')
       else if(k==='+'||k==='=')this.zoom(1.18)
       else if(k==='-')this.zoom(1/1.18)
       else if(k==='0')$('#center').click()
@@ -152,7 +182,7 @@ class App{
   }
 }
 async function main(){
-  const [spire]=await Promise.all([getSpire(),loadPieces()])
+  const [spire]=await Promise.all([getSpire(),loadPieces(),loadVest(),loadOest()])
   const app=new App(spire)
   $('#loading').hidden=true
   if(DEBUG){window.app=app;window.view=app.view}

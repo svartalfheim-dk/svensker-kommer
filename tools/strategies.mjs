@@ -74,7 +74,7 @@ function spil(bane,opstilling,valg,helt){
   return {...måling,sejr:g.state==='won',bølge:g.wave,liv:g.lives,tid:Math.round(g.time),fremdrift}
 }
 const resultater=[]
-for(let op=0;op<opstillinger.length;op++)for(let i=0;i<maps.length;i++){
+for(let op=0;op<opstillinger.length;op++)for(let i=0;i<planer.length;i++){
   for(const valg of forsøg)for(const h of [null,0,1,2,3])resultater.push(spil(i,op,valg,h))
 }
 if(process.argv.includes('--json'))console.log(JSON.stringify(resultater,null,2))

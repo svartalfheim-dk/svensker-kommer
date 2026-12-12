@@ -1,3 +1,4 @@
+import {maps} from './game.js'
 // Samme rækkefølge som maps i game.js. rigtigt er et indeks i svar, begyndende med 0.
 export const steder = [
   {
@@ -96,9 +97,9 @@ export const steder = [
       }
     ]
   }
-]
+].concat(maps.slice(3))
 
-// Idéerne er forslag til fremtidige baner. Kilderne beskriver stederne.
+// Oprindelige idéer til ekstra mekanikker. Banerne er bygget med udfordringerne i quests.js.
 export const udflugter = [
   {
     navn: 'Aarhus Rådhus', by: 'Aarhus',

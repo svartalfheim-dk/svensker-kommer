@@ -29,7 +29,7 @@ export function hedge(k,x,z,w,d,h=.48){
     leaf(pick(['#6fae2f','#68a329','#92b938']),x+(rand()-.5)*w,h,z+(rand()-.5)*d,.13,.084,.144,rand()*6)
   }
 }
-function flowers(k,x,z,w,d,count){
+export function flowers(k,x,z,w,d,count){
   shadow(k,x,z,w*.6,d*.75,.34)
   for(let i=0;i<count;i++){
     const a=x+w*(k.rand()-.5),b=z+d*(k.rand()-.5)
@@ -76,7 +76,7 @@ export function statue(k,x,z,s=1){
     tube(c,.05,4.345,0,.16,.135,.13,8)
   },s)
 }
-function bridge(k,x,z,l,w,ry=0,wood=false){
+export function bridge(k,x,z,l,w,ry=0,wood=false){
   const {place,box,oval}=k
   place(x,0,z,ry,()=>{
     if(!wood)box('#958779',0,-.55,0,l,.85,w+.1)
@@ -95,7 +95,7 @@ function bridge(k,x,z,l,w,ry=0,wood=false){
     }
   })
 }
-function boat(k,x,z,a,color,scale=1){
+export function boat(k,x,z,a,color,scale=1){
   const {place,oval,box,roof,tube}=k
   place(x,-.815,z,a,()=>{
     oval('#12485f',0,.01,0,2.4,.046,.83)
@@ -112,7 +112,7 @@ function boat(k,x,z,a,color,scale=1){
     for(let s of [-1,1])for(let i=0;i<4;i++)oval('#c0f6f0',-1.14-i*.51,.013,s*(.63+.2*i),.43,.037,.08,s*.4)
   },scale)
 }
-function town(k,x,z,n,a=0){
+export function town(k,x,z,n,a=0){
   const {pick,rand}=k
   k.place(x,0,z,a,()=>{
     let p=0
@@ -236,4 +236,36 @@ export function outskirts(k){
       }
     }
   })
+}
+
+// Keep the skyline specific to each location, including beyond the normal camera frame.
+export function landscape(k,id){
+  const sea=(x,z)=>id===11||id===5&&x>18||id===7&&(x<-16||Math.abs(z)>18&&x<-9)||id===8&&z<-13||
+    id===15&&z>6||id===16&&(z<-16||x<-20)
+  const urban=[3,4,8,10,13,14].includes(id)
+  const {rand,pick,box}=k
+  const gap=urban?2.45:1.75
+  if([5,7,8,11,15,16].includes(id))box('#238ea6',0,-.52,0,180,1,180)
+  for(const s of [-1,1]){
+    for(let i=-31;i<32;i+=gap){
+      for(const [x,z] of [[i,s*(20.8+rand()*2.2)],[s*(26+rand()*1.7),i]]){
+        if(!sea(x,z)&&rand()>.14&&!(Math.abs(z)<3&&Math.abs(x)>23)){
+          let scale=.79+rand()*.65
+          if(id===7&&x<-6)scale*=.42
+          tree(k,x,z,scale)
+        }
+      }
+    }
+    if(urban){
+      if(!sea(0,s*26))town(k,-26,s*26,10)
+      town(k,30*s,id===8?-9:-28,id===8?7:11,-PI/2)
+    }
+  }
+  if(urban&&id!==8){outskirts(k);return}
+  for(let x=-66;x<=66;x+=4)for(let z=-66;z<=66;z+=4){
+    if((Math.abs(x)<34&&Math.abs(z)<34)||sea(x,z))continue
+    box(pick(['#7baa4d','#89ac4d','#9db24f']),x,-.55,z,4.01,1.04,4.01)
+    const s=1+rand()*2.4
+    if(rand()<.7)k.leaf(pick(['#37773e','#63913d','#416b46','#70a03c']),x,1.1,z,s,s*1.1,s,rand()*3)
+  }
 }

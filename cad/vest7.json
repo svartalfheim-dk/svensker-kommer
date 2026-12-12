@@ -1,0 +1,179 @@
+{
+  "commands": [
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Del1",
+        "body_name": "Del1",
+        "center": [
+          0,
+          672,
+          31.5
+        ],
+        "length": 436.00000000000006,
+        "width": 436.00000000000006,
+        "height": 63
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Del2",
+        "body_name": "Del2",
+        "center": [
+          0,
+          672,
+          500
+        ],
+        "length": 412,
+        "width": 412,
+        "height": 874
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Del3",
+        "body_name": "Del3",
+        "center": [
+          0,
+          672,
+          951.4999999999999
+        ],
+        "length": 445,
+        "width": 445,
+        "height": 28.999999999999996
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Del4",
+        "body_name": "Del4",
+        "center": [
+          0,
+          672,
+          1004.0000000000001
+        ],
+        "length": 438.99999999999994,
+        "width": 438.99999999999994,
+        "height": 76
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Del5",
+        "body_name": "Del5",
+        "center": [
+          0,
+          672,
+          1051.5
+        ],
+        "length": 463,
+        "width": 463,
+        "height": 19
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "operation": "new",
+        "name": "Del6",
+        "body_name": "Del6",
+        "radius": 8.3,
+        "base": [
+          0,
+          672,
+          1061
+        ],
+        "height": 187,
+        "top_radius": 104.1
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "operation": "new",
+        "name": "Del7",
+        "body_name": "Del7",
+        "radius": 157,
+        "base": [
+          0,
+          672,
+          1248
+        ],
+        "height": 89.7,
+        "top_radius": 12
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#ad9379",
+        "bodies": [
+          "Del1"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#efdebc",
+        "bodies": [
+          "Del2"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#c9b191",
+        "bodies": [
+          "Del3"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#e9d8b7",
+        "bodies": [
+          "Del4"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#a46c49",
+        "bodies": [
+          "Del5"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#b4c9d5",
+        "bodies": [
+          "Del6"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#a43126",
+        "bodies": [
+          "Del7"
+        ]
+      }
+    }
+  ]
+}

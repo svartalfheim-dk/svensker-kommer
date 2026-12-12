@@ -1,5 +1,7 @@
 import {chromium} from 'playwright'
 import assert from 'node:assert/strict'
+import {strategies} from './plans.mjs'
+import {tour} from '../src/tour.js'
 const browser=await chromium.launch({args:['--enable-unsafe-swiftshader']})
 const page=await browser.newPage({viewport:{width:1200,height:760}})
 const errors=[]
@@ -8,7 +10,8 @@ page.setDefaultTimeout(90000)
 await page.goto('http://127.0.0.1:4180/')
 await page.waitForFunction(()=>window.app)
 try{
-  for(const [index,order] of [[2,3,5,0,4,7,8,1,6],[3,6,2,1,5,0,4,8,7],[1,6,0,3,7,2,5,8,9,4]].entries()){
+  for(const [step,index] of tour.entries()){
+    const order=strategies[index]
     const result=await page.evaluate(({index,order})=>{
       const {game:g,view:v,hud:h}=app
       if(g.index!==index)throw Error('Wrong map')
@@ -37,9 +40,9 @@ try{
     assert.equal(result.state,'won')
     assert.equal(result.wave,10)
     assert.ok(result.stars>0)
-    if(index!==2)await page.locator('[data-page="next"]').click()
+    if(step!==tour.length-1)await page.locator('[data-page="next"]').click()
   }
   await page.locator('[data-page="maps"]').click()
-  assert.equal(await page.locator('.maprow').count(),3)
+  assert.equal(await page.locator('.maprow').count(),4)
   assert.deepEqual(errors,[])
 } finally{await browser.close()}

@@ -1,6 +1,8 @@
 import {Pieces} from './pieces.js'
 import {Still} from './light.js'
-import {slotsholmen,royalSquare,ramparts,outskirts} from './city.js'
+import {slotsholmen,royalSquare,ramparts,outskirts,landscape} from './city.js'
+import {drawVest} from './vest.js'
+import {drawOest} from './oest.js'
 import * as T from 'three'
 import {kit,cos,sin,disposeScene} from './kit.js'
 import {pavement} from './ground.js'
@@ -34,9 +36,15 @@ export class View{
     k.base=kit(bases)
     pavement(k,game)
     const buildings=[christiansborg,amalienborg,kastellet],parks=[slotsholmen,royalSquare,ramparts]
-    buildings[game.index](k,this.spire)
-    parks[game.index](k)
-    outskirts(k)
+    if(game.index<3){
+      buildings[game.index](k,this.spire)
+      parks[game.index](k)
+      outskirts(k)
+    }else{
+      const draw=game.map.terrain==='vest'?drawVest:drawOest
+      draw(k,game.index)
+      landscape(k,game.index)
+    }
     k.finish();k.base.finish()
     this.live=new T.Scene()
     const light=this.sun.clone();light.castShadow=false
@@ -46,7 +54,9 @@ export class View{
     this.reset()
   }
   reset(){
-    this.zoom=1;this.panX=0;this.panY=this.game.index===1?-1.83:this.game.index===0?-1.34:0;this.angle=this.game.map.angle;this.pitch=this.game.map.pitch
+    const map=this.game.map
+    this.zoom=1;this.panX=0;this.panY=map.panY??0
+    this.angle=map.angle;this.pitch=map.pitch
     this.resize()
   }
   resize(){

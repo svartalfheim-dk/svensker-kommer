@@ -1,0 +1,138 @@
+{
+  "commands": [
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Del1",
+        "body_name": "Del1",
+        "center": [
+          -767,
+          765,
+          98.25
+        ],
+        "length": 591,
+        "width": 823,
+        "height": 196.5
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Del2",
+        "body_name": "Del2",
+        "center": [
+          -534,
+          1007,
+          132.5
+        ],
+        "length": 785,
+        "width": 377,
+        "height": 265
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Del3",
+        "body_name": "Del3",
+        "center": [
+          767,
+          765,
+          98.25
+        ],
+        "length": 591,
+        "width": 823,
+        "height": 196.5
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Del4",
+        "body_name": "Del4",
+        "center": [
+          534,
+          1007,
+          132.5
+        ],
+        "length": 785,
+        "width": 377,
+        "height": 265
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Del5",
+        "body_name": "Del5",
+        "center": [
+          0,
+          992,
+          87.5
+        ],
+        "length": 446,
+        "width": 277,
+        "height": 175
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "operation": "new",
+        "name": "Del6",
+        "body_name": "Del6",
+        "center": [
+          0,
+          451,
+          77.64999999999999
+        ],
+        "length": 981,
+        "width": 195,
+        "height": 155.29999999999998
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#d9d4c3",
+        "bodies": [
+          "Del1",
+          "Del3"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#dfded6",
+        "bodies": [
+          "Del2",
+          "Del4"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#c8c0af",
+        "bodies": [
+          "Del5"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#e4e0d1",
+        "bodies": [
+          "Del6"
+        ]
+      }
+    }
+  ]
+}

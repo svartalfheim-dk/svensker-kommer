@@ -1,0 +1,219 @@
+.art.heroes-art{background-image:url(../assets/heltegalleri.png);clip-path:inset(1.3% 1.8% 2.2% 2%)}
+.art.fairytale{background-image:url(../assets/eventyr.png);clip-path:inset(0 1.7% 3.2% 1.7%)}
+.enemy .art{font-size:58px}
+.enemy .art:is(.a3,.a4,.a5){background-position-y:49%;clip-path:inset(2% 2% 7% 2%)}
+.enemy .art:is(.a6,.a7){background-position-y:98%}
+#level strong{max-width:28vw;overflow-wrap:break-word}
+#level small{color:#ffdc81}
+#level svg{flex-shrink:0}
+#hero b{white-space:normal;line-height:1.04}
+#hero small{white-space:nowrap;display:block;margin-bottom:3px}
+#deck .card[data-price]{height:clamp(115px,16vh,151px);width:100%;max-width:138px}
+#deck .card[data-price] strong{font-size:clamp(12px,1.27vw,21px)}
+#deck .card[data-price] .portrait{height:auto;aspect-ratio:1;width:min(95%,calc(16vh - 33px));max-height:calc(100% - 35px);bottom:50px}
+#deck .card:nth-child(n+5)[data-price] .portrait{bottom:53px;max-height:calc(100% - 49px);width:min(86%,calc(16vh - 51px))}
+#deck .card[data-price] .art{aspect-ratio:1;object-fit:contain}
+#deck .card[data-price] .cost{margin-top:0}
+#deck .card[data-price] kbd{font-size:11px;width:17px}
+@media(min-width:566px),(orientation:landscape){
+  :root{--action-w:clamp(206px,20vw,306px);--deck-h:clamp(115px,16vh,151px)}
+  #actions{display:grid;width:var(--action-w);grid-template-columns:1fr 24%;height:var(--deck-h);grid-template-rows:44% 47%;gap:9% 4.5%}
+  #actions button{height:100%;width:100%;min-height:0;min-width:0}
+  #actions #start{grid-column:span 2;padding:4px 10px}
+  #actions #hero{padding:0 5px 0 33%;justify-content:start}
+  #actions #hero .art{font-size:min(4.55vw,7.8vh);left:-2px}
+  #actions #hero b{font-size:clamp(13px,1.22vw,19px)}
+  #deck{right:calc(var(--gutter) + var(--action-w) + 1.6vw);gap:clamp(6px,.78vw,14px)}
+  #deck .card[data-price]{height:var(--deck-h);min-width:0;flex:1}
+}
+@media(max-width:1100px),(max-height:714px){
+  :root{--deck-h:clamp(89px,14.2vh,116px);--action-w:clamp(147px,21vw,218px)}
+  #deck .card[data-price] .portrait{bottom:41px;width:min(100%,calc(var(--deck-h) - 27px))}
+  #deck .card:nth-child(n+5)[data-price] .portrait{bottom:42px;width:min(86%,calc(var(--deck-h) - 40px));max-height:calc(100% - 35px)}
+  #deck .card:before{bottom:41px}
+  #deck .card[data-price] strong{font-size:clamp(10px,1.31vw,16px)}
+  #deck .card[data-price] .cost{font-size:14px}
+  #actions #start{font-size:clamp(14px,1.9vw,21px)}
+  #actions #hero .art{font-size:min(4.7vw,7.1vh)}
+  #actions #hero b{font-size:clamp(11px,1.3vw,16px)}
+  #actions #hero>span:not(.art){display:block}
+  #actions #hero small{font-size:9px;letter-spacing:.3px}
+  #actions #speed{font-size:18px}
+  #actions #speed svg{width:13px}
+}
+@media(max-width:890px),(max-height:520px){
+  :root{--deck-h:81px;--action-w:clamp(124px,20vw,180px)}
+  #deck .card[data-price] .portrait{bottom:34px;width:min(98%,55px)}
+  #deck .card:nth-child(n+5)[data-price] .portrait{bottom:35px;width:min(88%,46px)}
+  #deck .card[data-price] .cost{font-size:12px}
+  #deck .card[data-price] strong{font-size:clamp(10px,1.34vw,14px)}
+  #deck .card:before{bottom:34px}
+  #deck .card kbd{display:none}
+  #deck{gap:5px}
+  #actions #hero .art{font-size:38px}
+  #actions #hero{padding-left:33px;padding-right:2px}
+  #actions #hero small{font-size:8px;margin-bottom:0}
+  #actions #hero b{font-size:11px}
+  #actions #start{font-size:15px;gap:4px;padding-inline:5px}
+  #actions #speed{font-size:15px}
+  #actions #speed svg{display:none}
+}
+@media(max-width:690px) and (orientation:landscape){
+  #deck .card[data-price] strong{display:none}
+  #deck .card[data-price]:before{bottom:21px}
+  #deck .card[data-price] .portrait,#deck .card:nth-child(n+5)[data-price] .portrait{bottom:24px;width:92%}
+  :root{--deck-h:67px}
+  #actions #hero small{display:none}
+  #actions #hero .art{font-size:30px}
+  #actions #start{font-size:13px}
+}
+@media(max-width:565px) and (orientation:portrait){
+  :root{--card-h:clamp(63px,18vw,82px);--gutter:11px}
+  #level{min-width:0;margin-right:auto}
+  #level strong{max-width:38vw;font-size:clamp(13px,3.8vw,16px);text-wrap:balance}
+  #deck{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 5px}
+  #deck .card[data-price]{height:var(--card-h);width:calc(20% - 4.1px);max-width:95px}
+  #deck .card[data-price] .portrait{bottom:32px;width:min(92%,12vw);max-height:calc(100% - 23px)}
+  #deck .card:nth-child(n+5)[data-price] .portrait{bottom:33px;width:min(91%,10vw);max-height:calc(100% - 30px)}
+  #deck .card[data-price] strong{font-size:clamp(10px,3vw,14px)}
+  #actions{bottom:calc(2 * var(--card-h) + 31px)}
+  #actions #hero{padding:0;width:44px}
+  #actions #hero .art{font-size:44px}
+  #actions #hero>span:not(.art){display:none}
+  #actions #start{min-width:116px;max-width:36vw}
+  #camera{bottom:calc(2 * var(--card-h) + 35px);gap:5px;left:var(--gutter)}
+  .bubble{bottom:calc(100% + 73px);max-width:90vw}
+  .resources{top:56px}
+  #book{flex-shrink:0}
+}
+@media(max-width:363px) and (orientation:portrait){
+  #actions #start{min-width:95px;font-size:13px}
+  #camera .square{width:28px;height:30px}
+  #actions #speed{width:34px}
+  #level strong{max-width:33vw}
+}
+dialog.heroes{width:min(898px,95vw)}
+.heroes .dialog-body{padding:21px 23px 15px}
+.heroes h2{margin-bottom:14px}
+.lineup{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.lineup button{width:calc(100% / 7 - 7px);justify-content:flex-start}
+.lineup .portrait{padding-top:2px;margin-bottom:4px}
+.lineup .art{width:min(98%,94px,12vh)}
+.lineup b{font:clamp(12px,1.22vw,15px)/1.06 Lilita;display:flex;align-items:center;min-height:1.7em;padding:0 4px;text-wrap:balance}
+.story{margin-top:12px;margin-bottom:9px}
+.story p{line-height:1.33;margin:6px 0}
+.visit{color:#ffdc90;gap:6px;font-size:14px}
+.places .visit svg{width:12px;height:12px;transform:none!important}
+dialog.maps{width:min(1040px,95vw)}
+.campaign-head{display:flex;align-items:center;gap:14px;margin:0 27px 19px 0;text-align:left}
+.campaign-head>.art{font-size:70px}
+.campaign-head h2{font-size:clamp(24px,3.2vw,40px);margin:0;text-shadow:0 3px #0e1526}
+.campaign-head small{font-size:11px;letter-spacing:1.65px}
+.collection-stats{display:flex;gap:7px;align-items:center;margin-left:auto;font:20px Lilita}
+.collection-stats svg{color:#ffc853}
+.collection-stats .art{font-size:39px;margin-left:10px}
+.journey{display:grid;grid-template-columns:50% 1fr;gap:23px}
+.country{position:relative;aspect-ratio:1;align-self:center;background:radial-gradient(ellipse at 42% 42%,#449cb0,#1b617f 77%,#124469);border-radius:16px;border:2px solid #deb270;box-shadow:0 4px 2px #0c1932,inset 0 0 30px #03234065}
+.country>svg{display:block}
+.tabs{display:none}
+.country button,.tabs button{border:2px solid #ffdc84;border-radius:10px;overflow:hidden;font:clamp(14px,1.3vw,17px) Lilita;background:linear-gradient(#2c4260,#101f39);box-shadow:0 2px 0 #092439,0 3px 6px #051c3752;padding:7px 10px;gap:7px}
+.country button{position:absolute;transform:translate(-50%,-50%);white-space:nowrap}
+.country button[aria-pressed=true],.tabs [aria-pressed=true]{background:linear-gradient(#f9543b,#ac0a2b);border-color:#fff1b1}
+.country button span{font-size:13px;color:var(--gold)}
+.journey h3{font:24px Bree;text-align:left;margin-bottom:12px;color:#ffe098}
+.journey section{display:flex;flex-direction:column;min-width:0}
+.destinations{display:flex;flex-direction:column;gap:10px;flex-grow:1}
+.journey .maprow{margin:0;flex:1;min-height:80px;gap:12px;padding:0 11px 0 0;background:linear-gradient(125deg,#2c476a,#1e3351);box-shadow:0 3px 0 #0c1628}
+.journey .maprow.current{background:linear-gradient(120deg,#5b492d,#3d362e)}
+.journey .maprow b{font-size:clamp(16px,1.65vw,22px);line-height:1.1;margin:2px 0;overflow-wrap:anywhere}
+.journey .maprow>.preview{width:33%;height:auto;align-self:stretch}
+.journey .maprow>svg{margin-left:auto;width:17px;color:#ffe3a0;flex-shrink:0}
+.journey .maprow small{letter-spacing:1.2px;font-size:10px}
+.maps .dialog-body p{color:#cedff1;margin-top:17px}
+@media(max-width:885px){
+ .country button{font-size:13px;padding:5px;gap:4px}
+ .country button span{font-size:11px}
+ .journey{grid-template-columns:46% 1fr;gap:14px}
+ .journey .maprow{min-height:68px;gap:7px;padding-right:6px}
+ .journey h3{font-size:19px;margin-bottom:7px}
+ .campaign-head small{letter-spacing:.8px;font-size:10px}
+ .destinations{gap:8px}
+ .journey .maprow small{font-size:9px;letter-spacing:.8px}
+ .journey .maprow>.preview{width:29%}
+ .journey .maprow .merits{font-size:13px}
+ .journey .maprow b{font-size:15px}
+ .campaign-head>.art{font-size:52px}
+}
+@media(max-width:740px){
+ .heroes .dialog-body,.maps .dialog-body{padding:20px 12px 15px}
+ .country{display:none}
+ .journey{display:block}
+ .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:13px}
+ .tabs button{border-width:1px}
+ .campaign-head{justify-content:center;flex-wrap:wrap;gap:6px 9px;margin:0 12px 12px 0}
+ .campaign-head small{font-size:9px;letter-spacing:.6px}
+ .collection-stats{width:100%;justify-content:center;font-size:16px}
+ .collection-stats .art{font-size:27px}
+ .collection-stats svg{width:18px}
+ .journey h3{display:none}
+ .journey .maprow{min-height:80px}
+ .journey .maprow>.preview{width:31%}
+ .journey .maprow b{font-size:clamp(15px,4vw,18px)}
+ .lineup .art{width:min(100%,66px)}
+ .lineup{gap:5px}
+ .lineup button{width:calc(100% / 7 - 4.45px)}
+ .lineup b{font-size:11px}
+}
+@media(max-width:565px){
+ .heroes .dialog-body>small,.army .dialog-body>small{display:block;padding:0 26px;letter-spacing:1.2px;font-size:10px}
+ .lineup b{display:none}
+ .lineup button{border-radius:9px;padding-bottom:0}
+ .lineup button .portrait{margin:0}
+ .lineup .art{width:min(100%,55px)}
+ .lineup [aria-pressed=true] .portrait{background:#a0743b}
+ .campaign-head h2{font-size:22px}
+ .campaign-head>.art{font-size:40px}
+ .campaign-head small{letter-spacing:0}
+}
+@media(max-height:700px) and (min-width:741px){
+ .maps .dialog-body,.heroes .dialog-body{padding-top:14px;padding-bottom:13px}
+ .campaign-head{margin-bottom:10px}
+ .campaign-head>.art{font-size:52px}
+ .campaign-head h2{font-size:30px}
+ .country{width:min(100%,68vh);justify-self:center}
+ .journey .maprow{min-height:65px}
+ .journey .maprow b{font-size:18px}
+ .maps .dialog-body p{margin-top:11px}
+ .heroes h2{font-size:22px;margin-bottom:9px}
+ .lineup .art{width:min(100%,10vh)}
+ .lineup b{font-size:13px}
+ .story p{font-size:14px}
+}
+
+#camera #bun{position:relative;margin:0 0 12px}
+#bun .art{font-size:38px}
+#bun.complete:after{content:'✓';position:absolute;bottom:-3px;right:-4px;background:#188156;color:#fff4bb;border:1px solid #ffc95b;border-radius:20px;width:19px;height:19px}
+#bun.complete{border-color:#fffaa0}
+.collection-stats .art:first-child{margin-left:0}
+.collection-stats>svg{margin-left:12px}
+.quest>.art{font-size:100px;display:block;margin:10px auto}
+.prize,.criterion{border-radius:11px;background:#654222;color:#ffdc91;box-shadow:inset 0 0 0 1px #e2b25e75;display:flex;align-items:center;justify-content:center;gap:12px;padding:8px;font:18px Lilita;margin:12px 0}
+.prize .art{font-size:48px}
+.mix{display:flex;gap:10px;margin-top:12px}
+.mix button{flex:1;background:#172a46;border-radius:8px;gap:6px;border:1px solid #415d7e;padding:9px 5px}
+.mix [aria-pressed=true]{color:#ffe28d}
+.mix svg{width:19px;height:19px}
+@media(max-width:740px),(max-height:520px){
+  #bun{display:none}
+}
+@media(min-width:741px) and (max-width:1030px){
+  #bun .art{font-size:33px}
+}
+@media(min-width:566px) and (max-width:1040px){
+  #level strong{max-width:23vw;font-size:clamp(15px,2.1vw,21px)}
+  .campaign-head .collection-stats{font-size:16px;gap:4px}
+  .campaign-head .collection-stats .art{font-size:27px}
+}
+@media(max-width:565px) and (orientation:portrait){
+  #book{margin-right:0}
+}

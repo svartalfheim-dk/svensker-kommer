@@ -1,4 +1,4 @@
-# Danske helte til Københavns Forsvar
+# Danske helte til Svenskerne Kommer!
 
 Hvilken helt vælger man, når en enkelt fikaløber smutter forbi? Og hvem er bedst, når en hel flok når frem samtidig? De fire første kort giver hver sit svar. De korte tekster til spillets samling ligger i [helte.js](../src/helte.js).
 
@@ -10,7 +10,7 @@ Hver person eller sagnfigur har en kilde. Evnerne er fri fantasi. Brug et fast h
 
 I franske middelaldersagn hedder ridderen Ogier le Danois. Den danske fortælling lader ham sove under Kronborg, indtil landet er i fare. Besøgende kan se en afstøbning af ham i kasematterne. [Kronborg Slot om sagnet og statuen](https://kronborg.dk/viden/holger-danske).
 
-**Rolle i spillet.** En sidste chance ved porten. Holgers tunge fodtrin bremser den forreste gruppe. Hvis man bruger evnen for tidligt, får de hurtige efternølere fri bane. En senere bane på Kronborg kan lade spilleren finde kasematterne før første bølge.
+**Rolle i spillet.** En sidste chance ved porten. Holgers tunge fodtrin bremser den forreste gruppe. Hvis man bruger evnen for tidligt, får de hurtige efternølere fri bane. På Kronborg skal Holger og højst seks forsvar klare sidste bølge for at snuppe kanelbollen.
 
 ### Niels Bohr · fysiker
 
@@ -30,9 +30,9 @@ I 1572 så Brahe en ny stjerne så klar, at den kunne ses om dagen. Hans måling
 
 **Rolle i spillet.** Ekstra rækkevidde i et kort tidsrum. Brug evnen, netop når et sving på den anden side af Amalienborg Slotsplads kommer inden for rækkevidde. Står alle allerede tæt på, er gevinsten lille.
 
-## Ni kandidater til senere kort
+## Fra ni forslag til ni spilbare helte
 
-Forslagene herunder er til afprøvning. De giver spilleren nye valg om placering, timing, økonomi eller samarbejde mellem tårne.
+Alle ni er kommet med i spillet. De oprindelige forslag står her som designhistorie. Se de endelige regler i [oversigten over alle 13 helte](../README.md#vælg-en-helt) og [spilmotoren](../src/game.js). Eksempelvis finder bronzekopien selv en ledig plads, og Arne Jacobsen giver et salg til fuld pris og et køb med rabat. Det holder alle evner på ét tryk.
 
 ### Gefion · nordisk myte
 
@@ -88,7 +88,7 @@ Nielsen gav rytmen en markant rolle med et ekstra sæt pauker i fjerde symfoni, 
 
 **Forslag · Paukeslag.** To valgte tårne får skiftevis en ekstra tur på fire faste taktslag. Et tårn uden for rækkevidde af en modstander mister sit slag. Tegn takten med fire prikker, så spilleren kan planlægge uden lyd og ved høj hastighed.
 
-## Hvad bør prøves først?
+## Den oprindelige prioritering af prototyper
 
 | Prioritet | Kort | Hvorfor nu? | Første prøve |
 | --- | --- | --- | --- |

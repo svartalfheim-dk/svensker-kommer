@@ -1,8 +1,8 @@
 # Se Danmark fra spillebrættet
 
-**Næste bane bør være Aarhus Rådhus.** Man kan gætte byen på uret alene. Det giver både et spørgsmål til spilleren og en måde at styre tempoet på. Ribe Domkirke er næste valg, hvis prioriteten er en helt ny taktisk beslutning. Kronborg følger efter, hvis helte og sagn skal fylde mere.
+Alle 17 steder er spilbare i **Svenskerne Kommer!** Hvert sted har tre udsnit, et spørgsmål til hvert udsnit og en frivillig opgave i sidste bølge. Se [kampagnen](../README.md#danmark-rundt), [faktakortene](../src/steder.js) og [reglerne for kanelboller](../src/quests.js).
 
-De tre københavnske baner har hver tre faktakort med quiz i [spillets steddata](../src/steder.js). De øvrige 14 steder er forslag. Kilderne underbygger historien og de fysiske kendetegn. Mekanikkerne er opfundet til spillet.
+Teksten herunder bevarer også holdets oprindelige idéer til, hvordan hvert sted kunne påvirke en bølge. Kilderne underbygger stedernes historie. De foreslåede ændringer af ruter, ure og klokker er designforsøg. Det færdige spil bruger stedernes form, varierende marchorden og 17 opgaver til at skabe forskel på banerne.
 
 ## Ni ting at opdage i København
 
@@ -24,7 +24,7 @@ Et godt stedkort begynder med noget, spilleren kan udpege på banen. Derefter ko
 
 Vis et udsnit af de to slotspladser efter et spil på hver bane. Spørg først, hvilken plads der er ottekantet. Vis dernæst de to ryttere, og lad spilleren sætte Frederik 5. og Frederik 7. på hver sit sted. Lad spilleren prøve igen med et vink om grundloven. Hvis folk kun kan kende forskel ved at læse banenavnet, skal pladsens form fylde mere i billedet. Det er en foreslået spiltest.
 
-## De næste tre baner
+## Tre steder, der kom først i udvidelsen
 
 Rækkefølgen er en designvurdering ud fra tre hensyn. Kan man genkende stedet fra oven? Kan man lære noget ved at se på det? Giver historien en ny beslutning under en bølge?
 

@@ -50,7 +50,7 @@ async function check(mobile){
   await click('#book');await click('[data-quiz]');await click('[data-answer="0"]')
   assert.ok(await on('[data-answer="0"]').isDisabled())
   await click('[data-answer="1"]');await on('.seal').waitFor()
-  await click('[data-page="atlas"]');assert.equal(await on('.places details').count(),14)
+  await click('[data-page="atlas"]');assert.equal(await on('.places details').count(),17)
   await click('.exit');assert.equal(await on('#book em').textContent(),'1/3')
   await click('#sound')
   assert.ok((await on('#sound').getAttribute('title')).includes('til'))

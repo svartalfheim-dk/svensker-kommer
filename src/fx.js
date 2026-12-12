@@ -1,46 +1,5 @@
 import {towers,powers} from './game.js'
 
-export class AudioFX{
-  constructor(){
-    this.muted=false;this.last=0
-    try{this.muted=localStorage.getItem('kbh-sound')==='0'}catch{}
-  }
-  unlock(){
-    if(!this.ctx&&window.AudioContext)this.ctx=new AudioContext()
-    if(this.ctx?.state==='suspended')this.ctx.resume()
-  }
-  toggle(){
-    this.muted=!this.muted
-    try{localStorage.setItem('kbh-sound',this.muted?'0':'1')}catch{}
-    this.note(494,756,.14,'sine',.09)
-  }
-  note(start,end,duration,kind='sine',volume=.053,delay=0){
-    if(!this.ctx||this.muted)return
-    const a=this.ctx,t=a.currentTime+delay,osc=a.createOscillator(),gain=a.createGain()
-    osc.type=kind
-    gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(volume,t+.01)
-    gain.gain.exponentialRampToValueAtTime(.0001,t+duration)
-    osc.frequency.setValueAtTime(start,t);osc.frequency.exponentialRampToValueAtTime(end,t+duration)
-    osc.connect(gain);gain.connect(a.destination)
-    osc.start(t);osc.stop(t+duration+.01)
-  }
-  tune(notes){notes.forEach((f,i)=>this.note(f,f,.44,'triangle',.11,i*.125))}
-  fanfare(won){this.tune(won?[392,494,587,784,784,988,1175]:[392,349,330,294,196])}
-  emit(type,data){
-    if(type==='coin')this.note(1108,1370,.18,'sine',.024)
-    if(type==='leak')this.note(228,84,.34,'triangle',.12)
-    if(type==='build')this.tune([523,784])
-    if(type==='sell')this.tune([659,494])
-    if(type==='start')this.tune([330,330,494])
-    if(type==='clear')this.tune([523,659,784,1047])
-    if(type==='buff')this.tune([392,494,587,784])
-    if(type==='shot'&&performance.now()-this.last>68){
-      this.last=performance.now()
-      const a=data.p.tower.type
-      this.note(...[[280,88,.162,'triangle',.069],[116,31,.49,'sine',.18],[1350,832,.26,'sine',.027],[732,42,.225,'sawtooth',.015]][a])
-    }
-  }
-}
 export class Effects{
   constructor(view){
     this.view=view;this.items=[]
@@ -54,7 +13,7 @@ export class Effects{
     const puff=(o,life=.46)=>this.items.push({...o,life,t:0})
     if(name==='income')puff({name,x:d.x,y:d.y+2.6,z:d.z,text:'+'+d.value},1.6)
     if(name==='buff'){
-      const spots=d.hero===3?this.view.game.pads.filter(p=>p.tower?.type<4):d.affected
+      const spots=d.affected
       puff({name,hero:d.hero,spots:spots.map(o=>({x:o.x,z:o.z,y:(o.y||0)+1.2}))},.91)
     }
     if(name==='quip')puff({name,actor:d},1.95)
@@ -62,9 +21,9 @@ export class Effects{
     if(name==='shot'){
       let {p,hit,first}=d
       const type=p.tower.type
-      const from={x:p.x,y:p.y+[1.8,1.86,2.38,3.23][type],z:p.z}
+      const from={x:p.x,y:p.y+[1.8,1.86,2.38,3.23,0,0,2.4,1.88,2.1][type],z:p.z}
       if(type===2)puff({name:'freeze',...from,r:p.tower.stats.range},.6)
-      else puff({name:'shot',from,to:(type===3?hit:[first]).map(e=>({x:e.x,y:.82,z:e.z})),type},[.23,.43,.42,.29][type])
+      else puff({name:'shot',from,to:(type===3||type===8?hit:[first]).map(e=>({x:e.x,y:.82,z:e.z})),type},[.23,.43,.42,.29,0,0,.32,.54,.52][type])
     }
   }
   render(dt){
@@ -97,7 +56,7 @@ export class Effects{
         const col=powers[q.hero].color
         const pts=q.spots.map(at)
         ctx.shadowBlur=12;ctx.shadowColor=col;ctx.globalAlpha=(1-t)**.7
-        if(q.hero===1&&pts.length>1){
+        if([1,10,11].includes(q.hero)&&pts.length>1){
           path(pts,col,6);path(pts,'#ffffff',2.2)
           const s=t*(pts.length-1),a=pts[Math.floor(s)],b=pts[Math.ceil(s)],f=s%1
           dot(a.x+(b.x-a.x)*f,a.y+(b.y-a.y)*f,u*.36,'#fff')
@@ -106,7 +65,14 @@ export class Effects{
           const r=u*(.28+1.18*t)
           ctx.lineWidth=3.1*(1-t)+.3;ctx.strokeStyle=col
           ctx.beginPath();ctx.ellipse(x,y,r,r*.75,0,0,tau);ctx.stroke()
-          if(q.hero===0){
+          if(q.hero===7){
+            const D=(dx,dy)=>({x:x+r*dx,y:y+r*dy})
+            path([D(-.6,-.6),D(.6,-.6),D(.6,0),D(0,.8),D(-.6,0),D(-.6,-.6)],'#fff0df',4)
+          }
+          if(q.hero===9||q.hero===12){
+            ctx.beginPath();ctx.ellipse(x,y,r*1.6,r*.57,0,0,tau);ctx.stroke()
+          }
+          if(q.hero===0||q.hero===4){
             path([{x:x-u*.52,y:y-u*.24},{x,y:y+u*.44},{x:x+u*.52,y:y-u*.24}],col,5)
           }
           for(let j=0;j<7;j++){
@@ -118,7 +84,33 @@ export class Effects{
         let a=at(q.from)
         for(let pt of q.to){
           const b=at(pt),c=towers[q.type].color
-          if(q.type===3){
+          if(q.type===6){
+            ctx.shadowColor='#ffbf1e';ctx.shadowBlur=u*.3
+            path([a,b],'#ff8b03',u*.22*(1-t))
+            path([a,b],'#fff9aa',u*.09*(1-t))
+            for(const p of [a,b])dot(p.x,p.y,u*(.22-.12*t),'#fffbb0')
+          }else if(q.type===7){
+            const f=Math.min(1,t*3),x=a.x+(b.x-a.x)*f,y=a.y+(b.y-a.y)*f-u*Math.sin(f*Math.PI)
+            const s=u*(.15+.62*t)
+            ctx.shadowColor=c;ctx.shadowBlur=9
+            const pts=[{x,y:y-s},{x:x+s*.68,y},{x,y:y+s},{x:x-s*.68,y},{x,y:y-s}]
+            path(pts,c,.17*u*(1-t));path(pts,'#feeeff',.05*u*(1-t))
+            dot(x,y,.13*u,c)
+          }else if(q.type===8){
+            for(const j of [-1,0,1]){
+              const f=t+Math.abs(j)*.12,pts=[]
+              for(let i=0;i<10;i++){
+                const w=Math.min(1,Math.max(0,f*1.6-.42+i*.045))
+                pts.push({x:a.x+(b.x-a.x)*w,y:a.y+(b.y-a.y)*w+Math.sin(w*5+j*.7)*.4*u+j*.24*u})
+              }
+              path(pts,j?'#8cffdd':'#efffff',Math.max(1,.132*u*(1-t)))
+            }
+            if(t>.36){
+              const r=u*(1.1*t-.3)
+              ctx.beginPath();ctx.ellipse(b.x,b.y,r,.59*r,0,t*6,t*6+5.25)
+              ctx.strokeStyle=c;ctx.lineWidth=2;ctx.stroke()
+            }
+          }else if(q.type===3){
             let ps=[a]
             for(let i=1;i<11;i++)ps.push({x:a.x+(b.x-a.x)*i/11+(Math.random()-.5)*.49*u,y:a.y+(b.y-a.y)*i/11+(Math.random()-.5)*.49*u})
             ps.push(b)
@@ -136,7 +128,7 @@ export class Effects{
               for(let i=0;i<8;i++)dot(b.x+Math.sin(i*9.3)*u*t,b.y+Math.cos(i*9.3)*u*t,.081*u,'#ffd978')
             }
           }
-          a=b
+          if(q.type===3)a=b
         }
       }else if(q.name==='freeze'){
         const {x,y}=v.project(q.x,.25,q.z)
