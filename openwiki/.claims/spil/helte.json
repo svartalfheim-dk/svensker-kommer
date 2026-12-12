@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:42f239cb26cedac332e1e8280c7ac3d8a8ff52fedc9a7bf007a6ebb3e194d44d",
+  "pageVersion": "sha256:3e756afba03e99b02b0b928c5dcdec2098d443ad04eecd1d9105a2db5891bd72",
   "claims": [
     {
       "id": "claim_336c941dffd34eea916102b2480996a9",
@@ -11,7 +11,7 @@
           "version": "repo-lines-v1:sha256:41dcd79dc238d9be9f2295e3a3654caab82a66934c49a41107ae62843a01ff58:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjNjYwNTVmYmE3ZjI0MmYyZDRlY2ZjY2I0MzdjZGMwNGM0ZGQ3MGNmYjY5NTc3NGUzZWRkMDU5OTM3ZDQxY2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFiNDM2OTIwNmEwNTgyMGMzZTg5YzllNGQxMzI3ZDJkODM5NDBiYWExMGI2YWYyNDQ0OTJhNzI2ZGFkZjZhNjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVmOTliNDg0MTA5YTg2MmNmYjcyMTViM2UxMTJjMTYxZWEzNTgyYzk2MWFhZGMwMjFjNGZlMjQxYTZhMGU4Y2IifQ"
         },
         {
-          "resource": "repo://src/game.js#L480-L495",
+          "resource": "repo://src/game.js#L478-L493",
           "version": "repo-lines-v1:sha256:20af27fc0cb243a8c2795dbfde6a06128d091280ae71725057d61cc7dad57cc3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyN2QyZWY2NDkxMTAyNjBlZjQxODhjNjFiNzQzZDRlMDI0ZDJlOGNiZjA0ZWFlOWVmZmYxZjMzYzQxOWNkYTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyNWUwOWVmNTk3ZjNkNThmZTU0ZjQ2YmZjMTRkZDE3ZjViZmQ4NmUzYmE4M2ZjY2JhZTY3N2ZiZDk5NDk4YWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA3YTA5MDRiYzMyMzI3NWQzY2ZmOTg2ZjJmNGUxODU5YWU3NTVhNDQxYTU3MDhkOGQxY2VlYTM1ZTBkOWYzNzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjllNGNlOGE1MDZjYzEyNWNhMGY0NzVlNzNkODAxZTVjYmFlM2E3MzY4OGEwNmY4ZWVhNTQwNTU4YjRjMTA4NTgifQ"
         },
         {
@@ -25,11 +25,11 @@
       "statement": "Den blå hovedknap giver én vellykket aktivering pr. bølge. De første fire helte kan skubbe, ramme flere mål, forvandle fjender til ællinger eller løfte tempo og rækkevidde.",
       "evidence": [
         {
-          "resource": "repo://src/game.js#L251-L293",
-          "version": "repo-lines-v1:sha256:b6c4479147391dfdf8a100e9cdb490bada9a2d20c08bda9da5c78afe33b51c94:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1MGZhNTQzZWFjYzM1MTcyNjg0YzQ1NGZiYzY3ZDk5YTI1NzY4NWUzMmE0Zjc2ZWI1MjhkZWJlMWVmOWIwZmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzODI2YzcyNzUwMDI2MGFiMGFmM2MyY2RiYTExMTM2YTU5ZTY0N2YxYmQ2NDFkMDgyYzVkZWFjNmE2YThmMDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYzYTQzZTMwNWI4MDRlZDlmZDU3NDgxNDM5MTQxOTg1MWJkYjliMmE4MGVhMjUxNmYyMTkxYjYwYjU5NDNkMDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEyMDY3ZDAxNGI5YTI1MzdmNzc0NWNkYzcwYjM2NmEwYzIxZTQyYzkwZDFjYThmYWZiZDZjYTU0ZTAyMmY2YWIifQ"
+          "resource": "repo://src/game.js#L251-L292",
+          "version": "repo-lines-v1:sha256:32b252160163335abfc0dcfd56a16a71d150eebb2760907929324313304c714f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1MGZhNTQzZWFjYzM1MTcyNjg0YzQ1NGZiYzY3ZDk5YTI1NzY4NWUzMmE0Zjc2ZWI1MjhkZWJlMWVmOWIwZmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzODI2YzcyNzUwMDI2MGFiMGFmM2MyY2RiYTExMTM2YTU5ZTY0N2YxYmQ2NDFkMDgyYzVkZWFjNmE2YThmMDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYzYTQzZTMwNWI4MDRlZDlmZDU3NDgxNDM5MTQxOTg1MWJkYjliMmE4MGVhMjUxNmYyMTkxYjYwYjU5NDNkMDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEyMDY3ZDAxNGI5YTI1MzdmNzc0NWNkYzcwYjM2NmEwYzIxZTQyYzkwZDFjYThmYWZiZDZjYTU0ZTAyMmY2YWIifQ"
         },
         {
-          "resource": "repo://src/game.js#L340-L345",
+          "resource": "repo://src/game.js#L339-L344",
           "version": "repo-lines-v1:sha256:c6ef31acde3f5a4c12caf11102329601734dcf793b7f8055b989d4bc59649f4b:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmE5N2M2Yzk0MzEzM2QwM2U4ZDk5MzhhOWE5OTE3MDZkODMzZDMxYWM0YzA0ZDkyY2Y3OWIxZTcyZDU1MGIwNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjc4YzQyMTFhZDEzYjUzZmU5ODNjZGUyZDgzMWU2OTIwOTlmNzAxZjhiNzliZmVhNjQzNWJjMDYwMWUyZDcwZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGVlNzRlOTI1NTE0M2ZmYWEwMGE4MDY4YTM4MDA2ZjUzNmQ4Yjc5YWIyMDk4YTNmZDM1NjYyNzhkNmEyNmY5MyJ9"
         },
         {
@@ -65,7 +65,7 @@
       "statement": "De ni yderligere helte har egne spilregler for bl.a. efternølere, bronzekopier, køb og salg, næste livstab, første træf og ekstra ture.",
       "evidence": [
         {
-          "resource": "repo://src/game.js#L286-L345",
+          "resource": "repo://src/game.js#L285-L344",
           "version": "repo-lines-v1:sha256:25dbc0dfc21bb890d4993a1128b7a3e8c00fc4cc2f1dc244fe6cc6ac18794c2d:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3MGI5ZGE1ODFjNGNhMzBjYjMwYTQzYTNjNzA2YjAzYzk0ZjI2N2VhYmQzY2FlMjE0YzNkMDhhZTAxZjY4YjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFkN2RhYzRkNzhjMzkxZDJlMzdkZGQ1ZmU3MTNhYzU5MGE1YjI2YjVmMGIyNTJjNWQ4NmE1ODA1M2M1NTQwYmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRlZTc0ZTkyNTUxNDNmZmFhMDBhODA2OGEzODAwNmY1MzZkOGI3OWFiMjA5OGEzZmQzNTY2Mjc4ZDZhMjZmOTMifQ"
         },
         {
@@ -95,6 +95,6 @@
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-12T14:08:25.406Z"
+    "at": "2026-12-12T14:45:51.596Z"
   }
 }

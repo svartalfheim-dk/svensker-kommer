@@ -5,7 +5,7 @@ description: Vælg en af de 13 helte, placér den ved ruten og lås op for en bo
 tags: [heroes, progression, history]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T14:08:25.406Z
+    at: 2026-12-12T14:45:51.596Z
 sources:
   - id: openwiki-source-3d18fc8051c6ea9c6575b5fd
     resource: repo://research/evner.md
@@ -25,7 +25,7 @@ sources:
     resource: repo://tests/evner.test.js
   - id: openwiki-source-c5905cd6a41500e3a102556d
     resource: repo://tests/udvidelse.test.js
-generated: { by: "codex", at: "2026-12-12T14:08:25.406Z" }
+generated: { by: "codex", at: "2026-12-12T14:45:51.596Z" }
 ---
 
 # Heltene og deres evner
@@ -78,4 +78,4 @@ En ælling bevæger sig med 35 % af det sædvanlige tempo og modtager 35 % ekstr
 | H.C. Ørsted | Kompasnålen | En hårdfør svensker står tæt på andre. De nærmeste naboer får også gnister. |
 | Carl Nielsen | Paukeslag | Begge dine dyreste angribere har fjender tæt på og kan bruge de ekstra ture. |
 
-[Prøverne af de ni evner](../../tests/udvidelse.test.js) dækker også afviste aktiveringer, effekter på efternølere og salg mellem to slag. Se [samspillet med tårnene](strategi.md), [heltenes lyde](../udvikling/lyd.md) og [de stedbundne opgaver](../danmark/nye-baner.md).
+[Prøverne af de ni evner](../../tests/udvidelse.test.js) dækker også afviste aktiveringer, effekter på efternølere og salg mellem to slag. Se [samspillet med tårnene](strategi.md), [heltenes lyde og svenskernes svar](../udvikling/lyd.md) og [de stedbundne opgaver](../danmark/nye-baner.md).

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:e3813211a3f7483c814c2e8bb2c587c2d2999fae019d4f64b856721e04181413",
+  "pageVersion": "sha256:417337de8f9bb1c6215cf38431ef242d7b99afbc4439123c477e8ea8e3b2e144",
   "claims": [
     {
       "id": "claim_30270b6ec81a4d1bab0bf9731cbc7451",
@@ -21,8 +21,8 @@
       "statement": "Baneskift husker hver runde i fanen. Ved genindlæsning hentes opstillingen med helteplads, erfaring, tårnvalg og samlinger fra browserens lokale lager, hvis det kan tilgås.",
       "evidence": [
         {
-          "resource": "repo://src/main.js#L22-L59",
-          "version": "repo-lines-v1:sha256:a7bdd73a62a4890cddf0a2ff176823ea4e9f3dadc405a4d65b8f655b8e3f927e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkZjUzMmY3ZDRlNzU4NTQ4ZWQ5Mjg3YjVmYTBmZTQxYzFmYzhkZmRmYWU3MDcxNGZjOWYzMGRhYTRjNjQ3OTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiMDY0ODcxZmYyZDBlZjU2OTg0NmVhMTIzYTg4Y2E5OTBiYzhiY2I3Mzg1MzgzMThlNWVlNmZiZjJiN2I4NzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYxMTg3YzEzMzg3MzJjYTE1NDVjOGNmYTNjNGJjNTA1YTA2YTI5OGRkMGRkYzJhZTk5M2IxNjg0OWZjYWVlMzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFjODBlODczNGE5Y2Y1NTJhOTkyMzFhOGYwNDZjMTNiNTdmNDU4NzM5YWVkOTY4NjQ2MGNiMDczOTU5YTA5ZDEifQ"
+          "resource": "repo://src/main.js#L24-L62",
+          "version": "repo-lines-v1:sha256:05b286c198bd7c594c0b2bd6bb8595f8fe5ef019b31a571be8a9f8ef68dc45dc:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2ZDIwZmYwNWY2Y2RiOWViMmE1MjUyZTg0MGFjNDViY2EyMTY2ZjU1MzQ0NjVhNjY1YmQxZmI4N2I4MjYwZTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ1ZmEwOWNkZWRmMTE0NWQxOThjMTM0YjgxNzMxM2NkYmYxNDc5OTBkZDgxNmZjMzJlZDBiNTg0OGRjOWZmNTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkxMDJiM2UzOGMxNWNhNmFmZDA5N2IxNjMzMzVmYjM4MmVkZDEyNTZhNDYwNGUzMGUxMjcyODIyZGJhODI4OGMifQ"
         },
         {
           "resource": "repo://src/progress.js#L5-L51",
@@ -79,10 +79,28 @@
           "version": "repo-lines-v1:sha256:f71ff5d32d2ccdc45b2cafa4bba01c826e239f6c49fc703b4135d7cc56b7e14e:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyNDgyZWEyZDBjMDIxNzkzOGJjMGE1ZDVlYWEzZDViMWVkNDUxYWUxZjJjOGVhNDFhZWI0MzNlNTQzZTY4Y2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRjZmQzNzBjNjI1YmFmOWI1OTM1MTE2NDAyY2IwNmU1ZmVkMDdhNWU4ZmQ5ZTU5NmUwNGUzNTcxYTgxNjY3ZWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
+    },
+    {
+      "id": "claim_7647755f7a074d59b1530e52216f0b46",
+      "statement": "Svenskerne har korte dialoger i første bølge, lokale replikker i anden bølge og eksempler på stemmerne i bølgeoversigten.",
+      "evidence": [
+        {
+          "resource": "repo://src/replikker.js#L117-L121",
+          "version": "repo-lines-v1:sha256:030fcaa906f6e6ff564b3be32c6a897a622d4fdc77ef88fa0b486777e77d07e5:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTcxOTFmNjM0Nzg3N2IyM2E5NDQ5ODVmZmYzZGRkMDgwODRmM2UwYmEwNTg3OTE3YjFkODAyMjJjZDY0ZGU1YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjk0MTZlMDlmNzhiYTMxNmMwMzI1NjgyMTNiODU1ZWU3NTZlNDE1NjVkOTE4ZjA5NTE5YzgxZmQ2MjBmNDA2MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTZiZmRkY2U3NDE5ZmVkNjM0Y2MyOTEyYWEzOGU3NjI5OTIyM2RiNjBhN2Y3M2QzMzcxM2U4NjU2MjI0OTY3NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDY4YWE4NDc5NDVkN2U1OTgyZTg4ZTRjYjY1YjAwOTM4ZWNkYjZkZmIwZTBiODZjNmIxMjhhZWUyNjkzOWYzNiJ9"
+        },
+        {
+          "resource": "repo://src/replikker.js#L159-L191",
+          "version": "repo-lines-v1:sha256:2e6785da8793ec0199493861a335f86c3947f8850a9cf6dd69fe6e8e19ba9654:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5OWI0MWFlYTY5N2EwMDAzMjZiZWY3YTBmMzAwNGVkNTAwOTE1MmU4MmE3YzBkNTc0Y2UyYmYxYjJhNTRmYzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmNDQ0ODNmYzdiZTMyZTMwNjJkNDlhNTQ1NDY2YWNjYmU2NzVkMDc1NWFlNmEwNzhjNmMxYzRiYTU5M2JlZTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdiY2VkZTViY2UyMDNmZTJmNjM5ZGVlY2Q3ZTQxNmY0ZTM2YTQyMWQyOGUxZjA0OTA5YmY0NDMwNGQyZWVkNGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRmNzM5YTA2YzFjYmIxMjQ0ZTMzNjNkMzhiY2Y5ZmE1MGNlODRmZWQzOTljMjE5M2EzYzdmMDhkNTk5MThiMmEifQ"
+        },
+        {
+          "resource": "repo://src/ui.js#L306-L309",
+          "version": "repo-lines-v1:sha256:fec20cbc92d4b64c8dffec5be5f368bc6424eff44e5049c4b52eb2611867d3f1:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2E2YzExZTRjYzBmNGM5ODIwMjFhM2VmZDg1MDBkMThiMGUxMjRlNzMyOTU4NzFkY2Q4ZGZjMGQ4NzZlMDZiNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjIzNjIxYzYxNzU0MzM3M2M0NzRlMTlhZDgyYzFlNzQzMWI1NmFiNmQyMDU2MmI5ZDgxNWEyNzgzM2M0MjZhOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTE5OWQ0M2QyMTVjM2MxZTczMjhkYzc2ZmJhMzMyNzM5ZGNhNGM1ZTI4MzBiYzMzZWYyODg3MThmOTYwNjc3OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjE5Y2RlNTZlNzRhMWEyODM2NDZiZWFmNTcwNWNmODc3MjdjYjcyNjI1OTA4M2I1MmVjNzg4ODRmNGQyNmMxYyJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-12T14:29:12.702Z"
+    "at": "2026-12-12T14:45:51.596Z"
   }
 }

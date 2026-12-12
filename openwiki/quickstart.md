@@ -5,7 +5,7 @@ description: Start din første bølge, placér en helt og hør musikken fra fire
 tags: [quickstart, denmark, tower-defense]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T14:29:12.702Z
+    at: 2026-12-12T14:45:51.596Z
 sources:
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
@@ -21,13 +21,17 @@ sources:
     resource: repo://src/mixer.js
   - id: openwiki-source-caa3fdb5e9a561a0df6032be
     resource: repo://src/progress.js
+  - id: openwiki-source-cb46fc3b77d8bf858bdde4ad
+    resource: repo://src/replikker.js
+  - id: openwiki-source-6eee6a84301809a2ccd46dea
+    resource: repo://src/ui.js
   - id: openwiki-source-f17dac415363235bca07c2b4
     resource: repo://tests/collection.test.js
   - id: openwiki-source-c1e49d3acc0d26972a2e5b40
     resource: repo://tests/evner.test.js
   - id: openwiki-source-da38d7a15473edf5bbb0a3db
     resource: repo://tools/skills.mjs
-generated: { by: "codex", at: "2026-12-12T14:29:12.702Z" }
+generated: { by: "codex", at: "2026-12-12T14:45:51.596Z" }
 ---
 
 # Find rundt i Svenskerne Kommer!
@@ -37,6 +41,10 @@ generated: { by: "codex", at: "2026-12-12T14:29:12.702Z" }
 Åbn `dist/index.html` i en browser med WebGL 2. Tryk på heltens portræt, vælg H.C. Andersen, bekræft og tryk på et lysende plus ved vejen. Byg en kanon i svinget efter broen. Start bølgen. Når gruppen er samlet, tryk på **Ællingeflokken**. Læg mærke til, hvem der går fri af trylleriet. Brug derefter **Bybogen** for at undersøge Christiansborgs tre kroner, mens spillet venter.
 
 Skjoldet eller **K** åbner Danmarkskortet med 17 baner fordelt på fire områder. Alle har ti bølger. I pausen står Kong Kanels frivillige udfordring. Skal du bruge en bestemt helt, skal du vælge den før første bølge.
+
+## Hold øje med svenskerne
+
+I første bølge kan du se to svenskere svare hinanden. I anden bølge kommenterer de stedet. Vil du læse flere, så tryk på bølgetælleren. Der får du en replik fra hver type. [Læs om taleboblerne](udvikling/lyd.md#hvad-siger-svenskerne) eller se [alle replikker](../src/replikker.js).
 
 ## Hør musikken
 

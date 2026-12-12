@@ -33,11 +33,11 @@ export const powers=[
   {name:'Paukeslag',color:'#f098fc',role:'Angrib i takt',describe:i=>`To af dine dyreste angribende forsvar skiftes til at tage en ekstra tur hvert sekund i ${4+2*i} sekunder. Uden mål går slaget tabt.`}
 ]
 export const troops = {
-  s:{name:'Blåfrakke',hp:50,speed:2.08,bounty:4,cost:1,quip:'Vi tog bron!'},
-  r:{name:'Fikaløber',hp:47,speed:4.15,bounty:4,cost:1,quip:'Fika om fem minuter!'},
-  h:{name:'Dalahest',hp:140,speed:2.9,bounty:7,cost:2,quip:'Full fart, lilla hästen!'},
-  v:{name:'Skjoldbærer',hp:244,speed:1.65,bounty:9,cost:2,quip:'Var är min kanelbulle?'},
-  b:{name:'Kong Kanel',hp:1020,speed:1.64,bounty:24,cost:8,quip:'Det heter Köpenhamn!'}
+  s:{name:'Blåfrakke',hp:50,speed:2.08,bounty:4,cost:1},
+  r:{name:'Fikaløber',hp:47,speed:4.15,bounty:4,cost:1},
+  h:{name:'Dalahest',hp:140,speed:2.9,bounty:7,cost:2},
+  v:{name:'Skjoldbærer',hp:244,speed:1.65,bounty:9,cost:2},
+  b:{name:'Kong Kanel',hp:1020,speed:1.64,bounty:24,cost:8}
 }
 const waves = [
   'ssssssssss','ssrrssrrrssrss','ssvssssvssrrrsss','rrhhhrrrssssvhhrrr',
@@ -253,7 +253,6 @@ export class Game {
     startSkills(this)
     this.state='running'
     this.queue=[...this.preview]
-    this.speaker=['b','h','v','r','s'].find(t=>this.preview.includes(t))
     this.spent=0;this.buff=0;this.used=false;this.payout=0
     for(const p of this.pads)if(p.tower?.type===5)p.tower.deposit=p.tower.stats.income
     this.event('start')
@@ -358,7 +357,6 @@ export class Game {
     const e={id:this.nextId++,type,stats,hp,max:hp,d,slow:0,stop:0,push:0,duck:0,flash:0,mark:0,echo:0,magnet:0,furrow:0,gust:0,sun:0,...this.route.at(d)}
     if(this.furrows>0&&type!=='b'){e.furrow=4+2*this.heroRank;this.furrows--}
     this.enemies.push(e)
-    if(this.speaker===type){this.speaker=null;this.event('quip',e)}
   }
   strike(p,extra=false){
     const a=p.tower

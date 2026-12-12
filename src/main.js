@@ -16,12 +16,14 @@ import {foley} from './foley.js'
 import {instruments} from './instruments.js'
 import {district} from './tour.js'
 import {trackMission} from './quests.js'
+import {Banter} from './replikker.js'
 import {Effects} from './fx.js'
 
 class App{
   constructor(spire,clips){
     this.view=new View($('#view'),spire)
     this.fx=new Effects(this.view)
+    this.banter=new Banter()
     this.sessions=[];this.best=[];this.speed=1
     try{this.best=JSON.parse(localStorage.getItem('kbh-defense-stars'))||[]}catch{}
     this.seals=new Set()
@@ -111,6 +113,11 @@ class App{
     if(running){
       let elapsed=dt*this.speed
       while(elapsed>0){let s=Math.min(elapsed,1/60);this.game.tick(s);elapsed-=s}
+      const line=this.banter.next(this.game,dt)
+      if(line){
+        this.fx.emit('quip',line)
+        this.audio.emit('quip',line)
+      }
       this.hud.stats()
     }
     this.view.draw(this.clock)

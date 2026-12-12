@@ -6,6 +6,7 @@ import {Collection,icon,fairy,portrait} from './collection.js'
 import {cost,pretty,tools,tray,signals} from './abilities.js'
 import {helte} from './helte.js'
 import {mixer,wireMixer} from './mixer.js'
+import {lines} from './replikker.js'
 import {towers,troops,specs,maps,total,isAttack} from './game.js'
 
 export const $=s=>document.querySelector(s)
@@ -304,7 +305,7 @@ export class HUD{
       maps:()=>campaign(this),
       army:()=>`<small>Den svenske hær · ${g.formation}</small><h2>Bølge ${g.wave} af ${total}</h2>${Object.entries(troops).map(([id,t],i)=>{
         const count=g.preview.split(id).length-1
-        return `<div class="enemy ${count?'':'dim'}">${fairy(3+i)}<div><b>${t.name} · ${t.cost} liv</b><em>“${t.quip}”</em></div><strong>×${count}</strong></div>`
+        return `<div class="enemy ${count?'':'dim'}">${fairy(3+i)}<div><b>${t.name} · ${t.cost} liv</b><em lang="sv">“${lines[id][(g.wave-1+g.index)%lines[id].length]}”</em></div><strong>×${count}</strong></div>`
       }).join('')}${close}`,
       retry:()=>`<small>${g.map.name}</small><h2>Start forfra?</h2><p>Du mister dine fremskridt på denne bane. Optjente stjerner beholder du.</p>${item('reset','Ja, start forfra','restart','buy')}${item('close','Fortsæt spillet','play')}`,
       result:()=>`${art(g.state==='won'?4:8)}<h2>${g.state==='won'?'Forsvaret holdt!':'Svenskerne slap igennem'}</h2>${stars(this.app.score())}<p>${g.map.name} · Bølge ${g.wave}/10<br>${g.kills} svenskere vendte om.</p>${g.challenge?`<div class="prize">${fairy(8)}<b>Du snuppede kanelbollen!</b></div>`:''}${g.state==='won'&&tour.indexOf(g.index)<tour.length-1?item('next','Næste bane','play','buy'):''}${item('reset','Spil igen','restart',g.state==='lost'?'buy':'')}${choose}`

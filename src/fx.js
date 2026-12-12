@@ -36,7 +36,8 @@ export class Effects{
       const spots=d.affected
       puff({name,hero:d.hero,spots:spots.map(o=>({x:o.x,z:o.z,y:(o.y||0)+1.2}))},.91)
     }
-    if(name==='quip')puff({name,actor:d},1.95)
+    if(name==='start'||name==='end')this.items=this.items.filter(q=>q.name!=='quip')
+    if(name==='quip')puff({name,actor:d.actor,text:d.text},d.life)
     if(name==='coin'||name==='build'||name==='sell')puff({name,x:d.x,y:d.y||.25,z:d.z,text:name==='coin'?'+'+d.stats.bounty:''},.74)
     if(name==='shot'){
       if(this.items.length>=36)return
@@ -56,28 +57,22 @@ export class Effects{
     const at=p=>v.project(p.x,p.y,p.z)
     const dot=(x,y,r,c)=>{ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.fillStyle=c;ctx.fill()}
     const path=(pts,c,w)=>{ctx.beginPath();pts.forEach(({x,y},i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.strokeStyle=c;ctx.lineWidth=w;ctx.lineJoin='round';ctx.stroke()}
+    let bubble
     this.items=this.items.filter(q=>{
       const t=q.t/q.life
       if(t>=1)return false
-      if(q.name==='quip'&&!v.game.enemies.includes(q.actor))return false
       q.t+=dt
+      if(q.name==='quip'){
+        // Vis resten af replikken ved den sidste position, hvis figuren forsvinder.
+        bubble=q
+        return true
+      }
       ctx.save()
       ctx.globalAlpha=Math.min(1,(1-t)*2.8)
       if(q.spell){
         ctx.lineCap=ctx.lineJoin='round'
         if(q.name==='dragon')dragonLight(ctx,v,q,t)
         else spell(ctx,v,q,t)
-      }else if(q.name==='quip'){
-        const {x,y}=v.project(q.actor.x,4.52,q.actor.z)
-        const str=q.actor.stats.quip
-        ctx.font='16px Lilita';ctx.textAlign='center'
-        const w=ctx.measureText(str).width+26
-        const left=Math.max(9,Math.min(v.w-w-9,x-w*.45))
-        ctx.fillStyle='#fff9dc';ctx.strokeStyle='#59411f';ctx.lineWidth=2.1
-        ctx.beginPath();ctx.roundRect(left,y-37,w,32,12);ctx.stroke();ctx.fill()
-        const toe=Math.max(left+12,Math.min(left+w-12,x))
-        ctx.beginPath();ctx.moveTo(toe-6,y-7);ctx.lineTo(toe,y+4);ctx.lineTo(toe+6,y-7);ctx.stroke();ctx.fill()
-        ctx.fillStyle='#182a42';ctx.fillText(str,left+w*.5,y-15)
       }else if(q.name==='buff'){
         const col=powers[q.hero].color
         const pts=q.spots.map(at)
@@ -171,7 +166,26 @@ export class Effects{
       ctx.restore()
       return true
     })
+    if(bubble)drawBubble(ctx,v,bubble)
   }
+}
+
+function drawBubble(ctx,v,{actor,text,t,life}){
+  const pos=v.project(actor.x,4.52,actor.z)
+  const x=Math.round(pos.x),y=Math.round(pos.y)
+  if(x<0||x>v.w||y<0||y>v.h)return
+  ctx.save()
+  ctx.globalAlpha=clamp((life-t)/.32)
+  ctx.font='16px Lilita';ctx.textAlign='center'
+  const right=v.w-(v.w>565&&Math.abs(y-.45*v.h)<145?68:9)
+  const w=Math.min(right-9,Math.ceil(ctx.measureText(text).width)+26)
+  const left=Math.round(Math.max(9,Math.min(right-w,x-w*.45)))
+  const toe=Math.max(left+15,Math.min(left+w-15,x))
+  ctx.fillStyle='#fff9dc';ctx.strokeStyle='#59411f';ctx.lineWidth=2.1;ctx.lineJoin='round'
+  ctx.beginPath();ctx.roundRect(left,y-37,w,32,12);ctx.stroke();ctx.fill()
+  ctx.beginPath();ctx.moveTo(toe-6,y-7);ctx.lineTo(toe,y+4);ctx.lineTo(toe+6,y-7);ctx.stroke();ctx.fill()
+  ctx.fillStyle='#182a42';ctx.fillText(text,left+w*.5,y-15,w-20)
+  ctx.restore()
 }
 
 // Små emblemer til de 13 helte og 9 forsvar. De tegnes én gang og kan også

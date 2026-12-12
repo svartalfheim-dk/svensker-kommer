@@ -1,11 +1,11 @@
 ---
 type: system
 title: Fire melodier og lyden af en bølge
-description: Hør banens melodi i pausen og find de 41 optagelser og deres kilder.
+description: Hør banens melodi i pausen og find de 41 optagelser, deres kilder og svenskernes talebobler.
 tags: [audio, music, web-audio, performance]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T14:29:12.702Z
+    at: 2026-12-12T14:45:51.596Z
 sources:
   - id: openwiki-source-4a06cca645fd77f106b3ba64
     resource: repo://research/lyd.md
@@ -17,13 +17,17 @@ sources:
     resource: repo://src/main.js
   - id: openwiki-source-8634fadd8036282804bce28c
     resource: repo://src/mixer.js
+  - id: openwiki-source-cb46fc3b77d8bf858bdde4ad
+    resource: repo://src/replikker.js
   - id: openwiki-source-fbd01915606a0377d7901a18
     resource: repo://src/score.js
   - id: openwiki-source-9cc4ea7cbd0f2f976e4f6550
     resource: repo://src/tour.js
   - id: openwiki-source-487919535a02f01874ab713d
     resource: repo://tests/audio.test.js
-generated: { by: "codex", at: "2026-12-12T14:29:12.702Z" }
+  - id: openwiki-source-3763285c7792f227f692030e
+    resource: repo://tests/replikker.test.js
+generated: { by: "codex", at: "2026-12-12T14:45:51.596Z" }
 ---
 
 # Fire melodier og lyden af en bølge
@@ -50,6 +54,14 @@ Tryk på et kort for at starte lyden. Tryk **P** og vælg **Lyt** for at høre m
 Ved første tryk eller tast aktiverer [spillet](../../src/main.js) browserens lyd. En skjult fane bliver stille. Ved pause stopper den løbende melodi, mens der stadig kan komme en kvittering for et korrekt svar i Bybogen. Sejr og nederlag har hver sin afslutning.
 
 De syv angribende forsvar har hver deres lyd. Tårnets placering på banen bidrager til placeringen i stereobilledet. Korte intervaller pr. type og en fælles grænse for gentagelser giver plads til [heltenes 13 signaler](../spil/helte.md). Ved træning og særlige evner sænker [lydmotoren](../../src/audio.js) musikken et øjeblik. En kompressor dæmper spidser i den samlede lyd.
+
+## Hvad siger svenskerne?
+
+De fem slags svenskere har hver 11 personlige replikker. Dertil kommer 16 samtaler med to replikker, en lokal vittighed på hver af de 17 baner og 16 reaktioner på ællinger, vind, frost og Ravdragen. [Replikkerne](../../src/replikker.js) trækkes fra hver sin bunke. Når alle er brugt, blandes bunken igen. I anden bølge får du altid stedets vittighed. I Jelling beder flokken for eksempel Rune om at læse runerne højt.
+
+En blåfrakke kan udbryde “Kungen tappade en krona!” En anden svarer “Jag swishar honom.” Den første lille tone stiger. Svaret falder i tonehøjde, og [lyden](../../src/audio.js) kommer fra den talendes side af banen. Ordene står i [taleboblen](../../src/fx.js). Replikkerne har ingen indtalt stemme.
+
+Spillet viser højst tre bobler i en bølge, én ad gangen. De har samme læsetid ved alle tre hastigheder. Hvis en figur forsvinder, bliver teksten ved dens sidste position, til boblen toner ud eller næste bølge starter. [Prøverne af replikkerne](../../tests/replikker.test.js) gennemgår de 170 bølger og kontrollerer bl.a. svar, rækkefølge og læsetid.
 
 ## Fra puls til Ravdrage
 

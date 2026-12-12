@@ -627,9 +627,15 @@ export class AudioFX{
       case 'clear':this.phrase('bell',[5,8,10,12],.099,.58,.067);break
       case 'buff':this.power(data.hero);break
       case 'quip':{
-        const f={s:229,r:323,h:288,v:177,b:132}[data.type]||229
-        this.play('reed',f,.114,.065,.37,f*1.37)
-        this.play('reed',f*1.43,.144,.069,.48,f*.87)
+        const f={s:229,r:323,h:288,v:177,b:132}[data.actor.type]||229
+        const pan=panAt(data.actor)
+        if(data.reply){
+          this.play('reed',f*1.52,.092,.058,.06,f*1.2,pan)
+          this.play('reed',f*1.12,.154,.059,.18,f*.78,pan)
+        }else{
+          this.play('reed',f,.114,.065,.37,f*1.37,pan)
+          this.play('reed',f*1.43,.144,.069,.48,f*.87,pan)
+        }
         break
       }
       case 'end':this.stopMusic();break // Appen vælger fanfare ud fra resultatet.
