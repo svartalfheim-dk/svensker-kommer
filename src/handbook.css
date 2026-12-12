@@ -1,0 +1,138 @@
+#modal.handbook{width:min(944px,96vw);max-width:96vw;overscroll-behavior:contain}
+.handbook.dialog-body{padding:18px 24px 23px}
+.handbook.dialog-body h2{display:flex;align-items:center;justify-content:center;gap:14px;font-size:31px;margin:0 36px 18px;white-space:nowrap}
+.handbook.dialog-body h2:before,.handbook.dialog-body h2:after{
+  content:"";width:13%;height:2px;background:linear-gradient(90deg,transparent,#dfb872)
+}
+.handbook.dialog-body h2:after{transform:rotate(180deg)}
+.hb-spread{display:grid;grid-template-columns:42% 1fr;gap:26px;text-align:left}
+.hb-index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,1fr);gap:10px}
+.hb-index button{
+  position:relative;isolation:isolate;container-type:size;flex-direction:column;justify-content:flex-end;
+  border:2px solid #516b87;border-radius:12px;padding:4px;
+  background:linear-gradient(#243c59,#122238);box-shadow:0 3px #0f1729;
+}
+.hb-index button:before{
+  content:"";position:absolute;inset:3px 3px 28px;border-radius:8px 8px 3px 3px;z-index:-1;
+  background:radial-gradient(ellipse at 50% 88%,var(--shine),#14274200 85%),#233752;
+}
+.hb-index button[aria-selected=true]{border-color:#ffdc7a;background:#5c452b;box-shadow:0 3px #1e1612,0 0 15px #ffd87933;color:#ffe295}
+.hb-index button:focus-visible{outline:2px solid white;outline-offset:1px}
+.hb-index button>.art{position:absolute;inset:0 0 26px;margin:auto;width:min(98cqw,100cqh - 19px);height:auto;aspect-ratio:1}
+.hb-index strong{font:clamp(12px,1.58vw,16px)/1.32 Lilita;white-space:nowrap}
+.hb-index kbd{position:absolute;top:6px;left:6px;z-index:1;border-radius:5px;width:18px;font:800 11px/18px Nunito;color:#ffe9b7;background:#0f1a2ed9;border:1px solid #ab946e}
+/* Læg opslagene oven på hinanden, så bogen holder samme højde ved sideskift. */
+.hb-pages{display:grid}
+.hb-page{grid-area:1/1;display:flex;flex-direction:column;justify-content:space-between}
+.hb-page[aria-hidden=true]{visibility:hidden}
+.hb-summary,.hb-page h4{display:flex;align-items:center;gap:12px}
+.hb-portrait{display:flex;background:radial-gradient(ellipse,var(--shine),transparent 72%);font-size:80px;margin:-6px}
+.hb-summary h3{font:29px/1.1 Bree;color:var(--ivory);margin-bottom:3px}
+.hb-summary div{color:var(--gold);font:18px Lilita}
+.hb-gold{display:flex;align-items:center;gap:4px;margin-left:auto;white-space:nowrap;color:var(--gold);font:17px Lilita}
+.hb-gold .art{font-size:23px}
+.hb-page h4{margin:11px 0 0;padding-top:9px;border-top:1px solid #405776;font:20px/1.15 Lilita}
+.hb-details p{color:#dfeafa;font-size:15px;line-height:1.35;margin:5px 0 0}
+.hb-details .hb-tip{background:#07183178;padding:9px 12px;border-left:3px solid #f4bf68;border-radius:2px 9px 9px 2px;margin-top:10px}
+.hb-tip b{font:17px Lilita;color:var(--gold);margin-right:4px}
+.hb-branches{display:grid;grid-template-columns:1fr 1.15fr;gap:10px;margin-top:8px}
+.hb-branches>div{border-radius:9px;background:#1a3e4d;padding:9px 12px}
+.hb-branches>div+div{background:#373357}
+.hb-branches small{font-size:11px;color:#7feada;display:block}
+.hb-branches>div+div small{color:#debeff}
+.hb-branches h5{margin:3px 0 0;font:19px Lilita}
+.hb-details .hb-note{font-size:13px;color:#bdd2e9;margin-top:10px;text-wrap:pretty}
+.hb-note b{color:var(--gold)}
+@media(hover:none){
+  .hb-index kbd{display:none}
+}
+@media(max-width:890px),(max-height:580px){
+  .handbook.dialog-body{padding:14px 15px 16px}
+  .handbook.dialog-body h2{font-size:26px;margin-bottom:12px}
+  .hb-spread{gap:16px;grid-template-columns:40% 1fr}
+  .hb-index{gap:7px}
+  .hb-index strong{font-size:clamp(11px,1.51vw,14px)}
+  .hb-index button:before{bottom:23px}
+  .hb-index button>.art{bottom:21px;width:min(100cqw,100cqh - 14px)}
+  .hb-summary h3{font-size:24px}
+  .hb-summary div,.hb-tip b{font-size:16px}
+  .hb-portrait{font-size:65px}
+  .hb-gold{font-size:15px}
+  .hb-gold .art{font-size:19px}
+  .hb-page h4{font-size:18px;padding-top:7px;margin-top:8px}
+  .hb-details p{font-size:14px;line-height:1.29;margin-top:4px}
+  .hb-details .hb-tip{padding:7px 10px;margin-top:7px}
+  .hb-branches{gap:7px;margin-top:6px}
+  .hb-branches>div{padding:8px}
+  .hb-branches h5{font-size:17px;margin-top:2px}
+  .hb-details .hb-note{margin-top:7px}
+}
+@media(max-width:729px) and (min-height:501px),(max-width:559px){
+  #modal.handbook{width:min(480px,97vw)}
+  .handbook.dialog-body{padding:13px 12px}
+  .handbook.dialog-body h2{font-size:24px;gap:8px}
+  .hb-spread{display:block}
+  .hb-index{gap:6px;margin-bottom:13px}
+  .hb-index button{height:clamp(57px,8.9dvh,89px);border-radius:9px;padding:1px}
+  .hb-index button:before{inset:1px 1px 18px}
+  .hb-index button>.art{bottom:16px;width:min(98cqw,100cqh - 14px)}
+  .hb-index strong{font-size:clamp(11px,3.55vw,15px)}
+  .hb-index kbd{display:none}
+  .hb-summary{gap:8px}
+  .hb-summary h3{font-size:22px}
+  .hb-portrait{font-size:58px}
+  .hb-branches small{font-size:10px}
+}
+@media(max-width:365px),(max-height:700px){
+  .hb-index kbd{display:none}
+  .hb-portrait{font-size:50px}
+  .hb-summary h3{font-size:20px}
+  .hb-summary div,.hb-gold{font-size:14px}
+  .hb-details p{font-size:13px}
+  .hb-details .hb-note{font-size:12px}
+}
+@media(max-width:365px){
+  .hb-portrait{display:none}
+  .hb-page h4{font-size:16px}
+}
+@media(max-height:700px){
+  #modal.handbook{max-height:96dvh}
+}
+@media(max-height:788px) and (max-width:729px){
+  .handbook.dialog-body{padding:10px}
+  .handbook.dialog-body h2{margin-bottom:9px}
+  .hb-index{margin-bottom:9px}
+  .hb-index button{height:clamp(50px,8.25dvh,60px)}
+  .hb-details p{font-size:13px}
+  .hb-details .hb-tip{padding:5px 8px;margin-top:5px}
+  .hb-page h4{margin-top:5px;padding-top:4px}
+  .hb-branches>div{padding:6px 7px}
+}
+@media(max-height:500px) and (min-width:560px){
+  .handbook.dialog-body{padding:10px 12px 12px}
+  .handbook.dialog-body h2{font-size:22px;margin-bottom:8px}
+  .hb-spread{grid-template-columns:max(242px,36%) minmax(0,1fr);gap:13px;grid-template-rows:minmax(0,1fr);max-height:calc(96dvh - 60px)}
+  .hb-details{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#b18758 #223654;padding-right:4px}
+  .hb-index{gap:6px;margin-bottom:0}
+  .hb-index button{border-radius:9px;padding:2px;height:auto}
+  .hb-index strong{font-size:clamp(10px,1.4vw,14px)}
+  .hb-index button:before{inset:1px 1px 20px}
+  .hb-index button>.art{bottom:18px;width:min(98cqw,100cqh - 16px)}
+  .hb-summary{gap:9px}
+  .hb-summary div{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;row-gap:0}
+  .hb-portrait{display:none}
+  .hb-summary h3{margin:0}
+  .hb-details .hb-tip{margin-top:4px;padding:4px 8px}
+  .hb-page h4{margin-top:5px;padding-top:4px;font-size:16px}
+  .hb-branches{margin-top:4px}
+  .hb-branches>div{padding:5px 8px}
+  .hb-branches h5{font-size:16px;margin:0}
+  .hb-details p{margin-top:2px}
+  .hb-details .hb-note{margin-top:4px}
+}
+@media(max-height:500px) and (min-width:560px) and (max-width:730px){
+  .hb-spread{gap:10px}
+  .hb-index strong{font-size:10px}
+  .hb-index{gap:4px}
+  .hb-summary div{display:block}
+}

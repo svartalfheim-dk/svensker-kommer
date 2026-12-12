@@ -5,7 +5,7 @@ description: Vælg mellem faste bonusser og aktive tårnevner. Følg Ravdragen o
 tags: [game-design, economy, simulation]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T15:17:25.567Z
+    at: 2026-12-12T15:38:38.969Z
 sources:
   - id: openwiki-source-3d18fc8051c6ea9c6575b5fd
     resource: repo://research/evner.md
@@ -19,6 +19,10 @@ sources:
     resource: repo://src/evner.js
   - id: openwiki-source-945324d469a9bd5bdcf56094
     resource: repo://src/game.js
+  - id: openwiki-source-523c1cdad73c7d710dbf3450
+    resource: repo://src/handbook.js
+  - id: openwiki-source-d108f687449b962ddcdaeba8
+    resource: repo://src/main.js
   - id: openwiki-source-2ac009d471a48d1ef294e16d
     resource: repo://src/quests.js
   - id: openwiki-source-6eee6a84301809a2ccd46dea
@@ -31,9 +35,11 @@ sources:
     resource: repo://tests/udvidelse.test.js
   - id: openwiki-source-b48243bd64cb8cc22bea7927
     resource: repo://tools/branches.mjs
+  - id: openwiki-source-522bdb7681740c200ac9c44d
+    resource: repo://tools/build-menu.mjs
   - id: openwiki-source-f003df9e84f32e6129d751a9
     resource: repo://tools/strategies.mjs
-generated: { by: "codex", at: "2026-12-12T15:17:25.567Z" }
+generated: { by: "codex", at: "2026-12-12T15:38:38.969Z" }
 ---
 
 # Tårne, økonomi og balance
@@ -41,6 +47,10 @@ generated: { by: "codex", at: "2026-12-12T15:17:25.567Z" }
 ## Hvordan bygger du?
 
 Tryk på **Byg forsvar** eller træk op i knappen. De ni kort viser, hvad hvert forsvar gør, og hvor meget det koster. Vælg et kort, så får du hele banen tilbage og kan vælge et lysende plus. Har du allerede en bestemt plads i tankerne, så tryk på den først og vælg derefter kortet. Når bølgen er i gang, kan du bruge dine evner med menuen lukket.
+
+**Bølgen venter på dig.** Når du åbner byggemenuen eller undersøger en helt eller et tårn, bliver fjenderne stående. Du kan vælge en plads, læse om begge opgraderinger eller skifte målprioritet, uden at tiden løber fra dig. Tryk på den grønne pil, luk med krydset, eller byg på pladsen for at fortsætte med samme fart.
+
+I **Pause → De ni forsvar** kan du sammenligne alle kortene. Prøv at slå Snedronningen op. Hendes faste bonus Iskulde sænker altid farten med 60 %. Vælger du Vintertid, bestemmer du selv, hvornår fjenderne i området skal fryse i fem sekunder. På [øvebanen](../quickstart.md) får du prøvet det sidste valg.
 
 | Tast | Forsvar | Hvad får du for pengene? |
 | --- | --- | --- |
@@ -81,7 +91,7 @@ Den Kgl. Mønt koster 150 guld og giver 25 pr. hel bølge og 45 ved salg. Køber
 
 På niveau 3 koster de to veje det samme. Vil du have en fast bonus som Middagssol, der lader Solvognen nå tredobbelt styrke? Eller Ravdrage, der i syv sekunder søger tætte flokke over hele banen? Den aktive vej beholder grundskade og rækkevidde fra niveau 3 og den særlige virkning fra niveau 2.
 
-Tryk på tårnets knap, når den lyser. Du har én aktivering pr. tårntype pr. bølge. Hvis to Snedronninger har Vintertid, bestemmer du, ved hvilket af dem fjenderne skal fryse. Et forsøg uden mål koster ingenting. Se [alle ni valg og priser](../../research/evner.md), [aktiveringerne i koden](../../src/evner.js) og [tårnmenuen](../../src/abilities.js).
+Tryk på tårnets knap, når den lyser. Du har én aktivering pr. tårntype pr. bølge. Hvis to Snedronninger har Vintertid, bestemmer du, ved hvilken af dem fjenderne skal fryse. Et forsøg uden mål koster ingenting. Se [alle ni valg og priser](../../research/evner.md), [aktiveringerne i koden](../../src/evner.js) og [tårnmenuen](../../src/abilities.js).
 
 [Spilprøven med fem opstillinger](../../tools/branches.mjs) bruger én indkøbsplan pr. bane. Faste bonusser overalt gav alle liv på 16 af 17 baner. Ved kun at skifte Solvognen til Ravdrage og bruge den fra sekund 5 i hver bølge blev det til 17 af 17. Ved Utzon Center faldt slutresultatet fra 20 til 16 liv, når dragen blev hjemme. Med aktive valg overalt kostede manglende aktivering sejren på Egeskov og i H.C. Andersens Hus.
 

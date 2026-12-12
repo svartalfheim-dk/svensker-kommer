@@ -4,6 +4,8 @@ import './campaign.css'
 import './evner.css'
 import './mixer.css'
 import './byg.css'
+import './practice.css'
+import {Practice} from './practice.js'
 import {heroSkills,towerSkills} from './evner.js'
 import {loadPieces} from './pieces.js'
 import {loadVest} from './vest.js'
@@ -40,15 +42,28 @@ class App{
     this.last=performance.now();this.clock=0;this.next=0
     requestAnimationFrame(t=>this.loop(t))
   }
+  practice(){
+    if(!this.game.practice)this.returnTo={index:this.game.index,speed:this.speed}
+    this.speed=1
+    this.show(new Practice((type,data)=>this.event(type,data)))
+  }
+  leavePractice(){
+    this.load(this.returnTo.index)
+    if(this.game.state==='running')this.hud.open('pause')
+  }
   load(index,fresh=false){
+    if(this.returnTo){this.speed=this.returnTo.speed;this.returnTo=null}
+    if(!this.sessions[index]||fresh)this.sessions[index]=loadRound(index,fresh?null:this.progress[index],(type,detail)=>this.event(type,detail))
+    this.show(this.sessions[index])
+    if(fresh)this.save()
+    try{localStorage.setItem('sk-senest',index)}catch{}
+  }
+  show(game){
     this.hud.collection.end()
     this.hud.page=null
     $('#modal').close()
     this.paused=false
-    if(!this.sessions[index]||fresh)this.sessions[index]=loadRound(index,fresh?null:this.progress[index],(type,detail)=>this.event(type,detail))
-    this.game=this.sessions[index]
-    if(fresh)this.save()
-    try{localStorage.setItem('sk-senest',index)}catch{}
+    this.game=game
     this.fx.clear()
     this.view.load(this.game)
     this.hud.init()
@@ -56,21 +71,27 @@ class App{
     if(this.game.done)this.hud.open('result')
     this.last=performance.now()
   }
-  soundScene(){this.audio.scene(this.game.index,this.game.state,this.paused,this.game.wave)}
+  get stopped(){return this.paused||this.hud.inspecting||this.game.waiting===true}
+  soundScene(){
+    const stopped=this.stopped
+    if(stopped!==this.audio.paused)this.last=performance.now()
+    this.audio.scene(this.game.index,this.game.state,stopped,this.game.wave)
+  }
   save(){
     const g=this.game
+    if(g.practice)return
     if(g.done||g.state==='ready'||!g.spent)this.progress[g.index]=checkpoint(g)
   }
   score(){const g=this.game;return g.state==='won'?(g.lives===20?3:g.lives>=10?2:1):0}
   event(type,data){
     const g=this.game
     if(type==='start'||type==='clear'||type==='end')this.soundScene()
-    trackMission(g,type)
+    if(!g.practice)trackMission(g,type)
     this.fx.emit(type,data)
     this.audio.emit(type,data)
     if(type==='clear'||type==='start'||type==='end'||g.state==='ready'&&['build','sell','trainHero','placeHero'].includes(type))this.save()
     if(type==='dissolve'||type==='buff'&&[5,6].includes(data.hero))this.hud.refresh()
-    if(type==='trainHero'||type==='burst'||type==='cast'){
+    if(!g.practice&&(type==='trainHero'||type==='burst'||type==='cast')){
       const skill=heroSkills[g.hero],name=g.heroRank===2?skill.passive:skill.burst
       this.hud.toast(type==='trainHero'?'Ny evne · '+name:type==='burst'?skill.burst+'!':towerSkills[data.type].active+'!',1600)
     }
@@ -82,14 +103,19 @@ class App{
       this.hud.refresh()
       const skill=heroSkills[g.hero]
       const extra=g.heroXP===3?' · Ny bonus · '+skill.passive:g.heroXP===7?' · Ny områdeevne · '+skill.burst:''
-      this.hud.toast(`Bølge ${g.wave-1} klaret!  +${data} guld`+extra,2500)
+      if(!g.practice)this.hud.toast(`Bølge ${g.wave-1} klaret!  +${data} guld`+extra,2500)
     }
     if(type==='leak')this.hud.toast(data.loss===0?'Dronning Dagmar reddede dine liv!':`${data.stats.name} slap igennem!  −${data.loss??data.stats.cost} liv`,1200)
-    if(type==='start'&&g.wave>1){
+    if(!g.practice&&type==='start'&&g.wave>1){
       let next=g.preview.includes('b')?'Kong Kanel angriber!':g.preview.includes('v')?'Skjoldbærere på vej!':'Her kommer fikaløberne!'
       this.hud.toast(next)
     }
-    if(type==='buff')this.hud.toast(g.power.name+'! '+g.power.role+'.',1400)
+    if(type==='buff'&&!g.practice)this.hud.toast(g.power.name+'! '+g.power.role+'.',1400)
+    if(type==='end'&&g.practice){
+      this.audio.fanfare(g.state==='won')
+      this.hud.open('result')
+      return
+    }
     if(type==='end'){
       if(g.challenge){
         if(!this.buns.has(g.index))this.audio.emit('prize')
@@ -106,14 +132,18 @@ class App{
   loop(now){
     requestAnimationFrame(t=>this.loop(t))
     let dt=Math.max(0,Math.min(.25,(now-this.last)/1000))
-    if(this.paused){this.last=now;return}
+    if(this.stopped){this.last=now;return}
     const running=this.game.state==='running'
     if(!running&&now<this.next&&this.fx.idle)return
     this.last=now;this.next=now+1000/26
     this.clock+=dt*(running?Math.sqrt(this.speed):1)
     if(running){
       let elapsed=dt*this.speed
-      while(elapsed>0){let s=Math.min(elapsed,1/60);this.game.tick(s);elapsed-=s}
+      while(elapsed>0){
+        const s=Math.min(elapsed,1/60)
+        this.game.tick(s);elapsed-=s
+        if(this.game.waiting||this.game.state!=='running')break
+      }
       const line=this.banter.next(this.game,dt)
       if(line){
         this.fx.emit('quip',line)
@@ -135,12 +165,18 @@ class App{
     const v=this.view
     v.panX=Math.min(20,Math.max(-20,v.panX));v.panY=Math.min(13,Math.max(-13,v.panY))
     v.place();this.hud.layout()
+    this.redrawIfStopped()
+  }
+  redrawIfStopped(){
+    if(!this.stopped||this.hud.page)return
+    this.view.draw(this.clock)
+    this.fx.render(0)
   }
   controls(){
     const v=this.view,el=$('#view'),h=this.hud
-    addEventListener('resize',()=>{if(h.collection.camera)return h.collection.focus();v.resize();h.layout();h.tip()})
+    addEventListener('resize',()=>{if(h.collection.camera)return h.collection.focus();v.resize();h.layout();h.tip();this.redrawIfStopped()})
     document.addEventListener('visibilitychange',()=>{
-      if(document.hidden&&this.game.state==='running'&&!this.paused)h.open('pause')
+      if(document.hidden&&this.game.state==='running'&&!this.stopped)h.open('pause')
     })
     document.addEventListener('pointerdown',()=>this.audio.unlock())
     el.addEventListener('wheel',e=>{
@@ -198,7 +234,7 @@ class App{
       else if(k==='+'||k==='=')this.zoom(1.18)
       else if(k==='-')this.zoom(1/1.18)
       else if(k==='0')$('#center').click()
-      else if(k==='f')$('#speed').click()
+      else if(k==='f'&&!$('#speed').hidden)$('#speed').click()
       else if(k==='p')h.open('pause')
       else if(k==='m')$('#sound').click()
       else if(k.startsWith('arrow')){

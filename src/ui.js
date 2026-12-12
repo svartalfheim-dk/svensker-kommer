@@ -8,7 +8,10 @@ import {cost,towerArt,tools,tray,signals} from './abilities.js'
 import {helte} from './helte.js'
 import {mixer,wireMixer} from './mixer.js'
 import {lines} from './replikker.js'
-import {towers,troops,specs,maps,total,isAttack} from './game.js'
+import {towers,troops,specs,maps,isAttack} from './game.js'
+import {practiceUI,wireCoach,coach,explainPracticeCard,practiceResult} from './coach.js'
+import {handbook,wireHandbook} from './handbook.js'
+import {holger} from './practice.js'
 
 export const $=s=>document.querySelector(s)
 const btn=(id,title,icon=id)=>`<button type="button" class="plate square" id="${id}" aria-label="${title}" title="${title}">${svg(icon)}</button>`
@@ -29,15 +32,20 @@ export class HUD{
         ${btn('sound','Slå lyd fra')}${btn('pause','Pause og menu (Esc)')}
       </header>
       <aside id="camera"><button id="bun" class="plate square" title="Kong Kanels udfordring (O)" aria-label="Kong Kanels udfordring">${fairy(8)}</button>${btn('plus','Zoom ind (+)')}${btn('minus','Zoom ud (−)')}${btn('center','Nulstil kamera (0)')}</aside>
+      ${practiceUI}
       <div id="placement" class="plate" role="status" hidden></div>
       <div id="toolbar">
         ${buildMenu()}
         <div id="skills" aria-label="Aktive evner" hidden></div>
-        <div id="actions"><button id="hero" class="plate" aria-label="Helte"></button><button id="speed" class="plate" title="Skift tempo (F)"></button><button id="start" class="action"></button></div>
+        <div id="actions"><button id="hero" class="plate" aria-label="Helte"></button><button id="speed" class="plate" title="Skift tempo (F)"></button>
+          <button id="resume-wave" class="plate" title="Fortsæt bølgen (Esc)" aria-label="Fortsæt bølgen" hidden>${svg('play')}</button>
+          <button id="start" class="action"></button></div>
       </div>
       <div id="tools" class="plate" hidden></div>`
     wireBuildMenu(this)
-    $('#hero').onclick=()=>this.g.heroPad<0?this.open('heroes'):this.select(this.g.heroPad)
+    wireCoach(this)
+    $('#resume-wave').onclick=()=>this.cancel()
+    $('#hero').onclick=()=>this.g.heroPad<0?(this.g.practice?this.beginPlacement():this.open('heroes')):this.select(this.g.heroPad)
     $('#bun').onclick=()=>this.open('quest')
     $('#book').onclick=()=>this.open('book')
     $('#level').onclick=()=>this.open('maps')
@@ -48,7 +56,7 @@ export class HUD{
     $('#start').onclick=()=>this.action()
     $('#plus').onclick=()=>app.zoom(1.22)
     $('#minus').onclick=()=>app.zoom(1/1.22)
-    $('#center').onclick=()=>{app.view.reset();this.layout()}
+    $('#center').onclick=()=>{app.view.reset();this.layout();app.redrawIfStopped()}
     $('#modal').oncancel=e=>{e.preventDefault();this.close()}
     $('#modal').onclick=e=>{if(e.target===$('#modal'))this.close()}
     document.addEventListener('visibilitychange',()=>{if(this.page==='pause')this.syncMixer?.()})
@@ -80,10 +88,14 @@ export class HUD{
     const g=this.app.game
     this.g=g;this.clearToast();this.placing=false;this.trayKey=''
     this.spot=this.picked=this.hover=this.cardHover=-1
+    $('#hud').classList.toggle('practice',!!g.practice)
+    $('#bun').hidden=!!g.practice
+    if(g.practice)this.hideInvite()
+    this.cards.forEach(b=>b.classList.remove('later'))
     showMenu(this,false)
     $('#bun').classList.toggle('complete',this.app.buns.has(g.index))
-    $('#level small').textContent='Bane '+numberFor(g.index)+' / '+maps.length
-    $('#level strong').textContent=g.map.name
+    $('#level small').textContent=g.practice?g.map.name:'Bane '+numberFor(g.index)+' / '+maps.length
+    $('#level strong').textContent=g.practice?'Øvebane':g.map.name
     $('#level').title=g.map.name+' · Vælg bane (K)'
     $('#level').setAttribute('aria-label',g.map.name+' · Vælg bane')
     $('#points').innerHTML=`<div id="range" hidden></div>`+g.pads.map(p=>`<button class="pad" data-p="${p.i}"></button>`).join('')
@@ -96,11 +108,12 @@ export class HUD{
       el.onblur=()=>{this.hover=-1;this.range()}
     })
     this.last='';this.heroState=''
-    this.stats();this.refresh()
+    this.refresh()
   }
+  get inspecting(){return this.g?.state==='running'&&(this.deckOpen||this.spot>=0||this.picked>=0)}
   stats(){
     let g=this.g,s=this.app.speed
-    const key=[g.lives,g.coins,g.wave,g.state,s,Math.ceil(g.buff),g.used,g.remaining,g.powerStatus,g.hero,g.heroPad,g.heroXP,this.placing,this.spot,g.burstUsed,...g.casts].join()
+    const key=[g.lives,g.coins,g.wave,g.state,s,Math.ceil(g.buff),g.used,g.remaining,g.powerStatus,g.hero,g.heroPad,g.heroXP,this.placing,this.spot,g.burstUsed,g.task,...g.casts].join()
     if(g.state==='running')signals(this)
     if(this.last===key)return
     this.last=key
@@ -110,7 +123,12 @@ export class HUD{
     if(this.g.hero===3)this.range()
     $('#health').textContent=g.lives
     $('#balance').textContent=g.coins
-    $('#waves span:last-child').innerHTML=`<span class="wave-label">Bølge </span>${g.wave}<em>/${total}</em>`
+    const stopped=this.inspecting||g.waiting
+    $('#waves').classList.toggle('waiting',!!stopped)
+    $('#waves span:last-child').innerHTML=stopped?`${svg('pause')} Pause`:`<span class="wave-label">Bølge </span>${g.wave}<em>/${g.waveCount}</em>`
+    const canResume=this.inspecting&&!g.waiting
+    $('#speed').hidden=canResume
+    $('#resume-wave').hidden=!canResume
     $('#speed').innerHTML=svg('fast')+s+'×'
     const a=$('#start'),ready=g.state==='ready'
     a.classList.toggle('rally',!ready)
@@ -128,6 +146,8 @@ export class HUD{
       }
     })
     this.prices()
+    coach(this)
+    this.app.soundScene()
   }
   prices(){
     for(const b of document.querySelectorAll('#tools [data-cost]'))b.setAttribute('aria-disabled',this.g.coins<Number(b.dataset.cost))
@@ -146,12 +166,14 @@ export class HUD{
   }
   deploy(i){
     const g=this.g
+    if(g.practice&&i!==holger){this.toast('Vælg det markerede plus ved svinget.');return}
     if(!g.placeHero(i)){this.toast('Vælg et ledigt plus.');return}
     this.cancel()
-    this.toast(helte[g.hero].navn+' er klar! Tryk på portrættet for at træne eller flytte.',3300)
+    if(!g.practice)this.toast(helte[g.hero].navn+' er klar! Tryk på portrættet for at træne eller flytte.',3300)
   }
   build(i,type){
     const g=this.g
+    if(g.practice&&i!==g.purchase?.pad){this.toast('Tryk på det markerede plus.');return}
     if(g.heroPad<0&&g.pads.filter(p=>!p.tower).length===1){
       this.beginPlacement();this.toast('Den sidste plads er reserveret til din helt.');return
     }
@@ -167,6 +189,7 @@ export class HUD{
   }
   choose(i){
     const p=this.g.pads[this.spot]
+    if(this.g.practice&&this.g.purchase?.type!==i){explainPracticeCard(this,i);return}
     if(this.picked===i){this.cancel();return}
     if(this.g.coins<this.g.price(i)){this.toast('Du mangler '+(this.g.price(i)-this.g.coins)+' guld.');return}
     if(p&&!p.tower&&!p.hero){this.build(p.i,i);return}
@@ -180,6 +203,10 @@ export class HUD{
     const p=this.g.pads[i]
     if(this.placing){this.deploy(i);return}
     if(!p.tower&&!p.hero&&this.picked>=0){this.build(i,this.picked);return}
+    if(this.g.practice&&!p.tower&&!p.hero){
+      if(this.g.task==='hero'){this.beginPlacement();return}
+      if(this.g.purchase?.pad!==i){this.toast('Følg den gyldne markering i øvebanen.');return}
+    }
     this.app.audio.emit('menu')
     this.clearToast();this.spot=this.spot===i?-1:i;this.picked=-1
     showMenu(this,this.spot>=0&&!p.tower&&!p.hero)
@@ -209,6 +236,7 @@ export class HUD{
     tools(this,g.pads[this.spot])
     this.last=''
     this.tip();this.layout();this.stats()
+    if(this.inspecting)this.app.redrawIfStopped()
   }
   layout(){
     const view=this.app.view,s=view.unit
@@ -256,17 +284,20 @@ export class HUD{
   }
   clearToast(){clearTimeout(this.timeout);$('#message').textContent=''}
   open(page){
+    if(page==='quest'&&this.g.practice)page='handbook'
     const from=this.page
     this.syncMixer=null
     if(this.app.audio.previewing)this.app.audio.stopMusic()
     if(page==='maps'&&this.page!=='maps')this.region=district(this.g.index)
     if(page!=='book')this.collection.end()
     if(page==='heroes'&&this.page!=='heroes')this.collection.choice=this.g.hero
+    this.app.paused=true
     this.cancel()
-    this.app.paused=true;this.app.soundScene();this.page=page
+    this.page=page
     const modal=$('#modal'),g=this.g
     const item=(id,title,icon,cls="")=>`<button class="menurow ${cls}" data-page="${id}">${svg(icon)} ${title}</button>`
     const close=item('close','Fortsæt','play','buy'),choose=item('maps','Vælg bane','map'),again=item('retry','Start forfra','restart')
+    const practice=g.practice?item('leave','Forlad øvebanen','flag'):item('practice','Øvebane · Lær at spille','flag')
     const q=mission(g),won=this.app.buns.has(g.index)
     const audio=this.app.audio
     if(from!==page){
@@ -284,11 +315,14 @@ export class HUD{
       heroes:()=>this.collection.heroMenu(),
       book:()=>this.collection.story(),
       atlas:()=>this.collection.atlas(),
-      pause:()=>`<small>Pause · Bølge ${g.wave} af ${total}</small><h2>Svenskerne Kommer!</h2>${close}${choose}${item('book','Bybogen','map')}${item('heroes','Danske helte','star')}${item('quest','Kong Kanels udfordring','star')}${item('guide','Sådan spiller du','help')}${again}
+      pause:()=>`<small>Pause · Bølge ${g.wave} af ${g.waveCount}</small><h2>Svenskerne Kommer!</h2>${close}${practice}${choose}${item('handbook','De ni forsvar','help')}${item('book','Bybogen','map')}${item('heroes','Danske helte','star')}${g.practice?'':item('quest','Kong Kanels udfordring','star')}${item('guide','Sådan spiller du','help')}${g.practice?item('practice','Start øvebanen forfra','restart'):again}
       ${mixer(audio)}`,
+      handbook,
       guide:()=>`<h2>Svenskerne Kommer!</h2>
       <p>Hold svenskerne væk i ti bølger. Du vinder, hvis du har mindst ét liv tilbage.</p>
+      <p>Åbn øvebanen fra Danmarkskortet for at prøve tre korte bølger med Holger Danske.</p>
       <p>Tryk på <b>Byg forsvar</b> eller brug T. Vælg et kort og derefter et lysende plus. Du kan også trykke direkte på en ledig plads. På en bygning rækker forsvaret 25 % længere. Klik på en figur for at sælge eller opgradere den.</p>
+      <p>Bølgen holder pause, mens du vælger et forsvar eller undersøger et tårn eller din helt. Byg, luk panelet eller tryk på den grønne pil for at fortsætte med samme fart.</p>
       <p>Vælg din helt på portrættet. Tryk på Placér helt, og vælg et plus ved vejen. Pulsen rammer automatisk op til tre i cirklen. Brug den blå knap én gang pr. bølge.</p>
       <p>Tryk på helten mellem bølgerne for at flytte eller træne. Du får 1 erfaring pr. bølge. Ved 3 får du en fast bonus og ved 7 en ekstra områdeevne. Du kan betale med guld for at nå næste niveau tidligere.</p>
       <p>På niveau 3 vælger du en fast bonus eller en aktiv evne til tårnet. Når knappen til evnen lyser og viser Klar, er der et mål. Tryk for at bruge den. Tårne af samme type deler én aktivering pr. bølge.</p>
@@ -296,25 +330,28 @@ export class HUD{
       <p>Åbn Bybogen for at opdage tre detaljer pr. bane. Saml stempler ved at svare på spørgsmål. Spillet venter på dig.</p>
       <p>Træk for at flytte byen, og zoom med hjul eller to fingre. Træk med højre museknap for at dreje kameraet. Brug 1–9 til at vælge forsvar direkte, K til Danmarkskort, O til opgave, H til helte, B til Bybogen, mellemrum til bølge eller helteevne, E til områdeevne, R til første tårnevne, F til tempo og Esc til pause.</p>${close}`,
       maps:()=>campaign(this),
-      army:()=>`<small>Den svenske hær · ${g.formation}</small><h2>Bølge ${g.wave} af ${total}</h2>${Object.entries(troops).map(([id,t],i)=>{
+      army:()=>`<small>Den svenske hær · ${g.formation}</small><h2>Bølge ${g.wave} af ${g.waveCount}</h2>${Object.entries(troops).map(([id,t],i)=>{
         const count=g.preview.split(id).length-1
         return `<div class="enemy ${count?'':'dim'}">${fairy(3+i)}<div><b>${t.name} · ${t.cost} liv</b><em lang="sv">“${lines[id][(g.wave-1+g.index)%lines[id].length]}”</em></div><strong>×${count}</strong></div>`
       }).join('')}${close}`,
       retry:()=>`<small>${g.map.name}</small><h2>Start forfra?</h2><p>Du mister dine fremskridt på denne bane. Optjente stjerner beholder du.</p>${item('reset','Ja, start forfra','restart','buy')}${item('close','Fortsæt spillet','play')}`,
-      result:()=>`${art(g.state==='won'?4:8)}<h2>${g.state==='won'?'Forsvaret holdt!':'Svenskerne slap igennem'}</h2>${stars(this.app.score())}<p>${g.map.name} · Bølge ${g.wave}/10<br>${g.kills} svenskere vendte om.</p>${g.challenge?`<div class="prize">${fairy(8)}<b>Du snuppede kanelbollen!</b></div>`:''}${g.state==='won'&&tour.indexOf(g.index)<tour.length-1?item('next','Næste bane','play','buy'):''}${item('reset','Spil igen','restart',g.state==='lost'?'buy':'')}${choose}`
+      result:()=>g.practice?practiceResult(item,maps[this.app.returnTo.index].name,g.state==='won'):`${art(g.state==='won'?4:8)}<h2>${g.state==='won'?'Forsvaret holdt!':'Svenskerne slap igennem'}</h2>${stars(this.app.score())}<p>${g.map.name} · Bølge ${g.wave}/10<br>${g.kills} svenskere vendte om.</p>${g.challenge?`<div class="prize">${fairy(8)}<b>Du snuppede kanelbollen!</b></div>`:''}${g.state==='won'&&tour.indexOf(g.index)<tour.length-1?item('next','Næste bane','play','buy'):''}${item('reset','Spil igen','restart',g.state==='lost'?'buy':'')}${choose}`
     }
     modal.className=page
     modal.innerHTML=`<div class="dialog-body ${page}">${page!=='result'?`<button class="exit" aria-label="Luk" data-page="close">${svg('close')}</button>`:''}${body[page]()}</div>`
     modal.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{
       const dest=b.dataset.page
       if(dest==='close')this.close()
+      else if(dest==='practice')this.app.practice()
+      else if(dest==='leave')this.app.leavePractice()
       else if(dest==='reset'||dest==='next')this.app.load(dest==='reset'?g.index:tour[tour.indexOf(g.index)+1],dest==='reset')
       else this.open(dest)
     })
     modal.querySelectorAll('[data-map]').forEach(b=>b.onclick=()=>{
       const id=Number(b.dataset.map)
-      if(id===g.index)this.close();else this.app.load(id)
+      if(!g.practice&&id===g.index)this.close();else this.app.load(id)
     })
+    if(page==='handbook')wireHandbook(modal)
     if(page==='pause')this.syncMixer=wireMixer(this,modal)
     if(!modal.open)modal.showModal()
     modal.scrollTop=0

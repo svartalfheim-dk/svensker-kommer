@@ -59,7 +59,7 @@ export function tools(h,p){
   const invest=fn=>event=>{
     const missing=+event.currentTarget.dataset.cost-g.coins
     if(missing>0){h.toast('Du mangler '+missing+' guld.');return}
-    if(fn()){h.refresh();el.scrollTop=0}
+    if(fn()){el.scrollTop=0;h.refresh()}
   }
   on('unpick',()=>h.cancel())
   on('aim',()=>{g.cycleAim(p.i);if(g.state==='ready')h.app.save();h.refresh()})

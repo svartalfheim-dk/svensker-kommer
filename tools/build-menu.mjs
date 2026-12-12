@@ -27,9 +27,39 @@ async function run(touch){
     assert.equal(await on('#deck').isVisible(),open)
     assert.equal(await on('.card:visible').count(),open?9:0)
   }
+  const wave=()=>page.evaluate(()=>{
+    const g=app.game
+    return {
+      state:g.state,wave:g.wave,time:g.time,spent:g.spent,buff:g.buff,wait:g.wait,
+      enemies:g.enemies.map(({id,x,z,d,duck,stop,slow})=>({id,x,z,d,duck,stop,slow}))
+    }
+  })
+  const frozen=async previous=>{
+    await on('#resume-wave').waitFor({state:'visible'})
+    const before=previous||await wave()
+    assert.equal(before.state,'running')
+    assert.ok(before.enemies.length)
+    // Giv spillet flere rigtige billeder til at afsløre en fejlagtig genstart.
+    await page.waitForTimeout(220)
+    await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))))
+    assert.deepEqual(await wave(),before)
+    return before
+  }
+  const resumed=async(before,speed)=>{
+    await on('#resume-wave').waitFor({state:'hidden'})
+    await page.waitForFunction(({time,spent})=>app.game.time>time+.1&&app.game.spent>spent+.1,before)
+    const after=await wave()
+    assert.equal(after.state,'running')
+    assert.equal(after.wave,before.wave)
+    assert.equal(await page.evaluate(()=>app.speed),speed)
+    if(before.buff>0)assert.ok(after.buff<before.buff)
+    await expanded(false)
+    assert.ok(await on('#tools').isHidden())
+    assert.ok(await on('#placement').isHidden())
+  }
   const checkLayout=async()=>{
     const errors=await page.evaluate(()=>{
-      const buttons=[...document.querySelectorAll('#build-toggle,.card,#actions button,#camera button,#skills button')].filter(el=>el.offsetWidth)
+      const buttons=[...document.querySelectorAll('#build-toggle,#resume-wave,.card,#actions button,#camera button,#skills button')].filter(el=>el.offsetWidth)
       return buttons.filter(el=>{
         const r=el.getBoundingClientRect()
         return r.left<0||r.top<0||r.right>innerWidth||r.bottom>innerHeight||
@@ -102,18 +132,79 @@ async function run(touch){
   await click('#start');await expanded(false)
   await click('[data-p="1"]')
   assert.equal(await on('#start').innerText(),'Start bølge')
+  await click('#speed')
+  assert.equal(await page.evaluate(()=>app.speed),2)
   await click('#start')
+  await page.waitForFunction(()=>app.game.time>.1&&app.game.spent>.1)
   await click(toggle);await expanded(true)
-  const before=await page.evaluate(()=>app.game.time)
-  await page.waitForFunction(t=>app.game.time>t+.1,before)
+  const menu=await frozen()
+  await checkLayout()
+  await capture('Byggepause')
   await click('[data-id="1"]')
   await expanded(false)
+  assert.match(await on('#placement').innerText(),/Tivolikanonen/i)
+  await frozen(menu)
   await click('[data-p="2"]')
   assert.equal(await page.evaluate(()=>app.game.pads[2].tower.stats.name),'Tivolikanonen')
+  await resumed(menu,2)
   await checkLayout()
   await capture('Kamp')
+
+  // Start forfra med de normale 350 guld, så der er råd til en opgradering under kampen.
+  await click('#pause');await click('[data-page="retry"]');await click('[data-page="reset"]')
+  assert.equal(await on('#balance').textContent(),'350')
+  await click('#hero');await click('[data-person="2"]');await click('[data-pick="2"]')
+  await click('[data-p="1"]')
+  const speed=await page.evaluate(()=>app.speed)
+  await click('#start');await click('#start')
+  await click('[data-p="8"]');await expanded(true)
+  const plus=await frozen()
+  assert.ok(plus.buff>0&&plus.enemies.some(e=>e.duck>0))
+  await click('[data-id="0"]')
+  await resumed(plus,speed)
+  await click('[data-p="8"]')
+  assert.match(await on('#tools').innerText(),/Livgarden/)
+  const tower=await frozen()
+  await click('#upgrade')
+  assert.equal(await page.evaluate(()=>app.game.pads[8].tower.rank),2)
+  assert.ok(await on('#tools').isVisible())
+  await frozen(tower)
+  await click('#unpick')
+  await resumed(tower,speed)
+
+  await click('#hero')
+  assert.match(await on('#tools').innerText(),/Andersen/)
+  const hero=await frozen()
+  await click('#resume-wave')
+  await resumed(hero,speed)
+
+  await click(toggle);await click('[data-id="0"]')
+  const card=await frozen()
+  await click('#cancel-build')
+  await resumed(card,speed)
+  if(!touch){
+    await page.keyboard.press('t');await expanded(true)
+    const keys=await frozen()
+    for(const [i,tower] of towers.entries()){
+      await page.keyboard.press(String(i+1))
+      await expanded(false)
+      assert.ok(await on('#placement').isVisible())
+      assert.ok((await on('#placement').textContent()).includes(tower.name))
+      assert.deepEqual(await wave(),keys)
+    }
+    await page.keyboard.press('Escape')
+    assert.ok(await on('#modal').isHidden())
+    await resumed(keys,speed)
+    await page.keyboard.press('t');await expanded(true)
+    const pause=await frozen()
+    await page.keyboard.press('p')
+    await on('#modal.pause').waitFor({state:'visible'})
+    assert.deepEqual(await wave(),pause)
+    await click('.menurow[data-page="close"]')
+    await resumed(pause,speed)
+  }
   assert.deepEqual(errors,[])
-  console.log(touch?'Touch':'Mus','· menu, ni navne, roller og priser, byggepladser, træning og kamp OK')
+  console.log(touch?'Touch':'Mus','· menu, ni navne, roller og priser, byggepladser, træning, kamp og automatisk pause OK')
   await page.close()
 }
 try{await run(false);await run(true)}finally{await browser.close()}

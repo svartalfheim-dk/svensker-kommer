@@ -5,7 +5,7 @@ description: Bybogens 51 fortællinger, kamera, quizzer og personlige stempler.
 tags: [learning, history, quiz, camera]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T15:17:25.567Z
+    at: 2026-12-12T15:38:38.969Z
 sources:
   - id: openwiki-source-94799c4e01d976ae4e795b96
     resource: repo://src/collection.js
@@ -25,7 +25,7 @@ sources:
     resource: repo://tests/collection.test.js
   - id: openwiki-source-dd768c0829ca393b94a7a10b
     resource: repo://tools/collection.mjs
-generated: { by: "codex", at: "2026-12-12T15:17:25.567Z" }
+generated: { by: "codex", at: "2026-12-12T15:38:38.969Z" }
 ---
 
 # Læring midt i spillet
@@ -50,7 +50,7 @@ Prøv først [Aarhus Rådhus, Rubjerg Knude Fyr eller Jelling](../../src/vest-da
 
 ## Fra pause til nærbillede
 
-Når du åbner Bybogen, går spillet på pause. Heltens portræt og knapperne til aktive evner forsvinder, mens Bybogen er åben. Bybogen gemmer zoom, retning og forskydning, før den første historie åbner. Kameraet sigter mod den valgte detalje med plads til læsepanelet ved siden af eller under billedet. Se [kameraets beregning](../../src/render.js) og [opslaget med de ni synsvinkler](../../src/collection.js).
+Når du åbner Bybogen, går spillet på pause. Vil du læse om tårne og opgraderinger, så vælg **De ni forsvar** i [pausemenuen](../spil/strategi.md). Heltens portræt og knapperne til aktive evner forsvinder, mens Bybogen er åben. Bybogen gemmer zoom, retning og forskydning, før den første historie åbner. Kameraet sigter mod den valgte detalje med plads til læsepanelet ved siden af eller under billedet. Se [kameraets beregning](../../src/render.js) og [opslaget med de ni synsvinkler](../../src/collection.js).
 
 Under læsningen ser man den samme by med en anden overflade. Den gemmes før ruten tegnes, så ruten og pilene kan fjernes. Byggepladser, deres sokler og tropper skjules. Flag og møllevinger bliver stående. Når kortet lukkes, kommer den tidligere synsvinkel og forsvaret tilbage.
 

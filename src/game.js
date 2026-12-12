@@ -225,6 +225,7 @@ export class Game {
   price(type){return towers[type].cost-(isAttack(type)?this.discount:0)}
   get formation(){return mønstre[formationFor(this.index,this.wave)]}
   get preview(){return lineUp(this.index,this.wave)}
+  get waveCount(){return total}
   get remaining(){return this.queue.length+this.enemies.length}
   get done(){return this.state==='won'||this.state==='lost'}
   build(i,type){
@@ -506,7 +507,7 @@ export class Game {
       p.tower.deposit=0
     }
     this.coins+=this.payout
-    if(this.wave===total){this.state='won';this.event('end');return}
+    if(this.wave===this.waveCount){this.state='won';this.event('end');return}
     this.state='ready';this.buff=0
     this.wave++
     const bonus=55+this.wave*8

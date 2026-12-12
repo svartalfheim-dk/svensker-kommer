@@ -1,11 +1,11 @@
 ---
 type: guide
 title: Find rundt i Svenskerne Kommer!
-description: Start din første bølge, placér en helt og hør musikken fra fire landsdele.
+description: Begynd med øvebanen, lær at bygge under bølgens pause, og gå videre til de 17 baner i Danmark.
 tags: [quickstart, denmark, tower-defense]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T15:17:25.567Z
+    at: 2026-12-12T15:38:38.969Z
 sources:
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
@@ -21,6 +21,8 @@ sources:
     resource: repo://src/main.js
   - id: openwiki-source-8634fadd8036282804bce28c
     resource: repo://src/mixer.js
+  - id: openwiki-source-30ce55a69e666c089fae1867
+    resource: repo://src/practice.js
   - id: openwiki-source-caa3fdb5e9a561a0df6032be
     resource: repo://src/progress.js
   - id: openwiki-source-cb46fc3b77d8bf858bdde4ad
@@ -31,20 +33,32 @@ sources:
     resource: repo://tests/collection.test.js
   - id: openwiki-source-c1e49d3acc0d26972a2e5b40
     resource: repo://tests/evner.test.js
+  - id: openwiki-source-522bdb7681740c200ac9c44d
+    resource: repo://tools/build-menu.mjs
+  - id: openwiki-source-c49672d6172a61529c9775d7
+    resource: repo://tools/practice.mjs
   - id: openwiki-source-da38d7a15473edf5bbb0a3db
     resource: repo://tools/skills.mjs
-generated: { by: "codex", at: "2026-12-12T15:17:25.567Z" }
+generated: { by: "codex", at: "2026-12-12T15:38:38.969Z" }
 ---
 
 # Find rundt i Svenskerne Kommer!
 
-## Spil en bølge
+## Prøv øvebanen
+
+Vælg **Lær at spille** ved Christiansborg, eller åbn **Øvebane** fra Danmarkskortet eller pausemenuen. Følg den gyldne markering. Først placerer du Holger i svinget og Livgarden på taget. Lad svenskerne komme ud på broen og skub dem tilbage med **Kæmpeskridt**.
+
+I anden bølge bygger du Snedronningen, mens svenskerne er på vej. I tredje bølge prøver du at opgradere et tårn, træne Holger og fryse flere svenskere på én gang med **Vintertid**. Du kan bruge krydset i hjælpen til at vende tilbage til din kamp. Øvebanen er en særskilt øvelse. Din normale opstilling bliver stående.
+
+## Spil en almindelig bølge
 
 Åbn `dist/index.html` i en browser med WebGL 2. Tryk på heltens portræt, vælg H.C. Andersen, bekræft og tryk på et lysende plus ved vejen. Tryk på **Byg forsvar** nederst til venstre. Vælg **Tivolikanonen** og tryk på et plus i svinget efter broen. Start bølgen. Når gruppen er samlet, tryk på **Ællingeflokken**. Læg mærke til, hvem der går fri af trylleriet. Brug derefter **Bybogen** for at undersøge Christiansborgs tre kroner, mens spillet venter.
 
 ## Få frit udsyn
 
 Kortene er gemt, til du skal bygge. Du kan også trække knappen op, bruge **T** eller vælge kortet direkte med **1–9**. Prøv **3** for at sænke farten med **Snedronningen**. Ledige pladser lyser op, når du har valgt. Tryk på et plus for at bygge eller **Esc** for at afbryde. Vælger du et ledigt plus først, bygger du på den plads, så snart du trykker på kortet. Se [alle ni danske forsvar](spil/strategi.md).
+
+Mens du vælger et forsvar, undersøger et tårn eller læser heltens evner, står fjenderne stille. Bølgen fortsætter automatisk, når du har bygget eller lukket panelet. Den grønne pil bringer dig også tilbage i kampen. Du kan sammenligne alle priser og opgraderinger i **Pause → De ni forsvar**.
 
 Skjoldet eller **K** åbner Danmarkskortet med 17 baner fordelt på fire områder. Alle har ti bølger. I pausen står Kong Kanels frivillige udfordring. Skal du bruge en bestemt helt, skal du vælge den før første bølge.
 

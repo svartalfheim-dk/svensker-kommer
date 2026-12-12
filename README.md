@@ -4,6 +4,20 @@ Kong Kanel har taget sine hurtigste fikaløbere med til Danmark. Vælg en dansk 
 
 Åbn **`dist/index.html`** direkte i en browser med WebGL 2. Spillet indeholder al grafik, alle skrifter, 3D-modellerne og lyden. Du kan spille offline. De valgfrie kildelinks til museer og andre faglige sider kræver internet. Brug gerne en stor skærm eller vend telefonen på langs.
 
+## Lær at spille på øvebanen
+
+Tryk på **Lær at spille** ved Christiansborg, eller vælg **Øvebane** på Danmarkskortet eller i pausen. Følg den gyldne markering gennem tre korte bølger. Undervejs stopper øvelsen og venter på dig.
+
+1. Placér Holger Danske i svinget og Livgarden på taget. Brug Kæmpeskridt, når svenskerne er ude på broen.
+2. Byg Snedronningen under angrebet. Se, hvordan frosten giver Livgarden tid til flere skud.
+3. Opgradér Snedronningen til niveau 2, vælg Vintertid på niveau 3, og træn Holger. Tryk på den lilla knap, når flere svenskere er inde i cirklen.
+
+Øvebanen har lettere fjender og bruger de almindelige priser. Den giver ingen kampagnestjerner eller kanelboller. Du kan forlade øvelsen med krydset i hjælpen og fortsætte din tidligere kamp i den samme fane. Ved genindlæsning vender du tilbage til kampagnen. Find flere kombinationer i **Pause → De ni forsvar**. Her kan du se priser, gode placeringer og begge veje til niveau 3.
+
+## Byg i ro og mag
+
+Bølgen holder automatisk pause, når du åbner byggemenuen, vælger et kort med 1–9, trykker på et plus eller åbner en helt eller et tårn. Fjenderne og tiden på aktive evner står stille. Du kan læse om en opgradering og købe den, mens panelet er åbent. Byg, luk panelet, brug den grønne pil eller tryk Esc for at fortsætte med samme fart. Musikken følger pausen.
+
 ## Din første bølge
 
 1. Tryk på skjoldet øverst til venstre for at åbne Danmarkskortet. Vælg landsdel og bane. Alle 17 baner er åbne fra start.
@@ -161,7 +175,8 @@ Spiret over Christiansborg er opbygget og kontrolleret med [SolidCraft 0.62.0](h
 ### Kontrol
 
 - `npm test` afprøver økonomi, de ni forsvar, de 13 helte, kanelopgaver, lyd, quizdata, ruter, byggepladser samt sejr og nederlag på hver bane.
-- `node tools/build-menu.mjs` afprøver alle kort, priser, træk, genveje, begge måder at bygge på og køb under en bølge. Start udviklingsserveren først.
+- `node tools/build-menu.mjs` afprøver alle kort, priser, træk, genveje, begge måder at bygge på og automatisk pause under en bølge. Start udviklingsserveren først.
+- `node tools/practice.mjs` følger markeringerne gennem hele øvebanen, tjekker hjælpeteksternes placering, åbner De ni forsvar og vender tilbage til en igangværende bølge. Kør med udviklingsserveren. Brug eventuelt `SIZE=568x320` for en lille liggende telefon.
 - `node tools/soundcheck.mjs` afprøver alle 41 klip, lydstyrker og lytteknappen med udviklingsserveren kørende.
 - `node tools/lydspor.mjs MAPPE` bruger Chromium og FFmpeg til at gemme de fire arrangementer og en kampprøve i stereo.
 - `node tools/skills.mjs` afprøver valg, placering, flytning, træning, Ravdrage og Lysspektrum med mus og emuleret touch i Chromium. Brug udviklingsserveren og eventuelt `SHOTS=/tmp/evner` til skærmbilleder.

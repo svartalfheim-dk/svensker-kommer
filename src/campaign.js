@@ -51,14 +51,17 @@ export function campaign(hud){
       ${art(4)}<div><small>Danmark rundt · ${cleared} af ${maps.length} baner vundet</small><h2>Svenskerne Kommer!</h2></div>
       <div class="collection-stats" title="Kanelboller, stjerner og stempler">${fairy(8)} ${app.buns.size}/${maps.length} ${svg('star')} ${score}/${maps.length*3} ${icon(7)} ${app.seals.size}/${maps.length*3}</div>
     </header>
+    <button class="practice-entry" data-page="${g.practice?'close':'practice'}">${art(0)}
+      <b>Øvebane</b><span>${g.practice?'Fortsæt øvelsen':'Lær at spille · 3 bølger'}</span>${svg('play')}</button>
     <div class="journey">
       ${cartography(app,region)}
       <nav class="tabs">${regions.map((r,i)=>`<button data-area="${i}" aria-pressed="${i===region}">${r.name}</button>`).join('')}</nav>
       <section><h3>${area.name}</h3>
       <div class="destinations">${area.ids.map(i=>{
         const m=maps[i],session=app.sessions[i],wave=app.progress[i]?.wave
-        const status=i===g.index?'Her er du':session&&!session.done||wave?'Fortsæt · Bølge '+(session?.wave||wave):app.best[i]?'Gennemført':'Spil bane'
-        return `<button data-map="${i}" class="maprow ${i===g.index?'current':''}">
+        const here=!g.practice&&i===g.index
+        const status=here?'Her er du':session&&!session.done||wave?'Fortsæt · Bølge '+(session?.wave||wave):app.best[i]?'Gennemført':'Spil bane'
+        return `<button data-map="${i}" class="maprow ${here?'current':''}">
         <span class="preview m${i}"></span><span><small>${numberFor(i)} · ${status}</small><b>${m.name}</b>
         <span class="merits">${stars(app.best[i]||0)} ${icon(7)} ${hud.collection.count(i)}/3${app.buns.has(i)?fairy(8):''}</span></span>${svg('play')}</button>`
       }).join('')}</div></section>

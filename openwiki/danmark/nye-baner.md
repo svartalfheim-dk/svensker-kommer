@@ -5,7 +5,7 @@ description: De fire landsdele, alle 17 steder og deres opgaver i sidste bølge.
 tags: [level-design, architecture, landmarks, campaign]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T15:17:25.567Z
+    at: 2026-12-12T15:38:38.969Z
 sources:
   - id: openwiki-source-fa7dd566ce666c98ed26d300
     resource: repo://research/steder.md
@@ -19,6 +19,8 @@ sources:
     resource: repo://src/main.js
   - id: openwiki-source-685cf0bb7ff861124f5cce5d
     resource: repo://src/oest.js
+  - id: openwiki-source-30ce55a69e666c089fae1867
+    resource: repo://src/practice.js
   - id: openwiki-source-2ac009d471a48d1ef294e16d
     resource: repo://src/quests.js
   - id: openwiki-source-fb11b2153ceb9e68041e2646
@@ -29,12 +31,14 @@ sources:
     resource: repo://src/vest.js
   - id: openwiki-source-7cd02529226e48ae271d6f6c
     resource: repo://tests/quests.test.js
-generated: { by: "codex", at: "2026-12-12T15:17:25.567Z" }
+generated: { by: "codex", at: "2026-12-12T15:38:38.969Z" }
 ---
 
 # Danmarks 17 baner og deres vartegn
 
 Tryk på skjoldet i spillet eller brug **K**. Vælg et område på kortet. Alle steder er åbne fra begyndelsen. På mindre skærme erstatter fire områdeknapper kortet. Når du rejser til en anden landsdel, skifter [musikken](../udvikling/lyd.md) også. En sejr med den lokale opgave opfyldt gennem hele sidste bølge giver en kanelbolle. Du finder kravet i pausen eller med **O**.
+
+Øverst på Danmarkskortet ligger **Øvebane**. Her kan du prøve tre bølger ved Christiansborg uden at bruge kampagnens guld eller optjene stjerner og kanelboller. Se [guiden til din første kamp](../quickstart.md).
 
 ## Fra Slotsholmen til Bornholm
 

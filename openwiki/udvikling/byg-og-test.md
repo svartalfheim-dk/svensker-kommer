@@ -5,7 +5,7 @@ description: Saml og afprøv spillets geometri, regler, brugerflade og lyd i bro
 tags: [solidcraft, webgl, build, testing]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T15:17:25.567Z
+    at: 2026-12-12T15:38:38.969Z
 sources:
   - id: openwiki-source-cbb06d97ba6060270bf5d3dc
     resource: repo://cad/enheder.mjs
@@ -29,6 +29,8 @@ sources:
     resource: repo://src/render.js
   - id: openwiki-source-f4b9ece17b2f45ea11f3e9e3
     resource: repo://src/vest.js
+  - id: openwiki-source-405f6d1366493412ba81b97d
+    resource: repo://tests/practice.test.js
   - id: openwiki-source-ac5f69d150c5035873f4e722
     resource: repo://tests/progress.test.js
   - id: openwiki-source-13cd06e6e26d2d0eb696b204
@@ -45,13 +47,15 @@ sources:
     resource: repo://tools/geometry.mjs
   - id: openwiki-source-2a1353e915e65b85f7fadd4e
     resource: repo://tools/lydspor.mjs
+  - id: openwiki-source-c49672d6172a61529c9775d7
+    resource: repo://tools/practice.mjs
   - id: openwiki-source-bbec25c7e272162253fb16b9
     resource: repo://tools/scenes.mjs
   - id: openwiki-source-da38d7a15473edf5bbb0a3db
     resource: repo://tools/skills.mjs
   - id: openwiki-source-b84498e76fda2eb9dea2d981
     resource: repo://tools/soundcheck.mjs
-generated: { by: "codex", at: "2026-12-12T15:17:25.567Z" }
+generated: { by: "codex", at: "2026-12-12T15:38:38.969Z" }
 ---
 
 # Fra SolidCraft til en afprøvet browserfil
@@ -87,7 +91,8 @@ Geometrien er kontrolleret til visning i en miniatureverden. De farvede legemer 
 | Tal for styrke og økonomi | `node tools/strategies.mjs --sekund=16` | [Faste indkøbsplaner og starttidspunkter](../spil/strategi.md) |
 | Helten på banen | `node tools/skills.mjs` | Placering, flytning, træning, Lysspektrum og Ravdrage med normal økonomi på Christiansborg |
 | Faste og aktive tårne | `node tools/branches.mjs` | Fem strategier på alle 17 steder og seks ekstra tidspunkter på Christiansborg |
-| Byggemenu | `node tools/build-menu.mjs` | Træk og tryk på mobil, valg med tal, alle ni priser, ledige pladser, køb i kamp og opgradering |
+| Øvebane | `node tools/practice.mjs` | Følg alle markeringer, aktivér begge evner og vend tilbage til en afbrudt kamp. `SIZE=568x320` vælger en lille telefon. |
+| Byggemenu | `node tools/build-menu.mjs` | Træk og tryk på mobil, valg med tal, alle ni priser, ledige pladser, køb i kamp og opgradering med stillestående fjender og uændret tid på evner |
 | Knapper eller offlinefil | `node tools/browser.mjs` | Filåbning uden net, køb, salg, quiz, heltevalg og en bølge med mus og emuleret touch |
 | Bybogen | `node tools/collection.mjs` | Placering af fokus, alle 51 svar, pause, gendannet kamera og stempler ved genindlæsning |
 | Bane eller sejrsmenu | `node tools/campaign.mjs` | Alle 170 bølger i simulation og skift via resultatmenuen |
@@ -97,4 +102,4 @@ Geometrien er kontrolleret til visning i en miniatureverden. De farvede legemer 
 | Lyd i browseren | `node tools/soundcheck.mjs` | Lydklip, pauser, lytteknap, lydstyrker og bevarede valg med mus og emuleret touch |
 | Prøvelytning | `node tools/lydspor.mjs MAPPE` | Fire musikstykker og ét kampeksempel gemmes som WAV med Chromium og FFmpeg |
 
-Prøven af byggemenuen, lydprøven i browseren, helteprøven, Bybogen, kampagneprøven, genoptagelse og skærmbilleder bruger `npm run dev` i en anden terminal. Den server lytter lokalt på port 4180. Ved ændret arkitektur kan `node tools/thumbs.mjs` opdatere billederne til banevælgeren. Byg offlinefilen igen efter ændringen. De automatiske prøver måler ikke oplevelsen på en fysisk telefon eller spillerens udbytte af historierne.
+Prøverne af øvebanen, byggemenuen, lydprøven i browseren, helteprøven, Bybogen, kampagneprøven, genoptagelse og skærmbilleder bruger `npm run dev` i en anden terminal. Den server lytter lokalt på port 4180. Ved ændret arkitektur kan `node tools/thumbs.mjs` opdatere billederne til banevælgeren. Byg offlinefilen igen efter ændringen. De automatiske prøver måler ikke oplevelsen på en fysisk telefon eller spillerens udbytte af historierne.
