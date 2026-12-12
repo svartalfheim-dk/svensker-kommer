@@ -1,11 +1,11 @@
 ---
 type: workflow
 title: Læring midt i spillet
-description: 51 historier, nærbilleder og quizzer. Sådan følger stemplerne spilleren gennem Danmark.
+description: Følg de 51 historier og quizzer fra kameraets nærbilleder til et gemt stempel.
 tags: [learning, history, quiz, camera]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T13:33:51.124Z
+    at: 2026-12-12T14:08:25.406Z
 sources:
   - id: openwiki-source-94799c4e01d976ae4e795b96
     resource: repo://src/collection.js
@@ -25,7 +25,7 @@ sources:
     resource: repo://tests/collection.test.js
   - id: openwiki-source-dd768c0829ca393b94a7a10b
     resource: repo://tools/collection.mjs
-generated: { by: "codex", at: "2026-12-12T13:33:51.124Z" }
+generated: { by: "codex", at: "2026-12-12T14:08:25.406Z" }
 ---
 
 # Læring midt i spillet
@@ -50,7 +50,7 @@ Prøv først [Aarhus Rådhus, Rubjerg Knude Fyr eller Jelling](../../src/vest-da
 
 ## Fra pause til nærbillede
 
-Menuen sætter spillet på pause. Bybogen gemmer zoom, retning og forskydning, før den første historie åbner. Kameraet sigter mod den valgte detalje med plads til læsepanelet ved siden af eller under billedet. Se [kameraets beregning](../../src/render.js) og [opslaget med de ni synsvinkler](../../src/collection.js).
+Menuen sætter spillet på pause. Heltens portræt og knapperne til aktive evner forsvinder, mens Bybogen er åben. Bybogen gemmer zoom, retning og forskydning, før den første historie åbner. Kameraet sigter mod den valgte detalje med plads til læsepanelet ved siden af eller under billedet. Se [kameraets beregning](../../src/render.js) og [opslaget med de ni synsvinkler](../../src/collection.js).
 
 Under læsningen ser man den samme by med en anden overflade. Den gemmes før ruten tegnes, så ruten og pilene kan fjernes. Byggepladser, deres sokler og tropper skjules. Flag og møllevinger bliver stående. Når kortet lukkes, kommer den tidligere synsvinkel og forsvaret tilbage.
 

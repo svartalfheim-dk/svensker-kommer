@@ -19,6 +19,7 @@ test('Byg, opgradér og sælg uden at kunne bruge samme guld to gange',()=>{
 })
 test('En helteevne kan kun aktiveres én gang i samme bølge',()=>{
   const g=new Game()
+  assert.ok(g.placeHero(0))
   assert.ok(!g.rally())
   g.start()
   assert.ok(g.rally());assert.ok(!g.rally())

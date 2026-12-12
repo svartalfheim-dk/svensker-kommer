@@ -20,18 +20,20 @@ test('Historiekort og quizzer har en navngiven kilde og ét korrekt svar',()=>{
     }
   }
 })
-test('Helt låses, når bølgen starter. Evnen stiger ved bølge fire og otte',()=>{
+test('Helt låses ved bølgestart. Erfaringen afgør niveauet uafhængigt af bølgen',()=>{
   const g=new Game()
   assert.equal(g.hero,0)
   assert.ok(g.chooseHero(1));assert.ok(g.chooseHero(3));assert.ok(!g.chooseHero(powers.length))
+  assert.ok(g.placeHero(7))
   g.start();assert.ok(!g.chooseHero(2))
   assert.equal(g.hero,3);assert.equal(g.heroRank,1)
-  g.wave=4;assert.equal(g.heroRank,2)
-  g.wave=7;assert.equal(g.heroRank,2)
-  g.wave=8;assert.equal(g.heroRank,3)
+  g.wave=8;assert.equal(g.heroRank,1)
+  g.heroXP=3;assert.equal(g.heroRank,2)
+  g.heroXP=6;assert.equal(g.heroRank,2)
+  g.heroXP=7;assert.equal(g.heroRank,3)
 })
 test('Kæmpeskridt flytter kun fronten tilbage og aldrig forbi begyndelsen',()=>{
-  const g=new Game();g.start();run(g,5)
+  const g=new Game();assert.ok(g.placeHero(7));g.start();run(g,5)
   const before=g.enemies.map(e=>e.d)
   assert.ok(g.rally());assert.ok(!g.rally());run(g,.5)
   assert.ok(g.enemies[0].d<before[0]-5.9)
@@ -39,12 +41,12 @@ test('Kæmpeskridt flytter kun fronten tilbage og aldrig forbi begyndelsen',()=>
   assert.ok(g.enemies.every(e=>e.d>=0))
 })
 test('Kvantespring har et loft og giver kun guld én gang',()=>{
-  const g=new Game();g.chooseHero(1);g.start();run(g,2)
+  const g=new Game();g.chooseHero(1);assert.ok(g.placeHero(7));g.start();run(g,2)
   g.rally();run(g,.1);assert.equal(g.kills,6);assert.equal(g.coins,374)
   run(g,1);assert.equal(g.coins,374)
 })
 test('Ællingeflokken påvirker de nuværende fjender, og trylleriet udløber',()=>{
-  const g=new Game();g.chooseHero(2);g.start();g.rally()
+  const g=new Game();g.chooseHero(2);assert.ok(g.placeHero(7));g.start();g.rally()
   const e=g.enemies[0],x=e.d
   run(g,1);assert.ok(Math.abs(e.d-x-.35*e.stats.speed)<.001)
   assert.equal(g.enemies.at(-1).duck,0)
@@ -53,7 +55,7 @@ test('Ællingeflokken påvirker de nuværende fjender, og trylleriet udløber',(
 test('Stjernekort forlænger kun de angribende tårnes rækkevidde i seks sekunder',()=>{
   const g=new Game();g.chooseHero(3);g.build(1,0);g.build(2,4)
   const a=g.pads[1].tower,b=g.pads[2].tower
-  g.start();g.rally();assert.equal(g.range(a),a.stats.range*1.5)
+  assert.ok(g.placeHero(7));g.start();g.rally();assert.equal(g.range(a),a.stats.range*1.5)
   assert.equal(g.range(b),b.stats.range);run(g,6.1);assert.equal(g.range(a),a.stats.range)
 })
 test('Klokketårn giver kun den bedste bonus og reagerer på salg og opgradering',()=>{

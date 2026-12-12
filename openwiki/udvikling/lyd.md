@@ -1,21 +1,23 @@
 ---
 type: system
 title: Fire melodier og lyden af en bølge
-description: Sådan vælger spillet et musikstykke, lader effekterne komme til og husker indstillingerne i browseren.
+description: Musik i fire landsdele, lyden af nye evner og forbindelsen mellem Ravdragens position, lys og lyd.
 tags: [audio, music, web-audio, performance]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T13:33:51.124Z
+    at: 2026-12-12T14:08:25.406Z
 sources:
   - id: openwiki-source-77eb844581afe21436756ee8
     resource: repo://src/audio.js
+  - id: openwiki-source-677bca0bf1c40c06e51fe737
+    resource: repo://src/fx.js
   - id: openwiki-source-d108f687449b962ddcdaeba8
     resource: repo://src/main.js
   - id: openwiki-source-9cc4ea7cbd0f2f976e4f6550
     resource: repo://src/tour.js
   - id: openwiki-source-487919535a02f01874ab713d
     resource: repo://tests/audio.test.js
-generated: { by: "codex", at: "2026-12-12T13:33:51.124Z" }
+generated: { by: "codex", at: "2026-12-12T14:08:25.406Z" }
 ---
 
 # Fire melodier og lyden af en bølge
@@ -38,6 +40,10 @@ Du kan lade tårnene og helten komme til orde uden baggrundsmusik. Åbn **Pause*
 Ved første tryk eller tast aktiverer [spillet](../../src/main.js) browserens lyd. En skjult fane bliver stille. Ved pause stopper den løbende melodi, mens der stadig kan komme en kvittering for et korrekt svar i Bybogen. Sejr og nederlag har hver sin afslutning.
 
 De syv angribende forsvar har hver deres lyd. Tårnets placering på banen bidrager til placeringen i stereobilledet. Korte intervaller pr. type og en fælles grænse for gentagelser giver plads til [heltenes 13 signaler](../spil/helte.md). En kompressor dæmper spidser i den samlede lyd.
+
+## Fra puls til Ravdrage
+
+Placering og de to træningstrin har hver deres korte signal. Pulsen kan gentages ofte og er derfor dæmpet. Der er særskilte signaler til hver af de 13 områdeevner og til de ni aktive tårne. Når [Ravdragen](../../src/evner.js) rammer en flok, følger vind og klokke dens position i stereobilledet. [Spillets lys](../../src/fx.js) følger dragens snude og halespids.
 
 ## Afprøvning
 

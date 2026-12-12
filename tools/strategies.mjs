@@ -24,7 +24,8 @@ const opstillinger=['Udvalgte pladser','Nærmest start','Nærmest mål']
 function spil(bane,opstilling,valg,helt){
   const g=new Game(bane)
   assert.ok(g.chooseHero(helt??0))
-  const plan={...planer[bane]}
+  const plan={...planer[bane],angreb:planer[bane].angreb.slice()}
+  assert.ok(g.placeHero(plan.angreb.pop()))
   if(opstilling){
     const [x,z]=g.map.route.at(opstilling===1?0:-1)
     const afstand=i=>Math.hypot(g.pads[i].x-x,g.pads[i].z-z)

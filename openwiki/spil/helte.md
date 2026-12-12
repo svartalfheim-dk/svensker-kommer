@@ -1,28 +1,36 @@
 ---
 type: concept
 title: Heltene og deres evner
-description: Alle 13 helte og sagnfigurer, deres kilder, progression og bedste tidspunkt for aktivering.
+description: Vælg en af de 13 helte, placér den ved ruten og lås op for en bonus og en ekstra områdeevne.
 tags: [heroes, progression, history]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T13:33:51.124Z
+    at: 2026-12-12T14:08:25.406Z
 sources:
+  - id: openwiki-source-3d18fc8051c6ea9c6575b5fd
+    resource: repo://research/evner.md
+  - id: openwiki-source-b7cf32026f92c22fe884c5ac
+    resource: repo://src/abilities.js
   - id: openwiki-source-94799c4e01d976ae4e795b96
     resource: repo://src/collection.js
+  - id: openwiki-source-42922f6f5023be9002456157
+    resource: repo://src/evner.js
   - id: openwiki-source-945324d469a9bd5bdcf56094
     resource: repo://src/game.js
   - id: openwiki-source-1bb3d19311cd1172fc0b5a03
     resource: repo://src/helte.js
   - id: openwiki-source-f17dac415363235bca07c2b4
     resource: repo://tests/collection.test.js
+  - id: openwiki-source-c1e49d3acc0d26972a2e5b40
+    resource: repo://tests/evner.test.js
   - id: openwiki-source-c5905cd6a41500e3a102556d
     resource: repo://tests/udvidelse.test.js
-generated: { by: "codex", at: "2026-12-12T13:33:51.124Z" }
+generated: { by: "codex", at: "2026-12-12T14:08:25.406Z" }
 ---
 
 # Heltene og deres evner
 
-Spil med Holger Danske, eller vælg en anden ved at trykke H eller på portrættet. Man kan skifte mening, indtil første bølge begynder. Når spillet er i gang, er den blå knap reserveret til den valgte helt. Vælg tidspunktet med omhu. Hver evne kan kun bruges én gang pr. bølge.
+Tryk på **Placér helt** og vælg et lysende plus for at spille med Holger Danske. Vælg en anden med **H** eller portrættet før første bølge. Pladsen er gratis og kan bruges til enten helten eller et tårn. Vælg en tagplads, hvis du vil øge radius med 25 %. Tryk på portrættet mellem bølgerne for at flytte eller træne.
 
 ## Hvor kommer idéen fra?
 
@@ -37,7 +45,13 @@ Portrætter og biografier er faste kort. De fantastiske virkninger på banen er 
 
 ## Hvad får man ved næste niveau?
 
-Helten stiger automatisk i bølge 4 og 8. Niveauet er en del af den aktuelle bane. Et nyt spil starter igen på niveau 1.
+Helten starter på niveau 1 i et nyt spil. En automatisk puls rammer normalt op til tre i cirklen hvert 1,65 sekund. Brug den blå knap til en selvstændig evne én gang pr. bølge.
+
+Hver gennemført bølge giver 1 erfaring. Efter 3 får du en fast bonus og efter 7 en ekstra områdeevne. Uden træning er du klar ved starten af bølge 4 og 8. Du kan betale 40 guld pr. manglende point på første trin og 55 på andet. På niveau 3 udløser **E** den nye evne én gang pr. bølge, når der er fjender i cirklen. Har du ingen mål, bevarer du aktiveringen.
+
+Holger får Jernfod og senere Kæmpebrøl. Bohr rammer fem med pulsen på niveau 2, og Lysspektrum deler 520 skade mellem alle i cirklen, dog højst 260 til hver. [Alle 13 heltes evner](../../research/evner.md) beskriver valgene. [Spilreglerne](../../src/evner.js) og [scenarierne](../../tests/evner.test.js) viser, hvilke mål der kan påvirkes.
+
+Den oprindelige blå knap bliver også stærkere.
 
 | Evne | Niveau 1 | Niveau 2 | Niveau 3 |
 | --- | --- | --- | --- |

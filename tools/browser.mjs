@@ -63,6 +63,8 @@ async function check(mobile){
   await click('#hero');await click('[data-person="2"]');await click('[data-pick="2"]')
   assert.match(await on('#hero').textContent(),/Andersen/)
   await click('#hero');await click('.exit')
+  await click('#start');await click('[data-p="4"]')
+  assert.match(await on('#start').textContent(),/Start bølge/)
   await click('#speed');await click('#speed');await click('#start')
   await click('#start')
   assert.ok(await on('#start').isDisabled())

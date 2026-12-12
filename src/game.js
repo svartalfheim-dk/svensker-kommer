@@ -1,3 +1,5 @@
+export {heroSkills,towerSkills} from './evner.js'
+import {pressBurst,pressTower,startSkills,endSkills,tickSkills,defeatBonus} from './evner.js'
 import {vestData} from "./vest-data.js"
 import {oestData} from "./oest-data.js"
 export const towers = [
@@ -105,43 +107,80 @@ export function pathFor(map){
   return {at,length,line}
 }
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)
-export function specs(type,rank=1,roof=false){
-  const t=towers[type], last=rank===3
-  return {...t,rune:[.35,.5,.65][rank-1],aura:[.25,.4,.6][rank-1],income:[25,55,95][rank-1],range:(type===5?0:t.range+(type===4?.9:.52)*(rank-1))*(roof?1.25:1),hit:Math.round(t.hit*[1,1.86,3.06][rank-1]),
+export function specs(type,rank=1,roof=false,path=0){
+  // Begge grene har samme rækkevidde og grundskade. Den aktive gren bytter
+  // det sidste trin i specialet for en evne, der deles af hele tårntypen.
+  const t=towers[type],last=rank===3&&path===0,tier=rank===3&&!last?2:rank
+  return {...t,tier,rune:[.35,.5,.65][tier-1],aura:[.25,.4,.6][tier-1],income:[25,55,95][tier-1],range:(type===5?0:t.range+(type===4?.9:.52)*(rank-1))*(roof?1.25:1),hit:Math.round(t.hit*[1,1.86,3.06][rank-1]),
     upgrade:Math.round(t.cost*(rank===1?1.2:1.8)),delay:t.delay*(last&&type===0?.67:1),slow:last?.40:.60,
     radius:last?2.45:1.7, jumps:last?5:3}
 }
 function makeTower(p,type,rank,copy=false){
-  return {type,rank,copy,aim:0,deposit:0,invested:0,cd:0,stats:specs(type,rank,p.y>0),angle:0,focus:null,heat:0}
+  return {type,rank,path:0,copy,aim:0,deposit:0,invested:0,cd:0,stats:specs(type,rank,p.y>0),angle:0,focus:null,heat:0,chime:0}
 }
 export class Game {
   constructor(index=0,onEvent=()=>{}){
     this.index=index;this.map=maps[index];this.route=pathFor(this.map)
     this.event=onEvent;this.wave=1;this.coins=350;this.lives=20
     this.state='ready';this.time=0;this.nextId=0;this.enemies=[];this.kills=0
-    this.pads=this.map.pads.map(([x,z,y=0],i)=>({x,z,y,i,tower:null}))
+    this.pads=this.map.pads.map(([x,z,y=0],i)=>({x,z,y,i,tower:null,hero:false}))
+    this.heroPad=-1;this.heroXP=0
     this.queue=[];this.hero=0;this.used=false;this.payout=0
     this.resetPower()
+    startSkills(this)
   }
-  get heroRank(){return this.wave>=8?3:this.wave>=4?2:1}
+  get heroRank(){return this.heroXP>=7?3:this.heroXP>=3?2:1}
+  get heroRadius(){return this.heroRangeAt(this.heroPad)}
+  heroRangeAt(i){return (6.2+.5*(this.heroRank-1))*(this.pads[i]?.y>0?1.25:1)}
+  get trainCost(){
+    return this.heroXP<3?(3-this.heroXP)*40:this.heroXP<7?(7-this.heroXP)*55:0
+  }
+  placeHero(i){
+    const p=this.pads[i]
+    if(this.state!=='ready'||!Number.isInteger(i)||!p||p.hero||p.tower)return false
+    if(this.heroPad!==-1)this.pads[this.heroPad].hero=false
+    this.heroPad=i;p.hero=true
+    this.syncSupport()
+    this.event('placeHero',{hero:this.hero,p,rank:this.heroRank})
+    return true
+  }
+  trainHero(){
+    const p=this.pads[this.heroPad],cost=this.trainCost
+    if(this.state!=='ready'||!p||!cost||this.coins<cost)return false
+    this.coins-=cost
+    this.heroXP=this.heroRank===1?3:7
+    this.syncSupport()
+    this.event('trainHero',{hero:this.hero,p,rank:this.heroRank})
+    return true
+  }
+  burst(){return pressBurst(this)}
+  canCast(i){
+    const t=this.pads[i]?.tower
+    return this.state==='running'&&Number.isInteger(i)&&!!t&&!t.copy&&t.rank===3&&t.path===1&&!this.casts.has(t.type)
+  }
+  castTower(i){return pressTower(this,i)}
   get power(){return powers[this.hero]}
   get canChoose(){return this.wave===1&&this.state==='ready'}
   chooseHero(id){
     if(!this.canChoose||!Number.isInteger(id)||!powers[id])return false
-    this.hero=id;return true
+    this.hero=id;this.syncSupport();return true
   }
   cycleAim(i){
     const t=this.pads[i]?.tower
     if(this.done||!t||!canAim(t.type))return false
     t.aim=(t.aim+1)%targets.length;return true
   }
-  range(t){return t.stats.range*(this.hero===3&&this.buff>0&&isAttack(t.type)?1.5:1)}
+  range(t){return t.stats.range*(t.sight?1.12:1)*(this.hero===3&&this.buff>0&&isAttack(t.type)?1.5:1)}
   // Re-evaluate only on construction changes. Two bells never compound their effect.
   syncSupport(){
     const bells=this.pads.filter(p=>p.tower?.type===4)
+    const leader=this.pads[this.heroPad]
     for(const p of this.pads)if(p.tower){
       p.tower.boost=0;p.tower.neighbours=0
       if(!isAttack(p.tower.type))continue
+      const local=!!leader&&this.heroRank>=2&&distance(p,leader)<=this.heroRadius
+      p.tower.sight=local&&this.hero===3
+      p.tower.roofTempo=local&&this.hero===6&&p.y>0
       for(const b of bells)if(distance(p,b)<=b.tower.stats.range){
         p.tower.boost=Math.max(p.tower.boost,b.tower.stats.aura)
       }
@@ -172,7 +211,7 @@ export class Game {
   get done(){return this.state==='won'||this.state==='lost'}
   build(i,type){
     const p=this.pads[i],t=towers[type]
-    if(this.done||!p||p.tower||!t||!Number.isInteger(type)||this.coins<this.price(type))return false
+    if(this.done||!p||p.hero||p.tower||!t||!Number.isInteger(type)||this.coins<this.price(type))return false
     const cost=this.price(type)
     this.coins-=cost
     if(isAttack(type))this.discount=0
@@ -182,12 +221,14 @@ export class Game {
     this.event('build',p)
     return true
   }
-  upgrade(i){
+  upgrade(i,path=0){
     const p=this.pads[i],a=p?.tower
     if(this.done||!a||a.copy||a.rank>=3||a.stats.upgrade>this.coins)return false
+    if(path!==0&&!(path===1&&a.rank===2))return false
     a.invested+=a.stats.upgrade
     this.coins-=a.stats.upgrade
-    a.stats=specs(a.type,++a.rank,p.y>0)
+    a.path=path
+    a.stats=specs(a.type,++a.rank,p.y>0,path)
     this.syncSupport()
     this.event('build',p)
     return true
@@ -209,6 +250,7 @@ export class Game {
   }
   start(){
     if(this.state!=='ready')return
+    startSkills(this)
     this.state='running'
     this.queue=[...this.preview]
     this.speaker=['b','h','v','r','s'].find(t=>this.preview.includes(t))
@@ -220,6 +262,7 @@ export class Game {
   }
   rally(){
     if(this.state!=='running'||this.used)return false
+    if(this.heroPad===-1){this.rallyBlock='Placér helten mellem bølgerne.';return false}
     const front=this.enemies.filter(e=>e.hp>0).sort((a,b)=>b.d-a.d)
     const attackers=this.pads.filter(p=>isAttack(p.tower?.type)).sort((a,b)=>b.tower.invested-a.tower.invested)
     const reject=why=>{this.rallyBlock=why;return false}
@@ -249,7 +292,7 @@ export class Game {
       if(!affected.length&&!this.furrows)return reject('Kong Kanel springer over furerne.')
       for(const e of affected)e.furrow=6+2*i
     }else if(id===5){
-      const free=this.pads.filter(p=>!p.tower)
+      const free=this.pads.filter(p=>!p.tower&&!p.hero)
       if(!free.length)return reject('Bronzekopien kræver en ledig plads.')
       const p=free.sort((a,b)=>distance(a,front[0])-distance(b,front[0]))[0]
       const source=attackers[0].tower
@@ -302,6 +345,7 @@ export class Game {
   }
   finishPower(){
     this.resetPower()
+    endSkills(this)
     for(const p of this.pads)if(p.tower?.copy){
       p.tower=null
       this.syncSupport()
@@ -338,10 +382,10 @@ export class Game {
       hit.push(next)
     }
     if(a.type===6){
-      a.heat=first.id===a.focus?Math.min(a.heat+1,a.rank===3?8:4):0
+      a.heat=first.id===a.focus?Math.min(a.heat+1,t.tier===3?8:4):0
       a.focus=first.id
     }
-    if(a.type===8)hit=list.slice(0,a.rank+2)
+    if(a.type===8)hit=list.slice(0,t.tier+2)
     const energy=t.hit*(1+.25*a.heat)
     const hurt=(e,amount)=>{
       const echo=e.echo>0?24+26*(this.heroRank-1):0
@@ -357,7 +401,7 @@ export class Game {
       if(a.type===8&&e.type!=='b'&&e.gust<=0){
         // Kort læ efter hvert pust forhindrer, at en række møller låser ruten.
         e.gust=2.1
-        e.push=Math.max(e.push,Math.min(e.d,a.rank===3?1.85:1.2))
+        e.push=Math.max(e.push,Math.min(e.d,t.tier===3?1.85:1.2))
         e.stop=Math.max(.12,e.stop)
       }
     }
@@ -373,7 +417,7 @@ export class Game {
     this.event('shot',{p,first,hit})
   }
   tick(dt){
-    if(this.state!=='running')return
+    if(this.state!=='running'||!Number.isFinite(dt)||dt<=0)return
     this.buff=Math.max(0,this.buff-dt);this.time+=dt;this.spent+=dt
     this.wait-=dt
     if(this.queue.length&&this.wait<=0){this.spawn();this.wait=.76-this.wave*.026}
@@ -387,12 +431,14 @@ export class Game {
       e.magnet=Math.max(0,e.magnet-dt)
       e.sun=Math.max(0,e.sun-dt)
       e.gust=Math.max(0,e.gust-dt)
+      if(e.reverb>0&&(e.reverb-=dt)<1e-8){e.reverb=0;e.hp-=6;e.flash=.15}
       if(e.stop>0){
         const step=Math.min(e.push,20*dt)
         e.d=Math.max(0,e.d-step);e.push-=step;e.stop-=dt
       }else e.d+=dt*e.stats.speed*e.mult*(e.duck>0?.35:e.furrow>0?.25:1)
       Object.assign(e,this.route.at(e.d))
     }
+    tickSkills(this,dt)
     if(this.orchestra){
       const o=this.orchestra
       o.wait-=dt
@@ -406,13 +452,16 @@ export class Game {
     const tempo=this.hero===3&&this.buff>0?1.35:1
     for(const p of this.pads){
       const t=p.tower
-      if(isAttack(t?.type)&&(t.cd-=dt*tempo*(1+t.boost))<=0)this.strike(p)
+      if(!isAttack(t?.type))continue
+      const rate=tempo*(1+t.boost)*(t.roofTempo?1.18:1)*(t.chime>0?2:1)
+      if(t.chime>0)t.chime=Math.max(0,t.chime-dt)
+      if((t.cd-=dt*rate)<=0)this.strike(p)
     }
     this.enemies=this.enemies.filter(e=>{
       if(e.hp<=0){
         this.coins+=e.stats.bounty;this.kills++;this.event('coin',e)
-        if(e.sun>0){
-          const value=1+this.heroRank
+        const value=(e.sun>0?1+this.heroRank:0)+defeatBonus(this,e)
+        if(value){
           this.coins+=value
           this.event('income',{x:e.x,y:0,z:e.z,value})
         }
@@ -420,7 +469,7 @@ export class Game {
         return false
       }
       if(e.d>=this.route.length){
-        e.loss=Math.max(0,e.stats.cost-this.shield);this.shield=0
+        e.loss=Math.max(0,e.stats.cost-this.shield-(e.pardon||0));this.shield=0
         this.lives=Math.max(0,this.lives-e.loss)
         if(e.magnet>0)this.buff=0
         this.event('leak',e)
@@ -431,6 +480,10 @@ export class Game {
     if(!this.lives){this.state='lost';this.finishPower();this.event('end');return}
     if(this.remaining)return
     this.finishPower()
+    if(this.heroPad>=0){
+      this.heroXP++
+      this.syncSupport()
+    }
     for(const p of this.pads)if(p.tower?.deposit){
       this.payout+=p.tower.deposit
       this.event('income',{...p,value:p.tower.deposit})

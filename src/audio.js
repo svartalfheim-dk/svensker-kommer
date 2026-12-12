@@ -44,6 +44,16 @@ const colours={
   drum:[1,.32,.11,.06]
 }
 const attacks={flute:.044,bow:.053,horn:.03,reed:.018,wind:.095}
+// Små svar på heltenes pulser. Samme klang vender tilbage ved placering og træning.
+// Instrument, to skalatrin og tid mellem anslag, i rækkefølgen fra helte.js.
+const calls=[
+  ['drum',-2,-6,.059],['sine',5,12,.053],['pluck',8,5,.075],
+  ['bell',12,15,.082],['wood',1,-2,.06],['bell',1,5,.106],
+  ['pluck',3,8,.047],['flute',5,8,.066],['bell',8,10,.061],
+  ['bass',-2,1,.088],['horn',1,5,.048],['sine',12,5,.078],['drum',-6,-2,.106]
+]
+const cooldown={coin:.16,income:.16,leak:.12,pulse:.32,dragon:.29,cast:.09}
+const panAt=p=>Math.max(-.55,Math.min(.55,(p.x||0)/30))
 function enabled(key){
   try{return localStorage.getItem(key)!=='0'}catch{return true}
 }
@@ -274,7 +284,7 @@ export class AudioFX{
     if(this.credit<1||now<(this.until.get(type)||0))return
     this.credit--
     this.until.set(type,now+(type===0 ? .12 : .2))
-    const pan=Math.max(-.55,Math.min(.55,(p.x||0)/30))
+    const pan=panAt(p)
     const pitch=.959+Math.random()*.082
     const fx=(kind,f,d,v,end=f,delay=0)=>this.play(kind,f*pitch,d,v,delay,end*pitch,pan)
     switch(type){
@@ -371,13 +381,152 @@ export class AudioFX{
         break
     }
   }
+  call({hero,p,rank},event){
+    const [kind,low,high,pace]=calls[hero]
+    const pulse=event==='pulse'
+    const pan=panAt(p),soft=!!attacks[kind]||kind==='sine'
+    const level=(pulse ? .034 : .069)*(soft ? .64 : 1)
+    const hz=this.hz(high)
+    this.play(kind,this.hz(low),.19,level,0,this.hz(low),pan)
+    this.play(kind,hz,.26,level*.83,pace,hz,pan)
+    if(event==='placeHero')this.phrase('pluck',[1,5,8],.088,.35,.064,.076)
+    if(event==='trainHero'){
+      this.phrase('pluck',[1,5,8,10,12].slice(0,rank+2),.081,.46,.074,.09)
+      if(rank===3)this.play('bell',this.hz(15),.75,.063,.49)
+    }
+  }
+  // Områdemagi på tredje trin, med en anden rytme end heltens øverste evne.
+  burst({hero,repeat}){
+    switch(hero){
+      case 0: // Kæmpebrøl
+        this.play('drum',191,.64,.19,0,66)
+        this.play('horn',183,.56,.084,.08,78)
+        this.play('wind',716,.58,.087,.04,229)
+        break
+      case 1: // Spektret spaltes i to retninger.
+        this.play('sine',524,.43,.075,0,2113,-.56)
+        this.play('sine',523,.57,.07,0,143,.56)
+        this.phrase('bell',[8,12,15],.098,.55,.051,.15)
+        break
+      case 2: // Siden vender i eventyrbogen.
+        this.play('wind',2890,.33,.06,0,840)
+        this.phrase('pluck',[12,10,8,5,8,12],.073,.45,.092,.084)
+        break
+      case 3: // Stjerneskud
+        this.play('sine',1947,.61,.058,0,298)
+        this.phrase('bell',[15,12,10,5],.083,.6,.07,.07)
+        this.play('drum',172,.42,.13,.42,98)
+        break
+      case 4: // Plovsporet
+        this.play('wind',172,.62,.12,0,951)
+        this.phrase('wood',[3,1,-2,-4,-6],.118,.29,.12)
+        break
+      case 5: // Resonans fra to bronzestatuer
+        for(const at of [0,.28]){
+          this.play('bell',322,.85,.105,at,318,at ? .42 : -.42)
+          this.play('bell',786,.59,.056,at,731)
+          this.play('wood',187,.31,.11,at,104)
+        }
+        break
+      case 6: // Åben plads
+        this.phrase('wood',[1,8,5,12],.084,.3,.1)
+        this.phrase('bow',[3,8],.12,.51,.051,.23)
+        break
+      case 7: // Fripassage
+        this.phrase('flute',[8,5,10,8],.151,.39,.044)
+        this.phrase('bell',[12,15],.18,.68,.054,.21)
+        break
+      case 8: // Lysstribe
+        this.play('sine',331,.51,.074,0,1416)
+        this.phrase('pluck',[5,8,10,12,15,17,19],.047,.62,.082,.053)
+        break
+      case 9: // Efterstødene høres svagere end første jordbølge.
+        this.play('bass',149,.66,repeat ? .12 : .19,0,53)
+        this.play('wind',253,.53,repeat ? .053 : .092,0,511)
+        if(!repeat)this.phrase('drum',[-2,-6],.185,.41,.109,.21)
+        break
+      case 10: // Forbundet
+        this.phrase('horn',[-2,1,3,5],.114,.43,.068)
+        this.phrase('bell',[8,12],.08,.56,.061,.32)
+        break
+      case 11: // To poler
+        for(const side of [-1,1]){
+          this.play('sine',side===1?242:1498,.52,.082,0,624,side*.62)
+          this.play('wood',648,.31,.087,.39,641,-side*.44)
+        }
+        this.play('bell',this.hz(12),.66,.08,.42)
+        break
+      case 12: // Crescendo med accelererende anslag
+        [0,.179,.318,.43,.521,.587].forEach((t,i)=>{
+          this.play('drum',i%2?175:114,.28,.044+.022*i,t,i%2?147:89,i%2 ? .4 : -.4)
+        })
+        this.phrase('horn',[1,5],.043,.42,.066,.619)
+        break
+    }
+  }
+  cast(type){
+    switch(type){
+      case 0: // Vagtskifte
+        this.phrase('drum',[-2,-2,-6,-2],.109,.26,.13)
+        this.phrase('horn',[5,8,8],.123,.24,.084,.23)
+        break
+      case 1: // Konfetti
+        this.play('air',3334,.24,.15,0,358)
+        this.play('drum',161,.54,.146,0,69)
+        this.phrase('wood',[12,5,10,8,15],.074,.211,.085,.081)
+        break
+      case 2: // Vintertid
+        this.play('wind',824,.63,.064,0,3716)
+        this.phrase('bell',[15,10,12,8],.123,.73,.058,.066)
+        break
+      case 3: // Nordlys
+        this.play('sine',149,.66,.097,0,1216,-.38)
+        this.play('sine',311,.63,.057,.118,1748,.38)
+        this.phrase('bell',[12,15,17],.073,.42,.043,.31)
+        break
+      case 4: // Kimning
+        this.phrase('bell',[1,5,8,3],.205,1.08,.084)
+        this.phrase('bell',[8,12,15,10],.205,.65,.043)
+        break
+      case 5: // Guldregn
+        this.phrase('bell',[19,17,15,12,10,8,12],.072,.42,.052)
+        break
+      case 6: // Vingeslag og ravdragens kald
+        this.play('wind',441,.43,.101,0,1741,-.38)
+        this.play('wind',1227,.49,.087,.31,391,.38)
+        this.play('reed',159,.48,.073,.064,428)
+        this.play('horn',421,.41,.074,.429,204)
+        this.play('bell',this.hz(12),.53,.042,.52)
+        break
+      case 7: // Runekreds
+        this.phrase('bow',[1,5,3],.125,.49,.059)
+        this.phrase('wood',[5,8,12],.1,.37,.075,.176)
+        break
+      case 8: // Stormstød
+        this.play('wind',326,.61,.126,0,1860,-.55)
+        this.play('wind',1881,.57,.098,.207,273,.55)
+        this.play('flute',471,.51,.036,.14,207)
+        break
+    }
+  }
   emit(type,data){
     if(!this.audible)return
     if(type==='shot')return this.shot(data.p)
     const now=this.ctx.currentTime
     if(now<(this.until.get(type)||0))return
-    this.until.set(type,now+({coin:.16,income:.16,leak:.12}[type]||.034))
+    this.until.set(type,now+(cooldown[type]||.034))
     switch(type){
+      case 'placeHero':
+      case 'trainHero':
+      case 'pulse':this.call(data,type);break
+      case 'burst':this.burst(data);break
+      case 'cast':this.cast(data.type);break
+      case 'dragon':{
+        const pan=panAt(data.p)
+        this.play('wind',628,.24,.051,0,2113,pan)
+        this.play('bell',942,.27,.042,.036,483,pan)
+        break
+      }
       case 'coin':
         this.play('bell',this.hz(data.type==='b'?15:12),.19,.046,0,this.hz(15))
         break
@@ -388,6 +537,7 @@ export class AudioFX{
         const {rank,type}=data.tower
         this.play('wood',205,.17,.092,0,123)
         this.phrase(type===4?'bell':'pluck',[1,5,8,10].slice(0,rank+1),.093,.44,.089,.034)
+        if(data.tower.path===1)this.play('bell',this.hz(12),.58,.061,.361)
         break
       }
       case 'sell':this.phrase('pluck',[8,5,1],.083,.36,.078);break

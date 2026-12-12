@@ -6,6 +6,7 @@ import {helte} from '../src/helte.js'
 function start(hero,types=[],event){
   const g=new Game(0,event)
   assert.ok(g.chooseHero(hero))
+  assert.ok(g.placeHero(7))
   types.forEach((type,i)=>assert.ok(g.build(i,type)))
   g.start()
   return g
@@ -62,6 +63,7 @@ test('Bronzekopien er midlertidig og giver hverken salgsguld eller indtægt',()=
   assert.ok(g.build(3,6))
   assert.ok(g.rally())
   const p=g.pads.find(p=>p.tower?.copy)
+  assert.ok(!p.hero)
   assert.equal(p.tower.type,6)
   assert.equal(g.refund(p.i),0)
   assert.ok(!g.upgrade(p.i)&&!g.sell(p.i)&&!g.build(p.i,0))
@@ -74,7 +76,7 @@ test('Bronzekopien er midlertidig og giver hverken salgsguld eller indtægt',()=
 test('En kopi kræver en ledig plads og ryddes også ved nederlag',()=>{
   const g=start(5,[0])
   g.coins=1000
-  for(let i=1;i<g.pads.length;i++)g.build(i,0)
+  for(let i=1;i<g.pads.length;i++)if(i!==g.heroPad)assert.ok(g.build(i,0))
   assert.ok(!g.rally()&&!g.used)
   g.sell(6)
   assert.ok(g.rally())

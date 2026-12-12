@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {AudioFX} from '../src/audio.js'
-import {towers,powers,isAttack} from '../src/game.js'
+import {towers,powers,isAttack,heroSkills,towerSkills} from '../src/game.js'
 
 // Registrér nodevalg og rytme uden et lydkort eller browserafhængigheder i testmiljøet.
 function record(){
@@ -38,6 +38,46 @@ test('Samtidige træffere og mønter efterlader plads til helten',()=>{
   audio.ctx.currentTime+=.25
   audio.emit('shot',{p:{tower:{type:0}}})
   assert.ok(notes.length>3)
+})
+
+test('Alle pulser, områdeevner og aktive tårne har egne lydsignaler',()=>{
+  const {audio,notes}=record()
+  function signal(event,hero,type,extra={}){
+    audio.ctx.currentTime+=2
+    audio.emit(event,{p:{x:-7},hero,type,...extra})
+    assert.ok(notes.length)
+    for(const [,hz,duration,level] of notes){
+      assert.ok(hz>0&&Number.isFinite(hz)&&duration>0&&level>0)
+    }
+    return notes.splice(0)
+  }
+  const unique=sequences=>new Set(sequences.map(n=>JSON.stringify(n))).size
+  const pulses=heroSkills.map((_,i)=>signal('pulse',i,null))
+  const bursts=heroSkills.map((_,i)=>signal('burst',i,null))
+  const casts=towerSkills.map((_,i)=>signal('cast',0,i))
+  assert.equal(unique([...pulses,...bursts,...casts]),heroSkills.length*2+towerSkills.length)
+  assert.ok(pulses.every(notes=>notes.length<=2&&notes.every(n=>n[3]<.04)))
+  const echo=signal('burst',9,null,{repeat:true})
+  assert.ok(echo.length<bursts[9].length)
+  assert.equal(signal('dragon',0,6).length,2)
+})
+
+test('Placering og begge træningstrin har hver sit signal, og tætte pulser dæmpes',()=>{
+  const {audio,notes}=record()
+  const data={hero:12,p:{x:4}}
+  audio.emit('placeHero',{...data,rank:1})
+  const start=notes.splice(0).length
+  audio.emit('trainHero',{...data,rank:2})
+  const second=notes.splice(0).length
+  audio.ctx.currentTime=2
+  audio.emit('trainHero',{...data,rank:3})
+  assert.ok(start>0&&second>start&&notes.length>second)
+  notes.length=0
+  for(let i=0;i<100;i++)audio.emit('pulse',data)
+  assert.equal(notes.length,2)
+  audio.ctx.currentTime+=.55
+  audio.emit('pulse',data)
+  assert.equal(notes.length,4)
 })
 
 test('Fire landsdele har egne melodier, roligere mellemspil og pauser',()=>{

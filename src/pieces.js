@@ -10,15 +10,28 @@ import sun from '../assets/solspejl.glb'
 import rune from '../assets/runesten.glb'
 import mill from '../assets/vindmoelle.glb'
 import wings from '../assets/vinger.glb'
+import body from '../assets/ravdrage.glb'
+import head from '../assets/ravhoved.glb'
+import arm from '../assets/ravarm.glb'
+import wing from '../assets/ravvinge.glb'
+import tail from '../assets/ravhale.glb'
+import tip from '../assets/ravblad.glb'
+import dais from '../assets/ravpodium.glb'
+import rankGem from '../assets/ravstjerne.glb'
+import crown from '../assets/ravkrone.glb'
 
 const navy='#12213c',yellow='#ffcf21',blue='#0863e9',skin='#ffb075',dark='#201b23'
 const painted=new T.MeshLambertMaterial({vertexColors:true})
+const gilded=new T.MeshPhongMaterial({vertexColors:true,shininess:27,specular:'#7b5428'})
+const enchanted=new T.MeshBasicMaterial({vertexColors:true})
+const spentCrown=new T.MeshLambertMaterial({color:'#a58cce',emissive:'#351b5c'})
 const assets=new Map()
 // Reuse each coloured SolidCraft export as one drawable mesh, including the flock.
 export async function loadPieces(){
-  const shapes=await Promise.all([bell,mint,sun,rune,mill,wings,duck].map(paintedModel))
-  shapes.forEach((model,id)=>{assets.set('cad'+id,model)})
+  const files={cad0:bell,cad1:mint,cad2:sun,cad3:rune,cad4:mill,cad5:wings,cad6:duck,body,head,arm,wing,tail,tip,dais,rankGem,crown}
+  await Promise.all(Object.entries(files).map(async ([name,bytes])=>assets.set(name,await paintedModel(bytes))))
 }
+function piece(name,material=gilded){return new T.Mesh(assets.get(name),material)}
 function figure(key,draw) {
   if(!assets.has(key)){
     const o=new T.Group(),k=kit(o)
@@ -188,6 +201,90 @@ function shade(){
   ctx.fillStyle=g;ctx.fillRect(0,0,96,96)
   return new T.MeshBasicMaterial({map:texture(ctx),transparent:true,depthWrite:false})
 }
+function radiance(color){
+  const ctx=canvas(96)
+  const g=ctx.createRadialGradient(48,48,0,48,48,48)
+  g.addColorStop(0,'#fffffff2');g.addColorStop(.21,'#ffffff8e');g.addColorStop(.55,'#ffffff33');g.addColorStop(1,'#ffffff00')
+  ctx.fillStyle=g;ctx.fillRect(0,0,96,96)
+  return new T.SpriteMaterial({map:texture(ctx),transparent:true,blending:T.AdditiveBlending,color,depthWrite:false})
+}
+function podium(rank){
+  const base=piece('dais')
+  for(let i=0;i<rank;i++){
+    const gem=piece('rankGem',enchanted)
+    const a=.35*(i-(rank-1)/2)
+    gem.position.set(1.1*sin(a),.405,1.1*cos(a))
+    gem.rotation.set(-.48,a,0,'YXZ')
+    base.add(gem)
+  }
+  return base
+}
+// All hinges belong to the SolidCraft parts. The outer wing trails the shoulder,
+// and movement passes from the hips down the three tapering tail sections.
+function makeDragon(scene,shadowMat,glowMat){
+  const rig=piece('body'),head=piece('head'),flare=new T.Sprite(glowMat)
+  head.position.set(0,.19,.96)
+  flare.position.set(0,.93,.025)
+  const wings=[-1,1].map(side=>{
+    const arm=piece('arm'),wing=piece('wing')
+    arm.scale.x=side
+    arm.position.set(side*.41,.16,.28)
+    wing.position.x=1.28
+    arm.add(wing);rig.add(arm)
+    return {side,arm,wing}
+  })
+  const tail=[]
+  for(let i=0;i<4;i++){
+    const link=piece(i===3?'tip':'tail')
+    if(!i){rig.add(link);link.position.set(0,.018,-1.37)}
+    else {
+      tail[i-1].add(link)
+      link.position.z=-.96
+      link.scale.setScalar(i===3?1.87:.78)
+    }
+    tail.push(link)
+  }
+  const shadow=new T.Mesh(disk,shadowMat)
+  rig.add(head,flare)
+  scene.add(rig,shadow)
+  return {rig,shadow,tail,wings,head,flare,tailWorld:new T.Vector3(),snoutWorld:new T.Vector3(),bank:0}
+}
+function fly(d,flight,t){
+  const {rig,shadow,head,wings,tail,flare}=d
+  rig.visible=shadow.visible=d.visible=!!flight
+  if(!flight){d.lastTurn=null;return}
+  const {x,y,z,angle,left}=flight
+  const elapsed=t-d.lastTime
+  if(d.lastTurn!=null&&elapsed>0&&elapsed<.4){
+    const yaw=angle-d.lastTurn
+    const lean=T.MathUtils.clamp(-.17*Math.atan2(sin(yaw),cos(yaw))/elapsed,-.55,.55)
+    d.bank+=(lean-d.bank)*(1-Math.exp(-elapsed*5))
+  }else if(d.lastTurn==null)d.bank=0
+  d.lastTurn=angle;d.lastTime=t
+  const beat=9.6*t+.49*sin(2.87*t),pulse=sin(beat),sway=4.4*t
+  const scale=T.MathUtils.smoothstep(left,0,.39)*T.MathUtils.smoothstep(7-left,-.08,.38)
+  rig.position.set(x,y+.164*cos(beat+.35)+.12*sin(sway),z)
+  rig.rotation.set(.053*sin(beat-.35),angle,d.bank+.048*sin(sway),'YXZ')
+  rig.scale.setScalar(scale)
+  head.rotation.set(.127+.079*cos(beat-.68),.091*sin(sway-.9),-.75*d.bank,'YXZ')
+  for(const {side,arm,wing} of wings){
+    arm.rotation.z=side*(.21+.53*pulse)
+    arm.rotation.y=side*(.073+.115*cos(beat))
+    arm.rotation.x=.114*cos(beat-.82)
+    wing.rotation.z=-.17+.49*sin(beat-1.11)
+  }
+  for(let i=0;i<tail.length;i++){
+    tail[i].rotation.y=.26*sin(sway-i*.91)-.36*d.bank
+    tail[i].rotation.x=.095*sin(beat-1.3-i*.73)+(i===0?-.11:.066)
+  }
+  flare.scale.setScalar(1.86+.25*sin(sway))
+  shadow.position.set(x,.058,z)
+  shadow.rotation.y=angle
+  shadow.scale.set((6.82-.67*pulse)*scale,6.42*scale,1)
+  // Shared anchors keep the projected sparks and breath attached to the model.
+  head.localToWorld(d.snoutWorld.set(0,-.08,1.5))
+  tail[3].localToWorld(d.tailWorld.set(0,0,-1.05))
+}
 const bodyScale={s:.94,r:.87,v:1.13,b:1.37,h:.94}
 const disk=new T.PlaneGeometry().rotateX(-PI/2)
 const bronze=new T.MeshStandardMaterial({color:'#e6924d',metalness:.22,roughness:.5})
@@ -195,6 +292,8 @@ const bar=new T.PlaneGeometry(1,.119)
 export class Pieces{
   constructor(scene,k,game){
     this.scene=scene;this.game=game;this.items=new Map();this.shade=shade()
+    this.magic=radiance('#56e1ff');this.magic.opacity=.53
+    this.heart=radiance('#ffb122')
     this.post=figure('flagstaff',k=>{k.tube('#7e4514',0,1.65,0,.056,3.3);k.oval(gold,0,3.32,0,.111)})
     this.swedish=cloth(this,true);this.flags=k.flags.map(f=>{
       const mesh=cloth(this,false)
@@ -216,6 +315,7 @@ export class Pieces{
     for(const m of this.mills){m.dispose();m.geometry.dispose();m.material.dispose()}
     for(const f of this.flags){f.geometry.dispose();f.material.map.dispose();f.material.dispose()}
     this.shade.map.dispose();this.shade.dispose()
+    for(let m of [this.magic,this.heart]){m.map.dispose();m.dispose()}
     this.mats.forEach(m=>m.dispose())
   }
   unit(e){
@@ -237,27 +337,47 @@ export class Pieces{
   }
   draw(t,cam,unit){
     const g=this.game,players=g.state==='ready'?this.idle:g.enemies
+    if(g.dragon&&!this.dragon)this.dragon=makeDragon(this.scene,this.shade,this.heart)
+    if(this.dragon)fly(this.dragon,g.dragon,t)
     for(const o of this.pads){
-      const p=o.p,a=p.tower,lv=a?.rank||0
-      if(o.lv!==lv||o.type!==a?.type||o.copy!==a?.copy){
+      const p=o.p,hero=p.hero||g.heroPad===p.i,a=hero?null:p.tower,lv=hero?g.heroRank:a?.rank||0
+      const magic=lv===3&&a?.path===1
+      if(o.lv!==lv||o.type!==a?.type||o.copy!==a?.copy||o.hero!==hero||o.magic!==magic){
         if(o.mesh)this.scene.remove(o.mesh)
         if(o.t)this.scene.remove(o.t)
-        const mesh=figure('platform'+lv,k=>platform(k,lv))
+        const mesh=hero?podium(lv):figure('platform'+lv,k=>platform(k,lv))
         mesh.position.set(p.x,p.y+.044,p.z);mesh.rotation.y=g.map.angle
         this.scene.add(mesh)
         o.mesh=mesh;o.lv=lv;o.type=a?.type;o.copy=a?.copy;o.wings=null
+        o.hero=hero;o.magic=magic;o.halo=null;o.glow=null
         if(a){
           const m=a.type>=4?figure('cad'+(a.type-4)):figure('tower'+a.type+'-'+lv,k=>tower(k,a.type,lv))
           if(a.type===8){
             o.wings=figure('cad5');o.wings.position.set(0,1.63,.98);m.add(o.wings)
           }
           if(a.copy)m.traverse(obj=>{if(obj.isMesh)obj.material=bronze})
+          if(magic){
+            o.halo=piece('crown',enchanted)
+            o.glow=new T.Sprite(this.magic)
+            o.glow.scale.setScalar(2.18)
+            o.halo.add(o.glow)
+            o.haloY=[2.92,1.96,2.77,3.18,2.94,2.86,3.38,2.9,3.32][a.type]
+            m.add(o.halo)
+          }
           m.position.set(p.x,p.y+.47,p.z);m.scale.setScalar(1+(lv-1)*.067);this.scene.add(m);o.t=m
         }else o.t=null
       }
+      if(hero)o.mesh.rotation.y=Math.atan2(cam.matrixWorld.elements[8],cam.matrixWorld.elements[10])
       if(a){
         o.t.rotation.y=a.type<2?a.angle:a.type>=6?g.map.angle:0
         if(o.wings)o.wings.rotation.z=.67+t*(g.state==='running'?1.47:.47)
+        if(o.halo){
+          const used=g.state==='running'&&g.casts.has(a.type)
+          o.glow.visible=!used
+          o.halo.material=used?spentCrown:enchanted
+          o.halo.rotation.y=(used?PI/4:.85*t)-o.t.rotation.y
+          o.halo.position.y=o.haloY+(used?-.105:.089*sin(2.87*t+p.i))
+        }
         if(!a.type)o.t.position.y=p.y+.47+.035*cos(t*4)
       }
     }

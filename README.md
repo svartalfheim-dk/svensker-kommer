@@ -9,7 +9,7 @@ Kong Kanel har taget sine hurtigste fikaløbere med til Danmark. Vælg en dansk 
 1. Tryk på skjoldet øverst til venstre for at åbne Danmarkskortet. Vælg landsdel og bane. Alle 17 baner er åbne fra start.
 2. Vælg et forsvar, og tryk på et plus. Du kan også vælge pladsen først. Et forsvar på en tagplads får 25 % længere rækkevidde.
 3. Ved Christiansborg kan du åbne med en kanon i det første sving efter broen og en garder på venstre slotsfløj. Du har stadig råd til et frosttårn.
-4. Tryk på heltens portræt, vælg for eksempel H.C. Andersen, og bekræft valget. Tryk **Start bølge**. Når svenskerne er tæt på dit forsvar, kan du trykke på den blå knap og se dem blive til ællinger. Du kan bruge evnen én gang pr. bølge.
+4. Tryk på heltens portræt, vælg for eksempel H.C. Andersen, og bekræft valget. Tryk på et lysende plus ved vejen for at placere ham. Hvis du beholder Holger Danske, kan du trykke **Placér helt** og vælge et plus med det samme. Tryk **Start bølge**. Brug den blå knap til din første evne. Andersen forvandler svenskerne til ællinger.
 5. Klik på en bygget enhed for at forbedre den op til niveau 3 eller sælge den for 75 % af det investerede guld, rundet ned. Møntgården giver 30 % tilbage. Du kan også bygge undervejs i bølgen.
 6. Forsvar byen i ti bølger. Du får tre stjerner ved 20 liv, to ved 10–19 og én ved 1–9. Tryk på bølgetælleren for at se, hvem der kommer, og hvor mange liv de koster.
 
@@ -42,9 +42,19 @@ Hvert sted har sin egen frivillige udfordring. Tryk på kanelbollen ved zoomknap
 
 Tryk på en garder, en kanon, et lynspir, et solspejl eller en runesten for at skifte mellem den forreste, den stærkeste og den hurtigste svensker. Den stærkeste er den med flest livspoint lige nu.
 
+### Vælg en fast bonus eller en aktiv evne
+
+Niveau 2 gør tårnet stærkere. På niveau 3 giver den grønne knap en fast bonus. Den lilla knap giver en evne, du selv bruger. Begge veje har samme pris, grundskade og rækkevidde. Den aktive vej beholder tårnets særlige virkning fra niveau 2. Den aktive Møntgård giver derfor 55 guld pr. hel bølge og har Guldregn som ekstra indtægtskilde.
+
+Tryk på en lysende evne over kortene under bølgen. Tårne af samme type deler én aktivering i hver bølge. Solspejlets **Ravdrage** flyver i syv sekunder og søger tætte flokke langs hele ruten. [Oversigten over alle evner](research/evner.md) viser priserne, de 18 valg og en afprøvet åbning ved Christiansborg.
+
 ## Vælg en helt
 
-Holger Danske er valgt som udgangspunkt. Vælg frit inden første bølge på hver bane. Heltekortet gælder for hele runden og bliver stærkere i bølge 4 og 8. Alle evnerne er opfundet til spillet.
+Vælg frit inden første bølge. En helt optager én plads og koster intet. Tryk på helten mellem bølgerne for at flytte eller træne. Pulsen rammer automatisk op til tre fjender ad gangen i området hvert 1,65 sekund. Den blå knap kan bruges én gang pr. bølge.
+
+Efter hver klaret bølge får helten 1 erfaring. Ved 3 erfaring låser du op for en fast bonus, og ved 7 kommer en særskilt områdeevne. Uden købt træning sker det før bølge 4 og 8. Betal 40 guld pr. manglende point frem til niveau 2 og 55 pr. point frem til niveau 3, hvis du vil opgradere tidligere. I ældre gemte spil er erfaringen beregnet ud fra bølgen. Vælg en ledig plads til helten, når du genoptager. Er alle pladser optaget, kan du sælge et tårn.
+
+Alle evner er opfundet til spillet. Tabellen viser den første aktive evne. [Her står de to nye evner til hver helt](research/evner.md).
 
 | Helt | Evne | Hvornår er den nyttig? |
 | --- | --- | --- |
@@ -76,7 +86,9 @@ Holger Danske er valgt som udgangspunkt. Vælg frit inden første bølge på hve
 | --- | --- |
 | Vælg forsvar | Tryk på kortet eller brug 1–9 |
 | Danmarkskort, helte, Bybogen og udfordring | K, H, B og O |
-| Næste bølge eller helteevne | Rød eller blå knap, eller mellemrum |
+| Placér helt, start bølge eller brug heltens første evne | Rød eller blå knap, eller mellemrum |
+| Heltens områdeevne på niveau 3 | E eller knappen med portræt over kortene |
+| Første aktive tårnevne | R eller den ønskede knap over kortene |
 | Skift mellem 1×, 2× og 3× | Tempoknap eller F |
 | Flyt byen | Træk i baggrunden eller brug piletaster |
 | Zoom | Hjul, to fingre, plus eller minus |
@@ -118,7 +130,7 @@ npm run dev
 
 Åbn [den lokale udviklingsserver](http://127.0.0.1:4180/). Startfilen i roden er en skabelon. Den færdige fil ligger i `dist`.
 
-Spilregler, baner og økonomi ligger i `src/game.js`. Arkitekturen ligger i `src/buildings.js`, `src/vest.js` og `src/oest.js`, terrænet i `src/ground.js` og omgivelserne i `src/city.js`. Three.js tegner animerede figurer oven på det seneste 3D-billede af byen med samme dybdekort. Når kameraet flyttes, beregnes baggrunden, lyset og skyggerne på ny. Illustrationerne til kortene er beskrevet i [Illustrationer](assets/Illustrationer.md). Se også [licenser for Three.js og skrifterne](LICENSER.md).
+Spilregler, baner og økonomi ligger i `src/game.js`. Heltenes og tårnenes opgraderinger ligger i `src/evner.js` og vises i `src/abilities.js`. Arkitekturen ligger i `src/buildings.js`, `src/vest.js` og `src/oest.js`, terrænet i `src/ground.js` og omgivelserne i `src/city.js`. Three.js tegner animerede figurer oven på det seneste 3D-billede af byen med samme dybdekort. Når kameraet flyttes, beregnes baggrunden, lyset og skyggerne på ny. Illustrationerne til kortene er beskrevet i [Illustrationer](assets/Illustrationer.md). Se også [licenser for Three.js og skrifterne](LICENSER.md).
 
 ### SolidCraft
 
@@ -138,11 +150,15 @@ Spiret over Christiansborg er opbygget og kontrolleret med [SolidCraft 0.62.0](h
 | Vindmølle | 188 × 188 × 283 | 20 |
 | Vinger | 248 × 42 × 248 | 17 |
 
+`node cad/rav.mjs` bygger ni SolidCraft-aktiver til ravdragen, heltepodiet og tårnkronerne. Vinger, hoved og hale har egne drejepunkter. Helteportrættet står stille over podiet.
+
 `node cad/vest.mjs` og `node cad/oest.mjs` bygger hver syv bygningsdele eller hovedmodeller til de nye steder. Se [geometrioversigten](research/geometri.md) med mål, antal legemer og redigerbare filer.
 
 ### Kontrol
 
 - `npm test` afprøver økonomi, de ni forsvar, de 13 helte, kanelopgaver, lyd, quizdata, ruter, byggepladser samt sejr og nederlag på hver bane.
+- `node tools/skills.mjs` afprøver valg, placering, flytning, træning, Ravdrage og Lysspektrum med mus og emuleret touch i Chromium. Brug udviklingsserveren og eventuelt `SHOTS=/tmp/evner` til skærmbilleder.
+- `node tools/branches.mjs` sammenligner fem opgraderingsvalg på alle 17 baner og gentager Christiansborg ved seks andre tidspunkter.
 - `node tools/strategies.mjs` og `node tools/strategies.mjs --sekund=16` sammenligner 225 forløb pr. tidspunkt. Se antagelserne i [spildesign](research/spildesign.md).
 - `node tools/collection.mjs` tester alle 51 quizzer, kamera, pause og bevarede stempler i Chromium mod udviklingsserveren.
 - `node tools/balance.mjs` sammenligner spillemåder i simulationer. Resultaterne gælder de angivne strategier.

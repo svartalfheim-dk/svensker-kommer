@@ -23,7 +23,7 @@ try{
     const result=await page.evaluate(()=>{
       app.zoom(1.2)
       const g=app.game,v=app.view
-      g.build(0,4);g.build(1,5);g.build(3,0)
+      app.hud.cancel();g.placeHero(2);g.build(0,4);g.build(1,5);g.build(3,0)
       app.hud.refresh()
       app.hud.action()
       app.hud.open('book')

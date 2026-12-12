@@ -1,11 +1,11 @@
 ---
 type: roadmap
 title: Danmarks 17 baner og deres vartegn
-description: Alle baner, deres særpræg og kanelopgaver samt krav til nye steders geometri, spilrute og kamera.
+description: Fra Christiansborg til Hammershus med stedernes særlige valg og kanelopgaver.
 tags: [level-design, architecture, landmarks, campaign]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T13:33:51.124Z
+    at: 2026-12-12T14:08:25.406Z
 sources:
   - id: openwiki-source-fa7dd566ce666c98ed26d300
     resource: repo://research/steder.md
@@ -29,7 +29,7 @@ sources:
     resource: repo://src/vest.js
   - id: openwiki-source-7cd02529226e48ae271d6f6c
     resource: repo://tests/quests.test.js
-generated: { by: "codex", at: "2026-12-12T13:33:51.124Z" }
+generated: { by: "codex", at: "2026-12-12T14:08:25.406Z" }
 ---
 
 # Danmarks 17 baner og deres vartegn
@@ -40,7 +40,7 @@ Tryk på skjoldet i spillet eller brug **K**. Vælg et område på kortet. Alle 
 
 | Område | Steder | Et valg på banen |
 | --- | --- | --- |
-| København | Christiansborg, Amalienborg, Kastellet, Rundetårn | Brug gardere på begge tagpladser på Christiansborg. På Rundetårn kræver opgaven Tycho Brahe og et fuldt opgraderet solspejl. |
+| København | Christiansborg, Amalienborg, Kastellet, Rundetårn | Stil helten ved broen og brug gardere på begge tagpladser på Christiansborg. På Rundetårn kræver opgaven Tycho Brahe og et fuldt opgraderet solspejl. |
 | Jylland | Aarhus Rådhus, Ribe Domkirke, Rubjerg Knude Fyr, Utzon Center, Jellingmonumenterne | I Aarhus skal arkitekten Arne Jacobsen med. I Ribe skal begge klokketårne stå, så de hjælper et forsvar. |
 | Fyn og Storebælt | Egeskov Slot, H.C. Andersens Hus, Storebæltsforbindelsen, Trelleborg | Egeskov belønner to ens forsvar på de høje pladser. På Trelleborg er opgaven at bygge præcis fire forskellige typer. |
 | Sjælland og øerne | Kronborg, Roskilde Domkirke, Møns Klint, Hammershus | På Kronborg skal Holger klare sig med højst seks forsvar. Roskildes tvillingespir inspirerede kravet om to fuldt opgraderede lynspir. |

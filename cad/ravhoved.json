@@ -1,0 +1,1075 @@
+{
+  "commands": [
+    {
+      "command": "solid.sphere",
+      "params": {
+        "operation": "new",
+        "name": "Del1",
+        "body_name": "Del1",
+        "center": [
+          0,
+          -36,
+          8
+        ],
+        "radius": 62
+      }
+    },
+    {
+      "command": "solid.scale",
+      "params": {
+        "bodies": [
+          "Del1"
+        ],
+        "origin": [
+          0,
+          -36,
+          8
+        ],
+        "factors": [
+          1,
+          1,
+          0.8548387096774194
+        ]
+      }
+    },
+    {
+      "command": "solid.sphere",
+      "params": {
+        "operation": "new",
+        "name": "Del2",
+        "body_name": "Del2",
+        "center": [
+          0,
+          -45,
+          17
+        ],
+        "radius": 58
+      }
+    },
+    {
+      "command": "solid.scale",
+      "params": {
+        "bodies": [
+          "Del2"
+        ],
+        "origin": [
+          0,
+          -45,
+          17
+        ],
+        "factors": [
+          1,
+          0.9310344827586207,
+          0.8275862068965517
+        ]
+      }
+    },
+    {
+      "command": "solid.sphere",
+      "params": {
+        "operation": "new",
+        "name": "Del3",
+        "body_name": "Del3",
+        "center": [
+          0,
+          -93,
+          -17
+        ],
+        "radius": 43
+      }
+    },
+    {
+      "command": "solid.scale",
+      "params": {
+        "bodies": [
+          "Del3"
+        ],
+        "origin": [
+          0,
+          -93,
+          -17
+        ],
+        "factors": [
+          1,
+          1.1395348837209303,
+          0.5348837209302325
+        ]
+      }
+    },
+    {
+      "command": "solid.sphere",
+      "params": {
+        "operation": "new",
+        "name": "Del4",
+        "body_name": "Del4",
+        "center": [
+          0,
+          -104,
+          -7
+        ],
+        "radius": 44
+      }
+    },
+    {
+      "command": "solid.scale",
+      "params": {
+        "bodies": [
+          "Del4"
+        ],
+        "origin": [
+          0,
+          -104,
+          -7
+        ],
+        "factors": [
+          1,
+          1.0454545454545454,
+          0.38636363636363635
+        ]
+      }
+    },
+    {
+      "command": "solid.sphere",
+      "params": {
+        "operation": "new",
+        "name": "Del5",
+        "body_name": "Del5",
+        "center": [
+          0,
+          -103,
+          4
+        ],
+        "radius": 47
+      }
+    },
+    {
+      "command": "solid.scale",
+      "params": {
+        "bodies": [
+          "Del5"
+        ],
+        "origin": [
+          0,
+          -103,
+          4
+        ],
+        "factors": [
+          1,
+          1.0638297872340425,
+          0.6170212765957447
+        ]
+      }
+    },
+    {
+      "command": "solid.sphere",
+      "params": {
+        "operation": "new",
+        "name": "Del6",
+        "body_name": "Del6",
+        "center": [
+          0,
+          -113,
+          13
+        ],
+        "radius": 45
+      }
+    },
+    {
+      "command": "solid.scale",
+      "params": {
+        "bodies": [
+          "Del6"
+        ],
+        "origin": [
+          0,
+          -113,
+          13
+        ],
+        "factors": [
+          1,
+          0.8888888888888888,
+          0.5111111111111111
+        ]
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "operation": "new",
+        "name": "Del7",
+        "body_name": "Del7",
+        "radius": 21,
+        "base": [
+          -38,
+          -19,
+          36
+        ],
+        "height": 66.317418526357,
+        "axis": [
+          -0.3468168772410667,
+          0.7539497331327537,
+          0.5579228025182378
+        ],
+        "top_radius": 14
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "operation": "new",
+        "name": "Del8",
+        "body_name": "Del8",
+        "radius": 14,
+        "base": [
+          -61,
+          31,
+          73
+        ],
+        "height": 61.39218191268332,
+        "axis": [
+          -0.14659847100401957,
+          0.9447457020259039,
+          0.29319694200803914
+        ],
+        "top_radius": 2
+      }
+    },
+    {
+      "command": "solid.sphere",
+      "params": {
+        "operation": "new",
+        "name": "Del9",
+        "body_name": "Del9",
+        "center": [
+          -50,
+          5,
+          55
+        ],
+        "radius": 19
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "operation": "new",
+        "name": "Del10",
+        "body_name": "Del10",
+        "radius": 19,
+        "base": [
+          -46,
+          -28,
+          7
+        ],
+        "height": 84.2436941260294,
+        "axis": [
+          -0.6053865577606734,
+          0.7597007783663353,
+          0.23740649323947977
+        ],
+        "top_radius": 2
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "operation": "new",
+        "name": "Del11",
+        "body_name": "Del11",
+        "radius": 9,
+        "base": [
+          -53,
+          -24,
+          14
+        ],
+        "height": 71.22499561249548,
+        "axis": [
+          -0.5756406111003971,
+          0.7862408346737132,
+          0.22464023847820375
+        ],
+        "top_radius": 1
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "operation": "new",
+        "name": "Del12",
+        "body_name": "Del12",
+        "radius": 16,
+        "base": [
+          -48,
+          -39,
+          -6
+        ],
+        "height": 60.4979338490167,
+        "axis": [
+          -0.5620026641711934,
+          0.8264745061341079,
+          -0.033058980245364314
+        ],
+        "top_radius": 2
+      }
+    },
+    {
+      "command": "solid.sphere",
+      "params": {
+        "operation": "new",
+        "name": "Del13",
+        "body_name": "Del13",
+        "center": [
+          -44,
+          -68,
+          23
+        ],
+        "radius": 23
+      }
+    },
+    {
+      "command": "solid.scale",
+      "params": {
+        "bodies": [
+          "Del13"
+        ],
+        "origin": [
+          -44,
+          -68,
+          23
+        ],
+        "factors": [
+          1,
+          1.0434782608695652,
+          1.0869565217391304
+        ]
+      }
+    },
+    {
+      "command": "solid.sphere",
+      "params": {
+        "operation": "new",
+        "name": "Del14",
+        "body_name": "Del14",
+        "center": [
+          -46,
+          -72,
+          24
+        ],
+        "radius": 20
+      }
+    },
+    {
+      "command": "solid.scale",
+      "params": {
+        "bodies": [
+          "Del14"
+        ],
+        "origin": [
+          -46,
+          -72,
+          24
+        ],
+        "factors": [
+          1,
+          1.1,
+          1.1
+        ]
+      }
+    },
+    {
+      "command": "solid.sphere",
+      "params": {
+        "operation": "new",
+        "name": "Del15",
+        "body_name": "Del15",
+        "center": [
+          -51,
+          -79,
+          28
+        ],
+        "radius": 16
+      }
+    },
+    {
+      "command": "solid.scale",
+      "params": {
+        "bodies": [
+          "Del15"
+        ],
+        "origin": [
+          -51,
+          -79,
+          28
+        ],
+        "factors": [
+          1,
+          1.125,
+          1.25
+        ]
+      }
+    },
+    {
+      "command": "solid.sphere",
+      "params": {
+        "operation": "new",
+        "name": "Del16",
+        "body_name": "Del16",
+        "center": [
+          -54,
+          -88,
+          39
+        ],
+        "radius": 7
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "operation": "new",
+        "name": "Del17",
+        "body_name": "Del17",
+        "radius": 11,
+        "base": [
+          -20,
+          -78,
+          42
+        ],
+        "height": 77.85884663928692,
+        "axis": [
+          -0.6935628041111008,
+          0.7064065597427879,
+          0.1412813119485576
+        ],
+        "top_radius": 3
+      }
+    },
+    {
+      "command": "solid.sphere",
+      "params": {
+        "operation": "new",
+        "name": "Del18",
+        "body_name": "Del18",
+        "center": [
+          -20,
+          -128,
+          30
+        ],
+        "radius": 10
+      }
+    },
+    {
+      "command": "solid.scale",
+      "params": {
+        "bodies": [
+          "Del18"
+        ],
+        "origin": [
+          -20,
+          -128,
+          30
+        ],
+        "factors": [
+          1,
+          1.4,
+          0.8
+        ]
+      }
+    },
+    {
+      "command": "solid.sphere",
+      "params": {
+        "operation": "new",
+        "name": "Del19",
+        "body_name": "Del19",
+        "center": [
+          -20,
+          -131,
+          35
+        ],
+        "radius": 6
+      }
+    },
+    {
+      "command": "solid.scale",
+      "params": {
+        "bodies": [
+          "Del19"
+        ],
+        "origin": [
+          -20,
+          -131,
+          35
+        ],
+        "factors": [
+          1,
+          1.5,
+          1
+        ]
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "operation": "new",
+        "name": "Del20",
+        "body_name": "Del20",
+        "radius": 7,
+        "base": [
+          -37,
+          -115,
+          -7
+        ],
+        "height": 22.293496809607955,
+        "axis": [
+          -0.08971226080325131,
+          0.13456839120487699,
+          -0.9868348688357644
+        ],
+        "top_radius": 0.6
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "operation": "new",
+        "name": "Del21",
+        "body_name": "Del21",
+        "radius": 21,
+        "base": [
+          38,
+          -19,
+          36
+        ],
+        "height": 66.317418526357,
+        "axis": [
+          0.3468168772410667,
+          0.7539497331327537,
+          0.5579228025182378
+        ],
+        "top_radius": 14
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "operation": "new",
+        "name": "Del22",
+        "body_name": "Del22",
+        "radius": 14,
+        "base": [
+          61,
+          31,
+          73
+        ],
+        "height": 61.39218191268332,
+        "axis": [
+          0.14659847100401957,
+          0.9447457020259039,
+          0.29319694200803914
+        ],
+        "top_radius": 2
+      }
+    },
+    {
+      "command": "solid.sphere",
+      "params": {
+        "operation": "new",
+        "name": "Del23",
+        "body_name": "Del23",
+        "center": [
+          50,
+          5,
+          55
+        ],
+        "radius": 19
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "operation": "new",
+        "name": "Del24",
+        "body_name": "Del24",
+        "radius": 19,
+        "base": [
+          46,
+          -28,
+          7
+        ],
+        "height": 84.2436941260294,
+        "axis": [
+          0.6053865577606734,
+          0.7597007783663353,
+          0.23740649323947977
+        ],
+        "top_radius": 2
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "operation": "new",
+        "name": "Del25",
+        "body_name": "Del25",
+        "radius": 9,
+        "base": [
+          53,
+          -24,
+          14
+        ],
+        "height": 71.22499561249548,
+        "axis": [
+          0.5756406111003971,
+          0.7862408346737132,
+          0.22464023847820375
+        ],
+        "top_radius": 1
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "operation": "new",
+        "name": "Del26",
+        "body_name": "Del26",
+        "radius": 16,
+        "base": [
+          48,
+          -39,
+          -6
+        ],
+        "height": 60.4979338490167,
+        "axis": [
+          0.5620026641711934,
+          0.8264745061341079,
+          -0.033058980245364314
+        ],
+        "top_radius": 2
+      }
+    },
+    {
+      "command": "solid.sphere",
+      "params": {
+        "operation": "new",
+        "name": "Del27",
+        "body_name": "Del27",
+        "center": [
+          44,
+          -68,
+          23
+        ],
+        "radius": 23
+      }
+    },
+    {
+      "command": "solid.scale",
+      "params": {
+        "bodies": [
+          "Del27"
+        ],
+        "origin": [
+          44,
+          -68,
+          23
+        ],
+        "factors": [
+          1,
+          1.0434782608695652,
+          1.0869565217391304
+        ]
+      }
+    },
+    {
+      "command": "solid.sphere",
+      "params": {
+        "operation": "new",
+        "name": "Del28",
+        "body_name": "Del28",
+        "center": [
+          46,
+          -72,
+          24
+        ],
+        "radius": 20
+      }
+    },
+    {
+      "command": "solid.scale",
+      "params": {
+        "bodies": [
+          "Del28"
+        ],
+        "origin": [
+          46,
+          -72,
+          24
+        ],
+        "factors": [
+          1,
+          1.1,
+          1.1
+        ]
+      }
+    },
+    {
+      "command": "solid.sphere",
+      "params": {
+        "operation": "new",
+        "name": "Del29",
+        "body_name": "Del29",
+        "center": [
+          51,
+          -79,
+          28
+        ],
+        "radius": 16
+      }
+    },
+    {
+      "command": "solid.scale",
+      "params": {
+        "bodies": [
+          "Del29"
+        ],
+        "origin": [
+          51,
+          -79,
+          28
+        ],
+        "factors": [
+          1,
+          1.125,
+          1.25
+        ]
+      }
+    },
+    {
+      "command": "solid.sphere",
+      "params": {
+        "operation": "new",
+        "name": "Del30",
+        "body_name": "Del30",
+        "center": [
+          54,
+          -88,
+          39
+        ],
+        "radius": 7
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "operation": "new",
+        "name": "Del31",
+        "body_name": "Del31",
+        "radius": 11,
+        "base": [
+          20,
+          -78,
+          42
+        ],
+        "height": 77.85884663928692,
+        "axis": [
+          0.6935628041111008,
+          0.7064065597427879,
+          0.1412813119485576
+        ],
+        "top_radius": 3
+      }
+    },
+    {
+      "command": "solid.sphere",
+      "params": {
+        "operation": "new",
+        "name": "Del32",
+        "body_name": "Del32",
+        "center": [
+          20,
+          -128,
+          30
+        ],
+        "radius": 10
+      }
+    },
+    {
+      "command": "solid.scale",
+      "params": {
+        "bodies": [
+          "Del32"
+        ],
+        "origin": [
+          20,
+          -128,
+          30
+        ],
+        "factors": [
+          1,
+          1.4,
+          0.8
+        ]
+      }
+    },
+    {
+      "command": "solid.sphere",
+      "params": {
+        "operation": "new",
+        "name": "Del33",
+        "body_name": "Del33",
+        "center": [
+          20,
+          -131,
+          35
+        ],
+        "radius": 6
+      }
+    },
+    {
+      "command": "solid.scale",
+      "params": {
+        "bodies": [
+          "Del33"
+        ],
+        "origin": [
+          20,
+          -131,
+          35
+        ],
+        "factors": [
+          1,
+          1.5,
+          1
+        ]
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "operation": "new",
+        "name": "Del34",
+        "body_name": "Del34",
+        "radius": 7,
+        "base": [
+          37,
+          -115,
+          -7
+        ],
+        "height": 22.293496809607955,
+        "axis": [
+          0.08971226080325131,
+          0.13456839120487699,
+          -0.9868348688357644
+        ],
+        "top_radius": 0.6
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "operation": "new",
+        "name": "Del35",
+        "body_name": "Del35",
+        "radius": 20,
+        "base": [
+          0,
+          -24,
+          45
+        ],
+        "height": 58.728187440104094,
+        "axis": [
+          0,
+          0.7321867381630838,
+          0.6811039424772872
+        ],
+        "top_radius": 1
+      }
+    },
+    {
+      "command": "solid.sphere",
+      "params": {
+        "operation": "new",
+        "name": "Del36",
+        "body_name": "Del36",
+        "center": [
+          0,
+          -51,
+          57
+        ],
+        "radius": 17
+      }
+    },
+    {
+      "command": "solid.scale",
+      "params": {
+        "bodies": [
+          "Del36"
+        ],
+        "origin": [
+          0,
+          -51,
+          57
+        ],
+        "factors": [
+          1,
+          1.5294117647058822,
+          0.5882352941176471
+        ]
+      }
+    },
+    {
+      "command": "solid.sphere",
+      "params": {
+        "operation": "new",
+        "name": "Del37",
+        "body_name": "Del37",
+        "center": [
+          0,
+          -51,
+          63
+        ],
+        "radius": 12
+      }
+    },
+    {
+      "command": "solid.scale",
+      "params": {
+        "bodies": [
+          "Del37"
+        ],
+        "origin": [
+          0,
+          -51,
+          63
+        ],
+        "factors": [
+          1,
+          1.5,
+          0.8333333333333334
+        ]
+      }
+    },
+    {
+      "command": "solid.sphere",
+      "params": {
+        "operation": "new",
+        "name": "Del38",
+        "body_name": "Del38",
+        "center": [
+          0,
+          -53,
+          70
+        ],
+        "radius": 7
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#fc6714",
+        "bodies": [
+          "Del1",
+          "Del5"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#ff9f15",
+        "bodies": [
+          "Del2",
+          "Del6"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#ffd546",
+        "bodies": [
+          "Del3",
+          "Del8",
+          "Del9",
+          "Del11",
+          "Del22",
+          "Del23",
+          "Del25",
+          "Del36"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#5b1226",
+        "bodies": [
+          "Del4",
+          "Del19",
+          "Del33"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#c64217",
+        "bodies": [
+          "Del7",
+          "Del12",
+          "Del17",
+          "Del18",
+          "Del21",
+          "Del26",
+          "Del31",
+          "Del32"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#97072c",
+        "bodies": [
+          "Del10",
+          "Del13",
+          "Del24",
+          "Del27",
+          "Del35",
+          "Del37"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#fff5a2",
+        "bodies": [
+          "Del14",
+          "Del28",
+          "Del38"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#201930",
+        "bodies": [
+          "Del15",
+          "Del29"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#fffae8",
+        "bodies": [
+          "Del16",
+          "Del20",
+          "Del30",
+          "Del34"
+        ]
+      }
+    }
+  ]
+}

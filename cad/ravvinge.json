@@ -1,0 +1,1609 @@
+{
+  "commands": [
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Profil1",
+        "plane": {
+          "origin": [
+            0,
+            -98,
+            0
+          ],
+          "x_dir": [
+            0.9394181855889014,
+            -0.3251832180884658,
+            0.10839440602948862
+          ],
+          "y_dir": [
+            0.34231120570547924,
+            0.8735961504241601,
+            -0.3459086648416738
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            42.345358659480034,
+            6.661338147750939e-16
+          ],
+          [
+            99.0085344113952,
+            59.03862306751039
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "operation": "new",
+        "name": "Del1",
+        "body_name": "Del1",
+        "distance": 5,
+        "direction": "symmetric"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Profil2",
+        "plane": {
+          "origin": [
+            39.78,
+            -111.77,
+            4.59
+          ],
+          "x_dir": [
+            0.9394181855889012,
+            -0.32518321808846595,
+            0.10839440602948863
+          ],
+          "y_dir": [
+            0.3423112057054794,
+            0.8735961504241601,
+            -0.34590866484167365
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            29.060540256505895,
+            -8.881784197001252e-16
+          ],
+          [
+            124.61020917150007,
+            99.55532517266461
+          ],
+          [
+            56.66317575191516,
+            59.03862306751041
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "operation": "new",
+        "name": "Del2",
+        "body_name": "Del2",
+        "distance": 5,
+        "direction": "symmetric"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Profil3",
+        "plane": {
+          "origin": [
+            67.08,
+            -121.22,
+            7.74
+          ],
+          "x_dir": [
+            0.9394181855889013,
+            -0.3251832180884659,
+            0.10839440602948858
+          ],
+          "y_dir": [
+            0.3423112057054793,
+            0.8735961504241601,
+            -0.3459086648416737
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            11.624216102602361,
+            -4.440892098500626e-16
+          ],
+          [
+            122.7284822828282,
+            115.7620060147263
+          ],
+          [
+            95.5496689149942,
+            99.55532517266461
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "operation": "new",
+        "name": "Del3",
+        "body_name": "Del3",
+        "distance": 5,
+        "direction": "symmetric"
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "operation": "new",
+        "name": "Del4",
+        "body_name": "Del4",
+        "radius": 16,
+        "base": [
+          0,
+          -98,
+          0
+        ],
+        "height": 83.03011501858828,
+        "axis": [
+          0.9394181855889016,
+          -0.3251832180884659,
+          0.10839440602948863
+        ],
+        "top_radius": 14
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "operation": "new",
+        "name": "Del5",
+        "body_name": "Del5",
+        "radius": 14,
+        "base": [
+          78,
+          -125,
+          9
+        ],
+        "height": 160.45248517863473,
+        "axis": [
+          0.8974619485617946,
+          0.4051043517813656,
+          -0.17450648999812673
+        ],
+        "top_radius": 2
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "operation": "new",
+        "name": "Del6",
+        "body_name": "Del6",
+        "radius": 8,
+        "base": [
+          0,
+          -98,
+          9
+        ],
+        "height": 83.03011501858828,
+        "axis": [
+          0.9394181855889016,
+          -0.3251832180884659,
+          0.10839440602948863
+        ],
+        "top_radius": 6
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "operation": "new",
+        "name": "Del7",
+        "body_name": "Del7",
+        "radius": 6,
+        "base": [
+          78,
+          -125,
+          18
+        ],
+        "height": 162.0401184892186,
+        "axis": [
+          0.8886688145046073,
+          0.4011352287694408,
+          -0.22216720362615183
+        ],
+        "top_radius": 1
+      }
+    },
+    {
+      "command": "solid.sphere",
+      "params": {
+        "operation": "new",
+        "name": "Del8",
+        "body_name": "Del8",
+        "center": [
+          78,
+          -125,
+          9
+        ],
+        "radius": 14
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Profil9",
+        "plane": {
+          "origin": [
+            0,
+            -98,
+            0
+          ],
+          "x_dir": [
+            0.9821758998908751,
+            0.16812019908042,
+            -0.08406009954021003
+          ],
+          "y_dir": [
+            -0.10861292836847625,
+            0.8726163482263503,
+            0.47617637551576725
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            115.27466720836806,
+            0
+          ],
+          [
+            82.59820592489048,
+            28.504592226330665
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "operation": "new",
+        "name": "Del9",
+        "body_name": "Del9",
+        "distance": 5,
+        "direction": "symmetric"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Profil10",
+        "plane": {
+          "origin": [
+            113.22,
+            -78.62,
+            -9.69
+          ],
+          "x_dir": [
+            0.982175899890875,
+            0.1681201990804202,
+            -0.08406009954021003
+          ],
+          "y_dir": [
+            -0.10861292836847644,
+            0.8726163482263504,
+            0.47617637551576725
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            79.11006573123296,
+            -1.7763568394002505e-15
+          ],
+          [
+            24.00858199830999,
+            48.06656728361643
+          ],
+          [
+            -32.67646128347758,
+            28.50459222633068
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "operation": "new",
+        "name": "Del10",
+        "body_name": "Del10",
+        "distance": 5,
+        "direction": "symmetric"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Profil11",
+        "plane": {
+          "origin": [
+            190.92,
+            -65.32,
+            -16.34
+          ],
+          "x_dir": [
+            0.9821758998908751,
+            0.16812019908041975,
+            -0.08406009954021
+          ],
+          "y_dir": [
+            -0.10861292836847601,
+            0.8726163482263504,
+            0.4761763755157674
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            31.644026292493198,
+            8.881784197001252e-16
+          ],
+          [
+            -32.42746642020795,
+            55.89135730653072
+          ],
+          [
+            -55.101483732922986,
+            48.06656728361641
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "operation": "new",
+        "name": "Del11",
+        "body_name": "Del11",
+        "distance": 5,
+        "direction": "symmetric"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Profil12",
+        "plane": {
+          "origin": [
+            0,
+            -98,
+            0
+          ],
+          "x_dir": [
+            0.8930130096871288,
+            0.4435881616746522,
+            0.07587692239171683
+          ],
+          "y_dir": [
+            -0.36062231463046207,
+            0.8062148363183901,
+            -0.4690087247489963
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            87.37834628785326,
+            -2.220446049250313e-15
+          ],
+          [
+            120.88419441131434,
+            39.13001969751052
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "operation": "new",
+        "name": "Del12",
+        "body_name": "Del12",
+        "distance": 5,
+        "direction": "symmetric"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Profil13",
+        "plane": {
+          "origin": [
+            78.03,
+            -59.24,
+            6.63
+          ],
+          "x_dir": [
+            0.8930130096871287,
+            0.4435881616746523,
+            0.07587692239171684
+          ],
+          "y_dir": [
+            -0.360622314630462,
+            0.8062148363183899,
+            -0.46900872474899624
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            59.9655317661738,
+            4.440892098500626e-15
+          ],
+          [
+            116.46558938612779,
+            65.98395478403731
+          ],
+          [
+            33.50584812346108,
+            39.130019697510505
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "operation": "new",
+        "name": "Del13",
+        "body_name": "Del13",
+        "distance": 5,
+        "direction": "symmetric"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Profil14",
+        "plane": {
+          "origin": [
+            131.57999999999998,
+            -32.64,
+            11.18
+          ],
+          "x_dir": [
+            0.893013009687129,
+            0.44358816167465204,
+            0.0758769223917168
+          ],
+          "y_dir": [
+            -0.3606223146304618,
+            0.8062148363183901,
+            -0.469008724748996
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            23.98621270646954,
+            -1.1102230246251565e-16
+          ],
+          [
+            89.68395412502066,
+            76.72552881864806
+          ],
+          [
+            56.50005761995398,
+            65.98395478403732
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "operation": "new",
+        "name": "Del14",
+        "body_name": "Del14",
+        "distance": 5,
+        "direction": "symmetric"
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "operation": "new",
+        "name": "Del15",
+        "body_name": "Del15",
+        "radius": 9,
+        "base": [
+          0,
+          -98,
+          0
+        ],
+        "height": 226.02875923209416,
+        "axis": [
+          0.982175899890875,
+          0.16812019908042003,
+          -0.08406009954021001
+        ],
+        "top_radius": 2
+      }
+    },
+    {
+      "command": "solid.sphere",
+      "params": {
+        "operation": "new",
+        "name": "Del16",
+        "body_name": "Del16",
+        "center": [
+          91.8,
+          -52.4,
+          7.8
+        ],
+        "radius": 6.6
+      }
+    },
+    {
+      "command": "solid.sphere",
+      "params": {
+        "operation": "new",
+        "name": "Del17",
+        "body_name": "Del17",
+        "center": [
+          108.63,
+          -44.040000000000006,
+          9.23
+        ],
+        "radius": 4
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Profil18",
+        "plane": {
+          "origin": [
+            0,
+            -98,
+            0
+          ],
+          "x_dir": [
+            0.7385509290129201,
+            0.6703152453541177,
+            -0.07224954740343784
+          ],
+          "y_dir": [
+            -0.49777852421275925,
+            0.6144279432185825,
+            0.6121232256864214
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            127.0596194705462,
+            -1.7763568394002505e-15
+          ],
+          [
+            89.89505436577946,
+            24.774222501898116
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "operation": "new",
+        "name": "Del18",
+        "body_name": "Del18",
+        "distance": 5,
+        "direction": "symmetric"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Profil19",
+        "plane": {
+          "origin": [
+            93.84,
+            -12.829999999999998,
+            -9.18
+          ],
+          "x_dir": [
+            0.7385509290129202,
+            0.6703152453541178,
+            -0.07224954740343785
+          ],
+          "y_dir": [
+            -0.4977785242127593,
+            0.6144279432185826,
+            0.6121232256864213
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            87.19777806802192,
+            1.3322676295501878e-15
+          ],
+          [
+            24.52811926390545,
+            41.776139905161536
+          ],
+          [
+            -37.16456510476674,
+            24.774222501898123
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "operation": "new",
+        "name": "Del19",
+        "body_name": "Del19",
+        "distance": 5,
+        "direction": "symmetric"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Profil20",
+        "plane": {
+          "origin": [
+            158.24,
+            45.620000000000005,
+            -15.48
+          ],
+          "x_dir": [
+            0.7385509290129201,
+            0.6703152453541178,
+            -0.07224954740343785
+          ],
+          "y_dir": [
+            -0.49777852421275937,
+            0.6144279432185826,
+            0.6121232256864214
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            34.879111227208746,
+            4.440892098500626e-16
+          ],
+          [
+            -37.99258505664758,
+            48.57690686646691
+          ],
+          [
+            -62.66965880411645,
+            41.77613990516156
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "operation": "new",
+        "name": "Del20",
+        "body_name": "Del20",
+        "distance": 5,
+        "direction": "symmetric"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Profil21",
+        "plane": {
+          "origin": [
+            0,
+            -98,
+            0
+          ],
+          "x_dir": [
+            0.579754559230471,
+            0.8094686298689595,
+            0.09297950478224536
+          ],
+          "y_dir": [
+            -0.6935660319017746,
+            0.5501630331817532,
+            -0.4650664429006678
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            93.24635596097039,
+            1.1546319456101628e-14
+          ],
+          [
+            134.62967394945215,
+            34.59247739414167
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "operation": "new",
+        "name": "Del21",
+        "body_name": "Del21",
+        "distance": 5,
+        "direction": "symmetric"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Profil22",
+        "plane": {
+          "origin": [
+            54.06,
+            -22.519999999999996,
+            8.67
+          ],
+          "x_dir": [
+            0.579754559230471,
+            0.8094686298689596,
+            0.09297950478224536
+          ],
+          "y_dir": [
+            -0.6935660319017746,
+            0.5501630331817531,
+            -0.46506644290066773
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            63.992597228116935,
+            8.881784197001252e-16
+          ],
+          [
+            133.77623148320382,
+            58.332412860709475
+          ],
+          [
+            41.38331798848176,
+            34.59247739414165
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "operation": "new",
+        "name": "Del22",
+        "body_name": "Del22",
+        "distance": 5,
+        "direction": "symmetric"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Profil23",
+        "plane": {
+          "origin": [
+            91.16,
+            29.28,
+            14.62
+          ],
+          "x_dir": [
+            0.5797545592304711,
+            0.8094686298689594,
+            0.09297950478224537
+          ],
+          "y_dir": [
+            -0.6935660319017743,
+            0.5501630331817532,
+            -0.4650664429006675
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            25.597038891246775,
+            2.220446049250313e-15
+          ],
+          [
+            106.74079965297571,
+            67.8283870473366
+          ],
+          [
+            69.78363425508687,
+            58.33241286070947
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "operation": "new",
+        "name": "Del23",
+        "body_name": "Del23",
+        "distance": 5,
+        "direction": "symmetric"
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "operation": "new",
+        "name": "Del24",
+        "body_name": "Del24",
+        "radius": 9,
+        "base": [
+          0,
+          -98,
+          0
+        ],
+        "height": 249.13650876577685,
+        "axis": [
+          0.7385509290129201,
+          0.6703152453541177,
+          -0.07224954740343784
+        ],
+        "top_radius": 2
+      }
+    },
+    {
+      "command": "solid.sphere",
+      "params": {
+        "operation": "new",
+        "name": "Del25",
+        "body_name": "Del25",
+        "center": [
+          63.599999999999994,
+          -9.200000000000003,
+          10.2
+        ],
+        "radius": 6.6
+      }
+    },
+    {
+      "command": "solid.sphere",
+      "params": {
+        "operation": "new",
+        "name": "Del26",
+        "body_name": "Del26",
+        "center": [
+          75.25999999999999,
+          7.079999999999998,
+          12.07
+        ],
+        "radius": 4
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Profil27",
+        "plane": {
+          "origin": [
+            0,
+            -98,
+            0
+          ],
+          "x_dir": [
+            0.38891292651507686,
+            0.9209164580687196,
+            -0.02568292910948621
+          ],
+          "y_dir": [
+            -0.8601552473075437,
+            0.37295531909396623,
+            0.34790412542655474
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            139.0028366617027,
+            3.774758283725532e-15
+          ],
+          [
+            99.12975901013682,
+            20.51123298566417
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "operation": "new",
+        "name": "Del27",
+        "body_name": "Del27",
+        "distance": 5,
+        "direction": "symmetric"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Profil28",
+        "plane": {
+          "origin": [
+            54.06,
+            30.00999999999999,
+            -3.5700000000000003
+          ],
+          "x_dir": [
+            0.38891292651507675,
+            0.9209164580687196,
+            -0.025682929109486198
+          ],
+          "y_dir": [
+            -0.8601552473075439,
+            0.3729553190939662,
+            0.3479041254265548
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            95.39410359136458,
+            -5.440092820663267e-15
+          ],
+          [
+            28.15714912009666,
+            34.58756934837488
+          ],
+          [
+            -39.87307765156588,
+            20.51123298566418
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "operation": "new",
+        "name": "Del28",
+        "body_name": "Del28",
+        "distance": 5,
+        "direction": "symmetric"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Profil29",
+        "plane": {
+          "origin": [
+            91.16,
+            117.85999999999999,
+            -6.02
+          ],
+          "x_dir": [
+            0.3889129265150767,
+            0.9209164580687196,
+            -0.025682929109486205
+          ],
+          "y_dir": [
+            -0.8601552473075438,
+            0.37295531909396623,
+            0.3479041254265549
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            38.15764143654585,
+            3.164135620181696e-15
+          ],
+          [
+            -40.024863762602926,
+            40.21810389345915
+          ],
+          [
+            -67.23695447126794,
+            34.58756934837487
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "operation": "new",
+        "name": "Del29",
+        "body_name": "Del29",
+        "distance": 5,
+        "direction": "symmetric"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Profil30",
+        "plane": {
+          "origin": [
+            0,
+            -98,
+            0
+          ],
+          "x_dir": [
+            0.20656025867524214,
+            0.97738268739017,
+            0.04534249580676047
+          ],
+          "y_dir": [
+            -0.9546530110224823,
+            0.21147832605250366,
+            -0.20955797802932538
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            101.22954015503576,
+            1.3322676295501878e-15
+          ],
+          [
+            141.56410844159223,
+            30.63052074544463
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "operation": "new",
+        "name": "Del30",
+        "body_name": "Del30",
+        "distance": 5,
+        "direction": "symmetric"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Profil31",
+        "plane": {
+          "origin": [
+            20.91,
+            0.9399999999999977,
+            4.59
+          ],
+          "x_dir": [
+            0.2065602586752421,
+            0.9773826873901702,
+            0.045342495806760474
+          ],
+          "y_dir": [
+            -0.9546530110224823,
+            0.21147832605250358,
+            -0.2095579780293254
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            69.4712530475736,
+            -3.3306690738754696e-16
+          ],
+          [
+            137.4864074131394,
+            51.651466355063484
+          ],
+          [
+            40.334568286556475,
+            30.630520745444628
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "operation": "new",
+        "name": "Del31",
+        "body_name": "Del31",
+        "distance": 5,
+        "direction": "symmetric"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Profil32",
+        "plane": {
+          "origin": [
+            35.26,
+            68.84,
+            7.74
+          ],
+          "x_dir": [
+            0.20656025867524222,
+            0.97738268739017,
+            0.04534249580676046
+          ],
+          "y_dir": [
+            -0.9546530110224823,
+            0.21147832605250375,
+            -0.20955797802932535
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            27.788501219029424,
+            8.881784197001252e-16
+          ],
+          [
+            106.87589001619895,
+            60.05984459891104
+          ],
+          [
+            68.0151543655658,
+            51.65146635506349
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "operation": "new",
+        "name": "Del32",
+        "body_name": "Del32",
+        "distance": 5,
+        "direction": "symmetric"
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "operation": "new",
+        "name": "Del33",
+        "body_name": "Del33",
+        "radius": 9,
+        "base": [
+          0,
+          -98,
+          0
+        ],
+        "height": 272.5545816896131,
+        "axis": [
+          0.3889129265150768,
+          0.9209164580687197,
+          -0.025682929109486205
+        ],
+        "top_radius": 2
+      }
+    },
+    {
+      "command": "solid.sphere",
+      "params": {
+        "operation": "new",
+        "name": "Del34",
+        "body_name": "Del34",
+        "center": [
+          24.599999999999998,
+          18.39999999999999,
+          5.3999999999999995
+        ],
+        "radius": 6.6
+      }
+    },
+    {
+      "command": "solid.sphere",
+      "params": {
+        "operation": "new",
+        "name": "Del35",
+        "body_name": "Del35",
+        "center": [
+          29.11,
+          39.73999999999998,
+          6.39
+        ],
+        "radius": 4
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#ff9f15",
+        "bodies": [
+          "Del1",
+          "Del8",
+          "Del12",
+          "Del21",
+          "Del30"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#ed4a14",
+        "bodies": [
+          "Del2",
+          "Del13",
+          "Del22",
+          "Del31"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#97072c",
+        "bodies": [
+          "Del3",
+          "Del14",
+          "Del23",
+          "Del32"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#c64217",
+        "bodies": [
+          "Del4",
+          "Del5",
+          "Del15",
+          "Del24",
+          "Del33"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#ffd546",
+        "bodies": [
+          "Del6",
+          "Del7",
+          "Del16",
+          "Del25",
+          "Del34"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#fc6714",
+        "bodies": [
+          "Del9",
+          "Del18",
+          "Del27"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#c01a28",
+        "bodies": [
+          "Del10",
+          "Del19",
+          "Del28"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#801037",
+        "bodies": [
+          "Del11",
+          "Del20",
+          "Del29"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#fff5a2",
+        "bodies": [
+          "Del17",
+          "Del26",
+          "Del35"
+        ]
+      }
+    }
+  ]
+}

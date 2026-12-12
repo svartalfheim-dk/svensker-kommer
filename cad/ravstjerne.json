@@ -1,0 +1,214 @@
+{
+  "commands": [
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Profil1",
+        "plane": {
+          "origin": [
+            0,
+            0,
+            18
+          ],
+          "x_dir": [
+            0.6643638388299198,
+            0,
+            -0.7474093186836597
+          ],
+          "y_dir": [
+            -0.7474093186836598,
+            0,
+            -0.6643638388299199
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            24.08318915758459,
+            1.7763568394002505e-15
+          ],
+          [
+            26.90673547261175,
+            23.917098197877117
+          ],
+          [
+            2.8235463150271585,
+            23.917098197877117
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "operation": "new",
+        "name": "Del1",
+        "body_name": "Del1",
+        "distance": 6,
+        "direction": "symmetric"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Profil2",
+        "plane": {
+          "origin": [
+            0,
+            -4,
+            14
+          ],
+          "x_dir": [
+            0.6507913734559685,
+            0,
+            -0.7592566023652966
+          ],
+          "y_dir": [
+            -0.7592566023652966,
+            0,
+            -0.6507913734559685
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            18.439088914585774,
+            0
+          ],
+          [
+            21.259184866228303,
+            18.22215845676712
+          ],
+          [
+            2.8200959516425295,
+            18.22215845676712
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "operation": "new",
+        "name": "Del2",
+        "body_name": "Del2",
+        "distance": 7,
+        "direction": "symmetric"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Profil3",
+        "plane": {
+          "origin": [
+            0,
+            -9,
+            9
+          ],
+          "x_dir": [
+            0.6139406135149205,
+            0,
+            -0.7893522173763263
+          ],
+          "y_dir": [
+            -0.7893522173763262,
+            0,
+            -0.6139406135149205
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            11.401754250991381,
+            0
+          ],
+          [
+            14.208339912773873,
+            11.050931043268568
+          ],
+          [
+            2.806585661782493,
+            11.050931043268568
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "operation": "new",
+        "name": "Del3",
+        "body_name": "Del3",
+        "distance": 5,
+        "direction": "symmetric"
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#5b1226",
+        "bodies": [
+          "Del1"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#ffd546",
+        "bodies": [
+          "Del2"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#fff5a2",
+        "bodies": [
+          "Del3"
+        ]
+      }
+    }
+  ]
+}

@@ -2,6 +2,8 @@ import {Game,towers} from '../src/game.js'
 function random(seed){return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}}
 export function trial(id,deck,order,strategy,boost=0,verbose=false){
   const g=new Game(id)
+  order=order.slice()
+  g.placeHero(order.pop())
   const pending=[]
   for(let i=0;i<order.length;i++){
     pending.push([order[i],deck[i%deck.length]])

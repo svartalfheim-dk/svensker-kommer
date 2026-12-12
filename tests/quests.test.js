@@ -27,6 +27,7 @@ for(const i of tour)test(maps[i].name+' kan vindes med kanelbolle',()=>{
   const reserve=new Set(jobs.map(([p])=>p))
   const deck=i===15?[3,0,2,3]:[1,0,2,3]
   const order=strategies[i].filter(p=>!reserve.has(p))
+  assert.ok(g.placeHero(order.pop()))
   const core=order.slice(0,Math.min(limit-jobs.length,i===13?1:jobs.length?2:4)).map((p,j)=>[p,deck[j],3])
   const plans=[...core,...jobs,...order.slice(core.length,limit-jobs.length).map((p,j)=>[p,deck[j%4],3])]
   let turns=0

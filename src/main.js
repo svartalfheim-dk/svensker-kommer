@@ -1,6 +1,8 @@
 import './style.css'
 import './collection.css'
 import './campaign.css'
+import './evner.css'
+import {heroSkills,towerSkills} from './evner.js'
 import {loadPieces} from './pieces.js'
 import {loadVest} from './vest.js'
 import {loadOest} from './oest.js'
@@ -60,10 +62,20 @@ class App{
     trackMission(g,type)
     this.fx.emit(type,data)
     this.audio.emit(type,data)
-    if(type==='clear'||type==='start'||type==='end'||g.state==='ready'&&(type==='build'||type==='sell'))this.save()
+    if(type==='clear'||type==='start'||type==='end'||g.state==='ready'&&['build','sell','trainHero','placeHero'].includes(type))this.save()
     if(type==='dissolve'||type==='buff'&&[5,6].includes(data.hero))this.hud.refresh()
+    if(type==='trainHero'||type==='burst'||type==='cast'){
+      const skill=heroSkills[g.hero],name=g.heroRank===2?skill.passive:skill.burst
+      this.hud.toast(type==='trainHero'?'Ny evne · '+name:type==='burst'?skill.burst+'!':towerSkills[data.type].active+'!',1600)
+    }
     if(type==='clear'){
-      const extra=(g.wave===4||g.wave===8)?' · Helten når niveau '+g.heroRank:''
+      if(g.heroPad>=0&&(g.heroXP===3||g.heroXP===7)){
+        const level={p:g.pads[g.heroPad],hero:g.hero,rank:g.heroRank}
+        this.fx.emit('trainHero',level);this.audio.emit('trainHero',level)
+      }
+      this.hud.refresh()
+      const skill=heroSkills[g.hero]
+      const extra=g.heroXP===3?' · Ny bonus · '+skill.passive:g.heroXP===7?' · Ny områdeevne · '+skill.burst:''
       this.hud.toast(`Bølge ${g.wave-1} klaret!  +${data} guld`+extra,2500)
     }
     if(type==='leak')this.hud.toast(data.loss===0?'Dronning Dagmar reddede dine liv!':`${data.stats.name} slap igennem!  −${data.loss??data.stats.cost} liv`,1200)
@@ -158,12 +170,14 @@ class App{
       const k=e.key.toLowerCase()
       if(k==='escape'){
         e.preventDefault()
-        if(h.picked!==-1||h.spot!==-1)h.cancel()
+        if(h.placing||h.picked!==-1||h.spot!==-1)h.cancel()
         else h.open('pause')
       }else if(k===' '){
         if(e.target.matches('button:focus-visible'))return
         e.preventDefault();h.action()
       }else if(k==='h')h.open('heroes')
+      else if(k==='e')$('#skills [data-skill="-1"]')?.click()
+      else if(k==='r')$('#skills [data-skill]:not([data-skill="-1"])')?.click()
       else if(k==='b')h.open('book')
       else if('123456789'.includes(k)&&k.length===1)h.choose(+k-1)
       else if(k==='k')h.open('maps')

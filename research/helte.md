@@ -4,6 +4,8 @@ Hvilken helt vælger man, når en enkelt fikaløber smutter forbi? Og hvem er be
 
 Hver person eller sagnfigur har en kilde. Evnerne er fri fantasi. Brug et fast heltekort og vis effekten på banen med eksempelvis lys, fodspor eller en stjernekreds. På den måde er det let at se, hvad spilleren lige har ændret.
 
+[Se alle tre niveauer, træningspriserne og områdeevnerne](evner.md). Alle 13 helte kan placeres, trænes og flyttes på samme vilkår.
+
 ## De fire første kort
 
 ### Holger Danske · sagnhelt

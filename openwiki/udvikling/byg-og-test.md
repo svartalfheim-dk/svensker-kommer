@@ -1,14 +1,16 @@
 ---
 type: workflow
 title: Fra SolidCraft til en afprøvet browserfil
-description: Følg de 22 SolidCraft-modeller til den selvstændige browserfil. Vælg mellem geometri-, browser-, lyd- og spilprøver.
+description: Følg de 31 SolidCraft-modeller til den selvstændige browserfil. Vælg test af helte, tårne, kort eller lyd.
 tags: [solidcraft, webgl, build, testing]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T13:33:51.124Z
+    at: 2026-12-12T14:08:25.406Z
 sources:
   - id: openwiki-source-cbb06d97ba6060270bf5d3dc
     resource: repo://cad/enheder.mjs
+  - id: openwiki-source-e70dfb66c6468e5b5c78305b
+    resource: repo://cad/rav.mjs
   - id: openwiki-source-2fdc06f06f2cb0073ae79101
     resource: repo://research/geometri.md
   - id: openwiki-source-60c62c1b7bc8c2bdbb948fc8
@@ -23,6 +25,8 @@ sources:
     resource: repo://src/render.js
   - id: openwiki-source-f4b9ece17b2f45ea11f3e9e3
     resource: repo://src/vest.js
+  - id: openwiki-source-ac5f69d150c5035873f4e722
+    resource: repo://tests/progress.test.js
   - id: openwiki-source-13cd06e6e26d2d0eb696b204
     resource: repo://tools/browser.mjs
   - id: openwiki-source-b8ad925ff8608957375ba38a
@@ -37,7 +41,9 @@ sources:
     resource: repo://tools/geometry.mjs
   - id: openwiki-source-bbec25c7e272162253fb16b9
     resource: repo://tools/scenes.mjs
-generated: { by: "codex", at: "2026-12-12T13:33:51.124Z" }
+  - id: openwiki-source-da38d7a15473edf5bbb0a3db
+    resource: repo://tools/skills.mjs
+generated: { by: "codex", at: "2026-12-12T14:08:25.406Z" }
 ---
 
 # Fra SolidCraft til en afprøvet browserfil
@@ -59,7 +65,7 @@ Installér først Playwrights Chromium med `npx playwright install chromium`, hv
 
 [SolidCraft-scriptet](../../cad/enheder.mjs) beskriver de farvede legemer i Klokketårn, Møntgård, solspejl, runesten, vindmølle, det separate vingesæt og ællingen. Kommandoen `node cad/enheder.mjs` overskriver deres genererede filer. Før eksport undersøger `solidcraft-cli eval` ydermål, antal legemer, eventuelle åbne legemer og summen af volumenerne. Klokketårnet består af 27 legemer, Møntgården af 31 og ællingen af 15. Spiret på Christiansborg har et [særskilt script](../../cad/spir.mjs). De inkluderede eksportfiler er tilstrækkelige ved almindelige ændringer i spillet.
 
-[Vestserien](../../cad/vest.mjs) og [østserien](../../cad/oest.mjs) leverer hver syv former til de nye steder. [Tabellen over geometri](../../research/geometri.md) knytter 22 kildefiler til mål og i alt 394 legemer. Kør `node tools/geometry.mjs` med SolidCraft CLI for at gentage gennemgangen.
+[Vestserien](../../cad/vest.mjs) og [østserien](../../cad/oest.mjs) leverer hver syv former til de nye steder. [Ravdragen, podiet og kronerne](../../cad/rav.mjs) tilføjer ni modeller. Hoved, vinger og hale følger deres egne akser under flyvningen. [Tabellen over geometri](../../research/geometri.md) knytter 31 kildefiler til mål og i alt 587 legemer. Kør `node tools/geometry.mjs` med SolidCraft CLI for at gentage gennemgangen.
 
 Geometrien er kontrolleret til visning i en miniatureverden. De farvede legemer kan overlappe, og den samlede volumen er en sum på tværs af dem. Ingen fysisk model er afprøvet.
 
@@ -71,6 +77,8 @@ Geometrien er kontrolleret til visning i en miniatureverden. De farvede legemer 
 | --- | --- | --- |
 | Regler, quizdata eller målvalg | `npm test` | Tilstandsskift, indtjening, ruter, effekt og slutning på alle 17 baner |
 | Tal for styrke og økonomi | `node tools/strategies.mjs --sekund=16` | [Faste indkøbsplaner og starttidspunkter](../spil/strategi.md) |
+| Helten på banen | `node tools/skills.mjs` | Placering, flytning, træning, Lysspektrum og Ravdrage med normal økonomi på Christiansborg |
+| Faste og aktive tårne | `node tools/branches.mjs` | Fem strategier på alle 17 steder og seks ekstra tidspunkter på Christiansborg |
 | Knapper eller offlinefil | `node tools/browser.mjs` | Filåbning uden net, køb, salg, quiz, heltevalg og en bølge med mus og emuleret touch |
 | Bybogen | `node tools/collection.mjs` | Placering af fokus, alle 51 svar, pause, gendannet kamera og stempler ved genindlæsning |
 | Bane eller sejrsmenu | `node tools/campaign.mjs` | Alle 170 bølger i simulation og skift via resultatmenuen |
@@ -78,4 +86,4 @@ Geometrien er kontrolleret til visning i en miniatureverden. De farvede legemer 
 | Kamera og plads | `node tools/scenes.mjs` | Skærmbilleder og midterpunktet på hver knap til en byggeplads |
 | [Musik og signaler](lyd.md) | `node --test tests/audio.test.js` | Klangvalg, kapacitet, scener og lydkontakter |
 
-Bybogen, kampagneprøven, genoptagelse og skærmbilleder bruger `npm run dev` i en anden terminal. Den server lytter lokalt på port 4180. Ved ændret arkitektur kan `node tools/thumbs.mjs` opdatere billederne til banevælgeren. Byg offlinefilen igen efter ændringen. De automatiske prøver måler ikke oplevelsen på en fysisk telefon eller spillerens udbytte af historierne.
+Helteprøven, Bybogen, kampagneprøven, genoptagelse og skærmbilleder bruger `npm run dev` i en anden terminal. Den server lytter lokalt på port 4180. Ved ændret arkitektur kan `node tools/thumbs.mjs` opdatere billederne til banevælgeren. Byg offlinefilen igen efter ændringen. De automatiske prøver måler ikke oplevelsen på en fysisk telefon eller spillerens udbytte af historierne.

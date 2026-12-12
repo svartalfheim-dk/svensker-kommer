@@ -8,12 +8,14 @@ Midterkolonnen beskriver, hvad udviklerne oplyser. Kolonnen til højre er forsla
 
 | Spil og kilde | Dokumenteret mekanik | Forsøg i København |
 | --- | --- | --- |
-| [Bloons TD 6 · Ninja Kiwi](https://store.steampowered.com/app/960090/Bloons_TD_6/) | Tårne har tre udviklingsveje. Heltene har egne forbedringer og særlige evner. Opgaver kombinerer spillets fortælling og viden. | Lad én helt blive bedre undervejs. Bevar tre overskuelige tårnniveauer. Test senere ét afgørende valg ved sidste opgradering. |
+| [Bloons TD 6 · Ninja Kiwi](https://store.steampowered.com/app/960090/Bloons_TD_6/) | Tårne har tre udviklingsveje. Heltene har egne forbedringer og særlige evner. Opgaver kombinerer spillets fortælling og viden. | Lad én helt blive bedre undervejs. Bevar tre overskuelige tårnniveauer. Giv et valg mellem fast og aktiv virkning på sidste niveau. |
 | [Kingdom Rush · Ironhide](https://store.steampowered.com/app/246420/Kingdom_Rush___Tower_Defense/) | Specialiseringer supplerer de almindelige tårne. Spilleren kan tilkalde forstærkninger og slå fjender og tårne op i et leksikon. | Udvid bølgeoversigten med et enkelt råd om hver fjende. Lad spilleren slå et vartegn op, mens spiltiden står stille. |
 | [Kingdom Rush 5 – Alliance · udviklernes svar](https://www.ironhidegames.com/News/Details/341) | To samtidige helte kan kombineres. Den anden helts evne overtager en eksisterende trylleformulars plads. Udviklerne beskriver en øget udfordring i styringen. | Lad den valgte helt få pladsen på startknappen under en bølge. Afprøv én helt ad gangen på mobil, før der eventuelt indføres kombinationer. |
 | [Plants vs. Zombies · EA's spilmanual](https://akamai.cdn.ea.com/eadownloads/u/f/manuals/GAME-PVZ/en_US_readme.html) og [spillets almanak](https://store.steampowered.com/app/3590/Plants_vs_Zombies_GOTY_Edition/) | Solsikker koster en plads, men skaber sol til senere køb. Solen skal samles op. En almanak kombinerer opslag om enheder med humor. | Møntgården kan bruge en plads på en mindre attraktiv del af ruten. Betal automatisk mellem bølgerne. Lad svenske replikker stå i troppeoversigten og mærk sagn tydeligt i heltesamlingen. |
 | [Infinitode 2 · Prineside](https://store.steampowered.com/app/937310/Infinitode_2__Infinite_Tower_Defense/) | Særlige felter styrker nabotårne. Tårne kan optjene erfaring og få særlige evner. Ressourcer kan desuden investeres i forskning. | En klokke bør kunne gøre to godt placerede naboer stærkere. Vis hvilke naboer der får bonus inden køb. Vent med et selvstændigt forskningssystem. |
 | [Isle of Arrows · Gridpop](https://store.steampowered.com/app/1946970/Isle_of_Arrows/?l=english) | Spilleren trækker brikker, bygger stier og kan placere kroer, der styrker bueskytter i nabofelterne. | Prøv senere en udfordring med færre byggepladser. Bevar pladsens, palæernes og gadernes karakteristiske linjer, så man stadig kan finde rundt ved genbesøg. |
+
+[Helte, tårne og Ravdragen](evner.md) gennemgår den aktuelle udgave og sammenligner fem opgraderingsvalg på alle 17 baner.
 
 ## Tre valg med forskellige konsekvenser
 
@@ -58,7 +60,7 @@ node tools/strategies.mjs --sekund=8 --json
 Hver kørsel har 225 forløb. Der er tre baner, tre placeringsrækkefølger, fem indkøbsplaner og fem muligheder for helteevnen. Ved 8 og 16 sekunder gentages de samme 45 kontrolforløb uden aktivering. En kort bølge kan slutte før aktivering. JSON-resultatet viser det faktiske antal aktiveringer.
 
 - I første opstilling er angrebspladserne valgt på forhånd med blik for sving og flere passager. De næste to opstillinger fylder pladser efter afstand i lige linje fra rutens start eller mål.
-- To pladser er reserveret til klokken og Møntgården i alle forsøg. Indkøbsrækkefølgen for de angribende tårne er fast. Når køen kræver en dyr forbedring, bliver der sparet op mellem bølgerne. En tidlig Møntgård købes inden første bølge, en sen planlægges til bølge 5. Begge sælges før bølge 10. Klokken og Møntgården forbliver på niveau 1.
+- Tre pladser er reserveret til helten, klokken og Møntgården i alle forsøg. I kontrolgruppen står Holger Danske på sin plads og bruger kun pulsen. I de andre forløb følger heltens egen puls og faste bonus med. Det er den blå knap, der aktiveres. Helten bliver hverken flyttet eller trænet for guld, og tårnene får faste bonusser. Indkøbsrækkefølgen for de angribende tårne er fast. Når køen kræver en dyr forbedring, bliver der sparet op mellem bølgerne. En tidlig Møntgård købes inden første bølge, en sen planlægges til bølge 5. Begge sælges før bølge 10. Klokken og Møntgården forbliver på niveau 1.
 - Kapital er summen af beholdningen og de beløb, der er investeret i de tilbageværende tårne. Kun beholdningen kan bruges med det samme. En fjende, der når helt frem, kan både koste liv og en mistet belønning.
 - I kontrolforløbene måles også, hvor langt den forreste fjende nåede på noget tidspunkt. En lavere procentdel betyder, at der var mere af ruten tilbage, da fjenden blev stoppet.
 
@@ -66,21 +68,21 @@ Hver kørsel har 225 forløb. Der er tre baner, tre placeringsrækkefølger, fem
 
 I den første afprøvning gav Stjernekort 60 % ekstra rækkevidde og 45 % ekstra tempo i 7, 9 eller 11 sekunder. Tycho Brahe klarede 41 af 45 forløb uden at miste liv med aktivering ved sekund 8 og 44 af 45 ved sekund 16. Det gav anledning til at afprøve kortere virkninger og mindre bonusser. Den valgte udgave giver 50 % ekstra rækkevidde og 35 % ekstra tempo i 6, 8 eller 10 sekunder. Den hjælper stadig tårne, der har svært ved at nå ruten.
 
-Tabellen viser forløb med alle 20 liv i behold efter justeringen. Hver celle omfatter 45 kombinationer af placering, indkøbsplan og bane.
+Tabellen viser en ny kørsel efter indførelsen af helte på banen. Den tæller forløb med alle 20 liv i behold. Hver celle omfatter 45 kombinationer af placering, indkøbsplan og bane.
 
 | Evne | Aktivering efter 8 sekunder | Aktivering efter 16 sekunder |
 | --- | ---: | ---: |
-| Ingen aktivering | 34 | 34 |
-| Holger Danske | 35 | 34 |
-| Niels Bohr | 35 | 35 |
-| H.C. Andersen | 35 | 35 |
-| Tycho Brahe | 35 | 37 |
+| Ingen aktivering | 35 | 35 |
+| Holger Danske | 38 | 37 |
+| Niels Bohr | 36 | 37 |
+| H.C. Andersen | 40 | 37 |
+| Tycho Brahe | 39 | 38 |
 
-**Eksempel fra Amalienborg.** Byg først nærmest målet, begynd med Møntgården og tilføj et Klokketårn før anden bølge. Uden helteevne taber denne opstilling i bølge 10. Med aktivering efter otte sekunder ender Holger på 8 liv, Bohr på 10, Andersen på 10 og Brahe på 16. Venter Holger til sekund 16, ender han på 16 liv. Det giver en konkret grund til at prøve banen igen og ændre tidspunktet.
+**Eksempel fra Amalienborg.** Byg først nærmest målet, begynd med Møntgården og tilføj et Klokketårn før anden bølge. Med kun Holgers puls og faste bonus ender banen på 8 liv. Med aktivering efter otte sekunder ender Holger på 16 liv, Bohr på 18, Andersen på 18 og Brahe på 16. Venter Holger til sekund 16, ender han på 18 liv.
 
-**Eksempel fra Christiansborg.** På de udvalgte pladser, uden aktivering, nåede den forreste fjende højst 81,7 % af ruten uden støtte. Et Klokketårn sænkede det til 72,8 %. I begge tilfælde var den samlede kapital før sidste bølge 2.299 guld. En tidlig Møntgård alene gav 2.419, og en sen Møntgård alene gav 2.319.
+**Eksempel fra Christiansborg.** På de udvalgte pladser, uden aktivering, nåede den forreste fjende højst 79,2 % af ruten uden støtte. Et Klokketårn sænkede det til 47,7 %. I begge tilfælde var den samlede kapital før sidste bølge 2.299 guld. En tidlig Møntgård alene gav 2.419, og en sen Møntgård alene gav 2.319.
 
-**Risikoen i en tidlig investering.** Ved otte sekunder gav den tidlige Møntgård alene 44 fejlfri forløb af 45. Når både klokke og Møntgård skulle købes tidligt, blev det til 25 af 45. Begge bygninger tager guld fra de første opgraderinger. Den høje andel af fejlfri forløb for Møntgården alene gør det værd at undersøge, om den bliver et automatisk førstevalg.
+**Risikoen i en tidlig investering.** Ved otte sekunder gav den tidlige Møntgård alene 45 fejlfri forløb af 45. Når både klokke og Møntgård skulle købes tidligt, blev det til 32 af 45. Begge bygninger tager guld fra de første opgraderinger. Den høje andel af fejlfri forløb for Møntgården alene gør det værd at undersøge, om den bliver et automatisk førstevalg.
 
 ### Begrænsninger og næste forsøg
 
@@ -90,12 +92,12 @@ Dette er faste, reproducerbare strategier. Den samme spiller kan træffe langt f
 | --- | --- | --- |
 | 1 | Giv fem nye spillere samme startguld og to forsøg på samme bane. | Kan de vise, hvem klokken hjælper, og forklare, hvornår Møntgården tjener sig hjem? Vis forventet indtjening tydeligere, hvis de misforstår den. |
 | 2 | Prøv Møntgården med forskellig startpris, mens placering, helt og tidspunkt holdes ens. Sammenlign også med en opgradering på bølge 3. | Registrér liv før bølge 5, kapital før bølge 10 og antal tabte liv. Hæv først prisen, hvis en tidlig investering gentagne gange vinder på både sikkerhed og økonomi. |
-| 3 | Sammenlign et sidste niveau med fast bonus med et valg mellem hurtig enkeltvirkning og længere rækkevidde for ét af de nuværende forsvar. | Kan spilleren forklare, hvorfor valget ændrer sig mellem den lange rute ved Amalienborg og svinget ved Christiansborg? Vent med flere grene og permanente bonusser mellem baner. |
+| 3 | Lad spillere sammenligne en fast bonus med en aktiv tårnevne til samme pris. | Kan spilleren forklare, hvorfor valget ændrer sig mellem den lange rute ved Amalienborg og svinget ved Christiansborg? Vent med flere grene og permanente bonusser mellem baner. |
 
 Se også [forslag til flere danske helte](helte.md) og [steder til nye baner](steder.md).
 
 ## Prøve på tværs af hele Danmark
 
-Det oprindelige forsøg ovenfor fastholder de første tre kort og fire helte for at bevare sammenligningen. [De nye spilprøver](../tests/quests.test.js) gennemfører hver af de 17 baner med sin egen opgave opfyldt gennem sidste bølge. Hvert gennemløb henter en gemt opstilling i bølge 6. [Banetesten](../tests/game.test.js) bruger desuden en blandet standardstyrke og lader en ubeskyttet bane tabe.
+Forsøget ovenfor fastholder de første tre kort og fire helte for at bevare sammenligningen. [De nye spilprøver](../tests/quests.test.js) gennemfører hver af de 17 baner med sin egen opgave opfyldt gennem sidste bølge. Hvert gennemløb henter en gemt opstilling i bølge 6. [Banetesten](../tests/game.test.js) bruger desuden en blandet standardstyrke og lader en ubeskyttet bane tabe.
 
 En fejlet prøve ved Roskilde illustrerer, hvorfor rækkefølgen gør en forskel. De dyre lynspir kræver tidlige investeringer. En opstilling med to spir samlet på samme del af ruten kunne tabe i sidste bølge. Testens vindende opstilling fordeler dem mellem plads 2 og 7. Det viser én mulig vej gennem udfordringen. Hvor hurtigt nye spillere lærer at læse banen, kræver afprøvning med mennesker.

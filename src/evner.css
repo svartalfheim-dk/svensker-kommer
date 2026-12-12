@@ -1,0 +1,92 @@
+/* Helten står på det samme plus, som ellers kunne rumme et tårn. */
+.pad.hero-spot,.pad.hero-spot:hover,.pad.hero-spot:active{
+  background:radial-gradient(#ffe197,#dc7e24 58%,#85302b 72%);border:2px solid #ffeb9e;
+  box-shadow:0 0 0 2px #722c19,0 3px 4px #1215209e;translate:none;transition:none;filter:none
+}
+.pad.hero-spot:is(:hover,.marked,:focus-visible){box-shadow:0 0 0 3px white,0 0 12px 4px #ffcb40}
+.hero-spot .art{position:absolute;bottom:0;width:108%;height:108%;border-radius:0 0 48% 48%}
+.hero-spot i{position:absolute;right:-5px;bottom:-6px;padding:1px 5px;border:1px solid #ffdb78;font:14px Lilita;color:#fff4af;background:#b62336;border-radius:20px;box-shadow:0 1px 3px #241722}
+.pad.eligible{background:#ffdf483b;box-shadow:0 0 0 2px #fff3ac,0 0 12px 3px #ffbf20,inset 0 0 8px #fff37c}
+.pad.eligible:is(:hover,:focus-visible){background:#99ffe977;box-shadow:0 0 0 3px white,0 0 19px 6px #62ffdc}
+#range.hero-range{border-color:#fffaab;background:#f9c14830;box-shadow:inset 0 0 20px #ffc85266}
+#placement{position:absolute;top:calc(var(--gutter) + 77px);left:50%;transform:translateX(-50%);display:flex;align-items:center;text-align:left;gap:8px;padding:3px 17px 4px 5px;max-width:92vw;white-space:nowrap;pointer-events:none;font:20px Lilita}
+#placement small{display:block;font:800 11px Nunito;letter-spacing:1px}
+#placement .art{font-size:51px}
+#hud:has(#placement:not([hidden]))+#message{top:calc(var(--gutter) + 152px)}
+#tools{width:min(282px,94vw);max-height:calc(100dvh - 32px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#b69a67 transparent}
+#tools h3{font-size:21px;line-height:1.15;margin:3px 6px 6px 0}
+#tools small{font-size:11px;letter-spacing:1px}
+#tools .step{color:#b6c7d9;display:flex;gap:8px;padding:6px 0;line-height:1.27;border-top:1px solid #52647e;font-size:13px}
+#tools i{display:flex;align-items:center;justify-content:center;flex:none;color:#b1bad1;font:14px Lilita;background:#142239;border-radius:50%;border:1px solid #506486;width:22px;height:22px}
+#tools .learned{color:#faf7e3}
+#tools .learned i{background:#137066;color:white;border:1px solid #68edd1}
+#tools .step b{display:block;font:16px/1.2 Lilita;color:#c5d5ef;margin-bottom:1px}
+#tools .learned b,.skill-preview b{color:#ffe499}
+#tools .xp{border-radius:9px;background:#071125;margin:7px 0 5px;overflow:hidden}
+#tools .xp span{display:block;height:5px;background:#6be8ca}
+#tools #aim{font:14px Nunito;border-radius:8px;background:#12243f;box-shadow:inset 0 0 0 1px #486183;margin:4px 0 10px}
+#tools .hero-controls{display:flex;margin-top:3px}
+#tools .hero-controls button{font-size:14px;padding:8px 0}
+#tools .hero-controls button:hover,#tools #sell:hover{color:#ffdc76}
+#tools #aim svg{width:16px;height:16px}
+#tools button.upgrade-choice{display:block;color:#e6fff6;font:800 13px/1.26 Nunito;text-align:left;margin:6px 0 0;border-radius:10px;border:1px solid #68cbbe;background:linear-gradient(120deg,#1d716d,#15414a);padding:6px 10px 9px}
+#tools .upgrade-choice>span{display:flex;justify-content:space-between;align-items:center}
+#tools .upgrade-choice b{display:block;font:18px Lilita;color:white;margin-bottom:2px}
+#tools :is(.upgrade-choice,.magic):hover{border-color:#fff1b1}
+#tools .upgrade-choice small{font-size:10px;letter-spacing:.6px}
+#tools #specialize,.magic{background:linear-gradient(120deg,#653d98,#382657);border:1px solid #c492f9;border-radius:10px}
+#tools .magic{margin:5px 0}
+#tools .magic svg{width:16px;color:#ffe386}
+#tools .next-rank{color:#98ebcc}
+#tools .next-rank:before{content:'Niveau 2 · '}
+#tools button[aria-disabled=true]{filter:none}
+#tools button[aria-disabled=true] .cost{color:#ffaea5}
+#skills{position:absolute;right:var(--gutter);bottom:calc(var(--deck-h) + var(--gutter) + 21px);display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;max-width:80vw}
+#skills button{position:relative;gap:6px;padding:3px 12px 4px 5px;background:linear-gradient(#64488f,#281d53);font:17px Lilita;border-color:#ffc979}
+#skills button[data-skill="-1"]{background:linear-gradient(#166785,#102f5e)}
+#skills .art{font-size:42px}
+#skills button>span:not(.art){text-align:left}
+#skills b{display:block;font-weight:400;line-height:1.04}
+#skills small{display:block;color:#cad2eb;letter-spacing:1px;font:800 10px Nunito;text-transform:uppercase}
+#skills button.ready{border-color:#ffe686;box-shadow:inset 0 0 0 2px #122248,inset 0 4px 2px #bf8add,0 0 0 2px #272137,0 0 12px #fff596bd,var(--drop)}
+#skills .ready small{color:#90ffe5}
+#skills button:enabled:not(.ready){border-color:#aca4bc;background:linear-gradient(#384460,#162946)}
+#skills kbd{position:absolute;right:-4px;top:-7px;background:#131f33;font:12px Lilita;border:1px solid #deb876;color:#ffe092;border-radius:5px;padding:0 4px}
+#skills button:disabled{filter:saturate(.25) brightness(.77)}
+#skills button:disabled:after{content:'✓';position:absolute;bottom:1px;left:2px;color:white;background:#143429;border-radius:50%;padding:0 3px;font:14px Nunito}
+#skills.compact button>span:not(.art){display:none}
+#skills.compact button{padding:3px}
+.skill-preview>div{font-size:13px;line-height:1.27;margin-bottom:7px;color:#dbe7f8}
+.skill-preview small{display:inline-block;float:none;color:#96d8de;letter-spacing:.7px;margin:0 7px 0 0}
+.skill-preview b{font:16px Lilita;margin-right:3px}
+.heroes .story{grid-template-columns:4fr 5fr;gap:18px}
+@media(max-width:890px),(max-height:670px){
+  #placement{font-size:17px;top:calc(var(--gutter) + 49px);padding-right:10px}
+  #placement small{font-size:10px;letter-spacing:.6px}
+  #placement .art{font-size:43px}
+  #skills{gap:7px;bottom:calc(var(--deck-h) + var(--gutter) + 17px)}
+  #skills .art{font-size:34px}
+  #skills button{font-size:14px;padding:3px 7px 3px 4px}
+  #tools .step{font-size:12px}
+  #skills small{font-size:9px}
+}
+@media(max-width:650px) and (orientation:portrait){
+  .heroes .story{grid-template-columns:1fr;gap:7px}
+  #skills{bottom:calc(2 * var(--card-h,45px) + 88px);max-width:94vw}
+  #skills:has(button:nth-child(3)) button>span:not(.art),#skills kbd{display:none}
+  #skills:has(button:nth-child(3)) button{padding:3px}
+  #tools{padding:9px 13px 5px}
+}
+@media(max-width:565px) and (orientation:portrait){
+  #placement{top:120px}
+  #hud:has(#placement:not([hidden]))+#message{top:184px}
+  #placement small{font-size:clamp(8px,2.4vw,10px)}
+  #tools #unpick{top:5px}
+}
+@media(max-height:520px) and (orientation:landscape){
+  #placement{top:auto;bottom:calc(var(--deck-h) + var(--gutter) + 14px)}
+  #placement .art{font-size:35px}
+  #skills button>span:not(.art),#skills kbd{display:none}
+  #skills button{padding:3px}
+  #skills .art{font-size:29px}
+}

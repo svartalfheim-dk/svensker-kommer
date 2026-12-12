@@ -15,6 +15,7 @@ try{
     const result=await page.evaluate(({index,order})=>{
       const {game:g,view:v,hud:h}=app
       if(g.index!==index)throw Error('Wrong map')
+      if(!g.placeHero(order.pop()))throw Error('Mangler helt')
       const plans=order.flatMap((p,i)=>[[p,[1,0,2,3][i%4]],[p],[p]])
       let waves=0
       while(!g.done&&waves<11){
