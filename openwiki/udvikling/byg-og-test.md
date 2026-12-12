@@ -5,14 +5,18 @@ description: Saml og afprøv spillets geometri, regler, brugerflade og lyd i bro
 tags: [solidcraft, webgl, build, testing]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T17:10:19.903Z
+    at: 2026-12-12T23:08:50.891Z
 sources:
   - id: openwiki-source-cbb06d97ba6060270bf5d3dc
     resource: repo://cad/enheder.mjs
   - id: openwiki-source-e70dfb66c6468e5b5c78305b
     resource: repo://cad/rav.mjs
-  - id: openwiki-source-23775c3de52f3ab95a13cb8b
-    resource: repo://README.md
+  - id: openwiki-source-4fa84f3bd12b79bef52b5bb4
+    resource: repo://docs/udvikling.md
+  - id: openwiki-source-42f767c1a3898e2de8c4737e
+    resource: repo://LICENSE.md
+  - id: openwiki-source-e3e64164b557b7d90f59d4c9
+    resource: repo://LICENSER.md
   - id: openwiki-source-2fdc06f06f2cb0073ae79101
     resource: repo://research/geometri.md
   - id: openwiki-source-4a06cca645fd77f106b3ba64
@@ -67,7 +71,7 @@ sources:
     resource: repo://tools/skills.mjs
   - id: openwiki-source-b84498e76fda2eb9dea2d981
     resource: repo://tools/soundcheck.mjs
-generated: { by: "codex", at: "2026-12-12T17:10:19.903Z" }
+generated: { by: "codex", at: "2026-12-12T23:08:50.891Z" }
 ---
 
 # Fra SolidCraft til en afprøvet browserfil
@@ -84,6 +88,8 @@ node tools/browser.mjs
 ```
 
 Installér først Playwrights Chromium med `npx playwright install chromium`, hvis browseren mangler. [Byggescriptet](../../tools/build.mjs) bruger esbuild med `src/main.js` som indgang. JavaScript, stilark, licenser, skrifter, billeder, WAV-lyde og GLB-data kommer i samme HTML-fil. Åbn `dist/index.html` direkte i en browser med WebGL 2. Den lille fil i projektroden er en skabelon.
+
+[MIT-licensen](../../LICENSE.md) og [tredjepartslicenserne](../../LICENSER.md) følger med i HTML-filen under `id="licenses"`. Se [udviklingsvejledningen](../../docs/udvikling.md) for valg af værktøjer, bygningskilder og prøver.
 
 ## Udgiv webappen
 

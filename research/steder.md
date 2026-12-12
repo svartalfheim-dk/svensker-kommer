@@ -1,6 +1,6 @@
 # Se Danmark fra spillebrættet
 
-Alle 17 steder er spilbare i **Svenskerne Kommer!** Hvert sted har tre udsnit, et spørgsmål til hvert udsnit og en frivillig opgave i sidste bølge. Se [kampagnen](../README.md#danmark-rundt), [faktakortene](../src/steder.js) og [reglerne for kanelboller](../src/quests.js).
+Alle 17 steder er spilbare i **Svenskerne Kommer!** Hvert sted har tre udsnit, et spørgsmål til hvert udsnit og en frivillig opgave i sidste bølge. Se [kampagnen](../docs/spilguide.md#danmark-rundt), [faktakortene](../src/steder.js) og [reglerne for kanelboller](../src/quests.js).
 
 Teksten herunder bevarer også holdets oprindelige idéer til, hvordan hvert sted kunne påvirke en bølge. Kilderne underbygger stedernes historie. De foreslåede ændringer af ruter, ure og klokker er designforsøg. Det færdige spil bruger stedernes form, varierende marchorden og 17 opgaver til at skabe forskel på banerne.
 

@@ -5,8 +5,14 @@ description: Begynd med øvebanen, lær at bygge under bølgens pause, og gå vi
 tags: [quickstart, denmark, tower-defense]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T17:10:19.903Z
+    at: 2026-12-12T23:08:50.891Z
 sources:
+  - id: openwiki-source-06fcc74a77d8f3c58a207e2f
+    resource: repo://docs/spilguide.md
+  - id: openwiki-source-42f767c1a3898e2de8c4737e
+    resource: repo://LICENSE.md
+  - id: openwiki-source-e3e64164b557b7d90f59d4c9
+    resource: repo://LICENSER.md
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
   - id: openwiki-source-4a06cca645fd77f106b3ba64
@@ -47,12 +53,12 @@ sources:
     resource: repo://tools/practice.mjs
   - id: openwiki-source-da38d7a15473edf5bbb0a3db
     resource: repo://tools/skills.mjs
-generated: { by: "codex", at: "2026-12-12T17:10:19.903Z" }
+generated: { by: "codex", at: "2026-12-12T23:08:50.891Z" }
 ---
 
 # Find rundt i Svenskerne Kommer!
 
-[Spil i browseren](https://svenskerne.mikkelkrogsholm.dk/) eller føj spillet til hjemmeskærmen. Se [vejledningen til iPhone, iPad og Android](../README.md).
+[Spil i browseren](https://svenskerne-kommer.svartalfheim.dk/) eller føj spillet til hjemmeskærmen. Se [vejledningen til iPhone, iPad og Android](../docs/spilguide.md#spil-fra-hjemmeskærmen).
 
 ## Få spillet med på mobilen
 
@@ -68,7 +74,7 @@ I anden bølge bygger du Snedronningen, mens svenskerne er på vej. I tredje bø
 
 ## Spil en almindelig bølge
 
-Åbn `dist/index.html` i en browser med WebGL 2. Tryk på heltens portræt, vælg H.C. Andersen, bekræft og tryk på et grønt felt ved vejen. Tryk på **Byg forsvar** nederst til venstre. Vælg **Tivolikanonen** og tryk på græsset i svinget efter broen. Start bølgen. Når gruppen er samlet, tryk på **Ællingeflokken**. Læg mærke til, hvem der går fri af trylleriet. Brug derefter **Bybogen** for at undersøge Christiansborgs tre kroner, mens spillet venter.
+Spil i en browser med WebGL 2. Har du [bygget spillet lokalt](../docs/udvikling.md), kan du også åbne `dist/index.html` direkte. Tryk på heltens portræt, vælg H.C. Andersen, bekræft og tryk på et grønt felt ved vejen. Tryk på **Byg forsvar** nederst til venstre. Vælg **Tivolikanonen** og tryk på græsset i svinget efter broen. Start bølgen. Når gruppen er samlet, tryk på **Ællingeflokken**. Læg mærke til, hvem der går fri af trylleriet. Brug derefter **Bybogen** for at undersøge Christiansborgs tre kroner, mens spillet venter.
 
 ## Få frit udsyn
 
@@ -109,7 +115,8 @@ Ved baneskift bliver den aktuelle kamp i fanen. Ved genindlæsning henter spille
 | Hvor findes de enkelte steder? | [Danmarks 17 baner](danmark/nye-baner.md) | [Kilder, tvivlsspørgsmål og idéer til prototyper](../research/steder.md) |
 | Hvorfor ændrer musikken sig? | [Fire melodier og lyden af en bølge](udvikling/lyd.md) | [Noder](../src/score.js) og [afspilning](../src/audio.js) |
 | Hvordan blev arkitekturen til? | [Geometrioversigt](../research/geometri.md) | [Stedernes særpræg og kilder](../research/steder.md) |
-| Hvordan bygger man en ny version? | [Modeller, browserfil og prøver](udvikling/byg-og-test.md) | [Kommandoer, betjening og forlæg](../README.md) |
+| Hvordan bygger man en ny version? | [Modeller, browserfil og prøver](udvikling/byg-og-test.md) | [Kommandoer og forlæg](../docs/udvikling.md) |
+| Hvilken licens har spillet? | [MIT-licensen](../LICENSE.md) | [Ophav og vilkår for lyd, Three.js og skrifttyper](../LICENSER.md) |
 
 ## Fra idé til efterprøvet ændring
 

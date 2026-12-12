@@ -34,7 +34,7 @@ I 1572 så Brahe en ny stjerne så klar, at den kunne ses om dagen. Hans måling
 
 ## Fra ni forslag til ni spilbare helte
 
-Alle ni er kommet med i spillet. De oprindelige forslag står her som designhistorie. Se de endelige regler i [oversigten over alle 13 helte](../README.md#vælg-en-helt) og [spilmotoren](../src/game.js). Eksempelvis finder bronzekopien selv en ledig plads, og Arne Jacobsen giver et salg til fuld pris og et køb med rabat. Det holder alle evner på ét tryk.
+Alle ni er kommet med i spillet. De oprindelige forslag står her som designhistorie. Se de endelige regler i [oversigten over alle 13 helte](../docs/spilguide.md#vælg-en-helt) og [spilmotoren](../src/game.js). Eksempelvis finder bronzekopien selv en ledig plads, og Arne Jacobsen giver et salg til fuld pris og et køb med rabat. Det holder alle evner på ét tryk.
 
 ### Gefion · nordisk myte
 
