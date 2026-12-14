@@ -128,6 +128,7 @@ Alle evner er opfundet til spillet. Tabellen viser den første aktive evne. [Her
 | Skift mellem 1×, 2× og 3× | Tempoknap eller F |
 | Flyt byen | Træk i baggrunden eller brug piletaster |
 | Zoom | Hjul, to fingre, plus eller minus |
+| Gadeblik | Træk garderen ved zoomknapperne ud på banen, eller tryk på ham og vælg et sted. Træk for at kigge rundt, mens spillet holder pause. Vælg **Nyt sted** eller **Tilbage til banen**. Du kan også bruge piletasterne og Esc. |
 | Drej og vip kameraet | Drej med to fingre. Træk med højre museknap, eller hold Skift nede, mens du trækker |
 | Gå tilbage til startvinklen | Sigtekorn eller 0 |
 | Lyd og pause | M og P. Escape annullerer et valg eller åbner pausen |

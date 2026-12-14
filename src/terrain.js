@@ -88,5 +88,17 @@ export function createTerrain(view){
       return true
     }
   }
+  // Trace the overhead camera ray down the height map. Unlike defenders,
+  // visitors can stand on the route, ramparts and roofs.
+  terrain.landing=(x,z,angle,pitch)=>{
+    const dx=Math.sin(angle)/Math.tan(pitch),dz=Math.cos(angle)/Math.tan(pitch)
+    for(let i=512;i>=0;i--){
+      const y=i/16,u=x+y*dx,v=z+y*dz
+      if(Math.abs(u)>=32||Math.abs(v)>=32)continue
+      const h=heights[Math.floor((v+32)*scale)*N+Math.floor((u+32)*scale)]/scale
+      if(h>=y)return {x:u,y:h,z:v}
+    }
+    return null
+  }
   return terrain
 }

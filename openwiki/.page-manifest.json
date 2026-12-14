@@ -2,25 +2,25 @@
   "schemaVersion": 1,
   "pages": {
     "/openwiki/danmark/bybogen.md": {
+      "gitHead": "b28e77246b50957c0d6073f9acccef803dbec18a",
+      "sourceFingerprint": "sha256:d5e0022b22d1dcdc6dfd31964877b5a963c648274b4f281e30e799daab752bf9",
       "pageVersion": "sha256:3537251d9b3fa2230b16c0445126a51525c177eaf5fbd60c6489258fdcda4b16",
       "completedBy": "codex",
-      "completedRunId": "1a590474-52a8-4a42-87d6-3b1e3d304024",
-      "gitHead": "b28e77246b50957c0d6073f9acccef803dbec18a",
-      "sourceFingerprint": "sha256:d5e0022b22d1dcdc6dfd31964877b5a963c648274b4f281e30e799daab752bf9"
+      "completedRunId": "1a590474-52a8-4a42-87d6-3b1e3d304024"
     },
     "/openwiki/danmark/nye-baner.md": {
+      "gitHead": "b28e77246b50957c0d6073f9acccef803dbec18a",
+      "sourceFingerprint": "sha256:d5e0022b22d1dcdc6dfd31964877b5a963c648274b4f281e30e799daab752bf9",
       "pageVersion": "sha256:d0e32c6dfeb2f22923a7fcbe46c9fb7dc2e4999716ed1e1bae8d8e1103a60b30",
       "completedBy": "codex",
-      "completedRunId": "1a590474-52a8-4a42-87d6-3b1e3d304024",
-      "gitHead": "b28e77246b50957c0d6073f9acccef803dbec18a",
-      "sourceFingerprint": "sha256:d5e0022b22d1dcdc6dfd31964877b5a963c648274b4f281e30e799daab752bf9"
+      "completedRunId": "1a590474-52a8-4a42-87d6-3b1e3d304024"
     },
     "/openwiki/quickstart.md": {
-      "pageVersion": "sha256:83476e61b5be8c39170bc4ae8d529ca26af5543c2ceef32dd660b6cc3194ca61",
+      "pageVersion": "sha256:8cac62ddd1231d6fd7e1163197699848b46072e7bad2a7f6838121e84d285efe",
       "completedBy": "codex",
-      "completedRunId": "1a590474-52a8-4a42-87d6-3b1e3d304024",
-      "gitHead": "b28e77246b50957c0d6073f9acccef803dbec18a",
-      "sourceFingerprint": "sha256:d5e0022b22d1dcdc6dfd31964877b5a963c648274b4f281e30e799daab752bf9"
+      "completedRunId": "62290ade-bd74-47fe-b7ec-b6f48a37f71d",
+      "gitHead": "842cabdfe58d8e91739cae4b385c6aa7eb2dfc8c",
+      "sourceFingerprint": "sha256:eb14cfedfcc074ece18fb9a1dac11f7eea2651abc448bf9b38fec6ce1df86208"
     },
     "/openwiki/spil/helte.md": {
       "gitHead": "827dcbbf13642c68630a1080035333702822c256",
@@ -30,11 +30,11 @@
       "completedRunId": "8edb6ede-4371-44fa-a4e5-7a72a96d509d"
     },
     "/openwiki/spil/strategi.md": {
-      "pageVersion": "sha256:3f1ab9d8826e22e31b4a71035521b4f466d0df58eff6cba4f4360343451d9cf3",
+      "pageVersion": "sha256:47abd069954a2512005335a766c4e45ffb71d4fa0f34cd016f75a11b56db0a0f",
       "completedBy": "codex",
-      "completedRunId": "1a590474-52a8-4a42-87d6-3b1e3d304024",
-      "gitHead": "b28e77246b50957c0d6073f9acccef803dbec18a",
-      "sourceFingerprint": "sha256:d5e0022b22d1dcdc6dfd31964877b5a963c648274b4f281e30e799daab752bf9"
+      "completedRunId": "62290ade-bd74-47fe-b7ec-b6f48a37f71d",
+      "gitHead": "842cabdfe58d8e91739cae4b385c6aa7eb2dfc8c",
+      "sourceFingerprint": "sha256:eb14cfedfcc074ece18fb9a1dac11f7eea2651abc448bf9b38fec6ce1df86208"
     },
     "/openwiki/udvikling/byg-og-test.md": {
       "gitHead": "827dcbbf13642c68630a1080035333702822c256",
@@ -44,11 +44,11 @@
       "completedRunId": "8edb6ede-4371-44fa-a4e5-7a72a96d509d"
     },
     "/openwiki/udvikling/lyd.md": {
-      "pageVersion": "sha256:16fbde79a52560616c81cbcd3f120520d03af013123aaf6a86c38d774886dc64",
+      "pageVersion": "sha256:15aadcf2f14e4d84a0769e919f1cf0a6f98bb876872131d1fcc8ba4801b97144",
       "completedBy": "codex",
-      "completedRunId": "1a590474-52a8-4a42-87d6-3b1e3d304024",
-      "gitHead": "b28e77246b50957c0d6073f9acccef803dbec18a",
-      "sourceFingerprint": "sha256:d5e0022b22d1dcdc6dfd31964877b5a963c648274b4f281e30e799daab752bf9"
+      "completedRunId": "62290ade-bd74-47fe-b7ec-b6f48a37f71d",
+      "gitHead": "842cabdfe58d8e91739cae4b385c6aa7eb2dfc8c",
+      "sourceFingerprint": "sha256:eb14cfedfcc074ece18fb9a1dac11f7eea2651abc448bf9b38fec6ce1df86208"
     }
   }
 }

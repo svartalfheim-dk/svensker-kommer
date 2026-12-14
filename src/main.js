@@ -1,4 +1,5 @@
 import './style.css'
+import {Gade} from './gade.js'
 import './collection.css'
 import './campaign.css'
 import './evner.css'
@@ -45,6 +46,7 @@ class App{
     try{this.buns=new Set(JSON.parse(localStorage.getItem('sk-kanel')||'[]'))}catch{}
     this.audio=new AudioFX(district,clips)
     this.hud=new HUD(this)
+    this.street=new Gade(this)
     this.progress=readProgress()
     let last=0
     try{const id=Number(localStorage.getItem('sk-senest'));if(Number.isInteger(id)&&id>=0&&id<this.progress.length)last=id}catch{}
@@ -118,7 +120,7 @@ class App{
     if(this.game.done)this.hud.open('result')
     this.last=performance.now()
   }
-  get stopped(){return this.paused||this.hud.inspecting||this.game.waiting===true}
+  get stopped(){return this.street.active||this.paused||this.hud.inspecting||this.game.waiting===true}
   soundScene(){
     const stopped=this.stopped
     if(stopped!==this.audio.paused)this.last=performance.now()
@@ -234,6 +236,7 @@ class App{
     if(!this.stopped||this.hud.page)return
     this.view.draw(this.clock)
     this.fx.render(0)
+    this.street.draw()
   }
   controls(){
     const v=this.view,el=$('#view'),h=this.hud
@@ -324,6 +327,7 @@ class App{
     }
     addEventListener('keydown',e=>{
       this.audio.unlock()
+      if(this.street.active)return this.street.key(e)
       if(this.paused||e.ctrlKey||e.altKey||e.metaKey||e.repeat)return
       const k=e.key.toLowerCase()
       if(k==='escape'){
