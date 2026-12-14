@@ -54,7 +54,13 @@ export class Effects{
       else puff({name:'shot',from,to:(type===3||type===8?hit:[first]).map(e=>({...marchPosition(e),y:.82})),type},[.23,.43,.42,.29,0,0,.32,.54,.52][type])
     }
   }
-  render(dt){
+  render(dt,street=false){
+    if(street){
+      // StreetEffects already drew this frame in perspective.
+      this.items=this.items.filter(q=>(q.t+=dt)<q.life)
+      this.tail.length=0
+      return
+    }
     const ctx=this.ctx,v=this.view,u=v.unit
     if(this.idle)return
     if(ctx.canvas.width!==v.w||ctx.canvas.height!==v.h){ctx.canvas.width=v.w;ctx.canvas.height=v.h}

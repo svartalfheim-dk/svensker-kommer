@@ -1,6 +1,8 @@
 import * as T from 'three'
 import {plane} from './field.js'
 import './gade.css'
+import {StreetEffects} from './gade-fx.js'
+import {marchPosition} from './formation.js'
 
 const guard=`<svg viewBox="0 0 36 52" aria-hidden="true" fill="#192638" stroke="#111a2a" stroke-width="2" stroke-linejoin="round">
 <path d="M10 34h16l2 15H20l-2-9-2 9H8z"/>
@@ -13,6 +15,9 @@ const guard=`<svg viewBox="0 0 36 52" aria-hidden="true" fill="#192638" stroke="
 export class Gade{
   constructor(app){
     this.app=app
+    this.effects=new StreetEffects()
+    this.fog=new T.Fog('#f7ecd5',18,58)
+    this.sky=new T.Color('#a3dbfb')
     this.cam=new T.PerspectiveCamera(70,1,.04,110)
     const button=this.button=document.createElement('button')
     button.id='guard'
@@ -64,6 +69,7 @@ export class Gade{
   pick(){
     const {app,layer}=this
     if(this.looking)app.view.draw(app.clock)
+    if(app.hud.inspecting)app.hud.cancel()
     this.active=true
     this.looking=false
     app.soundScene()
@@ -104,18 +110,29 @@ export class Gade{
     const [tx,,tz]=g.map.focus?.[0]??[[0,4,-7.76],[0,2,0],[0,3,-13.1]][g.index]
     this.cam.position.set(p.x,p.y+1.36,p.z)
     this.cam.rotation.set(p.y>2?-.32:.24,Math.atan2(p.x-tx,p.z-tz),0,'YXZ')
+    // Face the nearest opponent outside the camera once. The player owns the
+    // direction after landing, even when that opponent disappears.
+    let nearest=Infinity
+    for(const e of g.enemies){
+      const m=marchPosition(e),d=Math.hypot(m.x-p.x,m.z-p.z)
+      if(d<1.1||d>=nearest)continue
+      nearest=d
+      this.cam.lookAt(m.x,.98,m.z)
+    }
+    this.app.fx.ctx.clearRect(0,0,v.w,v.h)
+    this.lives=null
     this.looking=true
     this.layer.classList.add('looking')
     this.again.hidden=false
     this.back.textContent='Tilbage til banen'
-    this.hint('Træk for at kigge rundt · Spillet er på pause')
+    this.hint('Træk for at kigge rundt')
     this.draw()
   }
   turn(dx,dy){
     const r=this.cam.rotation
     r.y+=dx
     r.x=T.MathUtils.clamp(r.x+dy,-1.52,1.52)
-    if(!this.frame)this.frame=requestAnimationFrame(()=>{this.frame=0;this.draw()})
+    if(this.app.stopped&&!this.frame)this.frame=requestAnimationFrame(()=>{this.frame=0;this.draw()})
   }
   key(e){
     if(e.key==='Escape'){e.preventDefault();this.exit();return}
@@ -129,17 +146,26 @@ export class Gade{
     c.aspect=v.w/v.h
     c.fov=T.MathUtils.clamp(82-12*c.aspect,56,78)
     c.updateProjectionMatrix()
+    const g=this.app.game
+    if(g.state==='running'&&this.lives!==g.lives){
+      this.lives=g.lives
+      this.hint('Bølge '+g.wave+' · '+g.lives+' liv · Træk for at kigge rundt')
+    }
+    c.updateMatrixWorld()
+    v.k.base.update()
+    v.pieces.draw(this.app.clock,c,v.unit)
     // The cached city and its depth buffer belong to the overhead camera.
     // Draw both layers directly while looking around, leaving that cache intact.
     const {fog,background}=v.map
-    v.map.fog=new T.Fog('#f7ecd5',18,58)
-    v.map.background=new T.Color('#a3dbfb')
+    v.map.fog=this.fog
+    v.map.background=this.sky
     r.autoClear=true
     r.render(v.map,c)
     v.map.fog=fog
     v.map.background=background
     r.autoClear=false
     r.render(v.live,c)
+    this.effects.draw(r,c,this.app.fx.items)
   }
   exit(){
     this.active=this.looking=false

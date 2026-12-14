@@ -5,7 +5,7 @@ description: Hør banens melodi i pausen og find de 41 optagelser, deres kilder 
 tags: [audio, music, web-audio, performance]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-14T14:18:52.395Z
+    at: 2026-12-14T14:24:11.481Z
 sources:
   - id: openwiki-source-4a06cca645fd77f106b3ba64
     resource: repo://research/lyd.md

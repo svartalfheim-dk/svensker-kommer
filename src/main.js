@@ -120,7 +120,7 @@ class App{
     if(this.game.done)this.hud.open('result')
     this.last=performance.now()
   }
-  get stopped(){return this.street.active||this.paused||this.hud.inspecting||this.game.waiting===true}
+  get stopped(){return this.paused||this.hud.inspecting||this.game.waiting===true}
   soundScene(){
     const stopped=this.stopped
     if(stopped!==this.audio.paused)this.last=performance.now()
@@ -142,6 +142,7 @@ class App{
   score(){const g=this.game;return g.state==='won'?(g.lives===20?3:g.lives>=10?2:1):0}
   event(type,data){
     const g=this.game
+    if(this.street.active&&(type==='clear'||type==='end'))this.street.exit()
     if(type==='start'||type==='clear'||type==='end')this.soundScene()
     if(type==='clear'&&!g.practice)g.before=roundState(g)
     if(!g.practice&&!g.trip)trackMission(g,type)
@@ -209,6 +210,7 @@ class App{
         this.game.tick(s);elapsed-=s
         if(this.game.waiting||this.game.state!=='running')break
       }
+      if(this.street.active&&this.game.waiting)this.street.exit()
       const line=this.banter.next(this.game,dt)
       if(line&&!(this.game.fika>0)){
         this.fx.emit('quip',line)
@@ -216,8 +218,9 @@ class App{
       }
       this.hud.stats()
     }
-    this.view.draw(this.clock)
-    this.fx.render(dt)
+    if(this.street.looking)this.street.draw()
+    else this.view.draw(this.clock)
+    this.fx.render(dt,this.street.looking)
   }
   zoom(mult,x=innerWidth*.5,y=innerHeight*.5){
     const v=this.view,old=v.zoom
@@ -257,7 +260,10 @@ class App{
       v.resize();h.layout();h.tip();this.redrawIfStopped()
     })
     document.addEventListener('visibilitychange',()=>{
-      if(document.hidden&&this.game.state==='running'&&!this.stopped)h.open('pause')
+      if(document.hidden&&this.game.state==='running'&&!this.stopped){
+        if(this.street.active)this.street.exit()
+        h.open('pause')
+      }
     })
     document.addEventListener('pointerdown',()=>this.audio.unlock())
     el.addEventListener('wheel',e=>{

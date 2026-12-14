@@ -5,7 +5,7 @@ description: Begynd med øvebanen, lær at bygge under bølgens pause, og gå vi
 tags: [quickstart, denmark, tower-defense]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-14T14:18:52.395Z
+    at: 2026-12-14T14:24:11.481Z
 sources:
   - id: openwiki-source-06fcc74a77d8f3c58a207e2f
     resource: repo://docs/spilguide.md
@@ -57,7 +57,7 @@ sources:
     resource: repo://tools/practice.mjs
   - id: openwiki-source-da38d7a15473edf5bbb0a3db
     resource: repo://tools/skills.mjs
-generated: { by: "codex", at: "2026-12-14T14:18:52.395Z" }
+generated: { by: "codex", at: "2026-12-14T14:24:11.481Z" }
 ---
 
 # Find rundt i Svenskerne Kommer!
@@ -82,7 +82,7 @@ Spil i en browser med WebGL 2. Har du [bygget spillet lokalt](../docs/udvikling.
 
 ## Få frit udsyn
 
-Træk den lille garder ved zoomknapperne ud på banen for at se byen i øjenhøjde. Du kan også trykke på ham og derefter på et sted. Kampen holder pause, mens du kigger rundt. Vælg **Nyt sted** for at flytte garderen eller **Tilbage til banen** for at fortsætte.
+Træk den lille garder ved zoomknapperne ud på banen, eller tryk på ham og vælg et sted. Kampen fortsætter i det valgte tempo. Træk for at kigge rundt, eller vælg **Nyt sted**. Når bølgen slutter, vender du automatisk tilbage til banen.
 
 Kortene er gemt, til du skal bygge. Du kan også trække knappen op, bruge **T** eller vælge kortet direkte med **1–9**. Prøv **3** for at sænke farten med **Snedronningen**. Grøn viser, hvor enheden kan stå. Hold musen over terrænet eller træk med fingeren for at se rækkevidden. Klik eller slip for at bygge. På en høj plads markeret med en gylden pil vokser rækkevidden med 25 %. Vælger du jorden først, bygger du på stedet, så snart du trykker på kortet. Brug **Esc** for at afbryde.
 

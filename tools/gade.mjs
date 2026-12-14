@@ -8,11 +8,12 @@ for(const mobile of [false,true]){
  page.on('pageerror',e=>{errors.push(e);console.error(e)})
  await page.goto('http://127.0.0.1:4180')
  await page.waitForFunction(()=>window.app)
+ page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
  const shot=name=>page.screenshot({path:'/tmp/'+name+Number(mobile)+'.png'})
  const guard=page.locator('#guard')
  await shot('board')
- await page.evaluate(()=>{app.game.placeHero(2);app.game.start()})
- const pos=await page.evaluate(()=>app.view.project(2,0,9))
+ await page.evaluate(()=>{app.game.placeHero(2);app.game.build(0,0);app.game.start()})
+ const pos=await page.evaluate(()=>app.view.project(-12,0,7))
  const box=await guard.boundingBox()
  const mouse=page.mouse
  if(mobile){
@@ -25,16 +26,18 @@ for(const mobile of [false,true]){
    await mouse.up()
  }
  console.log(mobile,pos,await page.evaluate(()=>[app.street.active,app.street.looking,app.street.cam.position.toArray()]))
- assert.ok(await page.evaluate(()=>app.street.looking&&app.stopped))
- const time=await page.evaluate(()=>app.clock)
+ assert.ok(await page.evaluate(()=>app.street.looking&&!app.stopped))
+ const time=await page.evaluate(()=>app.game.spent)
+ await page.waitForFunction(t=>app.game.spent>t&&app.game.enemies.length,time)
+ await page.waitForFunction(()=>Number.isFinite(app.street.effects.points.geometry.drawRange.count))
  await shot('street')
- assert.equal(await page.evaluate(()=>app.clock),time)
+ assert.ok(await page.evaluate(()=>app.game.spent)>time)
  const yaw=()=>page.evaluate(()=>app.street.cam.rotation.y)
  const initial=await yaw()
  await mouse.move(200,350);await mouse.down();await mouse.move(320,400);await mouse.up()
  assert.notEqual(await yaw(),initial)
  await page.locator('#relocate').click()
- assert.ok(await page.evaluate(()=>!app.street.looking&&app.stopped))
+ assert.ok(await page.evaluate(()=>!app.street.looking&&!app.stopped))
  await mouse.click(190,300)
  assert.ok(await page.evaluate(()=>app.street.looking))
  if(mobile){
@@ -56,6 +59,12 @@ for(const mobile of [false,true]){
    assert.ok(await page.evaluate(()=>app.street.looking))
    await page.locator('#return-map').tap()
  }
+ await page.evaluate(()=>{
+   app.street.pick()
+   app.street.drop(200,240)
+   for(let i=0;i<6000&&app.game.state==='running';i++)app.game.tick(1/60)
+ })
+ assert.ok(await page.evaluate(()=>app.game.state==='ready'&&!app.street.active&&app.game.kills>0))
  assert.deepEqual(errors,[])
  await page.close()
 }
