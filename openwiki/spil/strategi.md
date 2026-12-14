@@ -5,7 +5,7 @@ description: Vælg mellem faste bonusser og aktive tårnevner. Følg Ravdragen o
 tags: [game-design, economy, simulation]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-14T12:31:50.868Z
+    at: 2026-12-14T12:54:09.382Z
 sources:
   - id: openwiki-source-3d18fc8051c6ea9c6575b5fd
     resource: repo://research/evner.md

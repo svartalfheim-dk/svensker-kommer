@@ -5,7 +5,7 @@ description: Begynd med øvebanen, lær at bygge under bølgens pause, og gå vi
 tags: [quickstart, denmark, tower-defense]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-14T12:31:50.868Z
+    at: 2026-12-14T12:54:09.382Z
 sources:
   - id: openwiki-source-06fcc74a77d8f3c58a207e2f
     resource: repo://docs/spilguide.md
@@ -55,7 +55,7 @@ sources:
     resource: repo://tools/practice.mjs
   - id: openwiki-source-da38d7a15473edf5bbb0a3db
     resource: repo://tools/skills.mjs
-generated: { by: "codex", at: "2026-12-14T12:31:50.868Z" }
+generated: { by: "codex", at: "2026-12-14T12:54:09.382Z" }
 ---
 
 # Find rundt i Svenskerne Kommer!
@@ -107,6 +107,8 @@ Tryk på helten mellem bølgerne. Flyt gratis, eller betal for den erfaring, der
 Efter et nederlag kan du vælge **Prøv bølgen igen**. Det fører dig tilbage til før indkøbene i den tabte bølge. For en ældre gemt runde uden denne historik er udgangspunktet den gemte opstilling.
 
 ## Sådan fortsætter du
+
+Københavnerrejsen gemmes særskilt og følger med i en spilkopi. Lukker du under en bølge, begynder den bølge forfra. Efter en sejr på Christiansborg eller Amalienborg er næste stop allerede gemt.
 
 Ved baneskift bliver den aktuelle kamp i fanen. Ved genindlæsning henter spillet en gemt opstilling med helteplads, erfaring og valgte tårnforbedringer. Hvis dit gamle spil mangler en helteplads, skal du vælge en fri flade inden næste bølge. Hvis du lukkede midt i en bølge, begynder den på ny med de køb og den saldo, du havde ved bølgens start. Den afsluttede kamp ryddes. Stjerner, stempler, kanelboller, tempo og lydvalg bliver i browserens lokale lager, hvis browseren tillader det. [Gemmekoden](../src/progress.js) afviser bl.a. forkerte banenavne, ugyldige koordinater og overlap på nye felter.
 

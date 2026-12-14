@@ -56,9 +56,13 @@ export function readProgress(){
   })
 }
 // A reload during a wave returns the player to the exact purchase state before it started.
+function snapshot(game){
+  const data=roundState(game)
+  if(game.before?.wave===game.wave&&JSON.stringify(data)!==JSON.stringify(game.before))data.before=game.before
+  return data
+}
 export function checkpoint(game){
-  const i=game.index,data=game.done?null:roundState(game)
-  if(data&&game.before?.wave===game.wave&&JSON.stringify(data)!==JSON.stringify(game.before))data.before=game.before
+  const i=game.index,data=game.done?null:snapshot(game)
   try{
     if(game.done)localStorage.removeItem(roundKey(i))
     else localStorage.setItem(roundKey(i),JSON.stringify(data))
@@ -104,4 +108,53 @@ export function loadRound(id,saved,event){
   }
   game.before=validSave&&saved.before?saved.before:roundState(game)
   return game
+}
+
+// Rejsen har sit eget kontrolpunkt, også når kampagnen er på samme bane.
+export const itinerary=[0,1,2]
+export const journeyKey='sk-rejse-1'
+
+export function journeyState(game){
+  const trip={...game.trip}
+  let round
+  if(game.state==='won'){
+    if(++trip.stage===itinerary.length)return null
+    const next=new Game(itinerary[trip.stage])
+    next.hero=trip.hero
+    round=roundState(next)
+  }else round=game.state==='lost'?game.before:snapshot(game)
+  return {trip,round,active:true,veteran:!!game.veteran}
+}
+
+export function validJourney(data){
+  if(!only(data,['trip','round','active','veteran'])||typeof data.active!=='boolean'||typeof data.veteran!=='boolean')return false
+  const {trip,round}=data
+  if(!only(trip,['stage','origin','types','hero'])||!valid(trip.stage,0,itinerary.length-1)
+    ||!valid(trip.origin,0,maps.length-1)||!valid(trip.hero,0,powers.length-1)
+    ||!Array.isArray(trip.types)||trip.types.length!==4||new Set(trip.types).size!==4
+    ||!trip.types.every(i=>valid(i,0,towers.length-1))||!validRound(maps[itinerary[trip.stage]],round))return false
+  const matches=r=>r.hero===trip.hero&&r.pads.every(t=>!t||trip.types.includes(t.type))
+  return matches(round)&&(!round.before||matches(round.before))
+}
+
+export function readJourney(){
+  let raw
+  try{raw=localStorage.getItem(journeyKey)}catch{failed.add(journeyKey);return null}
+  corrupt.delete(journeyKey)
+  if(raw===null)return null
+  try{
+    const data=JSON.parse(raw)
+    if(validJourney(data))return data
+  }catch{}
+  corrupt.add(journeyKey)
+  return null
+}
+
+export function writeJourney(data){
+  try{
+    if(data)localStorage.setItem(journeyKey,JSON.stringify(data))
+    else localStorage.removeItem(journeyKey)
+    failed.delete(journeyKey)
+    corrupt.delete(journeyKey)
+  }catch{failed.add(journeyKey)}
 }

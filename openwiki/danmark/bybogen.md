@@ -5,7 +5,7 @@ description: Bybogens 51 fortællinger, kamera, quizzer og personlige stempler.
 tags: [learning, history, quiz, camera]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-14T12:31:50.868Z
+    at: 2026-12-14T12:54:09.382Z
 sources:
   - id: openwiki-source-94799c4e01d976ae4e795b96
     resource: repo://src/collection.js

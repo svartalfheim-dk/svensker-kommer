@@ -109,7 +109,7 @@ export class WebApp{
     // Updating would discard all waves currently running, including games
     // parked on other maps. Their automatic checkpoints are at wave start.
     const app=this.h.app
-    return !app.game.practice&&!app.game.trip&&!app.sessions.some(g=>g?.state==='running')&&!storageWarning()
+    return !app.game.practice&&app.game.state!=='running'&&!app.sessions.some(g=>g?.state==='running')&&!storageWarning()
   }
   pauseRow(){
     return `<div id="app-shortcuts">

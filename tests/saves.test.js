@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Game,maps} from '../src/game.js'
-import {checkpoint,readProgress,roundKey,storageWarning,loadRound} from '../src/progress.js'
+import {checkpoint,readProgress,roundKey,storageWarning,loadRound,journeyKey,readJourney,writeJourney,journeyState,validJourney} from '../src/progress.js'
 import {gameData,encodeSave,decodeSave,restoreSave} from '../src/saves.js'
 
 function install(t){
@@ -147,4 +147,51 @@ test('Selv med en ny kontrolsum kan en fil ikke tilføje en fremmed nøgle eller
   assert.throws(()=>decodeSave(code({...data,'sk-fremmed':'overskriv'})),/ugyldige/)
   data.rounds[4].pads.at(-1).type=99
   assert.throws(()=>decodeSave(code(data)),/ugyldige/)
+})
+
+test('Københavnerrejsen har eget kontrolpunkt, som også følger med en spilkopi',t=>{
+  const storage=install(t),hud=fixture()
+  const original=storage.getItem(roundKey(1))
+  const g=loadRound(1,null)
+  g.trip={stage:1,hero:0,types:[0,1,2,6],origin:4}
+  g.veteran=true
+  assert.ok(g.placeHero(2)&&g.build(3,1))
+  const journey=journeyState(g)
+  writeJourney(journey)
+  assert.deepEqual(readJourney(),journey)
+  assert.equal(storage.getItem(roundKey(1)),original)
+  hud.app.journey=journey
+  hud.app.game=g
+  const data=decodeSave(encodeSave(gameData(hud)))
+  assert.equal(data.last,4)
+  writeJourney(null)
+  restoreSave(data,storage)
+  assert.deepEqual(readJourney(),journey)
+  assert.equal(storage.getItem(roundKey(1)),original)
+  delete data.journey
+  restoreSave(data,storage)
+  assert.equal(readJourney(),null)
+})
+
+test('Ugyldige rejser afvises uden at påvirke kampagnen',t=>{
+  const storage=install(t)
+  const g=loadRound(0,null)
+  g.trip={stage:0,hero:0,types:[0,1,2,6],origin:0}
+  g.placeHero(2)
+  g.build(3,1)
+  for(const change of [
+    d=>d.trip.stage=1,d=>d.trip.origin=99,d=>d.trip.types=[0,0,1,2],
+    d=>d.trip.types=[0,2,3,6],d=>d.round.before.hero=1,d=>d.active='ja',
+    d=>d.round.wave=11,d=>d.trip.hero=3,d=>d.round.pads[3].type=7
+  ]){
+    const data=journeyState(g)
+    const invalid=structuredClone(data)
+    change(invalid)
+    assert.ok(!validJourney(invalid))
+    storage.setItem(journeyKey,JSON.stringify(invalid))
+    assert.equal(readJourney(),null)
+    assert.match(storageWarning(),/kunne ikke læses/)
+  }
+  writeJourney(null)
+  assert.equal(storageWarning(),'')
 })

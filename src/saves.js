@@ -1,6 +1,6 @@
 import {maps} from './game.js'
 import {steder} from './steder.js'
-import {roundKey,validRound,storageWarning} from './progress.js'
+import {roundKey,validRound,storageWarning,journeyKey,validJourney} from './progress.js'
 import {svg} from './icons.js'
 
 const limit=4*1024*1024
@@ -11,7 +11,8 @@ const integer=(n,max,min=0)=>Number.isInteger(n)&&n>=min&&n<=max
 const mapId=n=>integer(n,maps.length-1)
 const list=(a,count,test)=>Array.isArray(a)&&a.length<=count&&a.every(test)&&new Set(a).size===a.length
 function check(d){
-  if(!d||typeof d!=='object'||Object.keys(d).length!==fields.length||!Object.keys(d).every(k=>fields.includes(k))
+  if(!d||typeof d!=='object'||!fields.every(k=>Object.hasOwn(d,k))||!Object.keys(d).every(k=>fields.includes(k)||k==='journey')
+    ||('journey' in d&&!validJourney(d.journey))
     ||!Array.isArray(d.rounds)||d.rounds.length!==maps.length
     ||!maps.every((m,i)=>d.rounds[i]===null||validRound(m,d.rounds[i]))
     ||!Array.isArray(d.stars)||d.stars.length!==maps.length||!maps.every((_,i)=>integer(d.stars[i],3))
@@ -28,10 +29,11 @@ function check(d){
 export function gameData(hud){
   const {app}=hud,{audio}=app
   return check({
+    ...(app.journey?{journey:app.journey}:{}),
     rounds:maps.map((_,i)=>app.progress[i]??null),
     stars:maps.map((_,i)=>app.best[i]??0),
     seals:[...app.seals],buns:[...app.buns],
-    last:app.returnTo?.index??app.game.index,practice:!!hud.seenPractice,
+    last:app.returnTo?.index??app.game.trip?.origin??app.game.index,practice:!!hud.seenPractice,
     sound:!audio.muted,music:audio.music,effectsVolume:audio.levels.effects,
     musicVolume:audio.levels.music,speed:app.returnTo?.speed??app.speed
   })
@@ -71,6 +73,7 @@ export function decodeSave(input){
 // checkpointet på den tilsvarende bane, mens andre apps forbliver urørte.
 function entries(d){
   return [
+    [journeyKey,d.journey?JSON.stringify(d.journey):null],
     ...d.rounds.map((r,i)=>[roundKey(i),r?JSON.stringify(r):null]),
     ['kbh-defense-stars',JSON.stringify(d.stars)],['kbh-stempler',JSON.stringify(d.seals)],
     ['sk-kanel',JSON.stringify(d.buns)],['sk-senest',String(d.last)],
@@ -106,7 +109,7 @@ export function restoreSave(data,storage){
 
 function summary(d){
   const rounds=d.rounds.filter(Boolean).length,stars=d.stars.reduce((sum,n)=>sum+n,0)
-  return [rounds===1?'1 runde':rounds+' runder',stars===1?'1 stjerne':stars+' stjerner',
+  return [...(d.journey?['Københavnerrejsen · '+d.journey.round.name+' · bølge '+d.journey.round.wave]:[]),rounds===1?'1 runde':rounds+' runder',stars===1?'1 stjerne':stars+' stjerner',
     d.seals.length===1?'1 stempel':d.seals.length+' stempler',d.buns.length===1?'1 bolle':d.buns.length+' boller'].join(' · ')
 }
 

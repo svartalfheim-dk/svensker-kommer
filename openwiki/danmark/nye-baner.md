@@ -5,7 +5,7 @@ description: De fire landsdele, alle 17 steder og deres opgaver i sidste bølge.
 tags: [level-design, architecture, landmarks, campaign]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-14T12:31:50.868Z
+    at: 2026-12-14T12:54:09.382Z
 sources:
   - id: openwiki-source-fa7dd566ce666c98ed26d300
     resource: repo://research/steder.md
@@ -25,6 +25,8 @@ sources:
     resource: repo://src/oest.js
   - id: openwiki-source-30ce55a69e666c089fae1867
     resource: repo://src/practice.js
+  - id: openwiki-source-caa3fdb5e9a561a0df6032be
+    resource: repo://src/progress.js
   - id: openwiki-source-2ac009d471a48d1ef294e16d
     resource: repo://src/quests.js
   - id: openwiki-source-fb11b2153ceb9e68041e2646
@@ -39,7 +41,7 @@ sources:
     resource: repo://tests/quests.test.js
   - id: openwiki-source-4e276734d0f7a365e7e8ad2b
     resource: repo://tests/touch.test.js
-generated: { by: "codex", at: "2026-12-14T12:31:50.868Z" }
+generated: { by: "codex", at: "2026-12-14T12:54:09.382Z" }
 ---
 
 # Danmarks 17 baner og deres vartegn
@@ -52,7 +54,7 @@ Tryk på skjoldet i spillet eller brug **K**. Vælg et område på kortet. Alle 
 
 På tværs af banerne kan helte og tårne stå frit på græs og flad belægning med plads til hele foden. Mens du placerer, viser en gylden pil et højt sted med ekstra rækkevidde. Sælger du enheden, forsvinder soklen igen. [Kameraet](../../src/framing.js) tager højde for skærmens form, pladsen til knapperne og enhedens skærmhak. Flyt, drej og zoom med [to fingre](../../src/touch.js). På en høj telefon drejer ruten i Rådhusparken ned langs skærmen. Tryk 0 for at få standardudsnittet tilbage efter et træk eller zoom.
 
-Åbn **Københavnerrejsen** fra pausen for at spille Christiansborg, Amalienborg og Kastellet i rækkefølge med én helt og fire valgte forsvar. Rejsen har sin egen opstilling i fanen og forsvinder ved genindlæsning.
+Åbn **Københavnerrejsen** fra pausen og vælg én helt og fire forsvar til Christiansborg, Amalienborg og Kastellet. En aktiv rejse åbner automatisk igen på enheden. Vælger du at gå tilbage til kampagnen, kan du fortsætte fra rejsemenuen.
 
 ## Fra Slotsholmen til Bornholm
 

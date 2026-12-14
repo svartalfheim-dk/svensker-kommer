@@ -15,8 +15,7 @@ import {heroSkills,towerSkills} from './evner.js'
 import {loadPieces} from './pieces.js'
 import {loadVest} from './vest.js'
 import {loadOest} from './oest.js'
-import {itinerary} from './expedition.js'
-import {readProgress,loadRound,checkpoint,roundState} from './progress.js'
+import {itinerary,readJourney,writeJourney,journeyState,readProgress,loadRound,checkpoint,roundState} from './progress.js'
 import {View} from './render.js'
 import {pinchCamera,watchViewport} from './touch.js'
 import {getSpire} from './kit.js'
@@ -49,7 +48,10 @@ class App{
     this.progress=readProgress()
     let last=0
     try{const id=Number(localStorage.getItem('sk-senest'));if(Number.isInteger(id)&&id>=0&&id<this.progress.length)last=id}catch{}
-    this.load(last);this.controls()
+    this.journey=readJourney()
+    if(this.journey?.active)this.resumeJourney()
+    else this.load(last)
+    this.controls()
     this.hud.web.start()
     this.last=performance.now();this.clock=0;this.next=0
     requestAnimationFrame(t=>this.loop(t))
@@ -70,12 +72,27 @@ class App{
     if(fresh)this.save()
     try{localStorage.setItem('sk-senest',index)}catch{}
   }
-  travel(trip){
-    const g=loadRound(itinerary[trip.stage],null,(type,data)=>this.event(type,data))
-    g.hero=trip.hero
+  resumeJourney(origin=this.journey.trip.origin){
+    const {trip,round,veteran}=this.journey
+    this.travel({...trip,origin},round,veteran)
+  }
+  leaveJourney(){
+    if(this.journey){
+      this.journey.active=false
+      writeJourney(this.journey)
+    }
+    this.load(this.game.trip.origin)
+  }
+  travel(trip,round=null,veteran=false){
+    const g=loadRound(itinerary[trip.stage],round,(type,data)=>this.event(type,data))
     g.trip=trip
-    g.before=roundState(g)
+    g.veteran=veteran
+    if(!round){
+      g.hero=trip.hero
+      g.before=roundState(g)
+    }
     this.show(g)
+    this.save()
   }
   retryWave(){
     const old=this.game
@@ -109,8 +126,13 @@ class App{
   }
   save(){
     const g=this.game
-    if(g.practice||g.trip)return
-    if(g.done||g.state==='ready'||!g.spent){
+    if(g.practice)return
+    if(g.trip){
+      if(g.done||g.state==='ready'||!g.spent)this.journey=journeyState(g)
+      else if(this.journey)this.journey.veteran=!!g.veteran
+      writeJourney(this.journey)
+      this.hud.web.sync()
+    }else if(g.done||g.state==='ready'||!g.spent){
       this.progress[g.index]=checkpoint(g)
       this.hud.web.sync()
     }

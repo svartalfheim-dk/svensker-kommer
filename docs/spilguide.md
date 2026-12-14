@@ -47,7 +47,9 @@ Tryk på **Sidste bølge** efter et gennembrud. Procenten viser, hvor langt ad r
 
 Vælg **Veteran** i pausen på Christiansborg eller Kastellet. I pausen mellem optogene kan du kalde den næste gruppe frem og tjene guld. Du beholder kun de evner, du har tilbage i bølgen. Valget gælder den aktuelle bane i fanen.
 
-Vælg **Københavnerrejsen** i pausemenuen. Vælg fire forsvar og én helt, og gennemfør Christiansborg, Amalienborg og Kastellet. Du får nye liv og nyt guld på hver bane. Rejsen slutter, hvis du forlader den eller genindlæser siden. Din almindelige kampagne ligger klar, når du vender tilbage.
+Vælg **Københavnerrejsen** i pausemenuen. Vælg fire forsvar og én helt, og gennemfør Christiansborg, Amalienborg og Kastellet. Du får nye liv og nyt guld på hver bane. Spillet gemmer rejsen lokalt på enheden. Lukker du spillet under rejsen, åbner det på samme bane igen. En igangværende bølge starter forfra. Efter en sejr er næste stop allerede gemt. Efter et nederlag kan du prøve igen fra før bølgens indkøb.
+
+Vælg **Gem og gå tilbage til min bane** for at spille videre i den almindelige kampagne. Åbn **Pause → Københavnerrejsen → Fortsæt rejsen**, når du vil tilbage. Du kan have én gemt rejse ad gangen. Når du vinder på Kastellet, er rejsen slut. Rejsen følger også med, når du eksporterer en spilkopi.
 
 ## Danmark rundt
 

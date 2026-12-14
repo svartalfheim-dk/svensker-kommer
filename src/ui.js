@@ -1,5 +1,6 @@
 import {battleUI,battleStatus,lossReport} from './battle-hud.js'
-import {itinerary,journeyForm,wireJourney,losses} from './expedition.js'
+import {itinerary} from './progress.js'
+import {journeyForm,wireJourney,losses} from './expedition.js'
 import {waveGuide,advice} from './wave-guide.js'
 import {mission} from './quests.js'
 import {WebApp} from './pwa.js'
@@ -392,11 +393,12 @@ export class HUD{
       else if(page==='atlas')audio.emit('page',1)
       else if(page!=='result')audio.emit('menu')
     }
-    const exitTrip=item('home','Tilbage til min bane','map')
+    const exitTrip=item('home',this.app.journey?'Gem og gå tilbage til min bane':'Tilbage til min bane','map')
     const retryWave=g.state==='lost'?item('waveRetry','Prøv bølgen igen','restart','buy'):''
     const veteran=g.practice||![0,2].includes(g.index)?'':item('veteran','Veteran · '+(g.veteran?'Slå fra':'Kald optog frem for guld'),'fast')
     const body={
-      journey:()=>journeyForm(g),
+      journey:()=>journeyForm(g,this.app.journey),
+      newJourney:()=>journeyForm(g),
       losses:()=>lossReport(g)+close,
       quest:()=>`<small>Kong Kanels udfordring</small>${fairy(8)}
         <h2>${q.name}</h2><small>${g.map.name}</small>
@@ -410,7 +412,7 @@ export class HUD{
       atlas:()=>this.collection.atlas(),
       app:()=>this.web.page(),
       saves:()=>savesPage(this),
-      pause:()=>`<small>Pause · Bølge ${g.wave} af ${g.waveCount}</small><h2>Svenskerne Kommer!</h2>${close}${g.trip?exitTrip:this.web.pauseRow()+practice+choose}${veteran}${g.trip||g.practice?'':item('journey','Københavnerrejsen','map')}${item('handbook','De ni forsvar','help')}${item('book','Bybogen','map')}${item('heroes','Danske helte','star')}${g.practice||g.trip?'':item('quest','Kong Kanels udfordring','star')}${item('guide','Sådan spiller du','help')}${g.practice?item('practice','Start øvebanen forfra','restart'):g.trip?'':again}
+      pause:()=>`<small>Pause · Bølge ${g.wave} af ${g.waveCount}</small><h2>Svenskerne Kommer!</h2>${close}${this.web.pauseRow()+(g.trip?exitTrip:practice+choose)}${veteran}${g.trip||g.practice?'':item('journey','Københavnerrejsen','map')}${item('handbook','De ni forsvar','help')}${item('book','Bybogen','map')}${item('heroes','Danske helte','star')}${g.practice||g.trip?'':item('quest','Kong Kanels udfordring','star')}${item('guide','Sådan spiller du','help')}${g.practice?item('practice','Start øvebanen forfra','restart'):g.trip?'':again}
       ${mixer(audio)}`,
       handbook,
       guide:()=>`<h2>Svenskerne Kommer!</h2>
@@ -439,9 +441,9 @@ export class HUD{
       const dest=b.dataset.page
       if(dest==='close')this.close()
       else if(dest==='waveRetry')this.app.retryWave()
-      else if(dest==='veteran'){g.veteran=!g.veteran;this.close();this.toast(g.veteran?'Veteran · Kald andet optog frem på Christiansborg i bølge 7–9 eller Kastellet i bølge 4–8.':'Veteran slået fra',4200)}
-      else if(dest==='home')this.app.load(g.trip.origin)
-      else if(dest==='travel')this.app.travel({...g.trip,stage:g.trip.stage+1})
+      else if(dest==='veteran'){g.veteran=!g.veteran;if(g.trip)this.app.save();this.close();this.toast(g.veteran?'Veteran · Kald andet optog frem på Christiansborg i bølge 7–9 eller Kastellet i bølge 4–8.':'Veteran slået fra',4200)}
+      else if(dest==='home')this.app.leaveJourney()
+      else if(dest==='travel')this.app.resumeJourney()
       else if(dest==='practice')this.app.practice()
       else if(dest==='leave')this.app.leavePractice()
       else if(dest==='reset'||dest==='next')this.app.load(dest==='reset'?g.index:tour[tour.indexOf(g.index)+1],dest==='reset')
@@ -451,7 +453,7 @@ export class HUD{
       const id=Number(b.dataset.map)
       if(!g.practice&&id===g.index)this.close();else this.app.load(id)
     })
-    if(page==='journey')wireJourney(this.app,modal)
+    if(page==='journey'||page==='newJourney')wireJourney(this.app,modal)
     if(page==='handbook')wireHandbook(modal)
     if(page==='pause')this.syncMixer=wireMixer(this,modal)
     if(page==='saves')wireSaves(this,modal)
