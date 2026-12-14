@@ -5,7 +5,7 @@ description: De fire landsdele, alle 17 steder og deres opgaver i sidste bølge.
 tags: [level-design, architecture, landmarks, campaign]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T17:10:19.903Z
+    at: 2026-12-14T12:31:50.868Z
 sources:
   - id: openwiki-source-fa7dd566ce666c98ed26d300
     resource: repo://research/steder.md
@@ -13,6 +13,8 @@ sources:
     resource: repo://src/campaign.js
   - id: openwiki-source-94799c4e01d976ae4e795b96
     resource: repo://src/collection.js
+  - id: openwiki-source-e5805400b2a7497852ce86f1
+    resource: repo://src/expedition.js
   - id: openwiki-source-7568a58a5196694d0a798326
     resource: repo://src/framing.js
   - id: openwiki-source-945324d469a9bd5bdcf56094
@@ -37,7 +39,7 @@ sources:
     resource: repo://tests/quests.test.js
   - id: openwiki-source-4e276734d0f7a365e7e8ad2b
     resource: repo://tests/touch.test.js
-generated: { by: "codex", at: "2026-12-12T17:10:19.903Z" }
+generated: { by: "codex", at: "2026-12-14T12:31:50.868Z" }
 ---
 
 # Danmarks 17 baner og deres vartegn
@@ -49,6 +51,8 @@ Tryk på skjoldet i spillet eller brug **K**. Vælg et område på kortet. Alle 
 ### Find en placering
 
 På tværs af banerne kan helte og tårne stå frit på græs og flad belægning med plads til hele foden. Mens du placerer, viser en gylden pil et højt sted med ekstra rækkevidde. Sælger du enheden, forsvinder soklen igen. [Kameraet](../../src/framing.js) tager højde for skærmens form, pladsen til knapperne og enhedens skærmhak. Flyt, drej og zoom med [to fingre](../../src/touch.js). På en høj telefon drejer ruten i Rådhusparken ned langs skærmen. Tryk 0 for at få standardudsnittet tilbage efter et træk eller zoom.
+
+Åbn **Københavnerrejsen** fra pausen for at spille Christiansborg, Amalienborg og Kastellet i rækkefølge med én helt og fire valgte forsvar. Rejsen har sin egen opstilling i fanen og forsvinder ved genindlæsning.
 
 ## Fra Slotsholmen til Bornholm
 

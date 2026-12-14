@@ -5,7 +5,7 @@ description: Vælg mellem faste bonusser og aktive tårnevner. Følg Ravdragen o
 tags: [game-design, economy, simulation]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T17:10:19.903Z
+    at: 2026-12-14T12:31:50.868Z
 sources:
   - id: openwiki-source-3d18fc8051c6ea9c6575b5fd
     resource: repo://research/evner.md
@@ -27,6 +27,8 @@ sources:
     resource: repo://src/main.js
   - id: openwiki-source-af19782bf4a623a08a7984d3
     resource: repo://src/placement.js
+  - id: openwiki-source-b6f95766d97314a99986f1f2
+    resource: repo://src/procession.js
   - id: openwiki-source-2ac009d471a48d1ef294e16d
     resource: repo://src/quests.js
   - id: openwiki-source-20a66b609f665f3d13096546
@@ -35,6 +37,8 @@ sources:
     resource: repo://src/ui.js
   - id: openwiki-source-f17dac415363235bca07c2b4
     resource: repo://tests/collection.test.js
+  - id: openwiki-source-18b4b1b7d47750c5cc9c3117
+    resource: repo://tests/procession.test.js
   - id: openwiki-source-7cd02529226e48ae271d6f6c
     resource: repo://tests/quests.test.js
   - id: openwiki-source-c5905cd6a41500e3a102556d
@@ -45,7 +49,7 @@ sources:
     resource: repo://tools/build-menu.mjs
   - id: openwiki-source-f003df9e84f32e6129d751a9
     resource: repo://tools/strategies.mjs
-generated: { by: "codex", at: "2026-12-12T17:10:19.903Z" }
+generated: { by: "codex", at: "2026-12-14T12:31:50.868Z" }
 ---
 
 # Tårne, økonomi og balance
@@ -77,6 +81,8 @@ I **Pause → De ni forsvar** kan du sammenligne alle kortene. Prøv at slå Sne
 ## Hvad køber du for de sidste 150 guld?
 
 Tivolikanonen og Livgarden koster tilsammen 200 af de 350 guld, du starter med. Vælger du Snedronningen, opholder fjenderne sig længere i svinget. Rådhusklokken giver de andre tårne mere fart. Den Kgl. Mønt bruger hele resten af beløbet og en byggeplads på at tjene guld til senere. Du kan sælge igen, men får kun en del af pengene tilbage.
+
+På kortet for Den Kgl. Mønt viser beskrivelsen, hvor meget den kan tjene på første niveau inden finalen. En bølge i gang tæller ikke med ved nybyggeri.
 
 ## Hvor kommer valgene fra?
 
@@ -118,6 +124,8 @@ Kør `node tools/strategies.mjs` og `node tools/strategies.mjs --sekund=16`. Hve
 Ved aktivering efter 16 sekunder beholdt Tycho Brahe oprindeligt alle liv i 44 af 45 opstillinger. I den nye prøve med helte på banen, lavere tempo og mindre rækkevidde nåede han 38. De øvrige tre klarede hver 37. Ved 8 sekunder klarede Holger 38, Bohr 36, Andersen 40 og Brahe 39. Forsøgene måler både den valgte helts automatiske virkninger og den blå knap.
 
 [Simulatoren](../../tools/strategies.mjs) bruger de samme regler som browseren. Den viser effekten af konkrete valg. Den kan ikke forudsige en ny spillers sejrsrate. En god næste prøve er at se, om en spiller efter to forsøg kan udpege nabotårnene og regne ud, hvornår det er for sent at købe Den Kgl. Mønt.
+
+På Christiansborg er syvende bølge delt i ni og femten. I veteranudfordringen kan du kalde andet optog frem. Bonussen er tre guld pr. resterende spilsekund rundet op. Du får ingen nye aktiveringer ved at kalde frem.
 
 ## Hvad viser de nye prøver?
 

@@ -59,6 +59,7 @@ npm run dev
 
 - [Fra bygningsdata til miniaturebyer](docs/udvikling.md#arkitektur-og-kilder) · [SolidCraft-modeller](research/geometri.md)
 - [Spildesign og balance](research/spildesign.md) · [Helte og evner](research/evner.md) · [De svenske replikker](src/replikker.js)
+- [Hvad kan vi lære af Bloons TD 6?](research/tower-defense.md) · [527 simulerede spil](tools/boelgeproeve.mjs)
 - [Musik og lydeffekter](research/lyd.md) · [Test og udvikling](docs/udvikling.md) · [Projektets wiki](openwiki/quickstart.md)
 
 ## Licens

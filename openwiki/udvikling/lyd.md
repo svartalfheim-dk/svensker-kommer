@@ -5,18 +5,24 @@ description: Hør banens melodi i pausen og find de 41 optagelser, deres kilder 
 tags: [audio, music, web-audio, performance]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T17:10:19.903Z
+    at: 2026-12-14T12:31:50.868Z
 sources:
   - id: openwiki-source-4a06cca645fd77f106b3ba64
     resource: repo://research/lyd.md
   - id: openwiki-source-77eb844581afe21436756ee8
     resource: repo://src/audio.js
+  - id: openwiki-source-83de4b77bffb9021e224cd5f
+    resource: repo://src/battle-hud.js
+  - id: openwiki-source-d677b01fbcd0b07ac8c82777
+    resource: repo://src/formation.js
   - id: openwiki-source-677bca0bf1c40c06e51fe737
     resource: repo://src/fx.js
   - id: openwiki-source-d108f687449b962ddcdaeba8
     resource: repo://src/main.js
   - id: openwiki-source-8634fadd8036282804bce28c
     resource: repo://src/mixer.js
+  - id: openwiki-source-b6f95766d97314a99986f1f2
+    resource: repo://src/procession.js
   - id: openwiki-source-cb46fc3b77d8bf858bdde4ad
     resource: repo://src/replikker.js
   - id: openwiki-source-875b22b6abb228b5a11bf1bb
@@ -31,7 +37,7 @@ sources:
     resource: repo://tests/audio.test.js
   - id: openwiki-source-3763285c7792f227f692030e
     resource: repo://tests/replikker.test.js
-generated: { by: "codex", at: "2026-12-12T17:10:19.903Z" }
+generated: { by: "codex", at: "2026-12-14T12:31:50.868Z" }
 ---
 
 # Fire melodier og lyden af en bølge
@@ -70,6 +76,10 @@ Spillet viser højst tre bobler i en bølge, én ad gangen. De har samme læseti
 ## Fra puls til Ravdrage
 
 Placering og de to træningstrin har hver deres korte signal. Pulsen kan gentages ofte og er derfor dæmpet. Der er særskilte signaler til hver af de 13 områdeevner og til de ni aktive tårne. Tre vingeslag følger dragen til vejrs. Når [Ravdragen](../../src/evner.js) rammer en flok, følger vind og klokke dens position i stereobilledet. [Spillets lys](../../src/fx.js) følger dragens snude og halespids.
+
+Figurerne går forskudt af hinanden. Taleboblerne følger figurernes synlige placering i de to rækker.
+
+Finalens konge kalder på fire Fikaløbere ved halvt liv. Et klokkesignal og en nedtælling varsler ankomsten tre spilsekunder i forvejen. Løberne kommer fra den eksisterende kø.
 
 ## Afprøvning
 

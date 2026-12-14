@@ -1,3 +1,4 @@
+import {parade,prepareMarch,marchTick,summon} from './procession.js'
 export {heroSkills,towerSkills} from './evner.js'
 import {pressBurst,pressTower,startSkills,endSkills,tickSkills,defeatBonus} from './evner.js'
 import {groundSite,locateGround,claimPad,copyPad} from './placement.js'
@@ -145,7 +146,7 @@ export class Game {
     this.pads=this.map.pads.map(([x,z,y=0],i)=>({x,z,y,i,tower:null,hero:false}))
     this.pendingSite=null
     this.heroPad=-1;this.heroXP=0
-    this.queue=[];this.hero=0;this.used=false;this.payout=0
+    this.reserve=0;this.leaks=[];this.queue=[];this.hero=0;this.used=false;this.payout=0
     this.resetPower()
     startSkills(this)
   }
@@ -183,7 +184,7 @@ export class Game {
   }
   castTower(i){return pressTower(this,i)}
   get power(){return powers[this.hero]}
-  get canChoose(){return this.wave===1&&this.state==='ready'}
+  get canChoose(){return !this.trip&&this.wave===1&&this.state==='ready'}
   chooseHero(id){
     if(!this.canChoose||!Number.isInteger(id)||!powers[id])return false
     this.hero=id;this.syncSupport();return true
@@ -228,12 +229,25 @@ export class Game {
     return ''
   }
   price(type){return towers[type].cost-(isAttack(type)?this.discount:0)}
-  get formation(){return mønstre[formationFor(this.index,this.wave)]}
-  get preview(){return lineUp(this.index,this.wave)}
+  get plan(){return parade(this.index,this.wave,lineUp(this.index,this.wave))}
+  get formation(){return this.plan.name??mønstre[formationFor(this.index,this.wave)]}
+  get preview(){return this.plan.queue}
+  get newTroop(){
+    return [...this.preview].find(id=>!waves.slice(0,this.wave-1).some(w=>w.includes(id)))
+  }
   get waveCount(){return total}
-  get remaining(){return this.queue.length+this.enemies.length}
+  get remaining(){return this.queue.length+this.enemies.length+this.reserve}
+  callNext(){
+    if(!this.veteran||this.state!=='running'||!(this.breakLeft>0))return false
+    const bonus=Math.ceil(this.breakLeft*3)
+    this.breakLeft=this.wait=0
+    this.coins+=bonus
+    this.event('early',bonus)
+    return true
+  }
   get done(){return this.state==='won'||this.state==='lost'}
   build(i,type){
+    if(this.trip&&!this.trip.types.includes(type))return false
     if(this.done||!Number.isInteger(type)||!towers[type]||this.coins<this.price(type))return false
     const p=claimPad(this,i,type)
     if(!p)return false
@@ -278,7 +292,7 @@ export class Game {
     this.pendingSite=null
     startSkills(this)
     this.state='running'
-    this.queue=[...this.preview]
+    prepareMarch(this)
     this.spent=0;this.buff=0;this.used=false;this.payout=0
     for(const p of this.pads)if(p.tower?.type===5)p.tower.deposit=p.tower.stats.income
     this.event('start')
@@ -377,10 +391,13 @@ export class Game {
     }
   }
   spawn(d=0){
-    const type=this.queue.shift(), stats=troops[type]
+    const type=this.queue.shift(), final=type==='b'&&this.wave===10
+    this.sent++
+    const stats=final?{...troops.b,hp:troops.b.hp*1.35,bounty:troops.b.bounty*2}:troops[type]
     const hp=Math.round(stats.hp*this.map.factor*(1+.102*(this.wave-1)+.0065*(this.wave-1)**2)*(type==='b'&&this.wave===5?.55:1))
     const e={id:this.nextId++,type,stats,hp,max:hp,d,slow:0,stop:0,push:0,duck:0,flash:0,mark:0,echo:0,magnet:0,furrow:0,gust:0,sun:0,...this.route.at(d)}
     if(this.furrows>0&&type!=='b'){e.furrow=4+2*this.heroRank;this.furrows--}
+    if(final)this.boss=e
     this.enemies.push(e)
   }
   strike(p,extra=false){
@@ -442,8 +459,7 @@ export class Game {
   tick(dt){
     if(this.state!=='running'||!Number.isFinite(dt)||dt<=0)return
     this.buff=Math.max(0,this.buff-dt);this.time+=dt;this.spent+=dt
-    this.wait-=dt
-    if(this.queue.length&&this.wait<=0){this.spawn();this.wait=.76-this.wave*.026}
+    marchTick(this,dt)
     for(const e of this.enemies){
       e.flash-=dt;e.slow-=dt
       if(e.slow<=0)e.mult=1
@@ -480,6 +496,9 @@ export class Game {
       if(t.chime>0)t.chime=Math.max(0,t.chime-dt)
       if((t.cd-=dt*rate)<=0)this.strike(p)
     }
+    summon(this)
+    const attackers=this.pads.filter(p=>isAttack(p.tower?.type))
+    for(const e of this.enemies)if(e.hp>0&&attackers.some(p=>distance(e,p)<this.range(p.tower)))e.lastCover=e.d
     this.enemies=this.enemies.filter(e=>{
       if(e.hp<=0){
         this.coins+=e.stats.bounty;this.kills++;this.event('coin',e)
@@ -493,7 +512,9 @@ export class Game {
       }
       if(e.d>=this.route.length){
         e.loss=Math.max(0,e.stats.cost-this.shield-(e.pardon||0));this.shield=0
-        this.lives=Math.max(0,this.lives-e.loss)
+        e.loss=Math.min(this.lives,e.loss)
+        this.leaks.push({type:e.type,loss:e.loss,cover:e.lastCover})
+        this.lives-=e.loss
         if(e.magnet>0)this.buff=0
         this.event('leak',e)
         return false
@@ -503,6 +524,7 @@ export class Game {
     if(!this.lives){this.state='lost';this.finishPower();this.event('end');return}
     if(this.remaining)return
     this.finishPower()
+    for(const p of this.pads)if(p.tower?.type===6){p.tower.heat=0;p.tower.focus=null}
     if(this.heroPad>=0){
       this.heroXP++
       this.syncSupport()

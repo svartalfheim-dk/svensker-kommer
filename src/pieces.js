@@ -1,3 +1,4 @@
+import {marchPosition} from './formation.js'
 import * as T from 'three'
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import {kit,PI,TAU,sin,cos,ink,red,milk,gold,stone,canvas,texture} from './kit.js'
@@ -322,7 +323,7 @@ export class Pieces{
     })
     const shadow=new T.Mesh(disk,this.shade);shadow.scale.setScalar(1.48);shadow.position.y=.018
     group.add(body,shadow)
-    group.scale.setScalar(bodyScale[type])
+    group.scale.setScalar(e===this.game.boss?2*bodyScale.s:bodyScale[type])
     const bars=[0,1].map(i=>{const b=new T.Mesh(bar,this.mats[i]);this.scene.add(b);b.renderOrder=10+i;return b})
     this.scene.add(group)
     return {group,body,boots,bars,rider}
@@ -403,15 +404,15 @@ export class Pieces{
       const transformed=e.duck>0
       if(transformed&&!m.duck){
         m.duck=figure('cad6')
-        m.duck.scale.setScalar(1.16/bodyScale[e.type])
+        m.duck.scale.setScalar(1.16/m.group.scale.x)
         m.group.add(m.duck)
       }
       if(m.duck)m.duck.visible=transformed
       m.body.visible=!transformed
       if(transformed){m.duck.rotation.z=.12*sin(t*9);m.duck.position.y=.044+.055*Math.abs(sin(t*9))}
       const walk=g.state==='running',phase=(walk?e.d*5.6:t*3.1)+e.id*1.5
-      const step=e.stop>0?0:sin(phase), side=e.id%2===0?.19:-.19
-      m.group.position.set(e.x+side*cos(e.rot),.025,e.z-side*sin(e.rot))
+      const step=e.stop>0?0:sin(phase), pos=marchPosition(e)
+      m.group.position.set(pos.x,.025,pos.z)
       m.group.rotation.y=e.rot
       m.body.position.y=(m.rider?.55:0)+Math.abs(step)*(walk?.105:.045)
       m.body.rotation.z=step*(walk?.085:.04)
@@ -424,7 +425,7 @@ export class Pieces{
         if(!b.visible)continue
         if(j)b.material=this.mats[e.mark>0?4:e.echo>0||e.magnet>0?7:e.furrow>0?6:e.sun>0?5:e.slow>0?2:ratio<.25?3:1]
         b.quaternion.copy(cam.quaternion)
-        b.position.copy(m.group.position);b.position.y+=transformed?1.82:(m.rider?2.54:2.08)*bodyScale[e.type]
+        b.position.copy(m.group.position);b.position.y+=transformed?1.82:(m.rider?2.54:2.08)*m.group.scale.x
         b.translateX((ratio-1)*.55);b.scale.set(1.1*ratio+.07*(1-j),j?1:1.56,1)
       }
     }

@@ -36,6 +36,7 @@ function active(g,i,type){
   return g.pads[i].tower
 }
 function clear(g){
+  g.reserve=0
   g.queue=[]
   for(const e of g.enemies)e.hp=0
   g.tick(1/60)

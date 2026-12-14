@@ -1,4 +1,10 @@
+import {marchPosition} from './formation.js'
 import {towers,powers} from './game.js'
+
+function projectTarget(view,target,y){
+  const pos=marchPosition(target)
+  return view.project(pos.x,y,pos.z)
+}
 
 const spellLife={placeHero:.93,trainHero:1.04,pulse:.56,burst:1.04,cast:1.08,dragon:.46}
 const tau=Math.PI*2
@@ -34,18 +40,18 @@ export class Effects{
     if(name==='income')puff({name,x:d.x,y:d.y+2.6,z:d.z,text:'+'+d.value},1.6)
     if(name==='buff'){
       const spots=d.affected
-      puff({name,hero:d.hero,spots:spots.map(o=>({x:o.x,z:o.z,y:(o.y||0)+1.2}))},.91)
+      puff({name,hero:d.hero,spots:spots.map(o=>({...marchPosition(o),y:(o.y||0)+1.2}))},.91)
     }
     if(name==='start'||name==='end')this.items=this.items.filter(q=>q.name!=='quip')
     if(name==='quip')puff({name,actor:d.actor,text:d.text},d.life)
-    if(name==='coin'||name==='build'||name==='sell')puff({name,x:d.x,y:d.y||.25,z:d.z,text:name==='coin'?'+'+d.stats.bounty:''},.74)
+    if(name==='coin'||name==='build'||name==='sell')puff({name,...marchPosition(d),y:d.y||.25,text:name==='coin'?'+'+d.stats.bounty:''},.74)
     if(name==='shot'){
       if(this.items.length>=36)return
       let {p,hit,first}=d
       const type=p.tower.type
       const from={x:p.x,y:p.y+[1.8,1.86,2.38,3.23,0,0,2.4,1.88,2.1][type],z:p.z}
       if(type===2)puff({name:'freeze',...from,r:p.tower.stats.range},.6)
-      else puff({name:'shot',from,to:(type===3||type===8?hit:[first]).map(e=>({x:e.x,y:.82,z:e.z})),type},[.23,.43,.42,.29,0,0,.32,.54,.52][type])
+      else puff({name:'shot',from,to:(type===3||type===8?hit:[first]).map(e=>({...marchPosition(e),y:.82})),type},[.23,.43,.42,.29,0,0,.32,.54,.52][type])
     }
   }
   render(dt){
@@ -68,7 +74,7 @@ export class Effects{
         return true
       }
       ctx.save()
-      ctx.globalAlpha=Math.min(1,(1-t)*2.8)
+      ctx.globalAlpha=Math.min(1,(1-t)*2.8)*(v.game.enemies.length>=14&&!q.spell ? .52 : 1)
       if(q.spell){
         ctx.lineCap=ctx.lineJoin='round'
         if(q.name==='dragon')dragonLight(ctx,v,q,t)
@@ -171,7 +177,7 @@ export class Effects{
 }
 
 function drawBubble(ctx,v,{actor,text,t,life}){
-  const pos=v.project(actor.x,4.52,actor.z)
+  const pos=projectTarget(v,actor,4.52)
   const x=Math.round(pos.x),y=Math.round(pos.y)
   if(x<0||x>v.w||y<0||y>v.h)return
   ctx.save()
@@ -320,7 +326,7 @@ function spell(ctx,v,q,t){
     const f=clamp(t*2.3)
     const start=v.project(p.x,p.y+1,p.z)
     for(const s of spots){
-      const b=v.project(s.x,(s.y||0)+.69,s.z)
+      const b=projectTarget(v,s,(s.y||0)+.69)
       const x=start.x+(b.x-start.x)*f
       const y=start.y+(b.y-start.y)*f-Math.sin(Math.PI*f)*u*.6
       const size=w*(2.6-Math.abs(t-.45)*2)
@@ -329,7 +335,7 @@ function spell(ctx,v,q,t){
     }
     return
   }else{
-    const points=spots.map(s=>v.project(s.x,(s.y||0)+(s.tower?1.95:.68),s.z))
+    const points=spots.map(s=>projectTarget(v,s,(s.y||0)+(s.tower?1.95:.68)))
     if(cast)towerMagic(ctx,v,q,points,origin,focus,t,w)
     else heroMagic(ctx,v,q,points,origin,focus,t,w)
     for(let i=0;i<points.length;i++){
@@ -514,7 +520,7 @@ function dragonLight(ctx,v,q,t){
     q.from={x,y,z}
   }
   const a=v.project(q.from.x,q.from.y,q.from.z)
-  const aim=q.spots[0],b=v.project(aim.x,.77,aim.z)
+  const aim=q.spots[0],b=projectTarget(v,aim,.77)
   const end=clamp(.19+t*3.69),start=clamp((t-.28)*1.8)
   const dx=b.x-a.x,dy=b.y-a.y
   const x=a.x+dx*end,y=a.y+dy*end
@@ -534,7 +540,7 @@ function dragonLight(ctx,v,q,t){
   }
   if(t>.18){
     const age=(t-.18)/.82
-    ripple(ctx,v,v.project(aim.x,.2,aim.z),q.radius||1.7,age,'#ff982d')
+    ripple(ctx,v,projectTarget(v,aim,.2),q.radius||1.7,age,'#ff982d')
     for(let i=0;i<9;i++){
       const x=b.x+u*Math.cos(i*2.4)*age*1.4
       const y=b.y+u*age*(2.4*age-1.6-(i%3)*.87)

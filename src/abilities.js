@@ -12,15 +12,21 @@ const action=(id,label,used)=>`<button id="${id}" class="magic" ${used?'disabled
 
 function heroPanel(g,p){
   const rank=g.heroRank,s=heroSkills[g.hero],ready=g.state==='ready',next=rank===1?3:7
+  const local=skillTargets(g,-1).length
+  const count=g.hero===7?Math.min(5,local):local
+  const enemyCount=g.enemies.filter(e=>e.hp>0).length
+  const scope=['Forrest på vejen','Forrest på vejen','Hele banen','Hele banen','Bagest på vejen','Ved fronten','Byggeri','Ved udgangen','Forrest på vejen','Hele banen','Ved fælles mål','Stærkeste mål','Hele banen'][g.hero]
+  const limit=[3+2*rank,3+3*rank,enemyCount,null,null,null,null,null,3+2*rank,enemyCount,null,1,null][g.hero]
+  const now=ready||g.used||limit==null?'':' '+Math.min(limit,enemyCount)+' mål nu.'
   const step=(level,label,text)=>`<div class="step ${rank>=level?'learned':''}"><i>${level}</i><div><b>${label}</b> ${text}</div></div>`
   return `${close}<small>Helt · Niveau ${rank}${p.y?' · Tagplads':''}</small>
     <h3>${helte[g.hero].navn}</h3>
     <p>Radius ${pretty(g.heroRadius)} · Hvert 1,65 sekund rammer pulsen op til ${rank>=2&&g.hero===1?'fem':'tre'} for ${3+3*rank} skade hver.</p>
-    ${step(1,g.power.name+' · Aktiv',g.power.describe(rank-1))}
+    ${step(1,g.power.name+' · '+scope,g.power.describe(rank-1)+now)}
     ${step(2,s.passive+' · Fast',s.passiveDesc)}
-    ${step(3,s.burst+' · Område',s.burstDesc)}
+    ${step(3,s.burst+' · Ved helten',s.burstDesc+(ready?'':' '+count+' mål i cirklen nu.'))}
     ${rank<3?`<div class="xp"><span style="width:${100*g.heroXP/next}%"></span></div>
-      <p>${g.heroXP} / ${next} erfaring · +1 pr. bølge</p>
+      <p>${g.heroXP} / ${next} erfaring · Næste niveau om ${next-g.heroXP} ${next-g.heroXP===1?"bølge":"bølger"}</p>
       ${ready?`<button class="buy" id="train" data-cost="${g.trainCost}">Træn til niveau ${rank+1} ${cost(g.trainCost)}</button>`:''}`:''}
     ${ready?`<div class="hero-controls"><button id="moveHero">Flyt gratis</button><button id="roster">${g.canChoose?'Skift helt':'Heltebogen'}</button></div>`:
     action('rallyNow',g.power.name,g.used)+(rank===3?action('burstNow',s.burst,g.burstUsed):'')}`
@@ -35,13 +41,14 @@ function towerPanel(g,p){
     `Skade ${t.hit} · Rækkevidde ${pretty(g.range(a))}${a.boost?'<br>Rådhusklokken giver +'+Math.round(a.boost*100)+' % tempo':''}`
   const effect=a.type===2?'Frost · −'+Math.round(100*(1-t.slow))+' % fart':
     a.type===3?'Lyn til '+t.jumps+' mål':
+    a.type===6?'Varme · '+a.heat+' / '+(t.tier===3?8:4)+' · '+(g.enemies.find(e=>e.id===a.focus)?.stats.name??'Intet mål')+' · Nulstilles ved målskift':
     a.type===7?'Rune · +'+Math.round(t.rune*100)+' % skade':
     a.type===8?'Skubber op til '+(t.tier+2)+' mål':''
   const choice=a.rank===1?`<p class="next-rank">${s.second}</p>
     <button class="buy" id="upgrade" data-cost="${t.upgrade}">Opgradér til niveau 2 ${cost(t.upgrade)}</button>`:
-    a.rank===2?`<small>Vælg én vej til niveau 3</small>
+    a.rank===2?`<small>Niveau 3 · Vælg én vej</small>
       ${buy('upgrade','Fast bonus',s.master,t.max)}
-      ${buy('specialize','Aktiv · 1 pr. bølge',s.active,s.activeDesc)}`:
+      ${buy('specialize','Delt · 1 pr. type pr. bølge',s.active,s.activeDesc+' Du beholder specialet fra niveau 2.')}`:
     a.path===1?`<small>Aktiv · 1 pr. type pr. bølge</small><h3>${s.active}</h3><p>${s.activeDesc}</p>
       ${live?action('castNow','Aktivér '+s.active,!g.canCast(p.i)):''}`:
     `<small>Fast bonus · ${s.master}</small><p>${t.max}</p>`
@@ -89,11 +96,14 @@ export function signals(h){
   h.nextSignal=g.spent+.10
   for(const b of bar.children){
     if(b.disabled)continue
-    const available=skillTargets(g,+b.dataset.skill).length>0
+    const hero=+b.dataset.skill===-1
+    const n=skillTargets(g,+b.dataset.skill).length
+    const available=n>0
     const label=b.querySelector('small')
-    if(label.textContent&&available===b.classList.contains('ready'))continue
+    const status=available?(hero?'Klar · '+(g.hero===7?Math.min(n,5):n)+' mål':'Klar'):'Venter'
+    if(label.textContent===status)continue
     b.classList.toggle('ready',available)
-    label.textContent=available?'Klar':'Venter'
+    label.textContent=status
     b.setAttribute('aria-label',b.querySelector('b').textContent+' · '+label.textContent)
   }
 }

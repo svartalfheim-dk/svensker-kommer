@@ -15,7 +15,8 @@ import {heroSkills,towerSkills} from './evner.js'
 import {loadPieces} from './pieces.js'
 import {loadVest} from './vest.js'
 import {loadOest} from './oest.js'
-import {readProgress,loadRound,checkpoint} from './progress.js'
+import {itinerary} from './expedition.js'
+import {readProgress,loadRound,checkpoint,roundState} from './progress.js'
 import {View} from './render.js'
 import {pinchCamera,watchViewport} from './touch.js'
 import {getSpire} from './kit.js'
@@ -69,6 +70,23 @@ class App{
     if(fresh)this.save()
     try{localStorage.setItem('sk-senest',index)}catch{}
   }
+  travel(trip){
+    const g=loadRound(itinerary[trip.stage],null,(type,data)=>this.event(type,data))
+    g.hero=trip.hero
+    g.trip=trip
+    g.before=roundState(g)
+    this.show(g)
+  }
+  retryWave(){
+    const old=this.game
+    if(!old.before||old.state!=='lost'||old.practice)return
+    const g=loadRound(old.index,old.before,(type,data)=>this.event(type,data))
+    g.trip=old.trip
+    g.veteran=old.veteran
+    if(!g.trip)this.sessions[g.index]=g
+    this.show(g)
+    this.save()
+  }
   show(game){
     this.hud.collection.end()
     this.hud.page=null
@@ -91,7 +109,7 @@ class App{
   }
   save(){
     const g=this.game
-    if(g.practice)return
+    if(g.practice||g.trip)return
     if(g.done||g.state==='ready'||!g.spent){
       this.progress[g.index]=checkpoint(g)
       this.hud.web.sync()
@@ -101,7 +119,10 @@ class App{
   event(type,data){
     const g=this.game
     if(type==='start'||type==='clear'||type==='end')this.soundScene()
-    if(!g.practice)trackMission(g,type)
+    if(type==='clear'&&!g.practice)g.before=roundState(g)
+    if(!g.practice&&!g.trip)trackMission(g,type)
+    if(type==='early')this.hud.toast('Optoget kommer nu! +'+data+' guld')
+    if(type==='relief')this.hud.toast('Fire Fikaløbere ved indgangen!')
     this.fx.emit(type,data)
     this.audio.emit(type,data)
     if(type==='clear'||type==='start'||type==='end'||g.state==='ready'&&['build','sell','trainHero','placeHero'].includes(type))this.save()
@@ -121,12 +142,17 @@ class App{
       if(!g.practice)this.hud.toast(`Bølge ${g.wave-1} klaret!  +${data} guld`+extra,2500)
     }
     if(type==='leak')this.hud.toast(data.loss===0?'Dronning Dagmar reddede dine liv!':`${data.stats.name} slap igennem!  −${data.loss??data.stats.cost} liv`,1200)
-    if(!g.practice&&type==='start'&&g.wave>1){
-      let next=g.preview.includes('b')?'Kong Kanel angriber!':g.preview.includes('v')?'Skjoldbærere på vej!':'Her kommer fikaløberne!'
+    if(!g.practice&&type==='start'&&g.wave>1&&g.wave!==10){
+      const next=g.plan.name|| (g.preview.includes('b')?'Kong Kanel angriber!':g.preview.includes('v')?'Skjoldbærere på vej!':'Her kommer fikaløberne!')
       this.hud.toast(next)
     }
     if(type==='buff'&&!g.practice)this.hud.toast(g.power.name+'! '+g.power.role+'.',1400)
     if(type==='end'&&g.practice){
+      this.audio.fanfare(g.state==='won')
+      this.hud.open('result')
+      return
+    }
+    if(type==='end'&&g.trip){
       this.audio.fanfare(g.state==='won')
       this.hud.open('result')
       return
@@ -160,7 +186,7 @@ class App{
         if(this.game.waiting||this.game.state!=='running')break
       }
       const line=this.banter.next(this.game,dt)
-      if(line){
+      if(line&&!(this.game.fika>0)){
         this.fx.emit('quip',line)
         this.audio.emit('quip',line)
       }

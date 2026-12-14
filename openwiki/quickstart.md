@@ -5,7 +5,7 @@ description: Begynd med øvebanen, lær at bygge under bølgens pause, og gå vi
 tags: [quickstart, denmark, tower-defense]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T23:08:50.891Z
+    at: 2026-12-14T12:31:50.868Z
 sources:
   - id: openwiki-source-06fcc74a77d8f3c58a207e2f
     resource: repo://docs/spilguide.md
@@ -43,6 +43,8 @@ sources:
     resource: repo://src/saves.js
   - id: openwiki-source-6eee6a84301809a2ccd46dea
     resource: repo://src/ui.js
+  - id: openwiki-source-3350ab70587f9687d9a90417
+    resource: repo://src/wave-guide.js
   - id: openwiki-source-f17dac415363235bca07c2b4
     resource: repo://tests/collection.test.js
   - id: openwiki-source-c1e49d3acc0d26972a2e5b40
@@ -53,7 +55,7 @@ sources:
     resource: repo://tools/practice.mjs
   - id: openwiki-source-da38d7a15473edf5bbb0a3db
     resource: repo://tools/skills.mjs
-generated: { by: "codex", at: "2026-12-12T23:08:50.891Z" }
+generated: { by: "codex", at: "2026-12-14T12:31:50.868Z" }
 ---
 
 # Find rundt i Svenskerne Kommer!
@@ -90,6 +92,8 @@ Skjoldet eller **K** åbner Danmarkskortet med 17 baner fordelt på fire område
 
 I første bølge kan du se to svenskere svare hinanden. I anden bølge kommenterer de stedet. Vil du læse flere, så tryk på bølgetælleren. Der får du en replik fra hver type. [Læs om taleboblerne](udvikling/lyd.md#hvad-siger-svenskerne) eller se [alle replikker](../src/replikker.js).
 
+Placér din helt for at åbne første bølge. Når en ny type melder sig fra anden bølge, vises et kort råd inden start. I bølgeoversigten er prisen i liv det, du mister, hvis én af typen slipper igennem.
+
 ## Hør musikken
 
 Tryk på **Byg forsvar**, åbn **Pause** og tryk **Lyt**. Her kan du justere styrken på musik og effekter hver for sig. Prøv at lytte før og efter start på bølge 5. Der kommer ekstra horn og rytme i kampen. [Lytteguiden](../research/lyd.md) viser, hvor de gratis optagelser kommer fra.
@@ -99,6 +103,8 @@ Tryk på **Byg forsvar**, åbn **Pause** og tryk **Lyt**. Her kan du justere sty
 Byg Solvognen, og opgradér den til niveau 2. Tryk på den igen og vælg **Ravdrage**. Når en bølge er i gang, kan du bruge den ekstra knap med byggemenuen lukket. Hold øje med ordet **Klar**. Tryk, når en tæt gruppe nærmer sig. Du har én flyvning pr. bølge.
 
 Tryk på helten mellem bølgerne. Flyt gratis, eller betal for den erfaring, der mangler til næste niveau. Efter tre bølger får du automatisk en bonus og efter syv en områdeevne, hvis du ikke allerede har trænet. Brug **E** eller tryk på den nye knap, når fjenderne er i cirklen.
+
+Efter et nederlag kan du vælge **Prøv bølgen igen**. Det fører dig tilbage til før indkøbene i den tabte bølge. For en ældre gemt runde uden denne historik er udgangspunktet den gemte opstilling.
 
 ## Sådan fortsætter du
 

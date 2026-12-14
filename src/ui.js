@@ -1,3 +1,6 @@
+import {battleUI,battleStatus,lossReport} from './battle-hud.js'
+import {itinerary,journeyForm,wireJourney,losses} from './expedition.js'
+import {waveGuide,advice} from './wave-guide.js'
 import {mission} from './quests.js'
 import {WebApp} from './pwa.js'
 import {savesPage,wireSaves} from './saves.js'
@@ -38,8 +41,10 @@ export class HUD{
       </header>
       <aside id="camera"><button id="bun" class="plate square" title="Kong Kanels udfordring (O)" aria-label="Kong Kanels udfordring">${fairy(8)}</button>${btn('plus','Zoom ind (+)')}${btn('minus','Zoom ud (−)')}${btn('center','Nulstil kamera (0)')}</aside>
       ${practiceUI}
+      ${battleUI}
       <div id="toolbar">
         ${buildMenu()}
+        <div id="wave-guide" class="plate" role="status" hidden></div>
         <div id="placement" class="plate" role="status" hidden></div>
         <div id="skills" aria-label="Aktive evner" hidden></div>
         <div id="actions"><button id="hero" class="plate" aria-label="Helte"></button><button id="speed" class="plate" title="Skift tempo (F)"></button>
@@ -48,6 +53,8 @@ export class HUD{
       </div>
       <div id="tools" class="plate" hidden></div>`
     wireBuildMenu(this)
+    $('#march button').onclick=()=>this.g.callNext()
+    $('#casualties').onclick=()=>this.open('losses')
     wireCoach(this)
     $('#resume-wave').onclick=()=>this.cancel()
     $('#hero').onclick=()=>this.g.heroPad<0?(this.g.practice?this.beginPlacement():this.open('heroes')):this.select(this.g.heroPad)
@@ -89,7 +96,7 @@ export class HUD{
     }
     this.cancel()
     if(g.state==='ready'){
-      g.start()
+      g.start();this.range()
       if(!g.pads.some(p=>p.tower))this.toast('Tryk på Byg forsvar eller direkte på en fri flade.',3600)
     }else if(g.state==='running'&&!g.rally()&&!g.used)this.toast(g.rallyBlock||'Vent på de næste svenskere.')
     this.stats()
@@ -104,11 +111,13 @@ export class HUD{
     this.cards.forEach(b=>b.classList.remove('later'))
     showMenu(this,false)
     $('#bun').classList.toggle('complete',this.app.buns.has(g.index))
-    $('#level small').textContent=g.practice?g.map.name:'Bane '+numberFor(g.index)+' / '+maps.length
+    $('#deck').classList.toggle('journey',!!g.trip)
+    this.cards.forEach((card,i)=>card.hidden=!!g.trip&&!g.trip.types.includes(i))
+    $('#level small').textContent=g.trip?'Rejse '+(g.trip.stage+1)+' / 3':g.practice?g.map.name:'Bane '+numberFor(g.index)+' / '+maps.length
     $('#level strong').textContent=g.practice?'Øvebane':g.map.name
-    $('#level').title=g.map.name+' · Vælg bane (K)'
-    $('#level').setAttribute('aria-label',g.map.name+' · Vælg bane')
-    $('#points').innerHTML='<div id="range" hidden></div><div id="ghost" hidden></div>'
+    $('#level').title=g.map.name+(g.trip?' · Rejsepause':' · Vælg bane (K)')
+    $('#level').setAttribute('aria-label',$('#level').title)
+    $('#points').innerHTML='<svg id="coverage" aria-hidden="true" hidden><path clip-path="url(#reach)"/><clipPath id="reach"><ellipse/></clipPath></svg><div id="range" hidden></div><div id="ghost" hidden></div>'
     this.pads=[]
     this.field=new Field(this)
     this.last='';this.heroState=''
@@ -132,6 +141,7 @@ export class HUD{
   get inspecting(){return this.g?.state==='running'&&(this.deckOpen||this.spot>=0||this.picked>=0)}
   stats(){
     let g=this.g,s=this.app.speed
+    battleStatus(this)
     const key=[g.lives,g.coins,g.wave,g.state,s,Math.ceil(g.buff),g.used,g.remaining,g.powerStatus,g.hero,g.heroPad,g.heroXP,this.placing,this.spot,g.burstUsed,g.task,...g.casts].join()
     if(g.state==='running')signals(this)
     if(this.last===key)return
@@ -139,7 +149,7 @@ export class HUD{
     const heroState=[g.hero,g.canChoose,g.heroRank,g.heroPad].join()
     if(this.heroState!==heroState){this.collection.refresh();this.heroState=heroState}
     tray(this)
-    if(this.g.hero===3)this.range()
+    if(this.g.hero===3||g.state!=='running')this.range()
     $('#health').textContent=g.lives
     $('#balance').textContent=g.coins
     const stopped=this.inspecting||g.waiting
@@ -153,6 +163,11 @@ export class HUD{
     a.classList.toggle('rally',!ready)
     a.disabled=!ready&&g.used
     const needsHero=ready&&g.heroPad<0
+    const guide=$('#wave-guide')
+    const tip=!this.deckOpen&&!this.placing&&this.picked<0&&this.spot<0&&waveGuide(g)
+    guide.hidden=!tip
+    if(tip)guide.innerHTML='<b>'+tip[0]+'</b>'+tip[1]
+    a.classList.toggle('first-step',!!tip&&g.wave===1)
     a.innerHTML=this.placing?svg('close')+'Annullér':needsHero?svg('flag')+(this.pending||g.pads[this.spot]&&!g.pads[this.spot].tower?'Placér her':'Placér helt'):ready?svg('play')+'Start bølge':g.buff>0?`${g.power.name} · ${Math.ceil(g.buff)} s`:g.used?g.powerStatus||`${g.remaining} tilbage`:svg('flag')+g.power.name
     a.title=this.placing?'Afbryd placering (Esc)':needsHero?'Placér '+helte[g.hero].navn+' på en fri flade (mellemrum)':ready?'Start næste bølge (mellemrum)':g.power.describe(g.heroRank-1)+' (mellemrum)'
     this.cards.forEach((b,i)=>{
@@ -201,7 +216,7 @@ export class HUD{
     if(g.practice&&i!==holger){this.toast('Tryk på den gyldne ring ved svinget.');return}
     if(!g.placeHero(i)){this.toast('Vælg en anden placering.');return}
     this.cancel()
-    if(!g.practice)this.toast(helte[g.hero].navn+' er klar! Tryk på portrættet for at træne eller flytte.',3300)
+    if(!g.practice&&g.wave>1)this.toast(helte[g.hero].navn+' er klar! Tryk på portrættet for at træne eller flytte.',3300)
   }
   build(i,type){
     const g=this.g
@@ -218,6 +233,7 @@ export class HUD{
     this.refresh()
   }
   choose(i){
+    if(this.g.trip&&!this.g.trip.types.includes(i)){this.toast('Det forsvar er ikke med på rejsen.');return}
     const p=this.g.pads[this.spot]
     if(this.g.practice&&this.g.purchase?.type!==i){explainPracticeCard(this,i);return}
     if(this.picked===i){this.cancel();return}
@@ -283,6 +299,7 @@ export class HUD{
     if(this.inspecting)this.app.redrawIfStopped()
   }
   layout(){
+    battleStatus(this)
     const view=this.app.view,s=view.unit
     this.pads.forEach((b,i)=>{
       const p=this.g.pads[i],built=!!p.tower,v=view.project(p.x,p.y+(p.hero?2:built?1.31:p.y?.21:0),p.z)
@@ -317,6 +334,29 @@ export class HUD{
       const q=this.g.pads[j]
       b.classList.toggle('linked',!!(bell&&t&&p!==q&&q.tower&&Math.hypot(p.x-q.x,p.z-q.z)<=t.range&&isAttack(q.tower.type)))
     })
+    const road=$('#coverage')
+    const trace=!this.g.practice&&t?.range&&!bell&&(hero||this.field.active||p?.tower)
+    road.toggleAttribute('hidden',!trace)
+    const approach=this.g.index===3&&this.g.state==='ready'&&this.g.wave===1&&!trace&&!this.field.active&&!this.deckOpen&&this.spot<0
+    if(approach)road.removeAttribute('hidden')
+    road.firstElementChild.id=approach?'approach':''
+    if(approach)road.firstElementChild.removeAttribute('clip-path')
+    else road.firstElementChild.setAttribute('clip-path','url(#reach)')
+    if(approach||trace){
+      const path=this.g.route.line.map(([x,z],i)=>{
+        const q=v.project(x,.07,z)
+        return (i?'L':'M')+q.x+','+q.y
+      }).join('')
+      road.firstElementChild.setAttribute('d',path)
+      if(!approach){
+        const c=v.project(p.x,.07,p.z),r=(p.tower?this.g.range(p.tower):t.range)*v.unit
+        const clip=road.querySelector('ellipse')
+        clip.setAttribute('cx',c.x)
+        clip.setAttribute('cy',c.y)
+        clip.setAttribute('rx',r)
+        clip.setAttribute('ry',r*Math.sin(v.pitch))
+      }
+    }
     o.hidden=!t?.range
     if(t){
       const c=v.project(p.x,.17,p.z),size=(p.tower?this.g.range(p.tower):t.range)*v.unit*2
@@ -330,6 +370,7 @@ export class HUD{
   }
   clearToast(){clearTimeout(this.timeout);$('#message').textContent=''}
   open(page){
+    if(this.g.trip&&['maps','quest','practice','atlas'].includes(page))page='pause'
     if(page==='quest'&&this.g.practice)page='handbook'
     const from=this.page
     this.syncMixer=null
@@ -351,19 +392,25 @@ export class HUD{
       else if(page==='atlas')audio.emit('page',1)
       else if(page!=='result')audio.emit('menu')
     }
+    const exitTrip=item('home','Tilbage til min bane','map')
+    const retryWave=g.state==='lost'?item('waveRetry','Prøv bølgen igen','restart','buy'):''
+    const veteran=g.practice||![0,2].includes(g.index)?'':item('veteran','Veteran · '+(g.veteran?'Slå fra':'Kald optog frem for guld'),'fast')
     const body={
+      journey:()=>journeyForm(g),
+      losses:()=>lossReport(g)+close,
       quest:()=>`<small>Kong Kanels udfordring</small>${fairy(8)}
         <h2>${q.name}</h2><small>${g.map.name}</small>
         <p>${q.goal}</p>
         <strong class="criterion">${g.challenge===false?'Prøv igen i næste spil':q.met?'Dit forsvar opfylder kravet':'Kravet er endnu ikke opfyldt'}</strong>
         <p>Vind med opgaven opfyldt gennem hele bølge 10. Så snupper du Kong Kanels kanelbolle. Du kan vinde banen uden at løse opgaven.</p>
+        ${g.trip?exitTrip:item('journey','Københavnerrejsen','map')+veteran}
         <p>${won?'Du har vundet denne bolle. ':''}${this.app.buns.size} af ${maps.length} boller samlet.</p>${close}`,
       heroes:()=>this.collection.heroMenu(),
       book:()=>this.collection.story(),
       atlas:()=>this.collection.atlas(),
       app:()=>this.web.page(),
       saves:()=>savesPage(this),
-      pause:()=>`<small>Pause · Bølge ${g.wave} af ${g.waveCount}</small><h2>Svenskerne Kommer!</h2>${close}${this.web.pauseRow()}${practice}${choose}${item('handbook','De ni forsvar','help')}${item('book','Bybogen','map')}${item('heroes','Danske helte','star')}${g.practice?'':item('quest','Kong Kanels udfordring','star')}${item('guide','Sådan spiller du','help')}${g.practice?item('practice','Start øvebanen forfra','restart'):again}
+      pause:()=>`<small>Pause · Bølge ${g.wave} af ${g.waveCount}</small><h2>Svenskerne Kommer!</h2>${close}${g.trip?exitTrip:this.web.pauseRow()+practice+choose}${veteran}${g.trip||g.practice?'':item('journey','Københavnerrejsen','map')}${item('handbook','De ni forsvar','help')}${item('book','Bybogen','map')}${item('heroes','Danske helte','star')}${g.practice||g.trip?'':item('quest','Kong Kanels udfordring','star')}${item('guide','Sådan spiller du','help')}${g.practice?item('practice','Start øvebanen forfra','restart'):g.trip?'':again}
       ${mixer(audio)}`,
       handbook,
       guide:()=>`<h2>Svenskerne Kommer!</h2>
@@ -378,18 +425,23 @@ export class HUD{
       <p>Åbn Bybogen for at opdage tre detaljer pr. bane. Saml stempler ved at svare på spørgsmål. Spillet venter på dig.</p>
       <p>Træk for at flytte byen, og zoom med hjul eller to fingre. Drej med to fingre eller træk med højre museknap. Brug 1–9 til at vælge forsvar direkte, K til Danmarkskort, O til opgave, H til helte, B til Bybogen, mellemrum til bølge eller helteevne, E til områdeevne, R til første tårnevne, F til tempo og Esc til pause.</p>${close}`,
       maps:()=>campaign(this),
-      army:()=>`<small>Den svenske hær · ${g.formation}</small><h2>Bølge ${g.wave} af ${g.waveCount}</h2>${Object.entries(troops).map(([id,t],i)=>{
+      army:()=>`<small>Den svenske hær · ${g.formation}</small><h2>Bølge ${g.wave} af ${g.waveCount}</h2>${Object.entries(troops).sort(([a],[b])=>Number(g.preview.includes(b))-Number(g.preview.includes(a))).map(([id,t])=>{
         const count=g.preview.split(id).length-1
-        return `<div class="enemy ${count?'':'dim'}">${fairy(3+i)}<div><b>${t.name} · ${t.cost} liv</b><em lang="sv">“${lines[id][(g.wave-1+g.index)%lines[id].length]}”</em></div><strong>×${count}</strong></div>`
+        return `<div class="enemy ${count?'':'dim'}">${fairy(3+Object.keys(troops).indexOf(id))}<div><b>${t.name}</b><span>Koster ${t.cost} liv ved passage</span><p>${advice[id]}</p><em lang="sv">“${lines[id][(g.wave-1+g.index)%lines[id].length]}”</em></div><strong>×${count}</strong></div>`
       }).join('')}${close}`,
       retry:()=>`<small>${g.map.name}</small><h2>Start forfra?</h2><p>Du mister dine fremskridt på denne bane. Optjente stjerner beholder du.</p>${item('reset','Ja, start forfra','restart','buy')}${item('close','Fortsæt spillet','play')}`,
-      result:()=>g.practice?practiceResult(item,maps[this.app.returnTo.index].name,g.state==='won'):`${art(g.state==='won'?4:8)}<h2>${g.state==='won'?'Forsvaret holdt!':'Svenskerne slap igennem'}</h2>${stars(this.app.score())}<p>${g.map.name} · Bølge ${g.wave}/10<br>${g.kills} svenskere vendte om.</p>${g.challenge?`<div class="prize">${fairy(8)}<b>Du snuppede kanelbollen!</b></div>`:''}${g.state==='won'&&tour.indexOf(g.index)<tour.length-1?item('next','Næste bane','play','buy'):''}${item('reset','Spil igen','restart',g.state==='lost'?'buy':'')}${choose}`
+      result:()=>g.practice?practiceResult(item,maps[this.app.returnTo.index].name,g.state==='won'):g.trip?
+        `<small>Rejse ${g.trip.stage+1} af 3 · ${g.map.name}</small><h2>${g.state==='lost'?'Forsvaret faldt':g.trip.stage===2?'København er reddet!':'Videre gennem byen!'}</h2>${losses(g)}${retryWave}${g.state==='won'&&g.trip.stage<2?item('travel','Videre til '+maps[itinerary[g.trip.stage+1]].name,'play','buy'):''}${exitTrip}`:`${art(g.state==='won'?4:8)}<h2>${g.state==='won'?'Forsvaret holdt!':'Svenskerne slap igennem'}</h2>${stars(this.app.score())}<p>${g.map.name} · Bølge ${g.wave}/10<br>${g.kills} svenskere vendte om.</p>${g.challenge?`<div class="prize">${fairy(8)}<b>Du snuppede kanelbollen!</b></div>`:''}${g.state==='won'&&tour.indexOf(g.index)<tour.length-1?item('next','Næste bane','play','buy'):''}${losses(g)}${retryWave}${item('reset','Spil igen','restart')}${choose}`
     }
     modal.className=page
     modal.innerHTML=`<div class="dialog-body ${page}">${page!=='result'?`<button class="exit" aria-label="Luk" data-page="close">${svg('close')}</button>`:''}${body[page]()}</div>`
     modal.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{
       const dest=b.dataset.page
       if(dest==='close')this.close()
+      else if(dest==='waveRetry')this.app.retryWave()
+      else if(dest==='veteran'){g.veteran=!g.veteran;this.close();this.toast(g.veteran?'Veteran · Kald andet optog frem på Christiansborg i bølge 7–9 eller Kastellet i bølge 4–8.':'Veteran slået fra',4200)}
+      else if(dest==='home')this.app.load(g.trip.origin)
+      else if(dest==='travel')this.app.travel({...g.trip,stage:g.trip.stage+1})
       else if(dest==='practice')this.app.practice()
       else if(dest==='leave')this.app.leavePractice()
       else if(dest==='reset'||dest==='next')this.app.load(dest==='reset'?g.index:tour[tour.indexOf(g.index)+1],dest==='reset')
@@ -399,6 +451,7 @@ export class HUD{
       const id=Number(b.dataset.map)
       if(!g.practice&&id===g.index)this.close();else this.app.load(id)
     })
+    if(page==='journey')wireJourney(this.app,modal)
     if(page==='handbook')wireHandbook(modal)
     if(page==='pause')this.syncMixer=wireMixer(this,modal)
     if(page==='saves')wireSaves(this,modal)

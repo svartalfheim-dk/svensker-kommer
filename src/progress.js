@@ -19,8 +19,9 @@ function validTower(t){
     &&(t.angle===undefined||Number.isFinite(t.angle))
 }
 
-export function validRound(map,data){
-  if(!only(data,['name','wave','coins','lives','kills','hero','heroPad','heroXP','pads','sites'])
+export function validRound(map,data,nested=false){
+  if(data?.before!==undefined&&(nested||data.before?.wave!==data.wave||!validRound(map,data.before,true)))return false
+  if(!only(data,['name','wave','coins','lives','kills','hero','heroPad','heroXP','pads','sites','before'])
     ||data.name!==map.name||!valid(data.wave,1,total)||!valid(data.hero,0,powers.length-1)
     ||!valid(data.lives,1,20)||!valid(data.coins,0,100000)||!valid(data.kills,0,1000)
     ||data.heroXP!==undefined&&!valid(data.heroXP,0,17))return false
@@ -57,6 +58,7 @@ export function readProgress(){
 // A reload during a wave returns the player to the exact purchase state before it started.
 export function checkpoint(game){
   const i=game.index,data=game.done?null:roundState(game)
+  if(data&&game.before?.wave===game.wave&&JSON.stringify(data)!==JSON.stringify(game.before))data.before=game.before
   try{
     if(game.done)localStorage.removeItem(roundKey(i))
     else localStorage.setItem(roundKey(i),JSON.stringify(data))
@@ -64,7 +66,7 @@ export function checkpoint(game){
   }catch{failed.add(i)}
   return data
 }
-function roundState(game){
+export function roundState(game){
   const {wave,coins,lives,kills,hero,heroXP}=game
   // De gamle indeks bevares. Gem kun ekstra koordinater for besatte felter,
   // og giv helten det tilsvarende indeks i den kompakte liste.
@@ -85,7 +87,8 @@ function roundState(game){
 }
 export function loadRound(id,saved,event){
   const game=new Game(id,event)
-  if(validRound(game.map,saved)){
+  const validSave=validRound(game.map,saved)
+  if(validSave){
     // Old saves had a global hero and earned one rank at waves 4 and 8.
     const {wave,coins,lives,kills,hero,pads,heroPad=-1,heroXP=wave-1,sites=[]}=saved
     Object.assign(game,{wave,coins,lives,kills,hero,heroPad,heroXP})
@@ -99,5 +102,6 @@ export function loadRound(id,saved,event){
     }
     game.syncSupport()
   }
+  game.before=validSave&&saved.before?saved.before:roundState(game)
   return game
 }

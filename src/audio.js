@@ -623,6 +623,7 @@ export class AudioFX{
         if(data.loss===0)this.phrase('flute',[5,8],.105,.47,.077)
         else this.play('horn',245,.39,.123,0,92)
         break
+      case 'fika':this.phrase('bell',[8,5,8],.18,.32,.14);break
       case 'start':this.phrase('horn',[1,1,5],.121,.22,.094);break
       case 'clear':this.phrase('bell',[5,8,10,12],.099,.58,.067);break
       case 'buff':this.power(data.hero);break

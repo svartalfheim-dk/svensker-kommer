@@ -5,7 +5,7 @@ description: Saml og afprøv spillets geometri, regler, brugerflade og lyd i bro
 tags: [solidcraft, webgl, build, testing]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T23:08:50.891Z
+    at: 2026-12-14T12:31:50.868Z
 sources:
   - id: openwiki-source-cbb06d97ba6060270bf5d3dc
     resource: repo://cad/enheder.mjs
@@ -61,6 +61,8 @@ sources:
     resource: repo://tools/geometry.mjs
   - id: openwiki-source-2a1353e915e65b85f7fadd4e
     resource: repo://tools/lydspor.mjs
+  - id: openwiki-source-f9cda9b7f7cf13be53f3bf58
+    resource: repo://tools/optog-browser.mjs
   - id: openwiki-source-c49672d6172a61529c9775d7
     resource: repo://tools/practice.mjs
   - id: openwiki-source-d2dd4476d6c710a7f63a7a9a
@@ -71,7 +73,7 @@ sources:
     resource: repo://tools/skills.mjs
   - id: openwiki-source-b84498e76fda2eb9dea2d981
     resource: repo://tools/soundcheck.mjs
-generated: { by: "codex", at: "2026-12-12T23:08:50.891Z" }
+generated: { by: "codex", at: "2026-12-14T12:31:50.868Z" }
 ---
 
 # Fra SolidCraft til en afprøvet browserfil
@@ -106,6 +108,8 @@ Læg hele `dist` på samme HTTPS-adresse, og lad browseren genvalidere `sw.js`. 
 Geometrien er kontrolleret til visning i en miniatureverden. De farvede legemer kan overlappe, og den samlede volumen er en sum på tværs af dem. Ingen fysisk model er afprøvet.
 
 [Den fælles indlæser](../../src/kit.js) omdanner de malede GLB-dele til genbrugelig geometri med farve pr. toppunkt. [Spilfigurerne](../../src/pieces.js) og de to nye grupper af baner deler metoden. Møllevingerne får deres egen rotationsakse. Byens lys og dybde ligger i en separat [gengivelse af den faste scene](../../src/light.js). Kameraet får den genberegnet ved en ny vinkel. De høje sokler følger deres enhed i [det bevægelige lag](../../src/render.js), så et tomt tag står frit. [Bybogen](../danmark/bybogen.md) bruger dette til at skifte til en belægning uden pile og skjule enheder og tagpladser. Undersøg begge visninger ved ændringer i tagene, især hvis et flag eller en sokkel kommer foran detaljen.
+
+Med udviklingsserveren kørende kan du bruge `node tools/optog-browser.mjs` til at afprøve rejsevalg, veteranbonus, genforsøg og kongens fikavarsel i Chromium.
 
 ## Vælg den relevante prøve
 

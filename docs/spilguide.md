@@ -35,6 +35,20 @@ Flyt musen for at se rækkevidden, og klik for at placere. På touch kan du tryk
 
 Når du skifter bane, venter de andre kampe i fanen. Læs om [gemte spil](#tag-dit-spil-med-dig), hvis du vil skifte enhed.
 
+## To optog og Kong Kanel
+
+Ved placering viser den turkise streg, hvor på vejen helten eller det angribende tårn kan nå. Prøv at dække to sving på Amalienborg. På Christiansborg i bølge 7 kommer først ni svenskere og derefter femten. Gem fx Ravdragen til det sidste optog.
+
+I bølge 10 kommer én stor konge. Når hans liv når mærket midt på bjælken, har du tre spilsekunder, før fire Fikaløbere begynder at løbe ind. De kommer også, hvis kongen forsvinder. Kronen følger ham selv som ælling. Han koster 8 liv ved passage.
+
+Tryk på **Sidste bølge** efter et gennembrud. Procenten viser, hvor langt ad ruten fjenden sidst var inden for et angribende tårns rækkevidde. Efter et nederlag genskaber **Prøv bølgen igen** din opstilling før bølgens indkøb. I et ældre gemt spil kan du tidligst vende tilbage til den gemte opstilling.
+
+## Frivillige udfordringer
+
+Vælg **Veteran** i pausen på Christiansborg eller Kastellet. I pausen mellem optogene kan du kalde den næste gruppe frem og tjene guld. Du beholder kun de evner, du har tilbage i bølgen. Valget gælder den aktuelle bane i fanen.
+
+Vælg **Københavnerrejsen** i pausemenuen. Vælg fire forsvar og én helt, og gennemfør Christiansborg, Amalienborg og Kastellet. Du får nye liv og nyt guld på hver bane. Rejsen slutter, hvis du forlader den eller genindlæser siden. Din almindelige kampagne ligger klar, når du vender tilbage.
+
 ## Danmark rundt
 
 | Område | Baner i spillerækkefølge |

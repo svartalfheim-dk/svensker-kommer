@@ -117,7 +117,7 @@ export const reactions={
 // En plan pr. bølge. Et svar tager sin egen tur, og kongen får ordet ved ankomst.
 const plans=[
   ['pair','s'],['local','r'],['v','s'],['h','r'],['s','b'],
-  ['pair','h'],['v','r'],['h','pair'],['r','b'],['v','b']
+  ['pair','h'],['v','r'],['h','pair'],['b','r'],['b','v']
 ]
 
 export class Banter{
@@ -145,7 +145,7 @@ export class Banter{
       round={wave:g.wave,plan:[...plans[g.wave-1]],wait:.12,count:0,reacted:false}
       this.rounds.set(g,round)
     }
-    if(round.count>=3||(round.wait-=dt)>0||!g.enemies.length)return
+    if((g.enemies.length>=14&&round.count>=1&&!round.answer&&round.plan[0]!=='b')||round.count>=3||(round.wait-=dt)>0||!g.enemies.length)return
     const party=g.enemies
     const other=party.find(e=>e!==round.last)
     const say=(actor,text,reply=false)=>{

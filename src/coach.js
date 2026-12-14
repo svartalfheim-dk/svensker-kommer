@@ -74,7 +74,7 @@ function advice(h){
 
 export function coach(h){
   const g=h.g,practice=!!g.practice
-  get('invitation').hidden=practice||g.index!==0||h.seenPractice||g.state!=='ready'||g.wave!==1||
+  get('invitation').hidden=practice||g.index!==0||!!g.trip||h.seenPractice||g.state!=='ready'||g.wave!==1||
     g.heroPad!==-1||h.placing||h.deckOpen||h.picked>=0||g.pads.some(p=>p.tower)
   const panel=get('coach')
   panel.hidden=!practice||g.done

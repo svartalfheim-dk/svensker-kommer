@@ -106,7 +106,7 @@ async function run(mobile){
     await page.evaluate(()=>{app.paused=true})
     await click('#start');await advance(1)
     assert.equal(await on('#skills button:enabled').count(),2)
-    assert.equal(await on('[data-skill="-1"] small').textContent(),'Klar')
+    assert.match(await on('[data-skill="-1"] small').textContent(),/^Klar · [1-9][0-9]* mål$/)
     await see('Evner')
     await click('[data-skill="-1"]')
     assert.ok(await page.evaluate(()=>app.game.burstUsed&&!app.game.used))

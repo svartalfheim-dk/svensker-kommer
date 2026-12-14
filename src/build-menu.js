@@ -86,7 +86,9 @@ export function explainCard(h){
   if(t){
     const range=pretty(specs(i,1,p?.y>0).range)
     const summary=isAttack(i)?'Rækkevidde '+range+' · Skade '+t.hit:i===4?'Radius '+range+' · Støtte':'Ingen angreb · Indtægt'
-    tip.innerHTML=`<strong>${t.name}</strong>${t.desc}<small>${summary}</small>`
+    const rounds=Math.max(0,h.g.waveCount-h.g.wave-(h.g.state==='running'?1:0))
+    const info=i===5?rounds*specs(i).income+' guld inden finalen på niveau 1':summary
+    tip.innerHTML=`<strong>${t.name}</strong>${t.desc}<small>${info}</small>`
   }else{
     const where=p.y?'Tagplads · +25 % rækkevidde':'Vælg et forsvar'
     tip.innerHTML=`<strong>${where}</strong>Tryk på et kort for at bygge her.${h.g.heroPad<0?'<small>Du kan også trykke på Placér her.</small>':''}`

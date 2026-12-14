@@ -88,7 +88,7 @@ export class Field{
     const h=this.h
     if(this.active){
       const p=this.sample(x,y,this.type)
-      if(!p.ok){h.toast(p.reason,1350);return}
+      if(!p.ok){this.move(x,y);h.toast(p.reason,1350);return}
       h.commit(p,this.type)
       return
     }
@@ -112,6 +112,10 @@ export class Field{
       const face=type>=0?towerArt(type):h.pending?'':portrait(h.g.hero)
       el.innerHTML=label?'<b>'+label+'</b>':face
       this.id=id
+    }
+    if(label){
+      const b=el.firstElementChild,half=b.offsetWidth/2+6
+      b.style.marginLeft=(Math.max(half,Math.min(v.w-half,c.x))-c.x)+'px'
     }
     return p.ok?p:null
   }
