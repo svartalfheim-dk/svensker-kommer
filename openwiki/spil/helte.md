@@ -5,10 +5,12 @@ description: Vælg en af de 13 helte, placér den ved ruten og lås op for en bo
 tags: [heroes, progression, history]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-14T12:31:50.868Z
+    at: 2026-12-15T23:34:25.013Z
 sources:
   - id: openwiki-source-3d18fc8051c6ea9c6575b5fd
     resource: repo://research/evner.md
+  - id: openwiki-source-4bf65f9bae2347a1ce509457
+    resource: repo://research/stemmer.md
   - id: openwiki-source-b7cf32026f92c22fe884c5ac
     resource: repo://src/abilities.js
   - id: openwiki-source-22f83320e9e1f59e596cde64
@@ -27,6 +29,8 @@ sources:
     resource: repo://src/placement.js
   - id: openwiki-source-30ce55a69e666c089fae1867
     resource: repo://src/practice.js
+  - id: openwiki-source-4a060f93bffef8afd8fe9c84
+    resource: repo://src/stemmer.js
   - id: openwiki-source-6eee6a84301809a2ccd46dea
     resource: repo://src/ui.js
   - id: openwiki-source-f17dac415363235bca07c2b4
@@ -37,7 +41,7 @@ sources:
     resource: repo://tests/practice.test.js
   - id: openwiki-source-c5905cd6a41500e3a102556d
     resource: repo://tests/udvidelse.test.js
-generated: { by: "codex", at: "2026-12-14T12:31:50.868Z" }
+generated: { by: "codex", at: "2026-12-15T23:34:25.013Z" }
 ---
 
 # Heltene og deres evner
@@ -49,6 +53,8 @@ Når du placerer helten på en almindelig bane, viser den turkise streg på veje
 På [øvebanen](../quickstart.md) begynder du altid med Holger. Første gang hans Kæmpeskridt kan skubbe hele gruppen, venter spillet på dit tryk. Efter anden bølge er han ét erfaringspoint fra Jernfod. Åbn hans portræt og træn ham for 40 guld. I kampagnen kan du også lade ham få det sidste point ved at klare en bølge mere.
 
 Åbn helten under kampen for at se, hvor evnerne virker. Ved den lokale områdeevne viser spillet også antallet af mål. For Dronning Dagmar tæller højst fem.
+
+Vælg **Hør kampråb** på heltekortet for at høre de to varianter af den blå evne og råbet ved områdeevnen. Ved placering får hver helt sin egen hilsen. [Rollelisten](../../research/stemmer.md) viser alle 52 heltereplikker.
 
 ## Hvor kommer idéen fra?
 

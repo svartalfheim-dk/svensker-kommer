@@ -1,5 +1,5 @@
-// Helten står først, derefter følger de ni forsvar i byggepanelets rækkefølge.
-const radii=[1.18,1.18,1.38,1.28,1.2,1.32,1.4,1.32,1.18,1.42]
+// Helten står først, derefter følger de tolv forsvar i byggepanelets rækkefølge.
+const radii=[1.18,1.18,1.38,1.28,1.2,1.32,1.4,1.32,1.18,1.42,1.21,1.32,1.28]
 export const footprint=type=>Number.isInteger(type)?radii[type+1]:undefined
 const snap=v=>Math.round(v*2)/2||0
 const edge=32

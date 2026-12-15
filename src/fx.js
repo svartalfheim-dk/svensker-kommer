@@ -6,6 +6,8 @@ function projectTarget(view,target,y){
   return view.project(pos.x,y,pos.z)
 }
 
+const muzzle=[1.8,1.86,2.38,3.23,0,0,2.4,1.88,2.1,2.94,1.62,1.75]
+const shotLife=[.23,.43,.42,.29,0,0,.32,.54,.52,.34,.57,.29]
 const spellLife={placeHero:.93,trainHero:1.04,pulse:.56,burst:1.04,cast:1.08,dragon:.46}
 const tau=Math.PI*2
 const clamp=n=>Math.min(1,Math.max(0,n))
@@ -49,9 +51,17 @@ export class Effects{
       if(this.items.length>=36)return
       let {p,hit,first}=d
       const type=p.tower.type
-      const from={x:p.x,y:p.y+[1.8,1.86,2.38,3.23,0,0,2.4,1.88,2.1][type],z:p.z}
+      const from={x:p.x,y:p.y+muzzle[type],z:p.z}
       if(type===2)puff({name:'freeze',...from,r:p.tower.stats.range},.6)
-      else puff({name:'shot',from,to:(type===3||type===8?hit:[first]).map(e=>({...marchPosition(e),y:.82})),type},[.23,.43,.42,.29,0,0,.32,.54,.52][type])
+      else{
+        const to=(type===3||type===8||type===9||type===10?hit:[first]).map(e=>({...marchPosition(e),y:.82}))
+        // Start med fjerneste træf, så lyset kun skal tegnes én gang.
+        if(type===9){
+          const d=e=>(e.x-p.x)**2+(e.z-p.z)**2
+          to.sort((a,b)=>d(b)-d(a))
+        }
+        puff({name:'shot',from,to,type},shotLife[type])
+      }
     }
   }
   render(dt,street=false){
@@ -117,7 +127,35 @@ export class Effects{
         let a=at(q.from)
         for(let pt of q.to){
           const b=at(pt),c=towers[q.type].color
-          if(q.type===6){
+          if(q.type===9){
+            if(pt===q.to[0]){
+              const w=Math.max(1.6,u*(.22-.12*t))
+              ctx.lineCap='round'
+              path([a,b],'#ffe6798c',w*2)
+              path([a,b],'#fffde8',w*.6)
+              sparkle(ctx,a.x,a.y,w*2.7,c)
+            }
+            sparkle(ctx,b.x,b.y,u*.42*(1-t),'#fffaaf')
+          }else if(q.type===10||q.type===11){
+            const cart=q.type===10,f=clamp(t*(cart?2.45:1.55))
+            const x=a.x+(b.x-a.x)*f
+            const y=a.y+(b.y-a.y)*f-u*(cart?.6:1.25)*Math.sin(f*Math.PI)
+            if(cart&&f===1){
+              // En dampende bestilling ved hver gæst.
+              for(const i of [-1,0,1]){
+                const x0=x+u*.16*i,y0=y-u*t
+                ctx.beginPath();ctx.moveTo(x0,y0)
+                ctx.bezierCurveTo(x0-u*.24,y0-u*.17,x0+u*.21,y0-u*.27,x0,y0-u*.48)
+                stroke(ctx,'#fff3d4',Math.max(1.3,u*.103))
+              }
+            }else{
+              ctx.save()
+              ctx.translate(x,y)
+              ctx.rotate(cart?-.45:tau*t)
+              emblem(ctx,towerSigns[q.type],c,0,0,Math.max(6,u*.46))
+              ctx.restore()
+            }
+          }else if(q.type===6){
             ctx.shadowColor='#ffbf1e';ctx.shadowBlur=u*.3
             path([a,b],'#ff8b03',u*.22*(1-t))
             path([a,b],'#fff9aa',u*.09*(1-t))
@@ -200,7 +238,7 @@ function drawBubble(ctx,v,{actor,text,t,life}){
   ctx.restore()
 }
 
-// Små emblemer til de 13 helte og 9 forsvar. De tegnes én gang og kan også
+// Små emblemer til de 13 helte og 12 forsvar. De tegnes én gang og kan også
 // bruges som små partikler, f.eks. noder, snefnug, hjerter og runer.
 const heroSigns=[
   'M0-10 9-7V0Q9 6 0 11Q-9 6-9 0V-7Z M-5-3 0 0 5-3V0L0 4-5 0Z',
@@ -226,7 +264,10 @@ const towerSigns=[
   'M10 0A10 10 0 1 0-10 0A10 10 0 1 0 10 0 M0-6 4 0 0 6-4 0Z',
   'M0 10Q-4 1-10 1L-8-2-11-7Q-4-8 0-2Q4-8 11-7L8-2 10 1Q4 1 0 10Z M0-5-2-8 0-11 2-8Z',
   'M0-11 9 0 0 11-9 0Z M0-6 5 0 0 6-5 0Z',
-  'M-10-5H3Q7-6 3-8Q9-11 10-6Q10-2 5-2H-10Z M-7 1H5Q10 2 7 8Q5 11 2 8Q6 5 2 4H-7Z'
+  'M-10-5H3Q7-6 3-8Q9-11 10-6Q10-2 5-2H-10Z M-7 1H5Q10 2 7 8Q5 11 2 8Q6 5 2 4H-7Z',
+  'M-5 10-3-3H3L5 10Z M-4-4V-7L0-10 4-7V-4Z M-6-4-11-2V-8L-6-6Z M6-4 11-2V-8L6-6Z',
+  'M-8-4H8Q12-4 10 0Q12 4 8 4H-8Q-12 4-10 0Q-12-4-8-4Z M-7 0-5-2-2 0 1-2 4 0 7-2 7 0 4 2 1 0-2 2-5 0-7 2Z',
+  'M0-2C-9-16-16 7-4 6L0 3 4 6C16 7 9-16 0-2ZM-2 0Q-11-9-7 2Q-6 5-2 0ZM2 0Q11-9 7 2Q6 5 2 0Z'
 ]
 const emblems=new Map()
 function emblem(ctx,shape,color,x,y,r){
@@ -304,7 +345,7 @@ function spell(ctx,v,q,t){
   const mark=cast?towerSigns[type]:heroSigns[hero]
   const foot=v.project(p.x,p.y+.36,p.z)
   const origin=p.y&&!placing?v.project(p.x,.17,p.z):foot
-  const focus=v.project(p.x,p.y+(cast?3.7:2),p.z)
+  const focus=v.project(p.x,p.y+(cast?(type>=9?muzzle[type]:3.7):2),p.z)
   const w=Math.max(1.4,Math.min(4.5,u*.15))
   const radius=placing?1.95:q.radius
   const move=clamp(t*1.33)
@@ -461,6 +502,15 @@ function towerMagic(ctx,v,q,pts,o,focus,t,w){
         const bend=u*(.85+.36*Math.sin(i+6*t))
         arcLight(ctx,a,b,bend,color,w*1.42,f)
         arcLight(ctx,a,b,bend+u*.68,'#58ffd6',w,f)
+        break
+      }
+      case 9:
+        arcLight(ctx,focus,b,0,color,w*1.6,f)
+        break
+      case 10:
+      case 11:{
+        const x=focus.x+(b.x-focus.x)*f,y=focus.y+(b.y-focus.y)*f-u*2.2*Math.sin(f*Math.PI)
+        emblem(ctx,towerSigns[type],color,x,y-u*f*.48,w*(3.25+rise))
         break
       }
       case 5:{

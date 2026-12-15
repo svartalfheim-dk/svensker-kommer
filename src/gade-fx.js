@@ -61,14 +61,30 @@ export class StreetEffects{
         this.color.set(towers[q.type].color)
         let a=q.from
         for(const b of q.to){
-          const beam=q.type===3||q.type===6
+          if(q.type===10){
+            // Damp over gæsterne ved pølsevognen.
+            for(let i=0;i<9;i++){
+              const rise=i/9+t
+              dot(b.x+.14*Math.sin(i+5*t),b.y+rise,b.z+.13*Math.cos(i),.24*(1-t))
+            }
+            continue
+          }
+          if(q.type===9&&b!==q.to[0]){burst(b,t);continue}
+          const beam=q.type===3||q.type===6||q.type===9
           const f=Math.min(1,t*1.65)
           const steps=beam?72:12
           for(let i=0;i<=steps;i++){
             const u=beam?i/steps:Math.max(0,f-.016*i)
-            const rise=q.type===1?1.52*Math.sin(u*Math.PI):q.type===3?.09*Math.sin(i*.65):0
+            const rise=q.type===11?1.25*Math.sin(u*Math.PI):q.type===1?1.52*Math.sin(u*Math.PI):q.type===3?.09*Math.sin(i*.65):0
             dot(a.x+(b.x-a.x)*u,a.y+(b.y-a.y)*u+rise,a.z+(b.z-a.z)*u,
               (1-t)*(beam?.14:.29*(1-i/13)))
+          }
+          if(q.type===11&&f<1){
+            const x=a.x+(b.x-a.x)*f,y=a.y+(b.y-a.y)*f+1.25*Math.sin(f*Math.PI),z=a.z+(b.z-a.z)*f
+            for(let i=0;i<24;i++){
+              const angle=i*Math.PI/12
+              dot(x+.21*Math.sin(angle),y+.11*Math.sin(2*angle),z+.14*Math.sin(angle),.1)
+            }
           }
           if(beam||f===1)burst(b,beam?t:(t-.606)/.394)
           if(q.type===3)a=b

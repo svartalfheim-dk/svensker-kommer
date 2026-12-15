@@ -1,4 +1,3 @@
-import {total} from './game.js'
 
 // Extra objectives are voluntary. A temporary bronze copy cannot take the place of a purchase.
 const challenges=[
@@ -28,7 +27,7 @@ export function mission(g){
   return {name,goal,met:!!check({all,roofs,hero:g.hero,count})}
 }
 export function trackMission(game,event){
-  if(game.wave!==total)return
+  if(game.wave!==game.waveCount)return
   if(event==='start')game.challenge=mission(game).met
   if(game.challenge&&['build','sell','end'].includes(event))game.challenge=mission(game).met
   if(event==='end'&&game.state!=='won')game.challenge=false

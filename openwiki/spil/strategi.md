@@ -5,18 +5,20 @@ description: Vælg mellem faste bonusser og aktive tårnevner. Følg Ravdragen o
 tags: [game-design, economy, simulation]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-14T14:18:52.395Z
+    at: 2026-12-15T23:34:25.013Z
 sources:
   - id: openwiki-source-3d18fc8051c6ea9c6575b5fd
     resource: repo://research/evner.md
   - id: openwiki-source-b599c75cc50874dab9fc7073
     resource: repo://research/spildesign.md
-  - id: openwiki-source-b7cf32026f92c22fe884c5ac
-    resource: repo://src/abilities.js
+  - id: openwiki-source-41821216e13f4680c1613489
+    resource: repo://src/army.js
   - id: openwiki-source-22f83320e9e1f59e596cde64
     resource: repo://src/build-menu.js
   - id: openwiki-source-42922f6f5023be9002456157
     resource: repo://src/evner.js
+  - id: openwiki-source-25455a37586d714db20f36aa
+    resource: repo://src/felttog.js
   - id: openwiki-source-460c615c58c59b9cb25a0fd9
     resource: repo://src/field.js
   - id: openwiki-source-945324d469a9bd5bdcf56094
@@ -25,6 +27,8 @@ sources:
     resource: repo://src/handbook.js
   - id: openwiki-source-d108f687449b962ddcdaeba8
     resource: repo://src/main.js
+  - id: openwiki-source-0471f53acef223bbba108e1d
+    resource: repo://src/nye-forsvar.js
   - id: openwiki-source-af19782bf4a623a08a7984d3
     resource: repo://src/placement.js
   - id: openwiki-source-b6f95766d97314a99986f1f2
@@ -49,14 +53,14 @@ sources:
     resource: repo://tools/build-menu.mjs
   - id: openwiki-source-f003df9e84f32e6129d751a9
     resource: repo://tools/strategies.mjs
-generated: { by: "codex", at: "2026-12-14T12:31:50.868Z" }
+generated: { by: "codex", at: "2026-12-15T23:34:25.013Z" }
 ---
 
 # Tårne, økonomi og balance
 
 ## Hvordan bygger du?
 
-Tryk på **Byg forsvar** eller træk op i knappen. De ni kort viser, hvad hvert forsvar gør, og hvor meget det koster. Vælg et kort, så lukker menuen. Placér på en grøn flade eller brug en gylden pil på et tag. Har du allerede en bestemt plads i tankerne, så tryk på den først og vælg derefter kortet. Når bølgen er i gang, kan du bruge dine evner med menuen lukket.
+Tryk på **Byg forsvar** eller træk op i knappen. De tolv kort viser, hvad hvert forsvar gør, og hvor meget det koster. Vælg et kort, så lukker menuen. Placér på en grøn flade eller brug en gylden pil på et tag. Har du allerede en bestemt plads i tankerne, så tryk på den først og vælg derefter kortet. Når bølgen er i gang, kan du bruge dine evner med menuen lukket.
 
 **Gør plads til hele foden.** På en plæne eller flad belægning viser grøn farve, hvor midten af den valgte enhed kan stå. Hold lidt ekstra afstand til vejen, træer og andre enheder med et stort tårn. Prøv at bygge langs indersiden af et sving, så flere dele af ruten ligger i cirklen. Se [terrænkontrollen](../../src/terrain.js) og [reglerne om afstand](../../src/placement.js).
 
@@ -64,7 +68,7 @@ På telefonen kan du [dreje og zoome med to fingre](../../src/touch.js), så du 
 
 **Bølgen venter på dig.** Når du åbner byggemenuen eller undersøger en helt eller et tårn, bliver fjenderne stående. Du kan vælge en plads, læse om begge opgraderinger eller skifte målprioritet, uden at tiden løber fra dig. Tryk på den grønne pil, luk med krydset, eller byg på pladsen for at fortsætte med samme fart.
 
-I **Pause → De ni forsvar** kan du sammenligne alle kortene. Prøv at slå Snedronningen op. Hendes faste bonus Iskulde sænker altid farten med 60 %. Vælger du Vintertid, bestemmer du selv, hvornår fjenderne i området skal fryse i fem sekunder. På [øvebanen](../quickstart.md) får du prøvet det sidste valg.
+I **Pause → De tolv forsvar** kan du sammenligne alle kortene. Prøv at slå Snedronningen op. Hendes faste bonus Iskulde sænker altid farten med 60 %. Vælger du Vintertid, bestemmer du selv, hvornår fjenderne i området skal fryse i fem sekunder. På [øvebanen](../quickstart.md) får du prøvet det sidste valg.
 
 | Tast | Forsvar | Hvad får du for pengene? |
 | --- | --- | --- |
@@ -73,14 +77,23 @@ I **Pause → De ni forsvar** kan du sammenligne alle kortene. Prøv at slå Sne
 | 3 | Snedronningen | H.C. Andersens frost sænker farten med 40 % |
 | 4 | Ørsteds lyn | Et lyn springer mellem op til tre mål |
 | 5 | Rådhusklokken | 25 % højere angrebstempo hos naboerne |
-| 6 | Den Kgl. Mønt | 25 guld pr. hel bølge |
+| 6 | Den Kgl. Mønt | 25 guld pr. hel bølge i Hurtig, 5 i lange spil |
 | 7 | Solvognen | Stadig større skade mod samme fjende |
 | 8 | Jellingstenen | En rune giver andre tårne 35 % ekstra skade på målet |
 | 9 | Dybbøl Mølle | Vinden puster de tre forreste i området tilbage |
+| I | Grisetåodde Fyr | Gennemlyser op til fire på række |
+| J | Pølsevognen | De to hurtigste stiller sig i kø i 0,7 sekund |
+| L | Kronkringlen | Bager i pauserne og gemmer op til fire kringler |
+
+## Sådan stopper du de nye svenskere
+
+I de lange spil kan du trykke på bølgetallet og skifte mellem **Nu** og **Næste**. Knækbrødsvagten går fri af Livgarden, Vasaløberen slipper for frost, Krebsegæsten undviger Tivolikanonen og Midsommerdanseren undgår lyn. Solvognen og fyret springer Luciabæreren over. Gem plads til de to løbere, der kommer ud af en Fladpakke.
+
+Let, Mellem og Svær har henholdsvis 400, 350 og 300 guld fra start. Du kan have én mønt. Dens faste opgraderinger giver 5, 10 eller 15 guld pr. hel bølge. Du skal standse kongen i finalen. Se [spilguiden](../../docs/spilguide.md#vælg-sværhedsgrad) og [balancetesten på alle baner](../../research/felttog-proever.md).
 
 ## Hvad køber du for de sidste 150 guld?
 
-Tivolikanonen og Livgarden koster tilsammen 200 af de 350 guld, du starter med. Vælger du Snedronningen, opholder fjenderne sig længere i svinget. Rådhusklokken giver de andre tårne mere fart. Den Kgl. Mønt bruger hele resten af beløbet og en byggeplads på at tjene guld til senere. Du kan sælge igen, men får kun en del af pengene tilbage.
+Tivolikanonen og Livgarden koster tilsammen 200 af de 350 guld, du starter med i Hurtig. Vælger du Snedronningen, opholder fjenderne sig længere i svinget. Rådhusklokken giver de andre tårne mere fart. Den Kgl. Mønt bruger hele resten af beløbet og en byggeplads på at tjene guld til senere. Du kan sælge igen, men får kun en del af pengene tilbage.
 
 På kortet for Den Kgl. Mønt viser beskrivelsen, hvor meget den kan tjene på første niveau inden finalen. En bølge i gang tæller ikke med ved nybyggeri.
 
@@ -97,25 +110,25 @@ På kortet for Den Kgl. Mønt viser beskrivelsen, hvor meget den kan tjene på f
 
 ## Regler der ændrer placeringen
 
-- **Målvalg.** Livgarden, Tivolikanonen, Ørsteds lyn, Solvognen og Jellingstenen kan prioritere den forreste, den med flest aktuelle livspoint eller den med højest grundfart. Ved samme værdi vælges den, der er længst fremme. Snedronningen påvirker allerede alle inden for rækkevidde.
+- **Målvalg.** Livgarden, Tivolikanonen, Ørsteds lyn, Solvognen, Jellingstenen, Grisetåodde Fyr og Kronkringlen kan prioritere den forreste, den med flest aktuelle livspoint eller den med højest grundfart. Ved samme værdi vælges den, der er længst fremme. Snedronningen rammer alle inden for rækkevidde, der kan påvirkes af frost.
 - **Rådhusklokken** med faste opgraderinger giver 25, 40 eller 60 % mere tempo. Kimning beholder de 40 % og kan fordoble tempoet i syv sekunder. To klokker kan dække den samme nabo, men kun højeste bonus gælder. Tårnenes grundflader måles i det vandrette plan. En klokke på et tag når længere.
 - **Den Kgl. Mønt** får fastsat sin indtægt ved bølgens start. En opgradering midt i bølgen kan først øge næste bølges indtægt. Salg inden afslutning afbryder udbetalingen. Den Kgl. Mønt sælges for 30 % af investeringen, andre forsvar normalt for 75 %. Arne Jacobsens evne giver undtagelsesvis fuld pris ved ét salg af et angribende forsvar.
 
-Den Kgl. Mønt koster 150 guld og giver 25 pr. hel bølge og 45 ved salg. Køber man inden første bølge og sælger inden tiende, bliver det 9 × 25 + 45 − 150 = **120 guld ekstra**, hvis de øvrige indtægter er ens. Køb før bølge 6 ender i stedet på −5. Se [spillets regler](../../src/game.js) og [prøver af opgradering og salg](../../tests/collection.test.js).
+I Hurtig koster Den Kgl. Mønt 150 guld og giver 25 pr. hel bølge og 45 ved salg. Køber man inden første bølge og sælger inden tiende, bliver det 9 × 25 + 45 − 150 = **120 guld ekstra**, hvis de øvrige indtægter er ens. Køb før bølge 6 ender i stedet på −5. Se [spillets regler](../../src/game.js) og [prøver af opgradering og salg](../../tests/collection.test.js).
 
 ## En fast bonus eller en ekstra knap?
 
 På niveau 3 koster de to veje det samme. Vil du have en fast bonus som Middagssol, der lader Solvognen nå tredobbelt styrke? Eller Ravdrage, der i syv sekunder søger tætte flokke over hele banen? Den aktive vej beholder grundskade og rækkevidde fra niveau 3 og den særlige virkning fra niveau 2.
 
-Tryk på tårnets knap, når den lyser. Du har én aktivering pr. tårntype pr. bølge. Hvis to Snedronninger har Vintertid, bestemmer du, ved hvilken af dem fjenderne skal fryse. Et forsøg uden mål koster ingenting. Se [alle ni valg og priser](../../research/evner.md), [aktiveringerne i koden](../../src/evner.js) og [tårnmenuen](../../src/abilities.js).
+Tryk på tårnets knap, når den lyser. Du har én aktivering pr. tårntype pr. bølge. Hvis to Snedronninger har Vintertid, bestemmer du, ved hvilken af dem fjenderne skal fryse. Et forsøg uden mål koster ingenting. Se [de første ni valg og priser](../../research/evner.md), [aktiveringerne i koden](../../src/evner.js) og [tårnmenuen](../../src/abilities.js).
 
 [Spilprøven med fem opstillinger](../../tools/branches.mjs) bruger én indkøbsplan pr. bane. Faste bonusser overalt gav alle liv på 16 af 17 baner. Ved kun at skifte Solvognen til Ravdrage og bruge den fra sekund 5 i hver bølge blev det til 17 af 17. Ved Utzon Center faldt slutresultatet fra 20 til 16 liv, når dragen blev hjemme. Med aktive valg overalt kostede manglende aktivering sejren på Egeskov og i H.C. Andersens Hus.
 
-## De sidste tre kort
+## Solvognen, Jellingstenen og møllen
 
 **Solvognen** bygger styrke op mod samme mål. Skift til *Stærkest*, når du skal holde lyset på Kong Kanel. **Jellingstenen** giver et mærke i tre sekunder. Stil den dér, hvor flere andre tårne kan udnytte mærket. **Dybbøl Mølle** giver flokken et skub tilbage. De samme fjender får et kort pusterum mellem vindstødene, og Kong Kanel bliver stående. Se [reglerne for træf](../../src/game.js) og [tårnprøverne](../../tests/udvidelse.test.js).
 
-Bølgetælleren viser, hvem der kommer. På de nye baner kan fikaløbere, ryttere eller skjoldbærere komme forrest. En hurtig afslutning belønner en gemt helteevne. Marchordenen ændrer hverken antallet af svenskere eller deres samlede dusør.
+Bølgetælleren viser, hvem der kommer. I Hurtig på de nye baner kan fikaløbere, ryttere eller skjoldbærere komme forrest. En hurtig afslutning belønner en gemt helteevne. Marchordenen ændrer hverken antallet af svenskere eller deres samlede dusør.
 
 ## Hvad viste det oprindelige forsøg?
 
@@ -125,7 +138,7 @@ Ved aktivering efter 16 sekunder beholdt Tycho Brahe oprindeligt alle liv i 44 a
 
 [Simulatoren](../../tools/strategies.mjs) bruger de samme regler som browseren. Den viser effekten af konkrete valg. Den kan ikke forudsige en ny spillers sejrsrate. En god næste prøve er at se, om en spiller efter to forsøg kan udpege nabotårnene og regne ud, hvornår det er for sent at købe Den Kgl. Mønt.
 
-På Christiansborg er syvende bølge delt i ni og femten. I veteranudfordringen kan du kalde andet optog frem. Bonussen er tre guld pr. resterende spilsekund rundet op. Du får ingen nye aktiveringer ved at kalde frem.
+I Hurtig på Christiansborg er syvende bølge delt i ni og femten. I veteranudfordringen kan du kalde andet optog frem. Bonussen er tre guld pr. resterende spilsekund rundet op. Du får ingen nye aktiveringer ved at kalde frem.
 
 ## Hvad viser de nye prøver?
 

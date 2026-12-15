@@ -1,3 +1,4 @@
+import {modes} from './felttog.js'
 import {maps} from './game.js'
 import {coast} from './kyst.js'
 import {svg,art} from './icons.js'
@@ -51,6 +52,7 @@ export function campaign(hud){
       ${art(4)}<div><small>Danmark rundt · ${cleared} af ${maps.length} baner vundet</small><h2>Svenskerne Kommer!</h2></div>
       <div class="collection-stats" title="Kanelboller, stjerner og stempler">${fairy(8)} ${app.buns.size}/${maps.length} ${svg('star')} ${score}/${maps.length*3} ${icon(7)} ${app.seals.size}/${maps.length*3}</div>
     </header>
+    ${g.practice?'':'<button class="map-mode" data-page="difficulty">Sværhedsgrad · '+modes[g.mode].name+' · '+modes[g.mode].waves+' bølger '+svg('chevron')+'</button>'}
     <button class="practice-entry" data-page="${g.practice?'close':'practice'}">${art(0)}
       <b>Øvebane</b><span>${g.practice?'Fortsæt øvelsen':'Lær at spille · 3 bølger'}</span>${svg('play')}</button>
     <div class="journey">
@@ -60,7 +62,7 @@ export function campaign(hud){
       <div class="destinations">${area.ids.map(i=>{
         const m=maps[i],session=app.sessions[i],wave=app.progress[i]?.wave
         const here=!g.practice&&i===g.index
-        const status=here?'Her er du':session&&!session.done||wave?'Fortsæt · Bølge '+(session?.wave||wave):app.best[i]?'Gennemført':'Spil bane'
+        const status=here?'Her er du':app.progress[i]?.won?'Sejr · Frit spil':session&&!session.done||wave?'Fortsæt · Bølge '+(session?.wave||wave):app.best[i]?'Gennemført':'Spil bane'
         return `<button data-map="${i}" class="maprow ${here?'current':''}">
         <span class="preview m${i}"></span><span><small>${numberFor(i)} · ${status}</small><b>${m.name}</b>
         <span class="merits">${stars(app.best[i]||0)} ${icon(7)} ${hud.collection.count(i)}/3${app.buns.has(i)?fairy(8):''}</span></span>${svg('play')}</button>`

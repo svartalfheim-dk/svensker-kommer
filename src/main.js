@@ -1,4 +1,6 @@
 import './style.css'
+import {towerKeys} from './game.js'
+import {modes} from './felttog.js'
 import {Gade} from './gade.js'
 import './collection.css'
 import './campaign.css'
@@ -10,17 +12,21 @@ import './field.css'
 import './pwa.css'
 import './saves.css'
 import './mobile.css'
+import './felttog.css'
 import {createTerrain} from './terrain.js'
 import {Practice} from './practice.js'
 import {heroSkills,towerSkills} from './evner.js'
 import {loadPieces} from './pieces.js'
 import {loadVest} from './vest.js'
 import {loadOest} from './oest.js'
-import {itinerary,readJourney,writeJourney,journeyState,readProgress,loadRound,checkpoint,roundState} from './progress.js'
+import {itinerary,readJourney,writeJourney,journeyState,readProfiles,currentMode,modeKey,starsKey,recordKey,loadRound,checkpoint,roundState} from './progress.js'
 import {View} from './render.js'
 import {pinchCamera,watchViewport} from './touch.js'
 import {getSpire} from './kit.js'
 import {HUD,$} from './ui.js'
+import {Speech} from './stemmer.js'
+import speechBytes from '../assets/stemmer.bin'
+import speechIndex from '../assets/stemmer.json'
 import {AudioFX,decodeClips} from './audio.js'
 import {foley} from './foley.js'
 import {instruments} from './instruments.js'
@@ -30,24 +36,29 @@ import {Banter} from './replikker.js'
 import {Effects} from './fx.js'
 
 class App{
+  get profile(){return this.profiles[this.mode]}
+  get sessions(){return this.profile.sessions}
+  get progress(){return this.profile.progress}
+  get best(){return this.profile.best}
   constructor(spire,clips){
     this.view=new View($('#view'),spire)
     this.fx=new Effects(this.view)
-    this.banter=new Banter()
-    this.sessions=[];this.best=[];this.speed=1
+    this.profiles=readProfiles()
+    this.mode=currentMode()
+    this.speed=1
     try{
       const n=Number(localStorage.getItem('sk-tempo'))
       if([1,2,3].includes(n))this.speed=n
     }catch{}
-    try{this.best=JSON.parse(localStorage.getItem('kbh-defense-stars'))||[]}catch{}
     this.seals=new Set()
     try{this.seals=new Set(JSON.parse(localStorage.getItem('kbh-stempler')||'[]'))}catch{}
     this.buns=new Set()
     try{this.buns=new Set(JSON.parse(localStorage.getItem('sk-kanel')||'[]'))}catch{}
     this.audio=new AudioFX(district,clips)
+    this.audio.speech=new Speech(this.audio,speechBytes,speechIndex)
+    this.banter=new Banter(text=>this.audio.speech.duration(text))
     this.hud=new HUD(this)
     this.street=new Gade(this)
-    this.progress=readProgress()
     let last=0
     try{const id=Number(localStorage.getItem('sk-senest'));if(Number.isInteger(id)&&id>=0&&id<this.progress.length)last=id}catch{}
     this.journey=readJourney()
@@ -67,9 +78,13 @@ class App{
     this.load(this.returnTo.index)
     if(this.game.state==='running')this.hud.open('pause')
   }
-  load(index,fresh=false){
+  load(index,fresh=false,mode=this.mode){
+    this.mode=mode
+    try{localStorage.setItem(modeKey,mode)}catch{}
     if(this.returnTo){this.speed=this.returnTo.speed;this.returnTo=null}
-    if(!this.sessions[index]||fresh)this.sessions[index]=loadRound(index,fresh?null:this.progress[index],(type,detail)=>this.event(type,detail))
+    if(!this.sessions[index]||fresh||this.sessions[index].state==='lost'&&this.progress[index]){
+      this.sessions[index]=loadRound(index,fresh?null:this.progress[index],(type,detail)=>this.event(type,detail),mode)
+    }
     this.show(this.sessions[index])
     if(fresh)this.save()
     try{localStorage.setItem('sk-senest',index)}catch{}
@@ -96,6 +111,14 @@ class App{
     this.show(g)
     this.save()
   }
+  continueEndless(){
+    const g=this.game
+    if(!g.continueEndless())return
+    g.before=roundState(g)
+    this.hud.close()
+    this.hud.init()
+    this.save()
+  }
   retryWave(){
     const old=this.game
     if(!old.before||old.state!=='lost'||old.practice)return
@@ -107,6 +130,7 @@ class App{
     this.save()
   }
   show(game){
+    this.audio.speech.stop()
     this.hud.collection.end()
     this.hud.page=null
     $('#modal').close()
@@ -139,13 +163,24 @@ class App{
       this.hud.web.sync()
     }
   }
-  score(){const g=this.game;return g.state==='won'?(g.lives===20?3:g.lives>=10?2:1):0}
+  score(){
+    const g=this.game,lives=modes[g.mode].lives
+    return g.state==='won'?(g.lives===lives?3:g.lives*2>=lives?2:1):0
+  }
   event(type,data){
     const g=this.game
     if(this.street.active&&(type==='clear'||type==='end'))this.street.exit()
     if(type==='start'||type==='clear'||type==='end')this.soundScene()
     if(type==='clear'&&!g.practice)g.before=roundState(g)
     if(!g.practice&&!g.trip)trackMission(g,type)
+    if(g.long&&(type==='clear'||type==='end')){
+      const {records}=this.profile
+      const completed=g.state==='won'?g.wave:g.wave-1
+      if(completed>(records[g.index]||0)){
+        records[g.index]=completed
+        try{localStorage.setItem(recordKey(this.mode),JSON.stringify(records))}catch{}
+      }
+    }
     if(type==='early')this.hud.toast('Optoget kommer nu! +'+data+' guld')
     if(type==='relief')this.hud.toast('Fire Fikaløbere ved indgangen!')
     this.fx.emit(type,data)
@@ -167,7 +202,7 @@ class App{
       if(!g.practice)this.hud.toast(`Bølge ${g.wave-1} klaret!  +${data} guld`+extra,2500)
     }
     if(type==='leak')this.hud.toast(data.loss===0?'Dronning Dagmar reddede dine liv!':`${data.stats.name} slap igennem!  −${data.loss??data.stats.cost} liv`,1200)
-    if(!g.practice&&type==='start'&&g.wave>1&&g.wave!==10){
+    if(!g.practice&&type==='start'&&g.wave>1&&g.wave!==g.waveCount){
       const next=g.plan.name|| (g.preview.includes('b')?'Kong Kanel angriber!':g.preview.includes('v')?'Skjoldbærere på vej!':'Her kommer fikaløberne!')
       this.hud.toast(next)
     }
@@ -189,7 +224,7 @@ class App{
         try{localStorage.setItem('sk-kanel',JSON.stringify([...this.buns]))}catch{}
       }
       this.best[g.index]=Math.max(this.best[g.index]||0,this.score())
-      try{localStorage.setItem('kbh-defense-stars',JSON.stringify(this.best))}catch{}
+      try{localStorage.setItem(starsKey(this.mode),JSON.stringify(this.best))}catch{}
       this.audio.fanfare(this.score()>0)
       this.hud.open('result')
     }
@@ -211,7 +246,7 @@ class App{
         if(this.game.waiting||this.game.state!=='running')break
       }
       if(this.street.active&&this.game.waiting)this.street.exit()
-      const line=this.banter.next(this.game,dt)
+      const line=!this.audio.speech.heroSpeaking&&this.banter.next(this.game,dt)
       if(line&&!(this.game.fika>0)){
         this.fx.emit('quip',line)
         this.audio.emit('quip',line)
@@ -348,7 +383,7 @@ class App{
       else if(k==='e')$('#skills [data-skill="-1"]')?.click()
       else if(k==='r')$('#skills [data-skill]:not([data-skill="-1"])')?.click()
       else if(k==='b')h.open('book')
-      else if('123456789'.includes(k)&&k.length===1)h.choose(+k-1)
+      else if(towerKeys.includes(k))h.choose(towerKeys.indexOf(k))
       else if(k==='k')h.open('maps')
       else if(k==='o')h.open('quest')
       else if(k==='+'||k==='=')this.zoom(1.18)

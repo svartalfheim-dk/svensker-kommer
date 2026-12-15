@@ -144,3 +144,4 @@ dialog.maps{width:min(1040px,95vw)}
 @media(max-width:565px) and (orientation:portrait){
   #book{margin-right:0}
 }
+.art.march-art{background-image:url(../assets/felttog.png)}

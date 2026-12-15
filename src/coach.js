@@ -74,7 +74,7 @@ function advice(h){
 
 export function coach(h){
   const g=h.g,practice=!!g.practice
-  get('invitation').hidden=practice||g.index!==0||!!g.trip||h.seenPractice||g.state!=='ready'||g.wave!==1||
+  get('invitation').hidden=practice||g.long||g.index!==0||!!g.trip||h.seenPractice||g.state!=='ready'||g.wave!==1||
     g.heroPad!==-1||h.placing||h.deckOpen||h.picked>=0||g.pads.some(p=>p.tower)
   const panel=get('coach')
   panel.hidden=!practice||g.done
@@ -126,9 +126,9 @@ export function explainPracticeCard(h,i){
 export function practiceResult(item,previous,won){
   return `${art(won?4:8)}<small>Øvebane · Christiansborg</small>
     <h2>${won?'Du er klar til vagt!':'Prøv øvelsen igen'}</h2>
-    <p>${won?'Du placerede Holger, byggede i kamp og frøs svenskerne med Vintertid. I en almindelig kamp skal du holde stand i ti bølger.':'Du kan øve dig igen uden at miste noget i din kampagne.'}</p>
+    <p>${won?'Du placerede Holger, byggede i kamp og frøs svenskerne med Vintertid. Vælg Hurtig til ti bølger eller Let til dit første lange spil.':'Du kan øve dig igen uden at miste noget i din kampagne.'}</p>
     ${item('leave','Til '+previous,'play','buy')}
     ${item('maps','Vælg bane','map')}
-    ${item('handbook','De ni forsvar','help')}
+    ${item('handbook','De tolv forsvar','help')}
     ${item('practice','Spil øvebanen igen','restart')}`
 }

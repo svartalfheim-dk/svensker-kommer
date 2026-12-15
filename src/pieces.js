@@ -20,6 +20,16 @@ import tip from '../assets/ravblad.glb'
 import dais from '../assets/ravpodium.glb'
 import rankGem from '../assets/ravstjerne.glb'
 import crown from '../assets/ravkrone.glb'
+import beacon from '../assets/grisetaaodde.glb'
+import cart from '../assets/poelsevogn.glb'
+import bakery from '../assets/kronkringle.glb'
+import bun from '../assets/bagvaerk.glb'
+import bread from '../assets/knaekbroed.glb'
+import crayfish from '../assets/krebs.glb'
+import flowers from '../assets/midsommer.glb'
+import skier from '../assets/vasalob.glb'
+import candles from '../assets/lucia.glb'
+import parcel from '../assets/fladpakke.glb'
 
 const navy='#12213c',yellow='#ffcf21',blue='#0863e9',skin='#ffb075',dark='#201b23'
 const painted=new T.MeshLambertMaterial({vertexColors:true})
@@ -27,13 +37,16 @@ const gilded=new T.MeshPhongMaterial({vertexColors:true,shininess:27,specular:'#
 const enchanted=new T.MeshBasicMaterial({vertexColors:true})
 const spentCrown=new T.MeshLambertMaterial({color:'#a58cce',emissive:'#351b5c'})
 const assets=new Map()
+const towerModels=['bell','mint','sun','rune','mill','beacon','cart','bakery']
+const accessories={k:'bread',c:'crayfish',m:'flowers',i:'skier',l:'candles',f:'parcel'}
 // Reuse each coloured SolidCraft export as one drawable mesh, including the flock.
 export async function loadPieces(){
-  const files={cad0:bell,cad1:mint,cad2:sun,cad3:rune,cad4:mill,cad5:wings,cad6:duck,body,head,arm,wing,tail,tip,dais,rankGem,crown}
+  const files={bell,mint,sun,rune,mill,wings,duck,body,head,arm,wing,tail,tip,dais,rankGem,crown,
+    beacon,cart,bakery,bun,bread,crayfish,flowers,skier,candles,parcel}
   await Promise.all(Object.entries(files).map(async ([name,bytes])=>assets.set(name,await paintedModel(bytes))))
 }
 function piece(name,material=gilded){return new T.Mesh(assets.get(name),material)}
-function figure(key,draw) {
+function figure(key,draw,accessory) {
   if(!assets.has(key)){
     const o=new T.Group(),k=kit(o)
     draw(k);k.finish()
@@ -50,6 +63,8 @@ function figure(key,draw) {
         components.push(g)
       }
     }
+    // Merge the outfit with the same body once, including for large crowds.
+    if(accessory)components.push(assets.get(accessory))
     const geo=mergeGeometries(components)
     assets.set(key,geo)
   }
@@ -58,7 +73,7 @@ function figure(key,draw) {
 function soldier(k,type){
   const guard=type==='g',big=type==='b',heavy=type==='v',swift=type==='r'
   const {oval,tube,box,beam,leaf}=k
-  let coat=guard?red:blue,trim=guard?milk:yellow
+  const coat=guard?red:blue,trim=guard?milk:yellow
   tube(coat,0,.62,0,.357,.63,.24,10)
   tube(navy,0,.46,0,.351,.097,.341)
   box(gold,0,.46,.344,.14,.106,.057)
@@ -73,9 +88,10 @@ function soldier(k,type){
   for(const s of [-1,1]){
     oval(dark,.137*s,1.167,.333,.04,.063,.029)
     oval(skin,s*.38,1.113,0,.076,.107,.079)
-    oval(guard?'#51251d':'#db7721',s*.095,1.032,.349,.115,.049,.048,0,0,s*.25)
+    oval(guard?'#51251d':type==='i'?'#723574':'#db7721',s*.095,1.032,.349,.115,.049,.048,0,0,s*.25)
   }
   oval('#ff975a',0,1.089,.36,.069,.056,.069)
+  if(accessories[type])return
   if(guard){
     tube(ink,0,1.367,0,.426,.15,.447)
     oval('#201c26',0,1.67,-.013,.468,.553,.442)
@@ -281,7 +297,7 @@ function fly(d,flight,t){
   head.localToWorld(d.snoutWorld.set(0,-.08,1.5))
   tail[3].localToWorld(d.tailWorld.set(0,0,-1.05))
 }
-const bodyScale={s:.94,r:.87,v:1.13,b:1.37,h:.94}
+const bodyScale={s:.94,r:.87,v:1.13,b:1.37,h:.94,k:1.06,c:.96,m:.99,i:.91,l:.99,f:1.04}
 const disk=new T.PlaneGeometry().rotateX(-PI/2)
 const bronze=new T.MeshStandardMaterial({color:'#e6924d',metalness:.22,roughness:.5})
 const bar=new T.PlaneGeometry(1,.119)
@@ -305,6 +321,7 @@ export class Pieces{
     for(const m of this.mills)this.scene.add(m.parent)
   }
   dispose(){
+    for(const p of this.pads)p?.tray?.dispose()
     for(const m of this.mills){m.dispose();m.geometry.dispose();m.material.dispose()}
     for(const f of this.flags){f.geometry.dispose();f.material.map.dispose();f.material.dispose()}
     this.shade.map.dispose();this.shade.dispose()
@@ -313,7 +330,7 @@ export class Pieces{
   }
   unit(e){
     const type=e.type,group=new T.Group(), rider=type==='h'
-    const body=figure('unit-'+type,k=>soldier(k,type))
+    const body=figure('unit-'+type,k=>soldier(k,type),accessories[type])
     const boots=[-1,1].map(s=>{
       const m=figure(rider?'hoof':'boot',k=>{
         if(!rider)k.oval(dark,0,.156,.061,.14,.179,.223)
@@ -336,6 +353,7 @@ export class Pieces{
       let o=this.pads[p.i]
       if(!p.hero&&!p.tower){
         if(o){
+          o.tray?.dispose()
           this.scene.remove(o.mesh,o.shadow)
           if(o.t)this.scene.remove(o.t)
           this.pads[p.i]=null
@@ -351,6 +369,7 @@ export class Pieces{
       const hero=p.hero,a=p.tower,lv=hero?g.heroRank:a.rank
       const magic=lv===3&&a?.path===1
       if(o.x!==p.x||o.z!==p.z||o.lv!==lv||o.type!==a?.type||o.copy!==a?.copy||o.hero!==hero||o.magic!==magic){
+        o.tray?.dispose();o.tray=null
         o.x=p.x;o.z=p.z
         o.shadow.position.set(p.x,p.y+.062,p.z+.05)
         if(o.mesh)this.scene.remove(o.mesh)
@@ -361,9 +380,17 @@ export class Pieces{
         o.mesh=mesh;o.lv=lv;o.type=a?.type;o.copy=a?.copy;o.wings=null
         o.hero=hero;o.magic=magic;o.halo=null;o.glow=null
         if(a){
-          const m=a.type>=4?figure('cad'+(a.type-4)):figure('tower'+a.type+'-'+lv,k=>tower(k,a.type,lv))
+          const m=a.type>=4?piece(towerModels[a.type-4],painted):figure('tower'+a.type+'-'+lv,k=>tower(k,a.type,lv))
           if(a.type===8){
-            o.wings=figure('cad5');o.wings.position.set(0,1.63,.98);m.add(o.wings)
+            o.wings=piece('wings',painted);o.wings.position.set(0,1.63,.98);m.add(o.wings)
+          }
+          if(a.type===11){
+            // Den synlige beholdning i Kronkringlens vindue er ét tegningskald.
+            const tray=new T.InstancedMesh(assets.get('bun'),painted,6)
+            for(let i=0;i<6;i++)tray.setMatrixAt(i,new T.Matrix4().makeTranslation((i%3-1)*.47,i<3?.55:.81,.815))
+            tray.frustumCulled=false
+            o.tray=tray
+            m.add(tray)
           }
           if(a.copy)m.traverse(obj=>{if(obj.isMesh)obj.material=bronze})
           if(magic){
@@ -371,7 +398,7 @@ export class Pieces{
             o.glow=new T.Sprite(this.magic)
             o.glow.scale.setScalar(2.18)
             o.halo.add(o.glow)
-            o.haloY=[2.92,1.96,2.77,3.18,2.94,2.86,3.38,2.9,3.32][a.type]
+            o.haloY=[2.92,1.96,2.77,3.18,2.94,2.86,3.38,2.9,3.32,3.63,2.64,3.24][a.type]
             m.add(o.halo)
           }
           m.position.set(p.x,p.y+.47,p.z);m.scale.setScalar(1+(lv-1)*.067);this.scene.add(m);o.t=m
@@ -379,7 +406,8 @@ export class Pieces{
       }
       if(hero)o.mesh.rotation.y=Math.atan2(cam.matrixWorld.elements[8],cam.matrixWorld.elements[10])
       if(a){
-        o.t.rotation.y=a.type<2?a.angle:a.type>=6?Math.atan2(cam.matrixWorld.elements[8],cam.matrixWorld.elements[10]):0
+        o.t.rotation.y=a.type<2||a.type===9?a.angle:a.type>=6?Math.atan2(cam.matrixWorld.elements[8],cam.matrixWorld.elements[10]):0
+        if(o.tray)o.tray.count=g.state==='running'?a.pastries:2
         if(o.wings)o.wings.rotation.z=.67+t*(g.state==='running'?1.47:.47)
         if(o.halo){
           const used=g.state==='running'&&g.casts.has(a.type)
@@ -403,7 +431,7 @@ export class Pieces{
       if(!m){m=this.unit(e);this.items.set(e.id,m)}
       const transformed=e.duck>0
       if(transformed&&!m.duck){
-        m.duck=figure('cad6')
+        m.duck=piece('duck',painted)
         m.duck.scale.setScalar(1.16/m.group.scale.x)
         m.group.add(m.duck)
       }
@@ -411,7 +439,7 @@ export class Pieces{
       m.body.visible=!transformed
       if(transformed){m.duck.rotation.z=.12*sin(t*9);m.duck.position.y=.044+.055*Math.abs(sin(t*9))}
       const walk=g.state==='running',phase=(walk?e.d*5.6:t*3.1)+e.id*1.5
-      const step=e.stop>0?0:sin(phase), pos=marchPosition(e)
+      const step=e.stop>0||e.type==='i'?0:sin(phase), pos=marchPosition(e)
       m.group.position.set(pos.x,.025,pos.z)
       m.group.rotation.y=e.rot
       m.body.position.y=(m.rider?.55:0)+Math.abs(step)*(walk?.105:.045)
@@ -425,7 +453,7 @@ export class Pieces{
         if(!b.visible)continue
         if(j)b.material=this.mats[e.mark>0?4:e.echo>0||e.magnet>0?7:e.furrow>0?6:e.sun>0?5:e.slow>0?2:ratio<.25?3:1]
         b.quaternion.copy(cam.quaternion)
-        b.position.copy(m.group.position);b.position.y+=transformed?1.82:(m.rider?2.54:2.08)*m.group.scale.x
+        b.position.copy(m.group.position);b.position.y+=transformed?1.82:(m.rider?2.54:accessories[e.type]?2.42:2.08)*m.group.scale.x
         b.translateX((ratio-1)*.55);b.scale.set(1.1*ratio+.07*(1-j),j?1:1.56,1)
       }
     }

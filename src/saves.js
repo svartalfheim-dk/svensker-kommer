@@ -1,21 +1,33 @@
 import {maps} from './game.js'
+import {modes,longModes} from './felttog.js'
 import {steder} from './steder.js'
-import {roundKey,validRound,storageWarning,journeyKey,validJourney} from './progress.js'
+import {roundKey,starsKey,recordKey,modeKey,validRound,storageWarning,journeyKey,validJourney} from './progress.js'
 import {svg} from './icons.js'
 
 const limit=4*1024*1024
 const fileName='Svenskerne-kommer.txt'
 const stamps=new Set(steder.flatMap((s,i)=>s.kort.map((_,j)=>i+'-'+j)))
 const fields=['rounds','stars','seals','buns','last','practice','sound','music','effectsVolume','musicVolume','speed']
+const optional=['journey','campaigns','speechVolume']
 const integer=(n,max,min=0)=>Number.isInteger(n)&&n>=min&&n<=max
 const mapId=n=>integer(n,maps.length-1)
 const list=(a,count,test)=>Array.isArray(a)&&a.length<=count&&a.every(test)&&new Set(a).size===a.length
+const perMap=(a,test)=>Array.isArray(a)&&a.length===maps.length&&maps.every((m,i)=>test(a[i],m))
+const only=(o,keys)=>o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).every(k=>keys.includes(k))
+function validProfile(p,mode){
+  return perMap(p.rounds,(r,m)=>r===null||validRound(m,r)&&(r.mode??'quick')===mode)
+    &&perMap(p.stars,n=>integer(n,3))
+    &&(mode==='quick'||perMap(p.records,n=>integer(n,Number.MAX_SAFE_INTEGER)))
+}
+function validCampaigns(c){
+  return only(c,['mode',...longModes])&&(c.mode==='quick'||longModes.includes(c.mode))
+    &&longModes.every(mode=>only(c[mode],['rounds','stars','records'])&&validProfile(c[mode],mode))
+}
 function check(d){
-  if(!d||typeof d!=='object'||!fields.every(k=>Object.hasOwn(d,k))||!Object.keys(d).every(k=>fields.includes(k)||k==='journey')
+  if(!only(d,[...fields,...optional])||!fields.every(k=>Object.hasOwn(d,k))
     ||('journey' in d&&!validJourney(d.journey))
-    ||!Array.isArray(d.rounds)||d.rounds.length!==maps.length
-    ||!maps.every((m,i)=>d.rounds[i]===null||validRound(m,d.rounds[i]))
-    ||!Array.isArray(d.stars)||d.stars.length!==maps.length||!maps.every((_,i)=>integer(d.stars[i],3))
+    ||!validProfile(d,'quick')||('campaigns' in d&&!validCampaigns(d.campaigns))
+    ||('speechVolume' in d&&!integer(d.speechVolume,100))
     ||!list(d.seals,stamps.size,s=>stamps.has(s))||!list(d.buns,maps.length,mapId)||!mapId(d.last)
     ||![d.practice,d.sound,d.music].every(x=>typeof x==='boolean')
     ||!integer(d.effectsVolume,100)||!integer(d.musicVolume,100)||!integer(d.speed,3,1)){
@@ -27,11 +39,19 @@ function check(d){
 // Brug også det seneste kontrolpunkt i hukommelsen, hvis browseren afviste
 // en skrivning. En igangværende bølge skal altid begynde forfra ved import.
 export function gameData(hud){
-  const {app}=hud,{audio}=app
+  const {app}=hud,{audio,profiles}=app
+  // De oprindelige SK1-felter tilhører altid Hurtig, også midt i et langt spil.
+  const profile=p=>({rounds:maps.map((_,i)=>p.progress[i]??null),stars:maps.map((_,i)=>p.best[i]??0)})
+  const campaigns={mode:app.mode}
+  if(profiles)for(const mode of longModes){
+    const p=profiles[mode]
+    campaigns[mode]={...profile(p),records:maps.map((_,i)=>p.records[i]??0)}
+  }
   return check({
     ...(app.journey?{journey:app.journey}:{}),
-    rounds:maps.map((_,i)=>app.progress[i]??null),
-    stars:maps.map((_,i)=>app.best[i]??0),
+    ...profile(profiles?.quick??app),
+    ...(profiles?{campaigns}:{}),
+    ...(audio.levels.speech===undefined?{}:{speechVolume:audio.levels.speech}),
     seals:[...app.seals],buns:[...app.buns],
     last:app.returnTo?.index??app.game.trip?.origin??app.game.index,practice:!!hud.seenPractice,
     sound:!audio.muted,music:audio.music,effectsVolume:audio.levels.effects,
@@ -72,13 +92,20 @@ export function decodeSave(input){
 // Importen skriver kun til disse nøgler. En tom bane i kopien fjerner
 // checkpointet på den tilsvarende bane, mens andre apps forbliver urørte.
 function entries(d){
+  const profile=(mode,p)=>[
+    ...maps.map((_,i)=>[roundKey(i,mode),p?.rounds[i]?JSON.stringify(p.rounds[i]):null]),
+    [starsKey(mode),p?JSON.stringify(p.stars):null],
+    ...(mode==='quick'?[]:[[recordKey(mode),p?JSON.stringify(p.records):null]])
+  ]
   return [
     [journeyKey,d.journey?JSON.stringify(d.journey):null],
-    ...d.rounds.map((r,i)=>[roundKey(i),r?JSON.stringify(r):null]),
-    ['kbh-defense-stars',JSON.stringify(d.stars)],['kbh-stempler',JSON.stringify(d.seals)],
+    [modeKey,d.campaigns?.mode??'quick'],
+    ...profile('quick',d),...longModes.flatMap(mode=>profile(mode,d.campaigns?.[mode])),
+    ['kbh-stempler',JSON.stringify(d.seals)],
     ['sk-kanel',JSON.stringify(d.buns)],['sk-senest',String(d.last)],
     ['sk-oevebane',d.practice?'1':null],['kbh-sound',d.sound?'1':'0'],['kbh-music',d.music?'1':'0'],
-    ['sk-volume-effects',String(d.effectsVolume)],['sk-volume-music',String(d.musicVolume)],['sk-tempo',String(d.speed)]
+    ['sk-volume-effects',String(d.effectsVolume)],['sk-volume-music',String(d.musicVolume)],
+    ...('speechVolume' in d?[['sk-volume-speech',String(d.speechVolume)]]:[]),['sk-tempo',String(d.speed)]
   ]
 }
 export function restoreSave(data,storage){
@@ -108,8 +135,16 @@ export function restoreSave(data,storage){
 }
 
 function summary(d){
-  const rounds=d.rounds.filter(Boolean).length,stars=d.stars.reduce((sum,n)=>sum+n,0)
-  return [...(d.journey?['Københavnerrejsen · '+d.journey.round.name+' · bølge '+d.journey.round.wave]:[]),rounds===1?'1 runde':rounds+' runder',stars===1?'1 stjerne':stars+' stjerner',
+  const profiles=d.campaigns?[d,...longModes.map(mode=>d.campaigns[mode])]:[d]
+  const rounds=profiles.flatMap(p=>p.rounds).filter(r=>r&&!r.won).length
+  const stars=profiles.flatMap(p=>p.stars).reduce((sum,n)=>sum+n,0)
+  const mode=d.campaigns?.mode??'quick',selected=mode==='quick'?d:d.campaigns[mode]
+  const round=selected.rounds[d.last],record=selected.records?.[d.last]
+  const current=[modes[mode].name,maps[d.last].name]
+  if(round)current.push(round.won?'Sejr':(round.endless?'Frit spil · ':'')+'Bølge '+round.wave)
+  if(record)current.push('Rekord '+record)
+  return [...(d.journey?['Københavnerrejsen · '+d.journey.round.name+' · bølge '+d.journey.round.wave]:[]),
+    ...current,rounds===1?'1 runde':rounds+' runder',stars===1?'1 stjerne':stars+' stjerner',
     d.seals.length===1?'1 stempel':d.seals.length+' stempler',d.buns.length===1?'1 bolle':d.buns.length+' boller'].join(' · ')
 }
 
@@ -118,7 +153,7 @@ export function savesPage(hud){
     <p id="save-warning" role="alert" hidden></p>
     <section class="save-export">
       <h3>Dit spil her</h3><p id="save-current"></p>
-      <p>Du får alle baner, samlinger og indstillinger med. ${hud?.app?.game?.practice?'Kopien gemmer dit almindelige spil uden øvebanen.':'Er du midt i en bølge, starter du ved bølgens begyndelse.'}</p>
+      <p>Du får alle sværhedsgrader, rekorder, samlinger og indstillinger med. ${hud?.app?.game?.practice?'Kopien gemmer dit almindelige spil uden øvebanen.':'Er du midt i en bølge, starter du ved bølgens begyndelse.'}</p>
       <div class="save-actions">
         <button id="save-copy" class="buy">Kopiér kode</button>
         <button id="save-download">Gem som fil</button>
@@ -140,6 +175,7 @@ export function savesPage(hud){
     <section id="save-review" hidden aria-labelledby="save-question">
       <h3 id="save-question">Erstat dit lokale spil?</h3>
       <p id="save-summary"></p>
+      <p id="save-legacy" hidden>Denne ældre kopi mangler Let, Mellem og Svær. Dine lokale spil og rekorder på de tre sværhedsgrader slettes også.</p>
       <p>Alle lokale runder, samlinger og indstillinger erstattes. Spillet åbner igen med kopien.</p>
       <div class="save-actions"><button id="save-cancel">Annullér</button><button id="save-confirm">Erstat mit spil</button></div>
     </section>
@@ -205,8 +241,8 @@ export function wireSaves(hud,modal){
   function review(text){
     try{
       pending=decodeSave(text)
-      const id=pending.last,round=pending.rounds[id]
-      el('summary').textContent=summary(pending)+' · '+maps[id].name+(round?' · Bølge '+round.wave:'')
+      el('summary').textContent=summary(pending)
+      el('legacy').hidden=!!pending.campaigns
       el('review').hidden=false
       el('cancel').focus()
     }catch(e){tell(e.message,true)}

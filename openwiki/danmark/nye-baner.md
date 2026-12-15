@@ -5,7 +5,7 @@ description: De fire landsdele, alle 17 steder og deres opgaver i sidste bølge.
 tags: [level-design, architecture, landmarks, campaign]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-14T14:24:11.481Z
+    at: 2026-12-15T23:34:25.013Z
 sources:
   - id: openwiki-source-fa7dd566ce666c98ed26d300
     resource: repo://research/steder.md
@@ -21,6 +21,8 @@ sources:
     resource: repo://src/game.js
   - id: openwiki-source-d108f687449b962ddcdaeba8
     resource: repo://src/main.js
+  - id: openwiki-source-374ced9fdd2fac350a6352f2
+    resource: repo://src/mode-menu.js
   - id: openwiki-source-685cf0bb7ff861124f5cce5d
     resource: repo://src/oest.js
   - id: openwiki-source-30ce55a69e666c089fae1867
@@ -41,7 +43,7 @@ sources:
     resource: repo://tests/quests.test.js
   - id: openwiki-source-4e276734d0f7a365e7e8ad2b
     resource: repo://tests/touch.test.js
-generated: { by: "codex", at: "2026-12-14T12:54:09.382Z" }
+generated: { by: "codex", at: "2026-12-15T23:34:25.013Z" }
 ---
 
 # Danmarks 17 baner og deres vartegn
@@ -66,6 +68,8 @@ På tværs af banerne kan helte og tårne stå frit på græs og flad belægning
 | Sjælland og øerne | Kronborg, Roskilde Domkirke, Møns Klint, Hammershus | På Kronborg skal Holger klare sig med højst seks forsvar. Roskildes tvillingespir inspirerede kravet om to tårne af typen Ørsteds lyn på niveau 3. På Møns Klint kræver **Kridt og is** mindst to Snedronninger og ingen Tivolikanon. |
 
 Se [alle opgaver](../../src/quests.js), [reglerne for forsvaret](../spil/strategi.md) og [vinderprøverne](../../tests/quests.test.js).
+
+Du kan spille hvert sted i **Hurtig**, **Let**, **Mellem** og **Svær**. De fire valg har hver deres gemte opstilling og stjerner. [Se hvad bølgerne ændrer](../spil/strategi.md).
 
 ## Sådan blev stederne valgt
 

@@ -1,0 +1,51 @@
+#modal.army{width:min(720px,94vw);overflow:hidden}
+.army .dialog-body.army{
+  display:flex;flex-direction:column;max-height:calc(min(92dvh,var(--safe-height) - 16px) - 5px);
+  padding:18px 16px 14px
+}
+.army .dialog-body h2{font-size:25px;margin:2px 0 11px}
+.army-switch{display:flex;gap:7px;margin-bottom:8px}
+.army-switch button{flex:1;background:#13243d;border:1px solid #536e88;border-radius:10px;font:18px Lilita;color:#cce3fb;min-height:42px}
+.army-switch button[aria-pressed=true]{color:#fff3ca;border-color:#ffc867;background:linear-gradient(#38597b,#224568);box-shadow:inset 0 -3px #f4bf57}
+.army-report{min-height:0;overflow:auto;overscroll-behavior:contain;padding-right:3px;outline-offset:-3px}
+.army-summary{padding:3px 4px 11px}
+.army-summary h3{font:19px Lilita;color:var(--gold)}
+.army-summary p{margin:2px 0;font:800 14px/1.26 Nunito}
+.army-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.army-list .enemy{margin:0;gap:8px;border:1px solid #415977;background:#0e2039b8;padding:10px;border-radius:12px;align-items:flex-start}
+.army-list .enemy:only-child{grid-column:1/-1}
+.army-list .enemy:has(.army-watch){border-color:#e2af62}
+.army-list .enemy .art{font-size:46px}
+.army-list .enemy .march-art:is(.a3,.a4,.a5){background-position-y:50%;clip-path:none}
+.army-list .enemy .march-art:is(.a6,.a7){background-position-y:100%}
+.army-list .enemy div{flex:1;min-width:0}
+.army-list .enemy b{font-size:18px;overflow-wrap:anywhere}
+.army-list .enemy p{font-size:13px;margin:4px 0;line-height:1.28}
+.voice-demo{gap:6px;color:#ffdf91;text-align:left;margin-top:6px;font-size:13px;min-height:28px}
+.voice-demo svg{flex:none;width:17px;height:17px}
+.voice-demo:enabled:hover{color:white;text-decoration:underline}
+.army-list .enemy .voice-demo{margin:0;color:#dfeafa;line-height:1.2}
+.army-list .enemy .voice-demo svg{color:#ffdc81;width:14px}
+.army-list .enemy em{font-size:12px}
+.army-list .enemy strong{font-size:20px}
+.army-list .enemy .army-ready{color:#8ce8d4}
+.army-list .enemy .army-watch{color:#ffb081}
+.army-note{font-size:12px;color:#c7e0f9;margin-top:8px}
+.army .menurow{flex:none}
+@media(max-width:675px){
+  .army-list{grid-template-columns:minmax(0,1fr)}
+  .army .dialog-body.army{padding:15px 9px 10px}
+  .army-list .enemy{gap:6px;padding:8px}
+  .army-list .enemy .art{font-size:clamp(35px,12vw,50px)}
+}
+@media(max-height:520px) and (orientation:landscape){
+  .army .dialog-body.army{padding:10px}
+  .army .dialog-body>small{display:none}
+  .army .dialog-body h2{font-size:19px;margin:2px 0 9px}
+  .army .army-switch{margin:0 40px 6px}
+  .army-switch button{font-size:16px;min-height:36px}
+  .army-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .army-list .enemy .art{font-size:36px}
+  .army .menurow{height:36px;margin-top:5px}
+  .army .army-note{margin-top:5px}
+}

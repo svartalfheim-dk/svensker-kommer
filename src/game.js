@@ -1,3 +1,5 @@
+import {modes,visitors,canHit,debut,longPlan,visitorStats,longBonus} from './felttog.js'
+import {newTowers,newHits,onNewHit,tickBaker,resetBaker} from './nye-forsvar.js'
 import {parade,prepareMarch,marchTick,summon} from './procession.js'
 export {heroSkills,towerSkills} from './evner.js'
 import {pressBurst,pressTower,startSkills,endSkills,tickSkills,defeatBonus} from './evner.js'
@@ -31,10 +33,14 @@ export const towers = [
     desc:'En rune mærker ét mål i 3 sekunder. Dine tårne gør 35 % mere skade på det.',max:'Runen øger skaden fra tårne med 65 %.'},
   {name:'Dybbøl Mølle',cost:125,range:5.8,hit:26,delay:2.08,color:'#6ce8cd',
     role:'Skubber 3 mål',origin:'Vingerne på Dybbøl Banke blæser svenskerne baglæns.',
-    desc:'Vinden rammer de tre forreste i området og skubber dem tilbage. Kong Kanel står fast.',max:'Vinden når op til fem mål og skubber længere.'}
+    desc:'Vinden rammer de tre forreste i området og skubber dem tilbage. Kong Kanel står fast.',max:'Vinden når op til fem mål og skubber længere.'},
+  ...newTowers
 ]
+export const towerKeys=[...'123456789ijl']
+const longMint={...towers[5],role:'+5 guld/bølge',desc:'Én mønt pr. bane. Tjen 5 guld pr. hel bølge. Salg giver 30 % tilbage.',max:'Giver 15 guld pr. hel bølge.'}
+export const towerFor=(g,type)=>type===5&&g.long?longMint:towers[type]
 export const isAttack=type=>Number.isInteger(type)&&!!towers[type]?.hit
-export const canAim=type=>[0,1,3,6,7].includes(type)
+export const canAim=type=>[0,1,3,6,7,9,11].includes(type)
 export const targets=['Forrest','Stærkest','Hurtigst']
 // Keep this order in sync with helte.js. Each power is available once per wave.
 export const powers=[
@@ -57,7 +63,8 @@ export const troops = {
   r:{name:'Fikaløber',hp:47,speed:4.15,bounty:4,cost:1},
   h:{name:'Dalahest',hp:140,speed:2.9,bounty:7,cost:2},
   v:{name:'Skjoldbærer',hp:244,speed:1.65,bounty:9,cost:2},
-  b:{name:'Kong Kanel',hp:1020,speed:1.64,bounty:24,cost:8}
+  b:{name:'Kong Kanel',hp:1020,speed:1.64,bounty:24,cost:8},
+  ...visitors
 }
 const waves = [
   'ssssssssss','ssrrssrrrssrss','ssvssssvssrrrsss','rrhhhrrrssssvhhrrr',
@@ -135,13 +142,17 @@ export function specs(type,rank=1,roof=false,path=0){
     upgrade:Math.round(t.cost*(rank===1?1.2:1.8)),delay:t.delay*(last&&type===0?.67:1),slow:last?.40:.60,
     radius:last?2.45:1.7, jumps:last?5:3}
 }
-function makeTower(p,type,rank,copy=false){
-  return {type,rank,path:0,copy,aim:0,deposit:0,invested:0,cd:0,stats:specs(type,rank,p.y>0),angle:0,focus:null,heat:0,chime:0}
+function makeTower(g,p,type,rank,copy=false){
+  const tower={type,rank,path:0,copy,aim:0,deposit:0,invested:0,cd:0,stats:g.specs(type,rank,p.y>0),angle:0,focus:null,heat:0,chime:0}
+  if(type===11)resetBaker(tower)
+  return tower
 }
 export class Game {
-  constructor(index=0,onEvent=()=>{}){
+  constructor(index=0,onEvent=()=>{},mode='quick'){
+    this.mode=mode
+    this.endless=false
     this.index=index;this.map=maps[index];this.route=pathFor(this.map)
-    this.event=onEvent;this.wave=1;this.coins=350;this.lives=20
+    this.event=onEvent;this.wave=1;this.coins=modes[mode].gold;this.lives=modes[mode].lives
     this.state='ready';this.time=0;this.nextId=0;this.enemies=[];this.kills=0
     this.pads=this.map.pads.map(([x,z,y=0],i)=>({x,z,y,i,tower:null,hero:false}))
     this.pendingSite=null
@@ -149,6 +160,12 @@ export class Game {
     this.reserve=0;this.leaks=[];this.queue=[];this.hero=0;this.used=false;this.payout=0
     this.resetPower()
     startSkills(this)
+  }
+  get long(){return this.mode!=='quick'}
+  specs(type,rank=1,roof=false,path=0){
+    const t=specs(type,rank,roof,path)
+    if(this.long&&type===5)Object.assign(t,longMint,{income:5*t.tier})
+    return t
   }
   get heroRank(){return this.heroXP>=7?3:this.heroXP>=3?2:1}
   get heroRadius(){return this.heroRangeAt(this.heroPad)}
@@ -229,13 +246,24 @@ export class Game {
     return ''
   }
   price(type){return towers[type].cost-(isAttack(type)?this.discount:0)}
-  get plan(){return parade(this.index,this.wave,lineUp(this.index,this.wave))}
+  planFor(wave){return this.long?longPlan(this,wave):parade(this.index,wave,lineUp(this.index,wave))}
+  get plan(){return this.planFor(this.wave)}
   get formation(){return this.plan.name??mønstre[formationFor(this.index,this.wave)]}
   get preview(){return this.plan.queue}
   get newTroop(){
+    if(this.long)return Object.keys(debut).find(id=>debut[id]===this.wave)
     return [...this.preview].find(id=>!waves.slice(0,this.wave-1).some(w=>w.includes(id)))
   }
-  get waveCount(){return total}
+  get waveCount(){return this.endless?Infinity:modes[this.mode].waves}
+  continueEndless(){
+    if(!this.long||this.state!=='won'||this.endless)return false
+    this.endless=true
+    this.state='ready'
+    this.wave++
+    this.coins+=longBonus(this.wave)
+    this.challenge=false
+    return true
+  }
   get remaining(){return this.queue.length+this.enemies.length+this.reserve}
   callNext(){
     if(!this.veteran||this.state!=='running'||!(this.breakLeft>0))return false
@@ -248,13 +276,14 @@ export class Game {
   get done(){return this.state==='won'||this.state==='lost'}
   build(i,type){
     if(this.trip&&!this.trip.types.includes(type))return false
+    if(this.long&&type===5&&this.pads.some(q=>q.tower?.type===5))return false
     if(this.done||!Number.isInteger(type)||!towers[type]||this.coins<this.price(type))return false
     const p=claimPad(this,i,type)
     if(!p)return false
     const cost=this.price(type)
     this.coins-=cost
     if(isAttack(type))this.discount=0
-    p.tower=makeTower(p,type,1)
+    p.tower=makeTower(this,p,type,1)
     p.tower.invested=cost
     this.syncSupport()
     this.event('build',p)
@@ -267,7 +296,7 @@ export class Game {
     a.invested+=a.stats.upgrade
     this.coins-=a.stats.upgrade
     a.path=path
-    a.stats=specs(a.type,++a.rank,p.y>0,path)
+    a.stats=this.specs(a.type,++a.rank,p.y>0,path)
     this.syncSupport()
     this.event('build',p)
     return true
@@ -295,6 +324,7 @@ export class Game {
     prepareMarch(this)
     this.spent=0;this.buff=0;this.used=false;this.payout=0
     for(const p of this.pads)if(p.tower?.type===5)p.tower.deposit=p.tower.stats.income
+    for(const p of this.pads)if(p.tower?.type===11)resetBaker(p.tower)
     this.event('start')
     for(let i=4;i>=0;i--) this.spawn(i*1.4)
     this.wait=.55
@@ -334,7 +364,7 @@ export class Game {
       const source=attackers[0].tower
       const p=copyPad(this,front[0],source.type)
       if(!p)return reject('Bronzekopien kræver en ledig plads.')
-      p.tower=makeTower(p,source.type,this.heroRank,true)
+      p.tower=makeTower(this,p,source.type,this.heroRank,true)
       p.tower.aim=source.aim
       this.syncSupport()
       affected=[p]
@@ -358,7 +388,7 @@ export class Game {
       for(const e of front){
         const group=[]
         for(const p of attackers){
-          if(distance(p,e)<this.range(p.tower)&&!group.some(q=>q.tower.type===p.tower.type))group.push(p)
+          if(canHit(p.tower.type,e)&&distance(p,e)<this.range(p.tower)&&!group.some(q=>q.tower.type===p.tower.type))group.push(p)
           if(group.length===3)break
         }
         if(group.length>affected.length)affected=group
@@ -390,11 +420,11 @@ export class Game {
       this.event('dissolve',p)
     }
   }
-  spawn(d=0){
-    const type=this.queue.shift(), final=type==='b'&&this.wave===10
-    this.sent++
-    const stats=final?{...troops.b,hp:troops.b.hp*1.35,bounty:troops.b.bounty*2}:troops[type]
-    const hp=Math.round(stats.hp*this.map.factor*(1+.102*(this.wave-1)+.0065*(this.wave-1)**2)*(type==='b'&&this.wave===5?.55:1))
+  spawn(d=0,fragment=false){
+    const type=fragment?'r':this.queue.shift(), final=type==='b'&&(this.long||this.wave===10)
+    if(!fragment)this.sent++
+    const stats=this.long?visitorStats(this,type,troops[type],fragment):final?{...troops.b,hp:troops.b.hp*1.35,bounty:troops.b.bounty*2}:troops[type]
+    const hp=this.long?stats.hp:Math.round(stats.hp*this.map.factor*(1+.102*(this.wave-1)+.0065*(this.wave-1)**2)*(type==='b'&&this.wave===5?.55:1))
     const e={id:this.nextId++,type,stats,hp,max:hp,d,slow:0,stop:0,push:0,duck:0,flash:0,mark:0,echo:0,magnet:0,furrow:0,gust:0,sun:0,...this.route.at(d)}
     if(this.furrows>0&&type!=='b'){e.furrow=4+2*this.heroRank;this.furrows--}
     if(final)this.boss=e
@@ -404,19 +434,25 @@ export class Game {
     const a=p.tower
     if(!isAttack(a?.type))return
     const t=a.stats
-    const list=this.enemies.filter(e=>e.hp>0&&distance(e,p)<this.range(a))
+    const reachable=e=>e.hp>0&&canHit(a.type,e)
+    const list=this.enemies.filter(e=>reachable(e)&&distance(e,p)<this.range(a))
     if(!list.length){a.focus=null;a.heat=0;return}
     const aimable=canAim(a.type)
     list.sort((l,r)=>(aimable?r.magnet-l.magnet:0)||
       (a.aim===1?r.hp-l.hp:a.aim===2?r.stats.speed-l.stats.speed:0)||r.d-l.d)
-    const first=list[0]
+    let first=list[0]
+    const hitNew=a.type>=9?newHits(this,p,list,first):null
+    if(hitNew){
+      if(!hitNew.length)return
+      first=hitNew[0]
+    }
     a.angle=Math.atan2(first.x-p.x,first.z-p.z)
-    let hit=[first]
-    if(a.type===1)hit=this.enemies.filter(e=>e.hp>0&&distance(first,e)<t.radius)
+    let hit=hitNew||[first]
+    if(a.type===1)hit=this.enemies.filter(e=>reachable(e)&&distance(first,e)<t.radius)
     if(a.type===2)hit=list
     if(a.type===3)while(hit.length<t.jumps){
       const last=hit.at(-1)
-      const next=this.enemies.filter(e=>e.hp>0&&!hit.includes(e)&&distance(e,last)<3.35)
+      const next=this.enemies.filter(e=>reachable(e)&&!hit.includes(e)&&distance(e,last)<3.35)
         .sort((a,b)=>distance(a,last)-distance(b,last))[0]
       if(!next)break
       hit.push(next)
@@ -434,6 +470,7 @@ export class Game {
     }
     for(const [j,e] of hit.entries()){
       hurt(e,energy*(a.type===3?Math.pow(.84,j):1))
+      if(hitNew)onNewHit(this,p,e)
       if(a.type===2){e.slow=1.48;e.mult=Math.min(e.mult||1,t.slow)}
       if(a.type===7&&(!e.mark||t.rune>=e.rune)){
         e.mark=3;e.rune=t.rune
@@ -446,7 +483,7 @@ export class Game {
       }
     }
     if(aimable&&first.magnet>0){
-      const nearby=this.enemies.filter(e=>e!==first&&e.hp>0&&distance(first,e)<3.35)
+      const nearby=this.enemies.filter(e=>e!==first&&reachable(e)&&distance(first,e)<3.35)
         .sort((a,b)=>distance(first,a)-distance(first,b)).slice(0,2)
       for(const e of nearby){
         hurt(e,energy*(.25+.1*(this.heroRank-1)))
@@ -462,6 +499,7 @@ export class Game {
     marchTick(this,dt)
     for(const e of this.enemies){
       e.flash-=dt;e.slow-=dt
+      if(e.served>0)e.served-=dt
       if(e.slow<=0)e.mult=1
       e.duck=Math.max(0,e.duck-dt)
       e.furrow=Math.max(0,e.furrow-dt)
@@ -474,7 +512,7 @@ export class Game {
       if(e.stop>0){
         const step=Math.min(e.push,20*dt)
         e.d=Math.max(0,e.d-step);e.push-=step;e.stop-=dt
-      }else e.d+=dt*e.stats.speed*e.mult*(e.duck>0?.35:e.furrow>0?.25:1)
+      }else e.d+=dt*e.stats.speed*(this.march.sprint&&e.type!=='b'&&e.d>=this.route.length*2/3?1.45:1)*e.mult*(e.duck>0?.35:e.furrow>0?.25:1)
       Object.assign(e,this.route.at(e.d))
     }
     tickSkills(this,dt)
@@ -494,13 +532,16 @@ export class Game {
       if(!isAttack(t?.type))continue
       const rate=tempo*(1+t.boost)*(t.roofTempo?1.18:1)*(t.chime>0?2:1)
       if(t.chime>0)t.chime=Math.max(0,t.chime-dt)
+      if(t.type===11)tickBaker(t,dt,rate)
       if((t.cd-=dt*rate)<=0)this.strike(p)
     }
     summon(this)
     const attackers=this.pads.filter(p=>isAttack(p.tower?.type))
-    for(const e of this.enemies)if(e.hp>0&&attackers.some(p=>distance(e,p)<this.range(p.tower)))e.lastCover=e.d
+    for(const e of this.enemies)if(e.hp>0&&attackers.some(p=>canHit(p.tower.type,e)&&distance(e,p)<this.range(p.tower)))e.lastCover=e.d
+    const openBoxes=[]
     this.enemies=this.enemies.filter(e=>{
       if(e.hp<=0){
+        if(e.type==='f')openBoxes.push(e.d)
         this.coins+=e.stats.bounty;this.kills++;this.event('coin',e)
         const value=(e.sun>0?1+this.heroRank:0)+defeatBonus(this,e)
         if(value){
@@ -512,6 +553,7 @@ export class Game {
       }
       if(e.d>=this.route.length){
         e.loss=Math.max(0,e.stats.cost-this.shield-(e.pardon||0));this.shield=0
+        if(this.long&&this.wave===this.waveCount&&e===this.boss)e.loss=this.lives
         e.loss=Math.min(this.lives,e.loss)
         this.leaks.push({type:e.type,loss:e.loss,cover:e.lastCover})
         this.lives-=e.loss
@@ -521,6 +563,10 @@ export class Game {
       }
       return true
     })
+    for(const d of openBoxes){
+      this.spawn(d,true)
+      this.spawn(Math.max(0,d-.7),true)
+    }
     if(!this.lives){this.state='lost';this.finishPower();this.event('end');return}
     if(this.remaining)return
     this.finishPower()
@@ -538,7 +584,7 @@ export class Game {
     if(this.wave===this.waveCount){this.state='won';this.event('end');return}
     this.state='ready';this.buff=0
     this.wave++
-    const bonus=55+this.wave*8
+    const bonus=this.long?longBonus(this.wave):55+this.wave*8
     this.coins+=bonus
     this.event('clear',bonus+this.payout)
   }

@@ -26,7 +26,7 @@ test('En forhåndsvisning afrunder til halve enheder uden at oprette pladser',()
     assert.deepEqual(g.site(-3.74,2.83,type),{x:-3.5,z:3,y:0,i:-1,ok:true,reason:''})
     assert.deepEqual(calls.at(-1),[-3.5,3,footprint(type)])
   }
-  for(const [x,z,type] of [[NaN,0,1],[0,Infinity,2],[null,0,0],[1,1,-2],[1,1,9],[1,1,'0'],[1,2,1.5],[800,0,1]]){
+  for(const [x,z,type] of [[NaN,0,1],[0,Infinity,2],[null,0,0],[1,1,-2],[1,1,towers.length],[1,1,'0'],[1,2,1.5],[800,0,1]]){
     const site=g.site(x,z,type)
     assert.ok(!site.ok&&site.reason)
     assert.equal(g.locate(site,type),-1)

@@ -1,5 +1,6 @@
 import './handbook.css'
-import {towers,towerSkills,specs} from './game.js'
+import {towers,specs,towerFor,towerKeys} from './game.js'
+import {towerSkill} from './evner.js'
 import {towerArt} from './abilities.js'
 import {art} from './icons.js'
 
@@ -12,20 +13,24 @@ const tips=[
   'Spar de gode sving til andre tårne. Byg før bølgen starter. Seks hele bølger betaler for byggeriet.',
   'Lad strålen følge Kong Kanel gennem et langt sving. Slip Ravdragen løs, når flokken går tæt.',
   'Stil stenen lige før Livgarden. Så kan garderen nå at ramme samme rune flere gange.',
-  'Stil møllen lige efter Snedronningen. Så blæser svenskerne tilbage i kulden.'
+  'Stil møllen lige efter Snedronningen. Så blæser svenskerne tilbage i kulden.',
+  'Se langs vejen fra enden af en bro. Lysstriben går lige gennem det valgte mål.',
+  'Stil vognen ved andre forsvar. De får ekstra tid til at ramme gæsterne i køen.',
+  'Bageren kan nå at fylde bakken, mens gæsterne går hen til sidste sving.'
 ]
 
 const gold=n=>`<span class="hb-gold">${art(6)}${n} guld</span>`
 
-function entry(t,i){
-  const skill=towerSkills[i]
+function entry(g,i){
+  const t=towerFor(g,i),skill=towerSkill(g,i),mint=i===5&&g?.long
+  const tip=mint?'Byg tidligt på en ledig plads. På niveau 1 tager det 30 hele bølger at tjene prisen hjem.':tips[i]
   return `<section class="hb-page" id="hb-page-${i}" role="tabpanel" aria-labelledby="hb-tab-${i}" aria-hidden="${i!==0}" tabindex="${i===0?0:-1}">
     <div class="hb-summary">
       <span class="hb-portrait" style="--shine:${t.color}a3">${towerArt(i)}</span>
       <div><h3>${t.name}</h3><span>${t.role}</span></div>${gold(t.cost)}
     </div>
     <p>${t.desc.replaceAll(' %',' %')}</p>
-    <p class="hb-tip"><b>Prøv selv</b> ${tips[i]}</p>
+    <p class="hb-tip"><b>Prøv selv</b> ${tip}</p>
     <h4>Niveau 2 ${gold(specs(i).upgrade)}</h4>
     <p>${skill.second}</p>
     <h4>Niveau 3 · Vælg én vej ${gold(specs(i,2).upgrade)}</h4>
@@ -36,16 +41,16 @@ function entry(t,i){
   </section>`
 }
 
-export function handbook(){
-  return `<h2>De ni forsvar</h2>
+export function handbook(g){
+  return `<h2>De tolv forsvar</h2>
     <div class="hb-spread">
       <div class="hb-index" role="tablist" aria-label="Vælg et forsvar">
-        ${towers.map((t,i)=>`<button role="tab" id="hb-tab-${i}" aria-keyshortcuts="${i+1}" aria-controls="hb-page-${i}" aria-selected="${i===0}" tabindex="${i===0?0:-1}" ${i===0?'autofocus':''} style="--shine:${t.color}a3">
-          <kbd aria-hidden="true">${i+1}</kbd>${towerArt(i)}<strong>${t.name}</strong>
+        ${towers.map((t,i)=>`<button role="tab" id="hb-tab-${i}" aria-keyshortcuts="${towerKeys[i]}" aria-controls="hb-page-${i}" aria-selected="${i===0}" tabindex="${i===0?0:-1}" ${i===0?'autofocus':''} style="--shine:${t.color}a3">
+          <kbd aria-hidden="true">${towerKeys[i].toUpperCase()}</kbd>${towerArt(i)}<strong>${t.name}</strong>
         </button>`).join('')}
       </div>
       <div class="hb-details">
-        <div class="hb-pages">${towers.map(entry).join('')}</div>
+        <div class="hb-pages">${towers.map((_,i)=>entry(g,i)).join('')}</div>
         <p class="hb-note">Tryk, når der står <b>Klar</b>. Tårne af samme type deler én aktivering pr. bølge.</p>
       </div>
     </div>`
@@ -69,9 +74,10 @@ export function wireHandbook(modal){
   tabs.forEach((tab,i)=>{tab.onclick=()=>choose(i)})
   body.onkeydown=e=>{
     if(e.ctrlKey||e.altKey||e.metaKey)return
-    if(/^[1-9]$/.test(e.key)){
+    const key=towerKeys.indexOf(e.key.toLowerCase())
+    if(key>=0){
       e.preventDefault()
-      choose(Number(e.key)-1)
+      choose(key)
       return
     }
     const i=tabs.indexOf(e.target)

@@ -2,7 +2,7 @@
 
 [Spil Svenskerne Kommer!](https://svenskerne-kommer.svartalfheim.dk/) · [Tilbage til forsiden](../README.md)
 
-[Øvebanen](#lær-at-spille-på-øvebanen) · [Baner](#danmark-rundt) · [Forsvar](#ni-slags-forsvar) · [Helte](#vælg-en-helt) · [Betjening](#betjening) · [Webapp](#spil-fra-hjemmeskærmen) · [Gemte spil](#tag-dit-spil-med-dig)
+[Øvebanen](#lær-at-spille-på-øvebanen) · [Baner](#danmark-rundt) · [Forsvar](#tolv-slags-forsvar) · [Helte](#vælg-en-helt) · [Betjening](#betjening) · [Webapp](#spil-fra-hjemmeskærmen) · [Gemte spil](#tag-dit-spil-med-dig)
 
 ## Lær at spille på øvebanen
 
@@ -12,11 +12,37 @@ Tryk på **Lær at spille** ved Christiansborg, eller vælg **Øvebane** på Dan
 2. Byg Snedronningen under angrebet. Se, hvordan frosten giver Livgarden tid til flere skud.
 3. Opgradér Snedronningen til niveau 2, vælg Vintertid på niveau 3, og træn Holger. Tryk på den lilla knap, når flere svenskere er inde i cirklen.
 
-Øvebanen har lettere fjender og bruger de almindelige priser. Den giver ingen kampagnestjerner eller kanelboller. Du kan forlade øvelsen med krydset i hjælpen og fortsætte din tidligere kamp i den samme fane. Ved genindlæsning vender du tilbage til kampagnen. Find flere kombinationer i **Pause → De ni forsvar**. Her kan du se priser, gode placeringer og begge veje til niveau 3.
+Øvebanen har lettere fjender og bruger de almindelige priser. Den giver ingen kampagnestjerner eller kanelboller. Du kan forlade øvelsen med krydset i hjælpen og fortsætte din tidligere kamp i den samme fane. Ved genindlæsning vender du tilbage til kampagnen. Find flere kombinationer i **Pause → De tolv forsvar**. Her kan du se priser, gode placeringer og begge veje til niveau 3.
+
+## Vælg sværhedsgrad
+
+Tryk på **Sværhedsgrad** ved starten eller i pausen. Hvert sted husker din opstilling og dine stjerner for hver sværhedsgrad. Dine gamle spil ligger under Hurtig. Rejsen gennem København har stadig tre gange ti bølger.
+
+| Valg | Bølger | Liv | Guld | Hvad møder du? |
+|---|---:|---:|---:|---|
+| Hurtig | 10 | 20 | 350 | Fem klassiske figurer |
+| Let | 40 | 20 | 400 | Seks nye svenskere og god tid til at lære deres tricks |
+| Mellem | 60 | 12 | 350 | Hurtigere optog og spurter fra bølge 42 |
+| Svær | 80 | 8 | 300 | Mindre startbudget og forstærkede fortropper fra bølge 63 |
+
+Tryk på **bølgetallet**. I de lange spil kan du skifte mellem **Nu** og **Næste**. Oversigten viser, hvilke af dine tårntyper der kan ramme hver figur. Tjek selv, om tårnet dækker det rigtige sving. Helten kan altid ramme i sin cirkel.
+
+| Første bølge | Svensker | Godt at vide |
+|---:|---|---|
+| 5 | Knækbrødsvagt | Livgarden springer ham over. Prøv Ørsteds lyn. |
+| 7 | Vasaløber | Frost virker ikke. Få ham til at stå i kø ved Pølsevognen. |
+| 12 | Krebsegæst | Går fri af Tivolikanonen. Lad en garder tage over. |
+| 15 | Midsommerdanser | Undgår lyn. Brug Tivolikanonen i svinget. |
+| 18 | Luciabærer | Går fri af Solvognen og Grisetåodde Fyr. Brug lyn eller Livgarden. |
+| 22 | Fladpakke | Efterlader to Fikaløbere uden ekstra dusør. Hold noget klar ved udgangen. |
+
+Hver tiende bølge i de lange spil kommer Kong Kanel. Han går forbi Pølsevognen. I finalen koster han **alle dine liv**, hvis du lader ham slippe igennem. Se efter de to sene varsler. En spurt giver 45 % ekstra fart på den sidste tredjedel af ruten. En forstærket fortrop har 60 % flere livspoint på de første fem.
+
+Efter en lang sejr kan du vælge **Frit spil** med samme opstilling, guld og resterende liv. Presset stiger videre, og rekorden viser antal klarede bølger. Du kan lukke spillet på sejrsskærmen og fortsætte senere. Efter et nederlag i et langt spil kan du genåbne det ved begyndelsen af den tabte bølge før indkøb.
 
 ## Byg i ro og mag
 
-Bølgen holder automatisk pause, når du åbner byggemenuen, vælger et kort med 1–9, vælger en fri flade eller åbner en helt eller et tårn. Fjenderne og tiden på aktive evner står stille. Du kan læse om en opgradering og købe den, mens panelet er åbent. Byg, luk panelet, brug den grønne pil eller tryk Esc for at fortsætte med samme fart. Musikken følger pausen.
+Bølgen holder automatisk pause, når du åbner byggemenuen, vælger et kort med 1–9, I, J eller L, vælger en fri flade eller åbner en helt eller et tårn. Fjenderne og tiden på aktive evner står stille. Du kan læse om en opgradering og købe den, mens panelet er åbent. Byg, luk panelet, brug den grønne pil eller tryk Esc for at fortsætte med samme fart. Musikken følger pausen.
 
 ### Vælg et sted
 
@@ -31,15 +57,15 @@ Flyt musen for at se rækkevidden, og klik for at placere. På touch kan du tryk
 3. Ved Christiansborg kan du åbne med Tivolikanonen i det første sving efter broen og Livgarden på venstre slotsfløj. Du har stadig råd til Snedronningen.
 4. Tryk på heltens portræt, vælg for eksempel H.C. Andersen, og bekræft valget. Tryk på et frit område ved vejen for at placere ham. Hvis du beholder Holger Danske, kan du trykke **Placér helt** med det samme. Tryk **Start bølge**. Brug den blå knap til din første evne. Andersen forvandler svenskerne til ællinger.
 5. Klik på en bygget enhed for at forbedre den op til niveau 3 eller sælge den for 75 % af det investerede guld, rundet ned. Den Kgl. Mønt giver 30 % tilbage. Du kan også bygge undervejs i bølgen.
-6. Forsvar byen i ti bølger. Du får tre stjerner ved 20 liv, to ved 10–19 og én ved 1–9. Tryk på bølgetælleren for at se, hvem der kommer, og hvor mange liv de koster.
+6. Forsvar byen gennem alle bølgerne. Du får tre stjerner for en sejr med alle liv i behold, to for mindst halvdelen og ellers én. Tryk på bølgetælleren for at se, hvem der kommer, og hvor mange liv de koster.
 
 Når du skifter bane, venter de andre kampe i fanen. Læs om [gemte spil](#tag-dit-spil-med-dig), hvis du vil skifte enhed.
 
 ## To optog og Kong Kanel
 
-Ved placering viser den turkise streg, hvor på vejen helten eller det angribende tårn kan nå. Prøv at dække to sving på Amalienborg. På Christiansborg i bølge 7 kommer først ni svenskere og derefter femten. Gem fx Ravdragen til det sidste optog.
+Ved placering viser den turkise streg, hvor på vejen helten eller det angribende tårn kan nå. Prøv at dække to sving på Amalienborg. På Christiansborg i Hurtig i bølge 7 kommer først ni svenskere og derefter femten. Gem fx Ravdragen til det sidste optog.
 
-I bølge 10 kommer én stor konge. Når hans liv når mærket midt på bjælken, har du tre spilsekunder, før fire Fikaløbere begynder at løbe ind. De kommer også, hvis kongen forsvinder. Kronen følger ham selv som ælling. Han koster 8 liv ved passage.
+I bølge 10 kommer én stor konge. Når hans liv når mærket midt på bjælken, har du tre spilsekunder, før fire Fikaløbere begynder at løbe ind. De kommer også, hvis kongen forsvinder. Kronen følger ham selv som ælling. I Hurtig koster han 8 liv ved passage.
 
 Tryk på **Sidste bølge** efter et gennembrud. Procenten viser, hvor langt ad ruten fjenden sidst var inden for et angribende tårns rækkevidde. Efter et nederlag genskaber **Prøv bølgen igen** din opstilling før bølgens indkøb. I et ældre gemt spil kan du tidligst vende tilbage til den gemte opstilling.
 
@@ -62,7 +88,7 @@ Vælg **Gem og gå tilbage til min bane** for at spille videre i den almindelige
 
 Hvert sted har sin egen frivillige udfordring. Tryk på kanelbollen ved zoomknapperne, brug **O** eller find **Kong Kanels udfordring** i pausen. Ved Jelling skal du have to af typen Jellingstenen på mindst niveau 2, når sidste bølge starter. Holder du opgaven opfyldt gennem hele bølgen og vinder banen, får du én kanelbolle til samlingen. På nogle baner kræver opgaven en bestemt helt, så kig gerne før første bølge.
 
-## Ni slags forsvar
+## Tolv slags forsvar
 
 | Forsvar | Guld | Særlig styrke |
 | --- | ---: | --- |
@@ -71,18 +97,21 @@ Hvert sted har sin egen frivillige udfordring. Tryk på kanelbollen ved zoomknap
 | Snedronningen | 100 | H.C. Andersens snedronning rammer alle i nærheden med frost og sænker farten med 40 % |
 | Ørsteds lyn | 175 | Sender lyn videre mellem flere fjender |
 | Rådhusklokken | 125 | Hæver angrebstempoet i nærheden med 25, 40 eller 60 %. Kun det bedste tårn tæller |
-| Den Kgl. Mønt | 150 | Giver 25, 55 eller 95 guld pr. hel bølge. Den er uden angreb og får ingen gevinst af at stå på et tag |
+| Den Kgl. Mønt | 150 | Giver 25, 55 eller 95 guld pr. hel bølge i Hurtig og på rejsen. I lange spil må du bygge én mønt, som giver 5, 10 eller 15 guld |
 | Solvognen | 150 | Samler styrke ved flere træf på det samme mål |
 | Jellingstenen | 100 | Mærker en fjende, så alle efterfølgende træf gør ekstra skade i tre sekunder |
 | Dybbøl Mølle | 125 | Skubber grupper tilbage. Kong Kanel bliver stående |
+| Grisetåodde Fyr | 150 | Lyser gennem op til fire på række. Stil fyret for enden af en lige strækning |
+| Pølsevognen | 75 | De to hurtigste stiller sig i kø i 0,7 sekund. De skal vente fire sekunder før næste køb |
+| Kronkringlen | 100 | Bager hvert 1,6 sekund, gemmer op til fire kringler og sender dem ud i hurtige ryk |
 
-Tryk på Livgarden, Tivolikanonen, Ørsteds lyn, Solvognen eller Jellingstenen for at skifte mellem den forreste, den stærkeste og den hurtigste svensker. Den stærkeste er den med flest livspoint lige nu.
+Tryk på Livgarden, Tivolikanonen, Ørsteds lyn, Solvognen, Jellingstenen, Grisetåodde Fyr eller Kronkringlen for at skifte mellem den forreste, den stærkeste og den hurtigste svensker. Den stærkeste er den med flest livspoint lige nu.
 
 ### Vælg en fast bonus eller en aktiv evne
 
-Niveau 2 gør tårnet stærkere. På niveau 3 giver den grønne knap en fast bonus. Den lilla knap giver en evne, du selv bruger. Begge veje har samme pris, grundskade og rækkevidde. Den aktive vej beholder tårnets særlige virkning fra niveau 2. Vælger du Guldregn til Den Kgl. Mønt, får du derfor stadig 55 guld pr. hel bølge.
+Niveau 2 gør tårnet stærkere. På niveau 3 giver den grønne knap en fast bonus. Den lilla knap giver en evne, du selv bruger. Begge veje har samme pris, grundskade og rækkevidde. Den aktive vej beholder tårnets særlige virkning fra niveau 2. Vælger du Guldregn til Den Kgl. Mønt, får du derfor 10 guld pr. hel bølge i de lange spil og 55 i de korte.
 
-Tryk på en lysende evne under bølgen. Du kan bruge evnerne med byggemenuen lukket. Tårne af samme type deler én aktivering i hver bølge. Solvognens **Ravdrage** flyver i syv sekunder og søger tætte flokke langs hele ruten. [Oversigten over alle evner](../research/evner.md) viser priserne, de 18 valg og en afprøvet åbning ved Christiansborg.
+Tryk på en lysende evne under bølgen. Du kan bruge evnerne med byggemenuen lukket. Tårne af samme type deler én aktivering i hver bølge. Solvognens **Ravdrage** flyver i syv sekunder og søger tætte flokke langs hele ruten. Læs om [de første ni forsvars evner](../research/evner.md) og en afprøvet åbning ved Christiansborg. Fyrets **Fjordlys** rammer op til ti på én gang. Pølsevognens **Med det hele** giver op til seks gæster tre sekunders ventetid. Kronkringlens **Søndagsåbent** rammer de fire forreste i området og fylder straks bakken igen.
 
 ## Vælg en helt
 
@@ -120,7 +149,7 @@ Alle evner er opfundet til spillet. Tabellen viser den første aktive evne. [Her
 
 | Handling | Mus, tastatur og berøring |
 | --- | --- |
-| Vælg forsvar | Byg forsvar eller T åbner og lukker menuen. Vælg direkte med 1–9. Esc afbryder. |
+| Vælg forsvar | Byg forsvar eller T åbner og lukker menuen. Vælg direkte med 1–9, I, J og L. Esc afbryder. |
 | Danmarkskort, helte, Bybogen og udfordring | K, H, B og O |
 | Placér helt, start bølge eller brug heltens første evne | Rød eller blå knap, eller mellemrum |
 | Heltens områdeevne på niveau 3 | E eller knappen med heltens portræt |
@@ -135,7 +164,9 @@ Alle evner er opfundet til spillet. Tabellen viser den første aktive evne. [Her
 
 ## Hør orkestret
 
-Hver landsdel har sit eget stykke i 6/8. Tryk på en knap for at få lyd. I **Pause** kan du bruge **Lyt** til at høre banens melodi, mens du justerer **Musik** og **Effekter** hver for sig. Højttaleren i spillets hjørne styrer al lyd. Dine valg huskes i browseren.
+Hver landsdel har sit eget stykke i 6/8. Tryk på en knap for at få lyd. I **Pause** kan du bruge **Lyt** til at høre banens melodi, mens du justerer **Musik**, **Effekter** og **Stemmer** hver for sig. Højttaleren i spillets hjørne styrer al lyd. Dine valg huskes i browseren.
+
+Tryk på **Hør kampråb** i heltebogen for at skifte mellem heltens tre evneråb. Ved placering har hver helt også sin egen hilsen. I bølgeoversigten kan du trykke på et svensk citat. [Se rollelisten](../research/stemmer.md).
 
 Harpe og cello følger indkøbene, og orkestret tager fat, når en bølge starter. [Se lydbiblioteker, licenser og lytteguide](../research/lyd.md). [Instrumentoversigten](../assets/orchestra/Kilder.md) henviser til hver optagelse. De fire arrangementer ligger i [score.js](../src/score.js). Du kan ændre noder og tempo uden at hente nye lydklip.
 

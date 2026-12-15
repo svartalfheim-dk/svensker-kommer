@@ -1,3 +1,6 @@
+import {canHit} from './felttog.js'
+import {newSkills,serve,guests,trayLimit} from './nye-forsvar.js'
+
 // Samme rækkefølge som i helte.js. De tre trin er puls, lokal bonus og områdemagi.
 export const heroSkills=[
   {passive:'Jernfod',passiveDesc:'Den forreste i pulsen stopper et kvart sekund.',burst:'Kæmpebrøl',burstDesc:'Alle i området stopper i 3 sekunder og mister 70 livspoint.'},
@@ -23,8 +26,13 @@ export const towerSkills=[
   {second:'55 guld pr. hel bølge.',master:'Kongemønt',active:'Guldregn',activeDesc:'De syv forreste på hele banen giver hver 10 ekstra guld, hvis de vender om.'},
   {second:'22 skade ved første træf og længere rækkevidde.',master:'Middagssol',active:'Ravdrage',activeDesc:'I 7 sekunder opsøger dragen tætte flokke over hele banen og rammer med solglimt.'},
   {second:'Runen øger skaden med 50 %.',master:'Runemester',active:'Runekreds',activeDesc:'Alle i området tager dobbelt skade fra tårnene i 7 sekunder.'},
-  {second:'Vinden skubber fire ad gangen.',master:'Vestenvind',active:'Stormstød',activeDesc:'Ram alle i området for 75 skade og skub dem 8 skridt tilbage. Kong Kanel står fast.'}
+  {second:'Vinden skubber fire ad gangen.',master:'Vestenvind',active:'Stormstød',activeDesc:'Ram alle i området for 75 skade og skub dem 8 skridt tilbage. Kong Kanel står fast.'},
+  ...newSkills
 ]
+
+const longMint={...towerSkills[5],second:'10 guld pr. hel bølge.',
+  activeDesc:'De syv forreste på hele banen giver hver 2 ekstra guld, hvis de vender om.'}
+export const towerSkill=(g,type)=>type===5&&g?.long?longMint:towerSkills[type]
 
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)
 const alive=e=>e.hp>0
@@ -65,8 +73,10 @@ export function skillTargets(g,i){
   const p=g.pads[i],t=p?.tower
   if(!t)return []
   if(t.type===4)return attackers(g,p,g.range(t))
-  if(t.type===5||t.type===6)return g.enemies.filter(alive).sort((a,b)=>b.d-a.d)
-  return within(g,p,g.range(t))
+  const eligible=e=>t.type===5||canHit(t.type,e)
+  if(t.type===5||t.type===6)return g.enemies.filter(e=>alive(e)&&eligible(e)).sort((a,b)=>b.d-a.d)
+  const group=within(g,p,g.range(t)).filter(eligible)
+  return t.type===10?guests(group):group
 }
 
 export function pressBurst(g){
@@ -219,7 +229,7 @@ export function pressTower(g,i){
       const chain=[affected[0]]
       while(chain.length<12){
         const tail=chain.at(-1)
-        const next=nearest(tail,g.enemies.filter(e=>alive(e)&&!chain.includes(e)))
+        const next=nearest(tail,g.enemies.filter(e=>alive(e)&&canHit(3,e)&&!chain.includes(e)))
         if(!next||dist(tail,next)>4)break
         chain.push(next)
       }
@@ -232,7 +242,7 @@ export function pressTower(g,i){
       break
     case 5:
       affected=affected.slice(0,7)
-      for(const e of affected)e.goldMark=10
+      for(const e of affected)e.goldMark=g.long?2:10
       break
     case 6:{
       const prey=flock(affected)
@@ -246,6 +256,20 @@ export function pressTower(g,i){
       break
     case 8:
       for(const e of affected){hurt(e,75);if(e.type!=='b')push(e,8)}
+      break
+    case 9:
+      affected=affected.slice(0,10)
+      for(const e of affected)hurt(e,95)
+      break
+    case 10:
+      affected=affected.slice(0,6)
+      for(const e of affected){serve(e,3);hurt(e,65)}
+      break
+    case 11:
+      affected=affected.slice(0,4)
+      for(const e of affected)hurt(e,90)
+      t.pastries=trayLimit(t)
+      t.baking=t.cd=0
       break
   }
   g.event('cast',{p,affected,hero:g.hero,type:t.type,color:t.stats.color,radius:g.range(t)})
@@ -272,7 +296,7 @@ function fly(g,dt){
   d.left-=dt
   if(d.left<1e-8){g.dragon=null;return}
   const age=7-d.left
-  if(!d.prey||!alive(d.prey)||!g.enemies.includes(d.prey))d.prey=flock(g.enemies.filter(alive))
+  if(!d.prey||!alive(d.prey)||!g.enemies.includes(d.prey))d.prey=flock(g.enemies.filter(e=>alive(e)&&canHit(6,e)))
   const target=g.route.at(Math.max(0,Math.min(g.route.length,(d.prey?.d??0)+1.4*Math.cos(2.6*age))))
   const sway=2.2*Math.sin(2.6*age)
   const dx=target.x+sway*Math.cos(target.rot)-d.x
@@ -292,7 +316,7 @@ function fly(g,dt){
     const first=d.prey
     if(!first)return
     d.prey=null
-    const affected=[first,...within(g,first,radius).filter(e=>e!==first).slice(0,4)]
+    const affected=[first,...within(g,first,radius).filter(e=>e!==first&&canHit(6,e)).slice(0,4)]
     for(const e of affected)hurt(e,48)
     g.event('dragon',{p:{x:d.x,y:d.y,z:d.z,angle:d.angle,left:d.left},affected,
       color:d.color,radius,hero:g.hero,type:6})

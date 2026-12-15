@@ -53,6 +53,14 @@ Første gennemgang er afprøvet i Chromium med mus og simuleret berøring. Vejma
 
 - [ ] Sammenlign de simulerede taktikker med nye spilleres valg på de fire prøvebaner. Test også genkendelse og berøring på fysiske enheder.
 
+## Længere spil og stemmer
+
+- [x] Undersøg [Bloons TD 6](research/bloons-svaerhed.md) og [seks andre spil](research/svaerhed-i-genren.md), og mål hvilke opstillinger der kan klare sig selv.
+- [x] Giv hver bane flere sværhedsgrader, frit spil, egne rekorder og gemte spil. Varsl modtræk, før spilleren bruger sit guld.
+- [x] Tilføj seks svenske figurer og tre danske forsvar. [Prøv opstillingerne på alle 17 steder](research/felttog-proever.md).
+- [x] Giv hver helt sin egen stemme og svenskerne én fælles. Tilføj eksempler og særskilt lydstyrke.
+- [ ] Sammenlign spillernes faktiske valg med simuleringerne. Se især på nye spilleres første møde med Knækbrødsvagten og på erfarne spilleres ombygninger efter bølge 60.
+
 ## Det skal vi bevare
 
 Spilleren fremhævede de mange baner og spillets venlige, humoristiske stil. Spillet kørte fint, da først helten var placeret.

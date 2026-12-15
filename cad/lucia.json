@@ -1,0 +1,800 @@
+{
+  "commands": [
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "lucia-1",
+        "body_name": "lucia-1",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          132
+        ],
+        "radius": 48,
+        "height": 17,
+        "axis": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "lucia-2",
+        "body_name": "lucia-2",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          149
+        ],
+        "radius": 49,
+        "height": 8,
+        "axis": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "lucia-3",
+        "body_name": "lucia-3",
+        "operation": "new",
+        "center": [
+          0,
+          31,
+          76
+        ],
+        "length": 73,
+        "width": 19,
+        "height": 70
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "lucia-4",
+        "body_name": "lucia-4",
+        "operation": "new",
+        "center": [
+          2.388061258337339e-15,
+          -39,
+          174
+        ],
+        "length": 11,
+        "width": 11,
+        "height": 38
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Kontur5",
+        "plane": {
+          "origin": [
+            0,
+            -33,
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -8.999999999999998,
+            201
+          ],
+          [
+            2.388061258337339e-15,
+            216
+          ],
+          [
+            9.000000000000002,
+            201
+          ],
+          [
+            2.388061258337339e-15,
+            190
+          ]
+        ],
+        "closed": true,
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "lucia-5",
+        "body_name": "lucia-5",
+        "operation": "new",
+        "distance": 12
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Kontur6",
+        "plane": {
+          "origin": [
+            0,
+            -45,
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -4.999999999999997,
+            200
+          ],
+          [
+            2.388061258337339e-15,
+            209
+          ],
+          [
+            5.000000000000003,
+            200
+          ],
+          [
+            2.388061258337339e-15,
+            193
+          ]
+        ],
+        "closed": true,
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "lucia-6",
+        "body_name": "lucia-6",
+        "operation": "new",
+        "distance": 3
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "lucia-7",
+        "body_name": "lucia-7",
+        "operation": "new",
+        "center": [
+          37.091204135510985,
+          -12.051662780622948,
+          174
+        ],
+        "length": 11,
+        "width": 11,
+        "height": 38
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Kontur8",
+        "plane": {
+          "origin": [
+            0,
+            -6.051662780622948,
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            28.091204135510985,
+            201
+          ],
+          [
+            37.091204135510985,
+            216
+          ],
+          [
+            46.091204135510985,
+            201
+          ],
+          [
+            37.091204135510985,
+            190
+          ]
+        ],
+        "closed": true,
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "lucia-8",
+        "body_name": "lucia-8",
+        "operation": "new",
+        "distance": 12
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Kontur9",
+        "plane": {
+          "origin": [
+            0,
+            -18.051662780622948,
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            32.091204135510985,
+            200
+          ],
+          [
+            37.091204135510985,
+            209
+          ],
+          [
+            42.091204135510985,
+            200
+          ],
+          [
+            37.091204135510985,
+            193
+          ]
+        ],
+        "closed": true,
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "lucia-9",
+        "body_name": "lucia-9",
+        "operation": "new",
+        "distance": 3
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "lucia-10",
+        "body_name": "lucia-10",
+        "operation": "new",
+        "center": [
+          22.923624839406454,
+          31.55166278062295,
+          174
+        ],
+        "length": 11,
+        "width": 11,
+        "height": 38
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Kontur11",
+        "plane": {
+          "origin": [
+            0,
+            37.55166278062295,
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            13.923624839406454,
+            201
+          ],
+          [
+            22.923624839406454,
+            216
+          ],
+          [
+            31.923624839406454,
+            201
+          ],
+          [
+            22.923624839406454,
+            190
+          ]
+        ],
+        "closed": true,
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "lucia-11",
+        "body_name": "lucia-11",
+        "operation": "new",
+        "distance": 12
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Kontur12",
+        "plane": {
+          "origin": [
+            0,
+            25.55166278062295,
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            17.923624839406454,
+            200
+          ],
+          [
+            22.923624839406454,
+            209
+          ],
+          [
+            27.923624839406454,
+            200
+          ],
+          [
+            22.923624839406454,
+            193
+          ]
+        ],
+        "closed": true,
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "lucia-12",
+        "body_name": "lucia-12",
+        "operation": "new",
+        "distance": 3
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "lucia-13",
+        "body_name": "lucia-13",
+        "operation": "new",
+        "center": [
+          -22.923624839406447,
+          31.55166278062295,
+          174
+        ],
+        "length": 11,
+        "width": 11,
+        "height": 38
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Kontur14",
+        "plane": {
+          "origin": [
+            0,
+            37.55166278062295,
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -31.923624839406447,
+            201
+          ],
+          [
+            -22.923624839406447,
+            216
+          ],
+          [
+            -13.923624839406447,
+            201
+          ],
+          [
+            -22.923624839406447,
+            190
+          ]
+        ],
+        "closed": true,
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "lucia-14",
+        "body_name": "lucia-14",
+        "operation": "new",
+        "distance": 12
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Kontur15",
+        "plane": {
+          "origin": [
+            0,
+            25.55166278062295,
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -27.923624839406447,
+            200
+          ],
+          [
+            -22.923624839406447,
+            209
+          ],
+          [
+            -17.923624839406447,
+            200
+          ],
+          [
+            -22.923624839406447,
+            193
+          ]
+        ],
+        "closed": true,
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "lucia-15",
+        "body_name": "lucia-15",
+        "operation": "new",
+        "distance": 3
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "lucia-16",
+        "body_name": "lucia-16",
+        "operation": "new",
+        "center": [
+          -37.09120413551099,
+          -12.051662780622944,
+          174
+        ],
+        "length": 11,
+        "width": 11,
+        "height": 38
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Kontur17",
+        "plane": {
+          "origin": [
+            0,
+            -6.051662780622944,
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -46.09120413551099,
+            201
+          ],
+          [
+            -37.09120413551099,
+            216
+          ],
+          [
+            -28.091204135510992,
+            201
+          ],
+          [
+            -37.09120413551099,
+            190
+          ]
+        ],
+        "closed": true,
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "lucia-17",
+        "body_name": "lucia-17",
+        "operation": "new",
+        "distance": 12
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Kontur18",
+        "plane": {
+          "origin": [
+            0,
+            -18.051662780622944,
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -42.09120413551099,
+            200
+          ],
+          [
+            -37.09120413551099,
+            209
+          ],
+          [
+            -32.09120413551099,
+            200
+          ],
+          [
+            -37.09120413551099,
+            193
+          ]
+        ],
+        "closed": true,
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "lucia-18",
+        "body_name": "lucia-18",
+        "operation": "new",
+        "distance": 3
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#fff5db",
+        "bodies": [
+          "lucia-1",
+          "lucia-3",
+          "lucia-4",
+          "lucia-7",
+          "lucia-10",
+          "lucia-13",
+          "lucia-16"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#108443",
+        "bodies": [
+          "lucia-2"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#ff8608",
+        "bodies": [
+          "lucia-5",
+          "lucia-8",
+          "lucia-11",
+          "lucia-14",
+          "lucia-17"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#fff298",
+        "bodies": [
+          "lucia-6",
+          "lucia-9",
+          "lucia-12",
+          "lucia-15",
+          "lucia-18"
+        ]
+      }
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-import {towers,isAttack,specs} from './game.js'
+import {towers,towerKeys,towerFor,isAttack} from './game.js'
 import {cost,pretty,towerArt} from './abilities.js'
 import {svg} from './icons.js'
 
@@ -28,8 +28,8 @@ export function buildMenu(){
       ${castle}<span>Byg forsvar</span>${svg('chevron')}
     </button>
     <div id="deck" role="group" aria-label="Vælg forsvar" hidden>
-      ${towers.map((t,i)=>`<button class="card" data-id="${i}" style="--glow:${t.color}a3" aria-keyshortcuts="${i+1}">
-        <span class="portrait">${towerArt(i)}</span><kbd>${i+1}</kbd>
+      ${towers.map((t,i)=>`<button class="card" data-id="${i}" style="--glow:${t.color}a3" aria-keyshortcuts="${towerKeys[i]}">
+        <span class="portrait">${towerArt(i)}</span><kbd>${towerKeys[i].toUpperCase()}</kbd>
         <strong>${t.name}</strong><span class="role">${t.role}</span>${cost(t.cost)}
       </button>`).join('')}
       <div id="tip" class="bubble" hidden></div>
@@ -82,12 +82,15 @@ export function explainCard(h){
   const tip=document.getElementById('tip')
   tip.hidden=!h.deckOpen||i<0&&!p
   if(tip.hidden)return
-  const t=towers[i]
+  const t=towerFor(h.g,i)
   if(t){
-    const range=pretty(specs(i,1,p?.y>0).range)
-    const summary=isAttack(i)?'Rækkevidde '+range+' · Skade '+t.hit:i===4?'Radius '+range+' · Støtte':'Ingen angreb · Indtægt'
-    const rounds=Math.max(0,h.g.waveCount-h.g.wave-(h.g.state==='running'?1:0))
-    const info=i===5?rounds*specs(i).income+' guld inden finalen på niveau 1':summary
+    const g=h.g,stats=g.specs(i,1,p?.y>0),range=pretty(stats.range)
+    let info=isAttack(i)?'Rækkevidde '+range+' · Skade '+stats.hit:'Radius '+range+' · Støtte'
+    if(i===5){
+      const rounds=Math.max(0,g.waveCount-g.wave-(g.state==='running'?1:0))
+      info=g.long&&g.pads.some(q=>q.tower?.type===5)?'Du har allerede bygget Den Kgl. Mønt.':
+        g.endless?'Frit spil · '+stats.income+' guld pr. hel bølge':rounds*stats.income+' guld inden finalen på niveau 1'
+    }
     tip.innerHTML=`<strong>${t.name}</strong>${t.desc}<small>${info}</small>`
   }else{
     const where=p.y?'Tagplads · +25 % rækkevidde':'Vælg et forsvar'

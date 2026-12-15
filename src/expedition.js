@@ -16,7 +16,7 @@ export function journeyForm(g,saved){
   }
   return `<h2>Københavnerrejsen</h2>
     <p>Christiansborg → Amalienborg → Kastellet</p>
-    <p>Vind tre baner med den samme helt og fire slags forsvar. Du starter med nye liv og nyt guld hvert sted. Dine almindelige baner bevares.</p>
+    <p>Vind tre baner på ti bølger hver med den samme helt og fire slags forsvar. Du starter med nye liv og nyt guld hvert sted. Dine almindelige baner bevares.</p>
     <label>Helt <select id="captain">${helte.map((h,i)=>`<option value="${i}" ${g.hero===i?'selected':''}>${h.navn}</option>`).join('')}</select></label>
     <div id="crew">${towers.map((t,i)=>`<label><input type="checkbox" value="${i}" ${[0,1,2,6].includes(i)?'checked':''}>${t.name}</label>`).join('')}</div>
     <p class="tiny">Rejsen gemmes på denne enhed. Lukker du midt i en bølge, starter den bølge forfra.</p>
@@ -53,5 +53,5 @@ export function losses(g){
   const rows=[...groups.values()].sort((a,b)=>b.total-a.total)
   return `<section class="losses"><small>Forbi forsvaret · Sidste dækning på ruten</small>
     ${rows.map(r=>`<p>${r.n} × ${troops[r.type].name} · −${r.total} liv<br>${[...r.points].join(', ')}</p>`).join('')}
-    <b>${rows[0].points.has('ingen dækning')?'Byg et angribende forsvar ved et sving.':advice[rows[0].type]}</b></section>`
+    <b>${!g.long&&rows[0].points.has('ingen dækning')?'Byg et angribende forsvar ved et sving.':advice[rows[0].type]}</b></section>`
 }

@@ -6,6 +6,7 @@ import {svg} from './icons.js'
 
 export const icon=i=>`<span aria-hidden="true" class="art new a${i}"></span>`
 export const portrait=i=>i<4?icon(i):`<span aria-hidden="true" class="art heroes-art a${i-4}"></span>`
+export const felttogArt=i=>`<span aria-hidden="true" class="art march-art a${i}"></span>`
 export const fairy=i=>`<span aria-hidden="true" class="art fairytale a${i}"></span>`
 const source=(url,name)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${name} <span aria-hidden="true">↗</span></a>`
 const places=[
@@ -42,7 +43,8 @@ export class Collection{
         <b>${a.navn.replace('Anne Marie Carl-Nielsen','A.M. Carl-Nielsen').replace('Dronning Dagmar','Dagmar')}</b></button>`).join('')}</div>
       <div class="story">
         <section><small>${h.art} · ${h.tid}</small><h3>${h.navn}</h3>
-        <p>${h.tekst}</p>${source(h.url,h.kilde)}</section>
+        <p>${h.tekst}</p>${source(h.url,h.kilde)}
+        <button class="voice-demo" data-voice="${n}">${svg('sound')} Hør kampråb</button></section>
         <section class="skill-preview">
           <div><small>1 · Aktiv</small><b>${p.name}</b> ${p.describe(0)}</div>
           <div><small>2 · Fast</small><b>${s.passive}</b> ${s.passiveDesc}</div>
@@ -116,6 +118,11 @@ export class Collection{
       for(const b of modal.querySelectorAll('[data-person]'))b.onclick=()=>{
         this.choice=+b.dataset.person;h.open('heroes')
         modal.querySelector(`[data-person="${this.choice}"]`).focus({preventScroll:true})
+      }
+      let turn=1
+      modal.querySelector('[data-voice]').onclick=()=>{
+        this.app.audio.previewSpeech('hero'+this.choice+'-'+turn)
+        turn=turn%3+1
       }
       const pick=modal.querySelector('[data-pick]')
       if(pick)pick.onclick=()=>{if(g.chooseHero(+pick.dataset.pick)){

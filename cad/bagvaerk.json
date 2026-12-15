@@ -1,0 +1,149 @@
+{
+  "commands": [
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Kontur1",
+        "plane": {
+          "origin": [
+            0,
+            5,
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -16,
+            5
+          ],
+          [
+            -13,
+            12
+          ],
+          [
+            -7,
+            16
+          ],
+          [
+            7,
+            16
+          ],
+          [
+            13,
+            12
+          ],
+          [
+            16,
+            5
+          ],
+          [
+            14,
+            0
+          ],
+          [
+            -14,
+            0
+          ]
+        ],
+        "closed": true,
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "bagvaerk-1",
+        "body_name": "bagvaerk-1",
+        "operation": "new",
+        "distance": 11
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "bagvaerk-2",
+        "body_name": "bagvaerk-2",
+        "operation": "new",
+        "center": [
+          0,
+          -6,
+          8
+        ],
+        "length": 24,
+        "width": 3,
+        "height": 7
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "bagvaerk-3",
+        "body_name": "bagvaerk-3",
+        "operation": "new",
+        "center": [
+          -6,
+          -8,
+          11
+        ],
+        "length": 3,
+        "width": 2,
+        "height": 12
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "bagvaerk-4",
+        "body_name": "bagvaerk-4",
+        "operation": "new",
+        "center": [
+          6,
+          -8,
+          11
+        ],
+        "length": 3,
+        "width": 2,
+        "height": 12
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#f28c1f",
+        "bodies": [
+          "bagvaerk-1",
+          "bagvaerk-3",
+          "bagvaerk-4"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#fff298",
+        "bodies": [
+          "bagvaerk-2"
+        ]
+      }
+    }
+  ]
+}

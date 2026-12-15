@@ -87,7 +87,7 @@ export class AudioFX{
     this.district=district
     this.clips=clips
     this.wave=1
-    this.levels={effects:volume('effects',75),music:volume('music',65)}
+    this.levels={effects:volume('effects',75),music:volume('music',65),speech:volume('speech',80)}
     this.song=tunes[0]
     this.previewing=false
     this.muted=!enabled('kbh-sound')
@@ -116,10 +116,11 @@ export class AudioFX{
     this.mix=mix
     this.duck=c.createGain()
     this.duck.connect(mix)
-    this.tracks={music:c.createGain(),effects:c.createGain()}
+    this.tracks={music:c.createGain(),effects:c.createGain(),speech:c.createGain()}
     this.stage=stage(c,this.tracks.music)
     this.tracks.music.connect(this.duck)
     this.tracks.effects.connect(mix)
+    this.tracks.speech.connect(mix)
     for(const [name,bus] of Object.entries(this.tracks))bus.gain.value=this.levels[name]/100
     this.waves={}
     for(const [name,partials] of Object.entries(colours)){
@@ -141,11 +142,17 @@ export class AudioFX{
     this.startMusic()
   }
   setVolume(name,amount){
-    if(!['music','effects'].includes(name)||!Number.isFinite(amount))return
+    if(!['music','effects','speech'].includes(name)||!Number.isFinite(amount))return
     const n=Math.max(0,Math.min(100,Math.round(amount)))
     this.levels[name]=n
+    if(name==='speech'&&!n)this.speech?.stop()
     try{localStorage.setItem('sk-volume-'+name,String(n))}catch{}
     this.tracks?.[name].gain.setTargetAtTime(n/100,this.ctx.currentTime,.018)
+  }
+  previewSpeech(id){
+    if(this.muted||!this.levels.speech)return
+    this.unlock()
+    this.speech?.say(id,true)
   }
   // Give a hero, new rank or tower spell a brief opening in the score.
   accent(){
@@ -173,6 +180,7 @@ export class AudioFX{
   get audible(){return !!this.ctx&&!this.muted&&!globalThis.document?.hidden}
   silence(){
     if(!this.ctx)return
+    this.speech?.stop()
     this.stopMusic(true)
     this.cut(false,true)
     this.until.clear()
@@ -272,6 +280,7 @@ export class AudioFX{
     this.wave=wave
     if(this.mapId===mapId&&this.state===state&&this.paused===paused)return
     this.stopMusic()
+    if(paused||this.mapId!==mapId||state==='lost'||state==='won')this.speech?.stop()
     if(this.mapId!==mapId||this.state!==state)this.resumeBeat=0
     if(this.mapId!==mapId){
       this.song=tunes[this.district(mapId)]||tunes[0]
@@ -369,6 +378,18 @@ export class AudioFX{
       case 8: // Vindmølle
         fx('wind',365,.37,.092,2200)
         fx('wind',1420,.31,.072,315,.084)
+        break
+      case 9: // Dobbelt blink fra fyret
+        fx('flute',517,.23,.041,525)
+        fx('sine',781,.17,.028,813,.09)
+        break
+      case 10: // Lugen klapper op og klokken kalder
+        fx('wood',274,.103,.057,192)
+        fx('bell',888,.208,.032,893,.067)
+        break
+      case 11: // En kringle lander på bakken
+        fx('pluck',360,.114,.046,538)
+        fx('wood',647,.057,.024,425,.031)
         break
     }
   }
@@ -564,6 +585,18 @@ export class AudioFX{
         this.play('wind',1881,.57,.098,.207,273,.55)
         this.play('flute',471,.51,.036,.14,207)
         break
+      case 9: // Fjordlys
+        this.play('horn',204,.57,.047,.03,208,pan)
+        this.phrase('flute',[5,12,17],.16,.33,.045,.066)
+        break
+      case 10: // Med det hele
+        this.phrase('wood',[8,8,12,15],.083,.16,.069)
+        this.play('bell',886,.43,.048,.314,892,pan)
+        break
+      case 11: // Søndagsåbent
+        this.phrase('pluck',[1,5,8,12,8],.087,.24,.059)
+        this.play('bell',1090,.39,.031,.436,996,pan)
+        break
     }
   }
   emit(type,data){
@@ -573,6 +606,10 @@ export class AudioFX{
     if(now<(this.until.get(type)||0))return
     this.until.set(type,now+(cooldown[type]||.034))
     if(type==='burst'||type==='cast'||type==='buff'||type==='trainHero')this.accent()
+    if(this.speech&&['quip','placeHero','buff','burst'].includes(type)){
+      this.speech.emit(type,data)
+      if(type==='quip')return
+    }
     switch(type){
       case 'select':this.sample('choose',.116,0,0,data===undefined?1:1+data*.027);break
       case 'menu':this.sample('tick',.153);break

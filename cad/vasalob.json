@@ -1,0 +1,395 @@
+{
+  "commands": [
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "vasalob-1",
+        "body_name": "vasalob-1",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          133
+        ],
+        "radius": 46,
+        "height": 16,
+        "axis": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "vasalob-2",
+        "body_name": "vasalob-2",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          149
+        ],
+        "radius": 47,
+        "height": 10,
+        "axis": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "vasalob-3",
+        "body_name": "vasalob-3",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          159
+        ],
+        "radius": 44,
+        "height": 26,
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "top_radius": 22
+      }
+    },
+    {
+      "command": "solid.sphere",
+      "params": {
+        "name": "vasalob-4",
+        "body_name": "vasalob-4",
+        "operation": "new",
+        "center": [
+          0,
+          0,
+          190
+        ],
+        "radius": 18
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Kontur5",
+        "plane": {
+          "origin": [
+            -24,
+            0,
+            0
+          ],
+          "x_dir": [
+            0,
+            1,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -85,
+            15
+          ],
+          [
+            -76,
+            1
+          ],
+          [
+            69,
+            1
+          ],
+          [
+            74,
+            8
+          ],
+          [
+            -68,
+            8
+          ]
+        ],
+        "closed": true,
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "vasalob-5",
+        "body_name": "vasalob-5",
+        "operation": "new",
+        "distance": 16
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Kontur6",
+        "plane": {
+          "origin": [
+            -20,
+            0,
+            0
+          ],
+          "x_dir": [
+            0,
+            1,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -85,
+            15
+          ],
+          [
+            -68,
+            8
+          ],
+          [
+            -35,
+            8
+          ],
+          [
+            -35,
+            11
+          ],
+          [
+            -68,
+            11
+          ]
+        ],
+        "closed": true,
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "vasalob-6",
+        "body_name": "vasalob-6",
+        "operation": "new",
+        "distance": 8
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Kontur7",
+        "plane": {
+          "origin": [
+            8,
+            0,
+            0
+          ],
+          "x_dir": [
+            0,
+            1,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -85,
+            15
+          ],
+          [
+            -76,
+            1
+          ],
+          [
+            69,
+            1
+          ],
+          [
+            74,
+            8
+          ],
+          [
+            -68,
+            8
+          ]
+        ],
+        "closed": true,
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "vasalob-7",
+        "body_name": "vasalob-7",
+        "operation": "new",
+        "distance": 16
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Kontur8",
+        "plane": {
+          "origin": [
+            12,
+            0,
+            0
+          ],
+          "x_dir": [
+            0,
+            1,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -85,
+            15
+          ],
+          [
+            -68,
+            8
+          ],
+          [
+            -35,
+            8
+          ],
+          [
+            -35,
+            11
+          ],
+          [
+            -68,
+            11
+          ]
+        ],
+        "closed": true,
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "vasalob-8",
+        "body_name": "vasalob-8",
+        "operation": "new",
+        "distance": 8
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#10c5e0",
+        "bodies": [
+          "vasalob-1"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#fff5db",
+        "bodies": [
+          "vasalob-2"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#1162ce",
+        "bodies": [
+          "vasalob-3"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#e5ffff",
+        "bodies": [
+          "vasalob-4"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#ffb215",
+        "bodies": [
+          "vasalob-5",
+          "vasalob-7"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#fff373",
+        "bodies": [
+          "vasalob-6",
+          "vasalob-8"
+        ]
+      }
+    }
+  ]
+}

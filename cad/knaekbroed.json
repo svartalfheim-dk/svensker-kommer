@@ -1,0 +1,1070 @@
+{
+  "commands": [
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "knaekbroed-1",
+        "body_name": "knaekbroed-1",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          133
+        ],
+        "radius": 49,
+        "height": 12,
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "top_radius": 56
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "knaekbroed-2",
+        "body_name": "knaekbroed-2",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          145
+        ],
+        "radius": 62,
+        "height": 18,
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "top_radius": 59
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "knaekbroed-3",
+        "body_name": "knaekbroed-3",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          163
+        ],
+        "radius": 54,
+        "height": 10,
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "top_radius": 49
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Kontur4",
+        "plane": {
+          "origin": [
+            0,
+            0,
+            173
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            13,
+            0
+          ],
+          [
+            10.517220926874316,
+            7.641208279802151
+          ],
+          [
+            4.017220926874317,
+            12.363734711836996
+          ],
+          [
+            -4.017220926874315,
+            12.363734711836997
+          ],
+          [
+            -10.517220926874316,
+            7.641208279802152
+          ],
+          [
+            -13,
+            1.592040838891559e-15
+          ],
+          [
+            -10.517220926874316,
+            -7.641208279802149
+          ],
+          [
+            -4.017220926874319,
+            -12.363734711836996
+          ],
+          [
+            4.017220926874314,
+            -12.363734711836997
+          ],
+          [
+            10.517220926874316,
+            -7.641208279802154
+          ]
+        ],
+        "closed": true,
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "knaekbroed-4",
+        "body_name": "knaekbroed-4",
+        "operation": "new",
+        "distance": 4
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Kontur5",
+        "plane": {
+          "origin": [
+            0,
+            0,
+            173
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            39,
+            0
+          ],
+          [
+            36.5,
+            4.330127018922193
+          ],
+          [
+            31.5,
+            4.330127018922194
+          ],
+          [
+            29,
+            6.123233995736766e-16
+          ],
+          [
+            31.499999999999996,
+            -4.330127018922193
+          ],
+          [
+            36.5,
+            -4.330127018922193
+          ]
+        ],
+        "closed": true,
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "knaekbroed-5",
+        "body_name": "knaekbroed-5",
+        "operation": "new",
+        "distance": 3
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Kontur6",
+        "plane": {
+          "origin": [
+            0,
+            0,
+            173
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            29.041630560342618,
+            24.041630560342615
+          ],
+          [
+            26.541630560342618,
+            28.37175757926481
+          ],
+          [
+            21.541630560342618,
+            28.37175757926481
+          ],
+          [
+            19.041630560342618,
+            24.041630560342615
+          ],
+          [
+            21.541630560342615,
+            19.71150354142042
+          ],
+          [
+            26.541630560342618,
+            19.71150354142042
+          ]
+        ],
+        "closed": true,
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "knaekbroed-6",
+        "body_name": "knaekbroed-6",
+        "operation": "new",
+        "distance": 3
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Kontur7",
+        "plane": {
+          "origin": [
+            0,
+            0,
+            173
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            5.000000000000002,
+            34
+          ],
+          [
+            2.5000000000000027,
+            38.33012701892219
+          ],
+          [
+            -2.499999999999997,
+            38.33012701892219
+          ],
+          [
+            -4.999999999999998,
+            34
+          ],
+          [
+            -2.5,
+            29.66987298107781
+          ],
+          [
+            2.5000000000000027,
+            29.66987298107781
+          ]
+        ],
+        "closed": true,
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "knaekbroed-7",
+        "body_name": "knaekbroed-7",
+        "operation": "new",
+        "distance": 3
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Kontur8",
+        "plane": {
+          "origin": [
+            0,
+            0,
+            173
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -19.041630560342615,
+            24.041630560342618
+          ],
+          [
+            -21.541630560342615,
+            28.37175757926481
+          ],
+          [
+            -26.541630560342615,
+            28.371757579264813
+          ],
+          [
+            -29.041630560342615,
+            24.041630560342618
+          ],
+          [
+            -26.541630560342618,
+            19.711503541420427
+          ],
+          [
+            -21.541630560342615,
+            19.711503541420427
+          ]
+        ],
+        "closed": true,
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "knaekbroed-8",
+        "body_name": "knaekbroed-8",
+        "operation": "new",
+        "distance": 3
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Kontur9",
+        "plane": {
+          "origin": [
+            0,
+            0,
+            173
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -29,
+            4.1637991171010006e-15
+          ],
+          [
+            -31.5,
+            4.330127018922197
+          ],
+          [
+            -36.5,
+            4.330127018922198
+          ],
+          [
+            -39,
+            4.776122516674677e-15
+          ],
+          [
+            -36.5,
+            -4.330127018922188
+          ],
+          [
+            -31.5,
+            -4.330127018922188
+          ]
+        ],
+        "closed": true,
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "knaekbroed-9",
+        "body_name": "knaekbroed-9",
+        "operation": "new",
+        "distance": 3
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Kontur10",
+        "plane": {
+          "origin": [
+            0,
+            0,
+            173
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -19.04163056034262,
+            -24.041630560342615
+          ],
+          [
+            -21.54163056034262,
+            -19.71150354142042
+          ],
+          [
+            -26.54163056034262,
+            -19.71150354142042
+          ],
+          [
+            -29.04163056034262,
+            -24.041630560342615
+          ],
+          [
+            -26.541630560342625,
+            -28.37175757926481
+          ],
+          [
+            -21.54163056034262,
+            -28.37175757926481
+          ]
+        ],
+        "closed": true,
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "knaekbroed-10",
+        "body_name": "knaekbroed-10",
+        "operation": "new",
+        "distance": 3
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Kontur11",
+        "plane": {
+          "origin": [
+            0,
+            0,
+            173
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            4.999999999999994,
+            -34
+          ],
+          [
+            2.4999999999999942,
+            -29.66987298107781
+          ],
+          [
+            -2.5000000000000053,
+            -29.669872981077805
+          ],
+          [
+            -5.000000000000006,
+            -34
+          ],
+          [
+            -2.5000000000000084,
+            -38.33012701892219
+          ],
+          [
+            2.4999999999999942,
+            -38.33012701892219
+          ]
+        ],
+        "closed": true,
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "knaekbroed-11",
+        "body_name": "knaekbroed-11",
+        "operation": "new",
+        "distance": 3
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Kontur12",
+        "plane": {
+          "origin": [
+            0,
+            0,
+            173
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            29.04163056034261,
+            -24.04163056034262
+          ],
+          [
+            26.54163056034261,
+            -19.711503541420427
+          ],
+          [
+            21.54163056034261,
+            -19.711503541420427
+          ],
+          [
+            19.04163056034261,
+            -24.04163056034262
+          ],
+          [
+            21.541630560342607,
+            -28.371757579264816
+          ],
+          [
+            26.54163056034261,
+            -28.371757579264816
+          ]
+        ],
+        "closed": true,
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "knaekbroed-12",
+        "body_name": "knaekbroed-12",
+        "operation": "new",
+        "distance": 3
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Kontur13",
+        "plane": {
+          "origin": [
+            0,
+            -30,
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            32,
+            61
+          ],
+          [
+            28.831003772877413,
+            74.88427965176186
+          ],
+          [
+            19.951673659479475,
+            86.01860743897696
+          ],
+          [
+            7.120669886602062,
+            92.19769318981835
+          ],
+          [
+            -7.120669886602059,
+            92.19769318981835
+          ],
+          [
+            -19.95167365947947,
+            86.01860743897696
+          ],
+          [
+            -28.83100377287741,
+            74.88427965176186
+          ],
+          [
+            -32,
+            61.00000000000001
+          ],
+          [
+            -28.831003772877413,
+            47.11572034823814
+          ],
+          [
+            -19.95167365947948,
+            35.98139256102305
+          ],
+          [
+            -7.120669886602067,
+            29.802306810181644
+          ],
+          [
+            7.120669886602027,
+            29.802306810181637
+          ],
+          [
+            19.951673659479468,
+            35.98139256102304
+          ],
+          [
+            28.83100377287742,
+            47.115720348238156
+          ]
+        ],
+        "closed": true,
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "knaekbroed-13",
+        "body_name": "knaekbroed-13",
+        "operation": "new",
+        "distance": 13
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Kontur14",
+        "plane": {
+          "origin": [
+            0,
+            -43,
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            25,
+            61
+          ],
+          [
+            22.524221697560478,
+            71.84709347793896
+          ],
+          [
+            15.58724504646834,
+            80.54578706170075
+          ],
+          [
+            5.563023348907861,
+            85.37319780454558
+          ],
+          [
+            -5.563023348907858,
+            85.37319780454558
+          ],
+          [
+            -15.587245046468338,
+            80.54578706170075
+          ],
+          [
+            -22.524221697560478,
+            71.84709347793896
+          ],
+          [
+            -25,
+            61
+          ],
+          [
+            -22.524221697560478,
+            50.15290652206105
+          ],
+          [
+            -15.587245046468343,
+            41.45421293829926
+          ],
+          [
+            -5.563023348907865,
+            36.62680219545441
+          ],
+          [
+            5.563023348907834,
+            36.6268021954544
+          ],
+          [
+            15.587245046468334,
+            41.45421293829925
+          ],
+          [
+            22.524221697560485,
+            50.15290652206106
+          ]
+        ],
+        "closed": true,
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "knaekbroed-14",
+        "body_name": "knaekbroed-14",
+        "operation": "new",
+        "distance": 4
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Kontur15",
+        "plane": {
+          "origin": [
+            0,
+            -47,
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            9,
+            61
+          ],
+          [
+            7.281152949374527,
+            66.29006727063226
+          ],
+          [
+            2.781152949374527,
+            69.55950864665638
+          ],
+          [
+            -2.781152949374526,
+            69.55950864665638
+          ],
+          [
+            -7.281152949374526,
+            66.29006727063226
+          ],
+          [
+            -9,
+            61
+          ],
+          [
+            -7.281152949374527,
+            55.70993272936774
+          ],
+          [
+            -2.781152949374528,
+            52.44049135334362
+          ],
+          [
+            2.7811529493745253,
+            52.44049135334362
+          ],
+          [
+            7.281152949374526,
+            55.709932729367736
+          ]
+        ],
+        "closed": true,
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "knaekbroed-15",
+        "body_name": "knaekbroed-15",
+        "operation": "new",
+        "distance": 4
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#87451a",
+        "bodies": [
+          "knaekbroed-1"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#ffcc6d",
+        "bodies": [
+          "knaekbroed-2"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#bc6a25",
+        "bodies": [
+          "knaekbroed-3"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#623618",
+        "bodies": [
+          "knaekbroed-4"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#844019",
+        "bodies": [
+          "knaekbroed-5",
+          "knaekbroed-6",
+          "knaekbroed-7",
+          "knaekbroed-8",
+          "knaekbroed-9",
+          "knaekbroed-10",
+          "knaekbroed-11",
+          "knaekbroed-12"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#f4b24e",
+        "bodies": [
+          "knaekbroed-13"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#985029",
+        "bodies": [
+          "knaekbroed-14"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#ffe598",
+        "bodies": [
+          "knaekbroed-15"
+        ]
+      }
+    }
+  ]
+}

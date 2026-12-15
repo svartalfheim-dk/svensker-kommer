@@ -1,8 +1,8 @@
 <h1 align="center">Svenskerne Kommer!</h1>
 
 <p align="center">
-  <strong>Du har 350 guld. Svenskerne står i kø.</strong><br>
-  Et dansk tower defense-spil i 3D med 17 baner, 13 helte og 9 slags forsvar.
+  <strong>Du har én helt. Svenskerne har trukket et nummer.</strong><br>
+  Et dansk tower defense-spil i 3D med 17 baner, 13 helte og 12 slags forsvar.
 </p>
 
 <p align="center">
@@ -17,7 +17,11 @@
 > *“Är det här kön till Danmark?”*<br>
 > *“Nej, det är kön till kön.”*
 
-Kong Kanel har sendt sine fikaløbere over broen. Du vælger én helt og skal holde stand i ti bølger. Holger Danske kan skubbe flokken tilbage i svinget. H.C. Andersen kan forvandle hele optoget til ællinger i fem sekunder.
+Kong Kanel har sendt sine fikaløbere over broen. Vælg en helt og hold stand i 10, 40, 60 eller 80 bølger. Holger Danske kan skubbe flokken tilbage i svinget. H.C. Andersen kan forvandle hele optoget til ællinger i fem sekunder.
+
+**Har du allerede slået Kong Kanel?** Vælg **Sværhedsgrad → Svær** ved Christiansborg. Du har 8 liv og 300 guld. I bølge 5 dukker den første Knækbrødsvagt op. Livgarden kan ramme hans følgesvende, men han går selv fri. Tryk på bølgetallet, og se hvem der kommer bagefter. Vinder du en af de tre lange kampe, kan du fortsætte i **Frit spil**.
+
+**Hør svenskerne i køen.** Tryk på et citat i bølgeoversigten, eller vælg **Hør kampråb** på et heltekort. De 220 danske og svenske replikker er lavet med ElevenLabs Eleven v4 og kan også høres offline.
 
 ## Din første kamp
 
@@ -25,7 +29,7 @@ Kong Kanel har sendt sine fikaløbere over broen. Du vælger én helt og skal ho
 2. **Byg i det første sving.** Sæt Snedronningen dér, hvor hun kan bremse flokken, og giv Livgarden 25 % ekstra rækkevidde fra taget. Du kan roligt kigge på priserne. Bølgen holder pause, mens du bygger.
 3. **Vælg din opgradering.** På niveau 3 får hvert tårn enten en fast bonus eller en evne, du selv aktiverer. I kampagnen kan du sende Solvognens Ravdrage efter en tæt flok fikaløbere.
 
-[Se alle helte](docs/spilguide.md#vælg-en-helt) · [Sammenlign forsvar og priser](docs/spilguide.md#ni-slags-forsvar) · [Find genvejene](docs/spilguide.md#betjening)
+[Se alle helte](docs/spilguide.md#vælg-en-helt) · [Sammenlign forsvar og priser](docs/spilguide.md#tolv-slags-forsvar) · [Find genvejene](docs/spilguide.md#betjening)
 
 ## Danmark rundt
 
@@ -60,6 +64,7 @@ npm run dev
 - [Fra bygningsdata til miniaturebyer](docs/udvikling.md#arkitektur-og-kilder) · [SolidCraft-modeller](research/geometri.md)
 - [Spildesign og balance](research/spildesign.md) · [Helte og evner](research/evner.md) · [De svenske replikker](src/replikker.js)
 - [Hvad kan vi lære af Bloons TD 6?](research/tower-defense.md) · [527 simulerede spil](tools/boelgeproeve.mjs)
+- [Lange spil og sværhedsgrader](research/felttog-plan.md) · [Balancetest på 17 baner](research/felttog-proever.md) · [Spilstemmer](research/stemmer.md)
 - [Musik og lydeffekter](research/lyd.md) · [Test og udvikling](docs/udvikling.md) · [Projektets wiki](openwiki/quickstart.md)
 
 ## Licens

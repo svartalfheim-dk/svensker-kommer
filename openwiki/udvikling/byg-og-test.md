@@ -5,10 +5,12 @@ description: Saml og afprøv spillets geometri, regler, brugerflade og lyd i bro
 tags: [solidcraft, webgl, build, testing]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-14T12:31:50.868Z
+    at: 2026-12-15T23:34:25.013Z
 sources:
   - id: openwiki-source-cbb06d97ba6060270bf5d3dc
     resource: repo://cad/enheder.mjs
+  - id: openwiki-source-3491adf3ad7fce78250a9093
+    resource: repo://cad/felttog.mjs
   - id: openwiki-source-e70dfb66c6468e5b5c78305b
     resource: repo://cad/rav.mjs
   - id: openwiki-source-4fa84f3bd12b79bef52b5bb4
@@ -53,6 +55,8 @@ sources:
     resource: repo://tools/collection.mjs
   - id: openwiki-source-74d41a998af602e93effa063
     resource: repo://tools/expedition.mjs
+  - id: openwiki-source-2d96b7aa18352ef1f40ba5e9
+    resource: repo://tools/felttog-browser.mjs
   - id: openwiki-source-4065ffeb0908a3476508c857
     resource: repo://tools/field-helper.mjs
   - id: openwiki-source-077d4d7195a7846a799bd0cd
@@ -73,7 +77,9 @@ sources:
     resource: repo://tools/skills.mjs
   - id: openwiki-source-b84498e76fda2eb9dea2d981
     resource: repo://tools/soundcheck.mjs
-generated: { by: "codex", at: "2026-12-14T12:31:50.868Z" }
+  - id: openwiki-source-befde9ab9e00284521b2781d
+    resource: repo://tools/stemmer.mjs
+generated: { by: "codex", at: "2026-12-15T23:34:25.013Z" }
 ---
 
 # Fra SolidCraft til en afprøvet browserfil
@@ -111,6 +117,8 @@ Geometrien er kontrolleret til visning i en miniatureverden. De farvede legemer 
 
 Med udviklingsserveren kørende kan du bruge `node tools/optog-browser.mjs` til at afprøve rejsevalg, veteranbonus, genforsøg og kongens fikavarsel i Chromium.
 
+[SolidCraft-modellerne til de lange kampe](../../cad/felttog.mjs) omfatter tre forsvar, bagværk og tilbehør til de seks nye figurer. Se [mål og lukkede legemer](../../docs/udvikling.md#modeller-til-de-lange-kampe).
+
 ## Vælg den relevante prøve
 
 | Ændring | Kommando | Hvad undersøges? |
@@ -120,12 +128,14 @@ Med udviklingsserveren kørende kan du bruge `node tools/optog-browser.mjs` til 
 | Helten på banen | `node tools/skills.mjs` | Placering, flytning, træning, Lysspektrum og Ravdrage med normal økonomi på Christiansborg |
 | Faste og aktive tårne | `node tools/branches.mjs` | Fem strategier på alle 17 steder og seks ekstra tidspunkter på Christiansborg |
 | Øvebane | `node tools/practice.mjs` | Følg alle markeringer, aktivér begge evner og vend tilbage til en afbrudt kamp. `SIZE=568x320` vælger en lille telefon. |
-| Byggemenu | `node tools/build-menu.mjs` | Træk og tryk på mobil, valg med tal, alle ni priser, terræn, tagpladser, køb i kamp og opgradering med stillestående fjender og uændret tid på evner |
+| Hele Svær | `node tools/felttog-browser.mjs` | 80 bølger på Christiansborg, fortsættelse i frit spil, nederlag og nyt forsøg |
+| Stemmer | `node tools/stemmer.mjs` | Afkodning af 220 klip, eksempler og lydstyrke nul |
+| Byggemenu | `node tools/build-menu.mjs` | Træk og tryk på mobil, valg med tastatur, alle tolv priser, terræn, tagpladser, køb i kamp og opgradering med stillestående fjender og uændret tid på evner |
 | Webapp og gemte spil | `node tools/pwa.mjs` | Egen testserver med tre udgaver, fejl i et ikon, ny version under kampen, offlineåbning og flytning til en anden profil |
 | iPhone og iPad | `node tools/apple.mjs` | Touch, skift mellem højformat og bredformat, pause og genindlæsning i Playwright WebKit |
 | Knapper eller offlinefil | `node tools/browser.mjs` | Filåbning uden net, køb, salg, quiz, heltevalg og en bølge med mus og emuleret touch |
 | Bybogen | `node tools/collection.mjs` | Placering af fokus, alle 51 svar, pause, gendannet kamera og stempler ved genindlæsning |
-| Bane eller sejrsmenu | `node tools/campaign.mjs` | Alle 170 bølger med forsvar på frie flader eller høje pladser og skift via resultatmenuen |
+| Bane eller sejrsmenu | `node tools/campaign.mjs` | Alle 170 korte kampagnebølger med forsvar på frie flader eller høje pladser og skift via resultatmenuen |
 | Genoptagelse og opgaver | `node tools/expedition.mjs` | Saldo, gemt opstilling, lydvalg, kanelbolle på Rubjerg og bronzekopi på Hammershus |
 | Kamera og plads | `node tools/scenes.mjs` | Skærmbilleder, frit terræn og høje pladser i byggetilstand |
 | Fri placering | `node tools/free-placement.mjs` | Træk på telefon, byggeri efter zoom og drejning, overlap, helteflytning, tagkøb og salg samt genindlæsning af 12 forsvar |

@@ -5,12 +5,14 @@ description: Bybogens 51 fortællinger, kamera, quizzer og personlige stempler.
 tags: [learning, history, quiz, camera]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-14T12:54:09.382Z
+    at: 2026-12-15T23:34:25.013Z
 sources:
   - id: openwiki-source-94799c4e01d976ae4e795b96
     resource: repo://src/collection.js
   - id: openwiki-source-945324d469a9bd5bdcf56094
     resource: repo://src/game.js
+  - id: openwiki-source-523c1cdad73c7d710dbf3450
+    resource: repo://src/handbook.js
   - id: openwiki-source-d108f687449b962ddcdaeba8
     resource: repo://src/main.js
   - id: openwiki-source-fb11b2153ceb9e68041e2646
@@ -27,7 +29,7 @@ sources:
     resource: repo://tests/collection.test.js
   - id: openwiki-source-dd768c0829ca393b94a7a10b
     resource: repo://tools/collection.mjs
-generated: { by: "codex", at: "2026-12-12T17:10:19.903Z" }
+generated: { by: "codex", at: "2026-12-15T23:34:25.013Z" }
 ---
 
 # Læring midt i spillet
@@ -52,7 +54,7 @@ Prøv først [Aarhus Rådhus, Rubjerg Knude Fyr eller Jelling](../../src/vest-da
 
 ## Fra pause til nærbillede
 
-Når du åbner Bybogen, går spillet på pause. Vil du læse om tårne og opgraderinger, så vælg **De ni forsvar** i [pausemenuen](../spil/strategi.md). Heltens portræt og knapperne til aktive evner forsvinder, mens Bybogen er åben. Bybogen gemmer zoom, retning og forskydning, før den første historie åbner. Kameraet sigter mod den valgte detalje med plads til læsepanelet ved siden af eller under billedet. Se [kameraets beregning](../../src/render.js) og [opslaget med de ni synsvinkler](../../src/collection.js).
+Når du åbner Bybogen, går spillet på pause. Vil du læse om tårne og opgraderinger, så vælg **De tolv forsvar** i [pausemenuen](../spil/strategi.md). Heltens portræt og knapperne til aktive evner forsvinder, mens Bybogen er åben. Bybogen gemmer zoom, retning og forskydning, før den første historie åbner. Kameraet sigter mod den valgte detalje med plads til læsepanelet ved siden af eller under billedet. Se [kameraets beregning](../../src/render.js) og [opslaget med de ni synsvinkler](../../src/collection.js).
 
 Under læsningen ser man den samme by med en anden overflade. Den gemmes før ruten tegnes, så ruten og pilene kan fjernes. Byggeområder, enheder og deres sokler skjules. På selve banen vises en sokkel først, når du bruger tagpladsen. Flag og møllevinger bliver stående. Når kortet lukkes, kommer den tidligere synsvinkel og forsvaret tilbage.
 

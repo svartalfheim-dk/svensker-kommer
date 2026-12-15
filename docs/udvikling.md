@@ -72,14 +72,34 @@ Spiret over Christiansborg er opbygget og kontrolleret med [SolidCraft 0.62.0](h
 
 `node cad/vest.mjs` og `node cad/oest.mjs` bygger hver syv bygningsdele eller hovedmodeller til de nye steder. Se [geometrioversigten](../research/geometri.md) med mål, antal legemer og redigerbare filer.
 
+### Modeller til de lange kampe
+
+Kør `node cad/felttog.mjs` med SolidCraft CLI og dernæst `node cad/felttog-kort.mjs` til illustrationerne. Målene gælder SolidCraft-geometrien før skalering i scenen. For de svenske figurer er det tilbehøret til de eksisterende figurer. Hvert legeme er kontrolleret for lukket geometri i SolidCraft. Filerne er lavet til skærmbrug.
+
+| Model | Mål i mm | Lukkede legemer |
+|---|---|---:|
+| [Grisetåodde Fyr](../cad/grisetaaodde.sc) | 196 × 196 × 335 | 29 |
+| [Pølsevognen](../cad/poelsevogn.sc) | 210 × 150 × 235 | 54 |
+| [Kronkringlen](../cad/kronkringle.sc) | 204 × 182 × 295 | 27 |
+| [Bagværk](../cad/bagvaerk.sc) | 32 × 14 × 17 | 4 |
+| [Knækbrødsvagt](../cad/knaekbroed.sc) | 124 × 124 × 147 | 15 |
+| [Krebsegæst](../cad/krebs.sc) | 144 × 96 × 165 | 10 |
+| [Midsommerdanser](../cad/midsommer.sc) | 128 × 120 × 44 | 17 |
+| [Vasaløber](../cad/vasalob.sc) | 94 × 159 × 207 | 8 |
+| [Luciabærer](../cad/lucia.sc) | 98 × 98 × 175 | 18 |
+| [Fladpakke](../cad/fladpakke.sc) | 136 × 110 × 62 | 9 |
+
 ## Kontrol
 
-- `npm test` afprøver økonomi, de ni forsvar, de 13 helte, kanelopgaver, lyd, quizdata, ruter, byggepladser samt sejr og nederlag på hver bane.
+- [Regler og bølger](../src/felttog.js) styrer de lange spil. [Balancetesten](../research/felttog-proever.md) viser resultater og kommandoer. Start udviklingsserveren og kør `node tools/felttog-browser.mjs` for at teste et helt forløb til bølge 81, nederlag og genstart.
+- `node tools/stemmer.mjs` afkoder de 220 replikker i Chromium og prøver synlige afspilningsknapper. Brug `WEBKIT=1` for WebKit. [Rollelisten](../research/stemmer.md) beskriver lydpakken.
+
+- `npm test` afprøver økonomi, de tolv forsvar, de 13 helte, kanelopgaver, lyd, quizdata, ruter, byggepladser samt sejr og nederlag på hver bane.
 - `node tools/pwa.mjs` afprøver installationsegnethed, en beskadiget opdatering, et versionsskift under en kamp, offlineåbning og flytning af et spil til en anden profil i Chromium. Den starter sin egen lokale server.
 - `node tools/apple.mjs` tester touch, drejning, pause og genindlæsning med iPhone- og iPad-profiler i Playwright WebKit. Start udviklingsserveren først. Brug `npx playwright install webkit`, hvis browseren mangler.
 - `node tools/build-menu.mjs` afprøver alle kort, priser, træk, genveje, begge måder at bygge på og automatisk pause under en bølge. Start udviklingsserveren først.
-- `node tools/practice.mjs` følger markeringerne gennem hele øvebanen, tjekker hjælpeteksternes placering, åbner De ni forsvar og vender tilbage til en igangværende bølge. Kør med udviklingsserveren. Brug eventuelt `SIZE=568x320` for en lille liggende telefon.
-- `node tools/soundcheck.mjs` afprøver alle 41 klip, lydstyrker og lytteknappen med udviklingsserveren kørende.
+- `node tools/practice.mjs` følger markeringerne gennem hele øvebanen, tjekker hjælpeteksternes placering, åbner De tolv forsvar og vender tilbage til en igangværende bølge. Kør med udviklingsserveren. Brug eventuelt `SIZE=568x320` for en lille liggende telefon.
+- `node tools/soundcheck.mjs` afprøver 41 instrument- og effektklip, lydstyrker og lytteknappen med udviklingsserveren kørende.
 - `node tools/lydspor.mjs MAPPE` bruger Chromium og FFmpeg til at gemme de fire arrangementer og en kampprøve i stereo.
 - `node tools/free-placement.mjs` kontrollerer placering med mus og emuleret touch, afvisning af blokeret terræn, flytning af helten, kamera og genindlæsning af 12 forsvar og en helt. Start udviklingsserveren først.
 - `node tools/skills.mjs` afprøver valg, placering, flytning, træning, Ravdrage og Lysspektrum med mus og emuleret touch i Chromium. Brug udviklingsserveren og eventuelt `SHOTS=/tmp/evner` til skærmbilleder.

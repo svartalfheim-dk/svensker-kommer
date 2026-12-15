@@ -1,7 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Game,maps} from '../src/game.js'
-import {checkpoint,readProgress,roundKey,storageWarning,loadRound,journeyKey,readJourney,writeJourney,journeyState,validJourney} from '../src/progress.js'
+import {longModes} from '../src/felttog.js'
+import {checkpoint,readProgress,roundKey,storageWarning,loadRound,journeyKey,readJourney,writeJourney,journeyState,validJourney,
+  readProfiles,currentMode,starsKey,recordKey,modeKey,roundState} from '../src/progress.js'
 import {gameData,encodeSave,decodeSave,restoreSave} from '../src/saves.js'
 
 function install(t){
@@ -32,6 +34,115 @@ function fixture(){
     progress,game,extra:'skal ikke eksporteres'
   }}
 }
+function campaigns(){
+  const hud=fixture(),{app}=hud
+  app.profiles=readProfiles()
+  app.profiles.quick.best=app.best
+  app.mode='hard'
+  app.audio.levels.speech=0
+  for(const [n,mode] of longModes.entries()){
+    const g=new Game(4,undefined,mode),p=app.profiles[mode]
+    assert.ok(g.chooseHero(n)&&g.placeHero(8)&&g.build(2,n+9))
+    g.wave=g.waveCount
+    g.heroXP=g.wave-1
+    g.kills=1200
+    if(mode==='easy')g.state='won'
+    if(mode==='hard'){
+      g.state='won'
+      assert.ok(g.continueEndless())
+      g.before=roundState(g)
+      assert.ok(g.sell(2)&&g.build(2,5))
+      app.game=g
+    }
+    p.progress[4]=checkpoint(g)
+    p.best[4]=n+1
+    p.records[4]=g.wave-(g.state==='won'?0:1)
+  }
+  app.progress=app.profiles.hard.progress
+  app.best=app.profiles.hard.best
+  return hud
+}
+test('De fire spil på samme bane har egne runder, stjerner og rekorder. Stemmer kan være slået helt fra',t=>{
+  const storage=install(t),hud=campaigns()
+  const data=decodeSave(encodeSave(gameData(hud)))
+  assert.equal(data.speechVolume,0)
+  assert.equal(data.rounds[4].hero,11)
+  assert.deepEqual(data.stars.slice(0,3),[1,0,3])
+  storage.data.clear()
+  storage.setItem('sk-volume-speech','80')
+  storage.setItem(roundKey(11,'easy'),'fjernes')
+  restoreSave(data)
+  const profiles=readProfiles()
+  assert.equal(currentMode(),'hard')
+  assert.equal(storage.getItem('sk-volume-speech'),'0')
+  assert.equal(storage.getItem(roundKey(11,'easy')),null)
+  assert.deepEqual(profiles.quick.progress,data.rounds)
+  assert.deepEqual(profiles.quick.best,data.stars)
+  for(const [n,mode] of longModes.entries()){
+    assert.deepEqual(profiles[mode].progress,hud.app.profiles[mode].progress)
+    assert.equal(profiles[mode].best[4],n+1)
+    assert.equal(profiles[mode].records[4],hud.app.profiles[mode].records[4])
+  }
+  const easy=loadRound(4,profiles.easy.progress[4])
+  assert.equal(easy.state,'won')
+  assert.ok(easy.continueEndless())
+  assert.equal(easy.wave,41)
+  const hard=loadRound(4,profiles.hard.progress[4])
+  assert.equal(hard.mode,'hard')
+  assert.ok(hard.endless)
+  assert.equal(hard.wave,81)
+  assert.equal(hard.pads[2].tower.stats.income,5)
+  assert.equal(hard.before.pads[2].type,11)
+  hud.app.audio.levels.speech=100
+  restoreSave(decodeSave(encodeSave(gameData(hud))))
+  assert.equal(storage.getItem('sk-volume-speech'),'100')
+})
+test('Ældre SK1-koder genåbner Hurtig og erstatter alle spil. Lokal stemmestyrke bevares',t=>{
+  const storage=install(t),old=decodeSave(encodeSave(gameData(fixture())))
+  restoreSave(gameData(campaigns()))
+  assert.equal(currentMode(),'hard')
+  assert.ok(storage.getItem(roundKey(4,'easy')))
+  restoreSave(old)
+  assert.equal(currentMode(),'quick')
+  assert.equal(storage.getItem('sk-volume-speech'),'0')
+  assert.deepEqual(readProgress(),old.rounds)
+  for(const mode of longModes){
+    for(const key of [roundKey(4,mode),starsKey(mode),recordKey(mode)])assert.equal(storage.getItem(key),null)
+  }
+})
+test('Afviser forbyttede sværhedsgrader, ukendte profiler og ugyldige lydstyrker eller rekorder',t=>{
+  const storage=install(t),original=gameData(campaigns()),before=new Map(storage.data)
+  const quick=original.rounds[4],first=roundState(new Game(4,undefined,'easy'))
+  for(const change of [
+    d=>d.campaigns=null,d=>d.campaigns.mode='constructor',d=>d.campaigns.quick=d.campaigns.easy,
+    d=>delete d.campaigns.normal,d=>d.campaigns.normal.extra=true,d=>d.campaigns.hard.rounds.pop(),
+    d=>d.campaigns.easy.rounds[4]=quick,d=>d.rounds[4]=first,d=>d.campaigns.normal.rounds[4]=first,
+    d=>d.campaigns.hard.rounds[4].before.mode='easy',d=>d.campaigns.hard.rounds[4].endless=false,
+    d=>d.campaigns.hard.stars[2]=4,d=>d.campaigns.easy.records.pop(),d=>d.campaigns.easy.records[3]=-1,
+    d=>d.campaigns.easy.records[3]=Number.MAX_SAFE_INTEGER+1,d=>d.campaigns.easy.records[3]=3.5,
+    d=>d.speechVolume=-1,d=>d.speechVolume=101,d=>d.speechVolume=1.5,d=>d.speechVolume='0'
+  ]){
+    const data=structuredClone(original)
+    change(data)
+    assert.throws(()=>encodeSave(data),/ugyldige/)
+    assert.throws(()=>restoreSave(data),/ugyldige/)
+    assert.deepEqual(storage.data,before)
+  }
+})
+test('Mislykket gendannelse ruller også nye profiler, rekord og stemmestyrke tilbage',t=>{
+  const storage=install(t),data=gameData(campaigns()),{removeItem}=storage
+  storage.data.clear()
+  storage.setItem(modeKey,'easy')
+  storage.setItem('sk-volume-speech','80')
+  storage.setItem(roundKey(6,'normal'),'gammel runde')
+  const before=new Map(storage.data)
+  storage.removeItem=key=>{
+    if(key===roundKey(6,'normal'))throw Error('Fyldt')
+    removeItem(key)
+  }
+  assert.throws(()=>restoreSave(data),/uændrede/)
+  assert.deepEqual(storage.data,before)
+})
 test('Koden flytter alle baner og husker frit forsvar, lyd og tempo ved bølgens start',t=>{
   const storage=install(t),hud=fixture()
   const data=gameData(hud)

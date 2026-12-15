@@ -7,7 +7,7 @@ const slider=(audio,key,label)=>`<label>${label}
 export function mixer(audio){
   return `<section class="mixer" aria-label="Lydindstillinger">
     <div class="mix"><button id="master"></button><button id="music"></button></div>
-    ${slider(audio,'effects','Effekter')}${slider(audio,'music','Musik')}
+    ${slider(audio,'effects','Effekter')}${slider(audio,'speech','Stemmer')}${slider(audio,'music','Musik')}
     <button id="listen"><span>♫ &nbsp;${audio.song.name}</span><b></b></button>
   </section>`
 }
@@ -44,7 +44,10 @@ export function wireMixer(h,modal){
       if(!audio.levels.music&&audio.previewing)audio.stopMusic()
       sync()
     }
-    input.onchange=()=>{if(input.dataset.volume==='effects')audio.emit('income',{x:0})}
+    input.onchange=()=>{
+      if(input.dataset.volume==='effects')audio.emit('income',{x:0})
+      if(input.dataset.volume==='speech')audio.speech?.say('hero'+h.g.hero+'-0',true)
+    }
   }
   sync()
   // The audio engine stops the preview when the tab is hidden.

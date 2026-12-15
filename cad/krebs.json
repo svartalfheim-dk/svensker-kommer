@@ -1,0 +1,575 @@
+{
+  "commands": [
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "krebs-1",
+        "body_name": "krebs-1",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          134
+        ],
+        "radius": 48,
+        "height": 9,
+        "axis": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "krebs-2",
+        "body_name": "krebs-2",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          143
+        ],
+        "radius": 45,
+        "height": 26,
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "top_radius": 27
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "krebs-3",
+        "body_name": "krebs-3",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          169
+        ],
+        "radius": 27,
+        "height": 17,
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "top_radius": 17
+      }
+    },
+    {
+      "command": "solid.cone",
+      "params": {
+        "name": "krebs-4",
+        "body_name": "krebs-4",
+        "operation": "new",
+        "base": [
+          0,
+          0,
+          186
+        ],
+        "radius": 17,
+        "height": 28,
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "top_radius": 2
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Kontur5",
+        "plane": {
+          "origin": [
+            0,
+            -9,
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -27,
+            54
+          ],
+          [
+            -45,
+            49
+          ],
+          [
+            -69,
+            69
+          ],
+          [
+            -72,
+            110
+          ],
+          [
+            -55,
+            84
+          ],
+          [
+            -48,
+            104
+          ],
+          [
+            -34,
+            82
+          ],
+          [
+            -39,
+            68
+          ]
+        ],
+        "closed": true,
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "krebs-5",
+        "body_name": "krebs-5",
+        "operation": "new",
+        "distance": 24
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Kontur6",
+        "plane": {
+          "origin": [
+            0,
+            -28,
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -29,
+            60
+          ],
+          [
+            -46,
+            53
+          ],
+          [
+            -66,
+            71
+          ],
+          [
+            -72,
+            110
+          ],
+          [
+            -55,
+            85
+          ],
+          [
+            -48,
+            104
+          ],
+          [
+            -35,
+            82
+          ],
+          [
+            -40,
+            69
+          ]
+        ],
+        "closed": true,
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "krebs-6",
+        "body_name": "krebs-6",
+        "operation": "new",
+        "distance": 10
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Kontur7",
+        "plane": {
+          "origin": [
+            0,
+            -37,
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -54,
+            69
+          ],
+          [
+            -61,
+            82
+          ],
+          [
+            -63,
+            73
+          ],
+          [
+            -56,
+            64
+          ]
+        ],
+        "closed": true,
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "krebs-7",
+        "body_name": "krebs-7",
+        "operation": "new",
+        "distance": 4
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Kontur8",
+        "plane": {
+          "origin": [
+            0,
+            -9,
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            27,
+            54
+          ],
+          [
+            45,
+            49
+          ],
+          [
+            69,
+            69
+          ],
+          [
+            72,
+            110
+          ],
+          [
+            55,
+            84
+          ],
+          [
+            48,
+            104
+          ],
+          [
+            34,
+            82
+          ],
+          [
+            39,
+            68
+          ]
+        ],
+        "closed": true,
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "krebs-8",
+        "body_name": "krebs-8",
+        "operation": "new",
+        "distance": 24
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Kontur9",
+        "plane": {
+          "origin": [
+            0,
+            -28,
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            29,
+            60
+          ],
+          [
+            46,
+            53
+          ],
+          [
+            66,
+            71
+          ],
+          [
+            72,
+            110
+          ],
+          [
+            55,
+            85
+          ],
+          [
+            48,
+            104
+          ],
+          [
+            35,
+            82
+          ],
+          [
+            40,
+            69
+          ]
+        ],
+        "closed": true,
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "krebs-9",
+        "body_name": "krebs-9",
+        "operation": "new",
+        "distance": 10
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Kontur10",
+        "plane": {
+          "origin": [
+            0,
+            -37,
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            54,
+            69
+          ],
+          [
+            61,
+            82
+          ],
+          [
+            63,
+            73
+          ],
+          [
+            56,
+            64
+          ]
+        ],
+        "closed": true,
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "krebs-10",
+        "body_name": "krebs-10",
+        "operation": "new",
+        "distance": 4
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#b82129",
+        "bodies": [
+          "krebs-1"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#e82632",
+        "bodies": [
+          "krebs-2",
+          "krebs-4"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#fff5db",
+        "bodies": [
+          "krebs-3"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#ac1730",
+        "bodies": [
+          "krebs-5",
+          "krebs-8"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#fa3620",
+        "bodies": [
+          "krebs-6",
+          "krebs-9"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#ffab5e",
+        "bodies": [
+          "krebs-7",
+          "krebs-10"
+        ]
+      }
+    }
+  ]
+}

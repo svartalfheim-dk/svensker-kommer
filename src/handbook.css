@@ -6,7 +6,7 @@
 }
 .handbook.dialog-body h2:after{transform:rotate(180deg)}
 .hb-spread{display:grid;grid-template-columns:42% 1fr;gap:26px;text-align:left}
-.hb-index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,1fr);gap:10px}
+.hb-index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,1fr);gap:10px}
 .hb-index button{
   position:relative;isolation:isolate;container-type:size;flex-direction:column;justify-content:flex-end;
   border:2px solid #516b87;border-radius:12px;padding:4px;
@@ -73,7 +73,7 @@
   .handbook.dialog-body h2{font-size:24px;gap:8px}
   .hb-spread{display:block}
   .hb-index{gap:6px;margin-bottom:13px}
-  .hb-index button{height:clamp(57px,8.9dvh,89px);border-radius:9px;padding:1px}
+  .hb-index button{height:clamp(52px,7dvh,79px);border-radius:9px;padding:1px}
   .hb-index button:before{inset:1px 1px 18px}
   .hb-index button>.art{bottom:16px;width:min(98cqw,100cqh - 14px)}
   .hb-index strong{font-size:clamp(11px,3.55vw,15px)}
@@ -102,7 +102,7 @@
   .handbook.dialog-body{padding:10px}
   .handbook.dialog-body h2{margin-bottom:9px}
   .hb-index{margin-bottom:9px}
-  .hb-index button{height:clamp(50px,8.25dvh,60px)}
+  .hb-index button{height:clamp(43px,6.6dvh,55px)}
   .hb-details p{font-size:13px}
   .hb-details .hb-tip{padding:5px 8px;margin-top:5px}
   .hb-page h4{margin-top:5px;padding-top:4px}

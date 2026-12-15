@@ -116,7 +116,7 @@ export function beat(audio,tick,step,delay,running){
   const {song,variation=0,wave=1}=audio
   const bar=Math.floor(tick/6),i=tick%6
   const verse=variation+Math.floor(bar/10),part=bar%10
-  const strong=running&&(wave===5||wave>=9)
+  const strong=running&&[0,5,9].includes(wave%10)
   const half=Math.floor(part/4)
   const section=running?pairs[verse%pairs.length][half]:(half+verse)%2
   const when=delay+(i%3===1 ? .052*step : 0)

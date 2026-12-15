@@ -5,7 +5,7 @@ description: Begynd med øvebanen, lær at bygge under bølgens pause, og gå vi
 tags: [quickstart, denmark, tower-defense]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-14T14:24:11.481Z
+    at: 2026-12-15T23:34:25.013Z
 sources:
   - id: openwiki-source-06fcc74a77d8f3c58a207e2f
     resource: repo://docs/spilguide.md
@@ -19,16 +19,24 @@ sources:
     resource: repo://research/lyd.md
   - id: openwiki-source-b599c75cc50874dab9fc7073
     resource: repo://research/spildesign.md
+  - id: openwiki-source-41821216e13f4680c1613489
+    resource: repo://src/army.js
   - id: openwiki-source-22f83320e9e1f59e596cde64
     resource: repo://src/build-menu.js
+  - id: openwiki-source-94799c4e01d976ae4e795b96
+    resource: repo://src/collection.js
   - id: openwiki-source-42922f6f5023be9002456157
     resource: repo://src/evner.js
+  - id: openwiki-source-25455a37586d714db20f36aa
+    resource: repo://src/felttog.js
   - id: openwiki-source-460c615c58c59b9cb25a0fd9
     resource: repo://src/field.js
   - id: openwiki-source-7568a58a5196694d0a798326
     resource: repo://src/framing.js
   - id: openwiki-source-c552e72213bd702aeb05f577
     resource: repo://src/gade.js
+  - id: openwiki-source-945324d469a9bd5bdcf56094
+    resource: repo://src/game.js
   - id: openwiki-source-d108f687449b962ddcdaeba8
     resource: repo://src/main.js
   - id: openwiki-source-8634fadd8036282804bce28c
@@ -51,13 +59,15 @@ sources:
     resource: repo://tests/collection.test.js
   - id: openwiki-source-c1e49d3acc0d26972a2e5b40
     resource: repo://tests/evner.test.js
+  - id: openwiki-source-30439285b3a14270a42fa27d
+    resource: repo://tests/felttog.test.js
   - id: openwiki-source-522bdb7681740c200ac9c44d
     resource: repo://tools/build-menu.mjs
   - id: openwiki-source-c49672d6172a61529c9775d7
     resource: repo://tools/practice.mjs
   - id: openwiki-source-da38d7a15473edf5bbb0a3db
     resource: repo://tools/skills.mjs
-generated: { by: "codex", at: "2026-12-14T14:24:11.481Z" }
+generated: { by: "codex", at: "2026-12-15T23:34:25.013Z" }
 ---
 
 # Find rundt i Svenskerne Kommer!
@@ -84,23 +94,25 @@ Spil i en browser med WebGL 2. Har du [bygget spillet lokalt](../docs/udvikling.
 
 Træk den lille garder ved zoomknapperne ud på banen, eller tryk på ham og vælg et sted. Kampen fortsætter i det valgte tempo. Træk for at kigge rundt, eller vælg **Nyt sted**. Når bølgen slutter, vender du automatisk tilbage til banen.
 
-Kortene er gemt, til du skal bygge. Du kan også trække knappen op, bruge **T** eller vælge kortet direkte med **1–9**. Prøv **3** for at sænke farten med **Snedronningen**. Grøn viser, hvor enheden kan stå. Hold musen over terrænet eller træk med fingeren for at se rækkevidden. Klik eller slip for at bygge. På en høj plads markeret med en gylden pil vokser rækkevidden med 25 %. Vælger du jorden først, bygger du på stedet, så snart du trykker på kortet. Brug **Esc** for at afbryde.
+Kortene er gemt, til du skal bygge. Du kan også trække knappen op, bruge **T** eller vælge kortet direkte med **1–9, I, J eller L**. Prøv **3** for at sænke farten med **Snedronningen**. Grøn viser, hvor enheden kan stå. Hold musen over terrænet eller træk med fingeren for at se rækkevidden. Klik eller slip for at bygge. På en høj plads markeret med en gylden pil vokser rækkevidden med 25 %. Vælger du jorden først, bygger du på stedet, så snart du trykker på kortet. Brug **Esc** for at afbryde.
 
-Kameraet drejer automatisk med skærmen. Prøv at vende telefonen på højkant ved Aarhus Rådhus. Du kan flytte byen, dreje og zoome med to fingre og nulstille udsnittet med sigtekornet. Se [alle ni danske forsvar](spil/strategi.md).
+Kameraet drejer automatisk med skærmen. Prøv at vende telefonen på højkant ved Aarhus Rådhus. Du kan flytte byen, dreje og zoome med to fingre og nulstille udsnittet med sigtekornet. Se [alle tolv danske forsvar](spil/strategi.md).
 
-Mens du vælger et forsvar, undersøger et tårn eller læser heltens evner, står fjenderne stille. Bølgen fortsætter automatisk, når du har bygget eller lukket panelet. Den grønne pil bringer dig også tilbage i kampen. Du kan sammenligne alle priser og opgraderinger i **Pause → De ni forsvar**.
+Mens du vælger et forsvar, undersøger et tårn eller læser heltens evner, står fjenderne stille. Bølgen fortsætter automatisk, når du har bygget eller lukket panelet. Den grønne pil bringer dig også tilbage i kampen. Du kan sammenligne alle priser og opgraderinger i **Pause → De tolv forsvar**.
 
-Skjoldet eller **K** åbner Danmarkskortet med 17 baner fordelt på fire områder. Alle har ti bølger. I pausen står Kong Kanels frivillige udfordring. Skal du bruge en bestemt helt, skal du vælge den før første bølge.
+Skjoldet eller **K** åbner Danmarkskortet med 17 baner fordelt på fire områder. Vælg **Sværhedsgrad** på startskærmen eller i pausen. Hurtig har 10 bølger, Let 40, Mellem 60 og Svær 80. I pausen står Kong Kanels frivillige udfordring. Skal du bruge en bestemt helt, skal du vælge den før første bølge.
 
 ## Hold øje med svenskerne
 
 I første bølge kan du se to svenskere svare hinanden. I anden bølge kommenterer de stedet. Vil du læse flere, så tryk på bølgetælleren. Der får du en replik fra hver type. [Læs om taleboblerne](udvikling/lyd.md#hvad-siger-svenskerne) eller se [alle replikker](../src/replikker.js).
 
-Placér din helt for at åbne første bølge. Når en ny type melder sig fra anden bølge, vises et kort råd inden start. I bølgeoversigten er prisen i liv det, du mister, hvis én af typen slipper igennem.
+Placér din helt for at åbne første bølge. I bølgeoversigten er prisen i liv det, du mister, hvis én af typen slipper igennem.
+
+I de lange kampe viser bølgetallet også næste bølge. Ved bølge 5 hjælper Livgarden stadig mod de hurtige løbere, men Knækbrødsvagten går fri. Vælg fx Ørsteds lyn. Stop den sidste konge for at vinde. Vælg så **Frit spil** for at fortsætte med samme forsvar.
 
 ## Hør musikken
 
-Tryk på **Byg forsvar**, åbn **Pause** og tryk **Lyt**. Her kan du justere styrken på musik og effekter hver for sig. Prøv at lytte før og efter start på bølge 5. Der kommer ekstra horn og rytme i kampen. [Lytteguiden](../research/lyd.md) viser, hvor de gratis optagelser kommer fra.
+Tryk på **Byg forsvar**, åbn **Pause** og tryk **Lyt**. Her kan du justere styrken på musik, effekter og stemmer hver for sig. Vælg **Hør kampråb** på et heltekort, eller tryk på en svensk replik i bølgeoversigten. Prøv at lytte før og efter start på bølge 5. Der kommer ekstra horn og rytme i kampen. [Lytteguiden](../research/lyd.md) viser, hvor de gratis optagelser kommer fra.
 
 ## Hvordan får du en ravdrage?
 
@@ -114,7 +126,7 @@ Efter et nederlag kan du vælge **Prøv bølgen igen**. Det fører dig tilbage t
 
 Københavnerrejsen gemmes særskilt og følger med i en spilkopi. Lukker du under en bølge, begynder den bølge forfra. Efter en sejr på Christiansborg eller Amalienborg er næste stop allerede gemt.
 
-Ved baneskift bliver den aktuelle kamp i fanen. Ved genindlæsning henter spillet en gemt opstilling med helteplads, erfaring og valgte tårnforbedringer. Hvis dit gamle spil mangler en helteplads, skal du vælge en fri flade inden næste bølge. Hvis du lukkede midt i en bølge, begynder den på ny med de køb og den saldo, du havde ved bølgens start. Den afsluttede kamp ryddes. Stjerner, stempler, kanelboller, tempo og lydvalg bliver i browserens lokale lager, hvis browseren tillader det. [Gemmekoden](../src/progress.js) afviser bl.a. forkerte banenavne, ugyldige koordinater og overlap på nye felter.
+Ved baneskift bliver den aktuelle kamp i fanen. Ved genindlæsning henter spillet en gemt opstilling med helteplads, erfaring og valgte tårnforbedringer. Hvis dit gamle spil mangler en helteplads, skal du vælge en fri flade inden næste bølge. Hvis du lukkede midt i en bølge, begynder den på ny med de køb og den saldo, du havde ved bølgens start. Hvert sted har et gemt spil pr. sværhedsgrad. I de lange spil kan du efter genåbning fortsætte fra en sejr i frit spil eller prøve en tabt bølge igen fra før indkøbene. Stjerner, stempler, kanelboller, tempo og lydvalg bliver i browserens lokale lager, hvis browseren tillader det. [Gemmekoden](../src/progress.js) afviser bl.a. forkerte banenavne, ugyldige koordinater og overlap på nye felter.
 
 ## Hvad vil du undersøge?
 

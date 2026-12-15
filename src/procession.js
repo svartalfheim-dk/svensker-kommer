@@ -39,7 +39,7 @@ export function prepareMarch(g){
   g.leaks=[]
   g.march=g.practice?{}:g.plan
   g.queue=[...(g.march.queue??g.preview)]
-  if(!g.practice&&g.wave===10){
+  if(!g.practice&&(g.long?g.march.royal:g.wave===10)){
     for(let i=0;i<4;i++)g.queue.splice(g.queue.lastIndexOf('r'),1)
     g.reserve=4
   }

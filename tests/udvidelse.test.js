@@ -26,7 +26,7 @@ test('De nye formationer ændrer rækkefølgen, men har samme fjender og belønn
   const base=new Game()
   assert.equal(helte.length,13)
   assert.equal(powers.length,13)
-  assert.equal(towers.length,9)
+  assert.equal(towers.length,12)
   assert.equal(maps.length,17)
   const expected={'Fikaløbere forrest':'r','Skjoldbærere forrest':'v','Rytterne først':'h'}
   for(let id=3;id<maps.length;id++){

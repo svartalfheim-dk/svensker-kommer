@@ -1,0 +1,1161 @@
+{
+  "commands": [
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "kronkringle-1",
+        "body_name": "kronkringle-1",
+        "operation": "new",
+        "center": [
+          0,
+          0,
+          9
+        ],
+        "length": 187,
+        "width": 136,
+        "height": 18
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "kronkringle-2",
+        "body_name": "kronkringle-2",
+        "operation": "new",
+        "center": [
+          0,
+          0,
+          74
+        ],
+        "length": 177,
+        "width": 128,
+        "height": 112
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "kronkringle-3",
+        "body_name": "kronkringle-3",
+        "operation": "new",
+        "center": [
+          0,
+          0,
+          26
+        ],
+        "length": 183,
+        "width": 130,
+        "height": 15
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "kronkringle-4",
+        "body_name": "kronkringle-4",
+        "operation": "new",
+        "center": [
+          0,
+          -65,
+          79
+        ],
+        "length": 159,
+        "width": 9,
+        "height": 78
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "kronkringle-5",
+        "body_name": "kronkringle-5",
+        "operation": "new",
+        "center": [
+          0,
+          -70,
+          80
+        ],
+        "length": 143,
+        "width": 5,
+        "height": 63
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "kronkringle-6",
+        "body_name": "kronkringle-6",
+        "operation": "new",
+        "center": [
+          -47,
+          -73,
+          81
+        ],
+        "length": 40,
+        "width": 5,
+        "height": 51
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "kronkringle-7",
+        "body_name": "kronkringle-7",
+        "operation": "new",
+        "center": [
+          -47,
+          -77,
+          77
+        ],
+        "length": 43,
+        "width": 10,
+        "height": 3
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "kronkringle-8",
+        "body_name": "kronkringle-8",
+        "operation": "new",
+        "center": [
+          0,
+          -73,
+          81
+        ],
+        "length": 40,
+        "width": 5,
+        "height": 51
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "kronkringle-9",
+        "body_name": "kronkringle-9",
+        "operation": "new",
+        "center": [
+          0,
+          -77,
+          77
+        ],
+        "length": 43,
+        "width": 10,
+        "height": 3
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "kronkringle-10",
+        "body_name": "kronkringle-10",
+        "operation": "new",
+        "center": [
+          47,
+          -73,
+          81
+        ],
+        "length": 40,
+        "width": 5,
+        "height": 51
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "kronkringle-11",
+        "body_name": "kronkringle-11",
+        "operation": "new",
+        "center": [
+          47,
+          -77,
+          77
+        ],
+        "length": 43,
+        "width": 10,
+        "height": 3
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "kronkringle-12",
+        "body_name": "kronkringle-12",
+        "operation": "new",
+        "center": [
+          0,
+          -82,
+          44
+        ],
+        "length": 172,
+        "width": 26,
+        "height": 8
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "kronkringle-13",
+        "body_name": "kronkringle-13",
+        "operation": "new",
+        "center": [
+          0,
+          0,
+          124
+        ],
+        "length": 188,
+        "width": 135,
+        "height": 13
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Kontur14",
+        "plane": {
+          "origin": [
+            -100,
+            0,
+            0
+          ],
+          "x_dir": [
+            0,
+            1,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -87,
+            129
+          ],
+          [
+            87,
+            129
+          ],
+          [
+            20,
+            184
+          ],
+          [
+            -20,
+            184
+          ]
+        ],
+        "closed": true,
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "kronkringle-14",
+        "body_name": "kronkringle-14",
+        "operation": "new",
+        "distance": 200
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Kontur15",
+        "plane": {
+          "origin": [
+            -100,
+            0,
+            0
+          ],
+          "x_dir": [
+            0,
+            1,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -88,
+            134
+          ],
+          [
+            -82,
+            128
+          ],
+          [
+            -12,
+            184
+          ],
+          [
+            -18,
+            190
+          ]
+        ],
+        "closed": true,
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "kronkringle-15",
+        "body_name": "kronkringle-15",
+        "operation": "new",
+        "distance": 200
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "kronkringle-16",
+        "body_name": "kronkringle-16",
+        "operation": "new",
+        "center": [
+          0,
+          0,
+          187
+        ],
+        "length": 204,
+        "width": 44,
+        "height": 9
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "kronkringle-17",
+        "body_name": "kronkringle-17",
+        "operation": "new",
+        "center": [
+          66,
+          32,
+          176
+        ],
+        "length": 25,
+        "width": 26,
+        "height": 57
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "kronkringle-18",
+        "body_name": "kronkringle-18",
+        "operation": "new",
+        "center": [
+          66,
+          32,
+          205
+        ],
+        "length": 32,
+        "width": 31,
+        "height": 9
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Kontur19",
+        "plane": {
+          "origin": [
+            0,
+            12,
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            20,
+            185
+          ],
+          [
+            -47,
+            245
+          ],
+          [
+            -67,
+            245
+          ],
+          [
+            -83,
+            233
+          ],
+          [
+            -85,
+            209
+          ],
+          [
+            -70,
+            189
+          ],
+          [
+            -47,
+            185
+          ],
+          [
+            -13,
+            212
+          ],
+          [
+            -27,
+            224
+          ],
+          [
+            -54,
+            204
+          ],
+          [
+            -65,
+            214
+          ],
+          [
+            -63,
+            226
+          ],
+          [
+            -53,
+            229
+          ],
+          [
+            8,
+            175
+          ]
+        ],
+        "closed": true,
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "kronkringle-19",
+        "body_name": "kronkringle-19",
+        "operation": "new",
+        "distance": 30
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Kontur20",
+        "plane": {
+          "origin": [
+            0,
+            -17,
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            20,
+            185
+          ],
+          [
+            -47,
+            245
+          ],
+          [
+            -67,
+            245
+          ],
+          [
+            -83,
+            233
+          ],
+          [
+            -85,
+            209
+          ],
+          [
+            -70,
+            189
+          ],
+          [
+            -47,
+            185
+          ],
+          [
+            -13,
+            212
+          ],
+          [
+            -27,
+            224
+          ],
+          [
+            -54,
+            204
+          ],
+          [
+            -65,
+            214
+          ],
+          [
+            -63,
+            226
+          ],
+          [
+            -53,
+            229
+          ],
+          [
+            8,
+            175
+          ]
+        ],
+        "closed": true,
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "kronkringle-20",
+        "body_name": "kronkringle-20",
+        "operation": "new",
+        "distance": 10
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Kontur21",
+        "plane": {
+          "origin": [
+            0,
+            12,
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -20,
+            185
+          ],
+          [
+            47,
+            245
+          ],
+          [
+            67,
+            245
+          ],
+          [
+            83,
+            233
+          ],
+          [
+            85,
+            209
+          ],
+          [
+            70,
+            189
+          ],
+          [
+            47,
+            185
+          ],
+          [
+            13,
+            212
+          ],
+          [
+            27,
+            224
+          ],
+          [
+            54,
+            204
+          ],
+          [
+            65,
+            214
+          ],
+          [
+            63,
+            226
+          ],
+          [
+            53,
+            229
+          ],
+          [
+            -8,
+            175
+          ]
+        ],
+        "closed": true,
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "kronkringle-21",
+        "body_name": "kronkringle-21",
+        "operation": "new",
+        "distance": 30
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Kontur22",
+        "plane": {
+          "origin": [
+            0,
+            -17,
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -20,
+            185
+          ],
+          [
+            47,
+            245
+          ],
+          [
+            67,
+            245
+          ],
+          [
+            83,
+            233
+          ],
+          [
+            85,
+            209
+          ],
+          [
+            70,
+            189
+          ],
+          [
+            47,
+            185
+          ],
+          [
+            13,
+            212
+          ],
+          [
+            27,
+            224
+          ],
+          [
+            54,
+            204
+          ],
+          [
+            65,
+            214
+          ],
+          [
+            63,
+            226
+          ],
+          [
+            53,
+            229
+          ],
+          [
+            -8,
+            175
+          ]
+        ],
+        "closed": true,
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "kronkringle-22",
+        "body_name": "kronkringle-22",
+        "operation": "new",
+        "distance": 10
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Kontur23",
+        "plane": {
+          "origin": [
+            0,
+            10,
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -29,
+            235
+          ],
+          [
+            -43,
+            273
+          ],
+          [
+            -15,
+            260
+          ],
+          [
+            0,
+            290
+          ],
+          [
+            15,
+            260
+          ],
+          [
+            43,
+            273
+          ],
+          [
+            29,
+            235
+          ]
+        ],
+        "closed": true,
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "kronkringle-23",
+        "body_name": "kronkringle-23",
+        "operation": "new",
+        "distance": 39
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Kontur24",
+        "plane": {
+          "origin": [
+            0,
+            -29,
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -24,
+            240
+          ],
+          [
+            -31,
+            261
+          ],
+          [
+            -10,
+            251
+          ],
+          [
+            0,
+            273
+          ],
+          [
+            10,
+            251
+          ],
+          [
+            31,
+            261
+          ],
+          [
+            24,
+            240
+          ]
+        ],
+        "closed": true,
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "kronkringle-24",
+        "body_name": "kronkringle-24",
+        "operation": "new",
+        "distance": 5
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "kronkringle-25",
+        "body_name": "kronkringle-25",
+        "operation": "new",
+        "center": [
+          0,
+          -9,
+          234
+        ],
+        "length": 64,
+        "width": 43,
+        "height": 9
+      }
+    },
+    {
+      "command": "solid.sphere",
+      "params": {
+        "name": "kronkringle-26",
+        "body_name": "kronkringle-26",
+        "operation": "new",
+        "center": [
+          0,
+          -10,
+          286
+        ],
+        "radius": 9
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "kronkringle-27",
+        "body_name": "kronkringle-27",
+        "operation": "new",
+        "base": [
+          0,
+          -33,
+          251
+        ],
+        "radius": 9,
+        "height": 7,
+        "axis": [
+          0,
+          -1,
+          0
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#5d3241",
+        "bodies": [
+          "kronkringle-1"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#cf5430",
+        "bodies": [
+          "kronkringle-2"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#8f3433",
+        "bodies": [
+          "kronkringle-3"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#ffd78c",
+        "bodies": [
+          "kronkringle-4",
+          "kronkringle-13"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#43223a",
+        "bodies": [
+          "kronkringle-5"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#aa4929",
+        "bodies": [
+          "kronkringle-6",
+          "kronkringle-8",
+          "kronkringle-10"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#fac165",
+        "bodies": [
+          "kronkringle-7",
+          "kronkringle-9",
+          "kronkringle-11"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#6f2d37",
+        "bodies": [
+          "kronkringle-12"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#13515b",
+        "bodies": [
+          "kronkringle-14"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#368e85",
+        "bodies": [
+          "kronkringle-15"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#186965",
+        "bodies": [
+          "kronkringle-16"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#742f3a",
+        "bodies": [
+          "kronkringle-17"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#cc5139",
+        "bodies": [
+          "kronkringle-18"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#bc5e12",
+        "bodies": [
+          "kronkringle-19",
+          "kronkringle-21"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#ffbc17",
+        "bodies": [
+          "kronkringle-20",
+          "kronkringle-22",
+          "kronkringle-23"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#ffef75",
+        "bodies": [
+          "kronkringle-24"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#a8441c",
+        "bodies": [
+          "kronkringle-25"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#fff298",
+        "bodies": [
+          "kronkringle-26"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#df2454",
+        "bodies": [
+          "kronkringle-27"
+        ]
+      }
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 // Kør med npm run dev i en anden terminal. Brug almindeligt startguld på Christiansborg.
 import {chromium} from 'playwright'
 import assert from 'node:assert/strict'
-import {towers} from '../src/game.js'
+import {towers,towerKeys,towerFor} from '../src/game.js'
 import {mkdir} from 'node:fs/promises'
 import {fieldFor} from './field-helper.mjs'
 
@@ -23,11 +23,11 @@ async function run(touch){
     await page.waitForTimeout(300)
     await page.screenshot({path:`${shots}/${name}${touch?'-mobil':''}.png`})
   }
-  const expanded=async open=>{
+  const expanded=async(open,count=towers.length)=>{
     await page.waitForFunction(open=>document.querySelector('#deck').hidden===!open,open,{timeout:3500})
     assert.equal(await on('#build-toggle').getAttribute('aria-expanded'),String(open))
     assert.equal(await on('#deck').isVisible(),open)
-    assert.equal(await on('.card:visible').count(),open?9:0)
+    assert.equal(await on('.card:visible').count(),open?count:0)
   }
   const wave=()=>page.evaluate(()=>{
     const g=app.game
@@ -60,13 +60,19 @@ async function run(touch){
     assert.ok(await on('#placement').isHidden())
   }
   const checkLayout=async()=>{
+    await page.waitForFunction(()=>getComputedStyle(document.getElementById('deck')).opacity==='1')
     const errors=await page.evaluate(()=>{
       const buttons=[...document.querySelectorAll('#build-toggle,#resume-wave,.card,#actions button,#camera button,#skills button')].filter(el=>el.offsetWidth)
+      const overlap=(a,b)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top
+      const menu=document.getElementById('deck').getBoundingClientRect()
       return buttons.filter(el=>{
         const r=el.getBoundingClientRect()
-        return r.left<0||r.top<0||r.right>innerWidth||r.bottom>innerHeight||
-          !el.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2))||
-          el.matches('.card')&&el.scrollWidth>el.clientWidth+1
+        if(r.left<0||r.top<0||r.right>innerWidth||r.bottom>innerHeight||
+          !el.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)))return true
+        if(!el.matches('.card'))return overlap(menu,r)
+        const parts=[...el.querySelectorAll('strong,.role,.cost,.portrait')].map(e=>e.getBoundingClientRect())
+        return el.scrollWidth>el.clientWidth+1||r.height<44||parts.some((p,i)=>
+          p.left<r.left||p.right>r.right||p.bottom>r.bottom||parts.slice(i+1).some(q=>overlap(p,q)))
       }).map(el=>el.id||el.textContent.trim())
     })
     assert.deepEqual(errors,[],JSON.stringify(page.viewportSize()))
@@ -82,12 +88,15 @@ async function run(touch){
   assert.deepEqual(await on('.card strong').allTextContents(),towers.map(t=>t.name))
   assert.deepEqual(await on('.card .role').allTextContents(),towers.map(t=>t.role))
   assert.deepEqual(await on('.card .cost').allTextContents(),towers.map(t=>String(t.cost)))
+  assert.deepEqual(await on('.card').evaluateAll(cards=>cards.map(b=>b.getAttribute('aria-keyshortcuts'))),towerKeys)
+  await checkLayout()
   await capture('Forsvar')
   if(touch){
-    for(const [width,height] of [[320,568],[360,740],[568,320],[667,375],[844,390],[768,1024],[390,844]]){
+    for(const [width,height] of [[320,480],[320,568],[360,740],[568,250],[568,320],[667,375],[844,390],[768,1024],[390,844]]){
       await page.setViewportSize({width,height})
       await page.waitForFunction(w=>app.view.w===w,width)
       await checkLayout()
+      await capture('Menu-'+width+'x'+height)
     }
     await click(toggle);await expanded(false)
     // Et strøg op over knappen skal åbne kortene én gang.
@@ -193,7 +202,7 @@ async function run(touch){
     await page.keyboard.press('t');await expanded(true)
     const keys=await frozen()
     for(const [i,tower] of towers.entries()){
-      await page.keyboard.press(String(i+1))
+      await page.keyboard.press(towerKeys[i])
       await expanded(false)
       assert.ok(await on('#placement').isVisible())
       assert.ok((await on('#placement').textContent()).includes(tower.name))
@@ -210,8 +219,35 @@ async function run(touch){
     await click('.menurow[data-page="close"]')
     await resumed(pause,speed)
   }
+  // De fire rejsekort skal også virke, når holdet indeholder helt nye kort.
+  await page.evaluate(()=>app.travel({hero:0,types:[2,9,10,11],stage:0,origin:0}))
+  await click(toggle);await expanded(true,4)
+  await checkLayout()
+  assert.deepEqual(await on('.card:visible strong').allTextContents(),[2,9,10,11].map(i=>towers[i].name))
+  await capture('Rejse')
+  await click('[data-id="10"]')
+  await expanded(false)
+  assert.match(await on('#placement').innerText(),/Pølsevognen/i)
+  if(!touch){
+    await page.evaluate(()=>{app.leaveJourney();app.load(0,true,'hard')})
+    await click(toggle)
+    await on('[data-id="5"]').hover()
+    assert.equal(await on('[data-id="5"] .role').innerText(),towerFor({long:true},5).role)
+    assert.match(await on('#tip').innerText(),/395 guld inden finalen/)
+    await page.evaluate(()=>{app.game.endless=true;app.game.wave=81;app.hud.refresh()})
+    assert.match(await on('#tip').innerText(),/Frit spil · 5 guld/)
+    await click('[data-id="5"]')
+    await field.place(1,5)
+    await click(toggle)
+    const mint=on('[data-id="5"]')
+    assert.equal(await mint.getAttribute('aria-disabled'),'true')
+    await mint.hover()
+    assert.match(await on('#tip').innerText(),/allerede bygget/)
+    await page.keyboard.press('6')
+    assert.match(await on('#message').innerText(),/kun have én mønt/)
+  }
   assert.deepEqual(errors,[])
-  console.log(touch?'Touch':'Mus','· menu, ni navne, roller og priser, terræn, tage, træning, kamp og automatisk pause OK')
+  console.log(touch?'Touch':'Mus','· menu, tolv navne, roller og priser, terræn, tage, træning, kamp, rejse og automatisk pause OK')
   await page.close()
 }
 try{await run(false);await run(true)}finally{await browser.close()}

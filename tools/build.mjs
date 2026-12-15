@@ -5,7 +5,7 @@ import {pathToFileURL} from 'node:url'
 
 const digest=data=>createHash('sha256').update(data).digest('hex')
 export async function make(development=false){
-  const {outputFiles}=await build({entryPoints:['src/main.js'],bundle:true,format:'iife',target:'es2020',minify:!development,write:false,outfile:'game.js',loader:{'.png':'dataurl','.glb':'binary','.wav':'binary','.woff2':'dataurl','.webp':'dataurl'}, define:{'DEBUG':String(development)}})
+  const {outputFiles}=await build({entryPoints:['src/main.js'],bundle:true,format:'iife',target:'es2020',minify:!development,write:false,outfile:'game.js',loader:{'.png':'dataurl','.glb':'binary','.wav':'binary','.bin':'binary','.woff2':'dataurl','.webp':'dataurl'}, define:{'DEBUG':String(development)}})
   const js=outputFiles.find(o=>o.path.endsWith('.js')).text, css=outputFiles.find(o=>o.path.endsWith('.css'))?.text||''
   const licenses=(await Promise.all(['LICENSE.md','LICENSER.md'].map(path=>readFile(path,'utf8')))).join('\n')
   let html=(await readFile('index.html','utf8')).replace('</head>',()=>'<script type="text/plain" id="licenses">'+licenses+'</script></head>')

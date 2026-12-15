@@ -1,0 +1,364 @@
+{
+  "commands": [
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "fladpakke-1",
+        "body_name": "fladpakke-1",
+        "operation": "new",
+        "center": [
+          0,
+          0,
+          143
+        ],
+        "length": 125,
+        "width": 94,
+        "height": 17
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "fladpakke-2",
+        "body_name": "fladpakke-2",
+        "operation": "new",
+        "center": [
+          0,
+          0,
+          167
+        ],
+        "length": 134,
+        "width": 102,
+        "height": 39
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "fladpakke-3",
+        "body_name": "fladpakke-3",
+        "operation": "new",
+        "center": [
+          0,
+          0,
+          187
+        ],
+        "length": 136,
+        "width": 104,
+        "height": 6
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Kontur4",
+        "plane": {
+          "origin": [
+            0,
+            0,
+            190
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -59,
+            52
+          ],
+          [
+            -30,
+            52
+          ],
+          [
+            58,
+            -52
+          ],
+          [
+            29,
+            -52
+          ]
+        ],
+        "closed": true,
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "fladpakke-4",
+        "body_name": "fladpakke-4",
+        "operation": "new",
+        "distance": 4
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "fladpakke-5",
+        "body_name": "fladpakke-5",
+        "operation": "new",
+        "center": [
+          43,
+          -52,
+          168
+        ],
+        "length": 28,
+        "width": 4,
+        "height": 52
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "fladpakke-6",
+        "body_name": "fladpakke-6",
+        "operation": "new",
+        "center": [
+          -44,
+          52,
+          168
+        ],
+        "length": 28,
+        "width": 4,
+        "height": 52
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "fladpakke-7",
+        "body_name": "fladpakke-7",
+        "operation": "new",
+        "center": [
+          -31,
+          -52,
+          168
+        ],
+        "length": 51,
+        "width": 4,
+        "height": 27
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Kontur8",
+        "plane": {
+          "origin": [
+            0,
+            -54,
+            0
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -50,
+            178
+          ],
+          [
+            -43,
+            178
+          ],
+          [
+            -43,
+            163
+          ],
+          [
+            -28,
+            163
+          ],
+          [
+            -28,
+            157
+          ],
+          [
+            -50,
+            157
+          ]
+        ],
+        "closed": true,
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "fladpakke-8",
+        "body_name": "fladpakke-8",
+        "operation": "new",
+        "distance": 2
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Kontur9",
+        "plane": {
+          "origin": [
+            0,
+            0,
+            194
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -46,
+            -34
+          ],
+          [
+            -31,
+            -34
+          ],
+          [
+            -31,
+            18
+          ],
+          [
+            8,
+            18
+          ],
+          [
+            8,
+            32
+          ],
+          [
+            -46,
+            32
+          ]
+        ],
+        "closed": true,
+        "infer": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "fladpakke-9",
+        "body_name": "fladpakke-9",
+        "operation": "new",
+        "distance": 3
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#9f522c",
+        "bodies": [
+          "fladpakke-1"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#d69852",
+        "bodies": [
+          "fladpakke-2"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#ffd78c",
+        "bodies": [
+          "fladpakke-3"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#1162ce",
+        "bodies": [
+          "fladpakke-4",
+          "fladpakke-5",
+          "fladpakke-6"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#fff5d5",
+        "bodies": [
+          "fladpakke-7"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#192947",
+        "bodies": [
+          "fladpakke-8"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "color": "#183451",
+        "bodies": [
+          "fladpakke-9"
+        ]
+      }
+    }
+  ]
+}

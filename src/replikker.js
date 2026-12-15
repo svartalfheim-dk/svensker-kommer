@@ -61,9 +61,69 @@ export const lines={
     'Vem har strukit min mantel?',
     'En tron i ek. Med förvaring.',
     'Jag kräver kunglig påtår!',
-    'Glasyr?! På MIN bulle?!',
+    'Vem har rört min bulle?!',
     'Jag kom, jag såg, jag fikade.',
     'Det heter Köpenhamn!'
+  ],
+  k:[
+    'Vem bet i min sköld?',
+    'Jag är en hård macka!',
+    'Fullkorn från Dalarna!',
+    'Smöret ska vara på min sida!',
+    'Jag smular bara lite.',
+    'Så här knäcker ni inte mig!',
+    'Vänta, jag har tappat osten!',
+    'Vi ses vid frukostbordet!'
+  ],
+  i:[
+    'Är det här vägen till Mora?',
+    'Var är blåbärssoppan?',
+    'Flytta på er, Danmark!',
+    'Vem har vallat bron?',
+    'Kullersten? Jag tog fel skida!',
+    'Bara nio mil kvar!',
+    'Får man ta färjan i mål?',
+    'Mer snö, tack!'
+  ],
+  c:[
+    'Klart jag har pappershatt!',
+    'Jag har med mig extra dill.',
+    'Det här är min finklo!',
+    'Akta hatten, den är lånad!',
+    'Var är Västerbottenspajen?',
+    'Jag står på kräftlistan!',
+    'En klo till varje hand!',
+    'Sjunger vi före eller efter?'
+  ],
+  m:[
+    'Små grodorna, stora steg!',
+    'Vem har snott min stång?',
+    'Jag dansar runt hela slottet!',
+    'Jag tog sju sorters blommor.',
+    'Inga blixtar i kransen, tack!',
+    'Det regnar ju inte ens!',
+    'Sillen först, sen jordgubbar!',
+    'Hoppa i takt, Lennart!'
+  ],
+  l:[
+    'Jag är mitt eget luciatåg!',
+    'Jag tar den höga tonen!',
+    'Var är resten av kören?',
+    'Släck fyren, jag lyser!',
+    'Vem åt upp mina lussekatter?',
+    'Jag har batterier i håret.',
+    'Nu sjunger vi igen!',
+    'Stjärngossar, håll avstånd!'
+  ],
+  f:[
+    'Det blev en skruv över.',
+    'Vi är två här inne!',
+    'Vem packade ner nyckeln?',
+    'Sidan två saknas!',
+    'Jag skulle bli en bokhylla.',
+    'Frakt ingår tydligen inte.',
+    'Vänd oss åt andra hållet!',
+    'Vi åt upp bruksanvisningen.'
   ]
 }
 
@@ -74,7 +134,7 @@ export const exchanges=[
   ['Är vi i Danmark snart?', 'Vi ÄR i Danmark, Bosse.'],
   ['Ska vi springa om?', 'Nej, de var ju här först.'],
   ['Vem tog sista bullen?', 'Jag tog bara halva halvan!'],
-  ['Var det där åska?', 'Nä, jag öppnade sillen.'],
+  ['Hörde du det där mullret?', 'Nä, jag öppnade sillen.'],
   ['Kan vi skynda oss?', 'Vi måste rösta om det.'],
   ['Vem har kartan?', 'Den låg i första paketet.'],
   ['Kan nån här danska?', 'Jag kan beställa öl.'],
@@ -120,8 +180,23 @@ const plans=[
   ['pair','h'],['v','r'],['h','pair'],['b','r'],['b','v']
 ]
 
+function cues(g){
+  if(!g.long)return [...plans[g.wave-1]]
+  if(g.wave===1)return ['pair','s']
+  if(g.wave===2)return ['local','r']
+  // Give a new arrival the first line. Later waves rotate the speakers
+  // among the types actually in this procession, including in free play.
+  const cast=[...new Set(g.preview)]
+  const first=g.newTroop||cast.includes('b')&&'b'||cast[g.wave%cast.length]
+  const other=cast.find(id=>id!==first)
+  if(g.wave%4===0)return [first,'pair']
+  if(g.wave%7===0)return [first,'local']
+  return other?[first,other]:[first]
+}
+
 export class Banter{
-  constructor(){
+  constructor(duration=()=>0){
+    this.duration=duration
     this.rounds=new WeakMap()
     this.bags=new Map()
   }
@@ -142,7 +217,7 @@ export class Banter{
     if(g.state!=='running')return
     let round=this.rounds.get(g)
     if(round?.wave!==g.wave){
-      round={wave:g.wave,plan:[...plans[g.wave-1]],wait:.12,count:0,reacted:false}
+      round={wave:g.wave,plan:cues(g),wait:.12,count:0,reacted:false}
       this.rounds.set(g,round)
     }
     if((g.enemies.length>=14&&round.count>=1&&!round.answer&&round.plan[0]!=='b')||round.count>=3||(round.wait-=dt)>0||!g.enemies.length)return
@@ -150,7 +225,7 @@ export class Banter{
     const other=party.find(e=>e!==round.last)
     const say=(actor,text,reply=false)=>{
       // Brug læsetid i virkelige sekunder, også ved 3× spiltempo.
-      const life=round.answer ? 1.58+text.length*.012 : 1.48+text.length*.04
+      const life=Math.max(this.duration(text),round.answer ? 1.58+text.length*.012 : 1.48+text.length*.04)
       round.wait=life+(round.answer ? .16 : .72)
       round.last=actor
       round.count++

@@ -1,5 +1,6 @@
 // WebKit med Playwrights touchprofiler. Drejning simuleres ved at skifte visningsstørrelse.
 // Kør node tools/apple.mjs med devserveren åben. På Linux tester vi med WebKit WPE.
+import {towers} from '../src/game.js'
 import {devices,webkit} from 'playwright'
 import assert from 'node:assert/strict'
 import {mkdir} from 'node:fs/promises'
@@ -67,7 +68,7 @@ async function check(name){
     await tap('#build-toggle')
     await page.locator('#deck').waitFor()
     await page.waitForFunction(()=>getComputedStyle(document.getElementById('deck')).opacity==='1')
-    assert.equal(await page.locator('#deck .card:visible').count(),9)
+    assert.equal(await page.locator('#deck .card:visible').count(),towers.length)
     await fit(landscape)
     await capture('byg')
     await tap('[data-id="0"]')

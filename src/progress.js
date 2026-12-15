@@ -1,7 +1,30 @@
-import {Game,specs,powers,towers,total,maps} from './game.js'
+import {Game,powers,towers,maps} from './game.js'
 import {crowding,footprint,freePad,inBounds} from './placement.js'
+import {longModes,modes} from './felttog.js'
 
-export const roundKey=id=>'sk-kampagne-1-'+id
+export const roundKey=(id,mode='quick')=>'sk-'+(mode==='quick'?'kampagne':mode)+'-1-'+id
+export const starsKey=(mode='quick')=>mode==='quick'?'kbh-defense-stars':'sk-stjerner-'+mode
+export const recordKey=mode=>'sk-rekord-'+mode
+export const modeKey='sk-svaerhed'
+export function currentMode(){
+  try{
+    const mode=localStorage.getItem(modeKey)
+    if(longModes.includes(mode))return mode
+  }catch{}
+  return 'quick'
+}
+function results(key){
+  try{
+    const list=JSON.parse(localStorage.getItem(key))
+    if(Array.isArray(list))return maps.map((_,i)=>Number.isSafeInteger(list[i])?list[i]:0)
+  }catch{}
+  return []
+}
+export function readProfiles(){
+  return Object.fromEntries(Object.keys(modes).map(mode=>[mode,{
+    sessions:[],progress:readProgress(mode),best:results(starsKey(mode)),records:results(recordKey(mode))
+  }]))
+}
 const failed=new Set(),corrupt=new Set()
 export function storageWarning(){
   if(failed.size)return 'Spillet kunne ikke gemme lokalt. Gem en kopi, før du lukker.'
@@ -20,14 +43,22 @@ function validTower(t){
 }
 
 export function validRound(map,data,nested=false){
-  if(data?.before!==undefined&&(nested||data.before?.wave!==data.wave||!validRound(map,data.before,true)))return false
-  if(!only(data,['name','wave','coins','lives','kills','hero','heroPad','heroXP','pads','sites','before'])
-    ||data.name!==map.name||!valid(data.wave,1,total)||!valid(data.hero,0,powers.length-1)
-    ||!valid(data.lives,1,20)||!valid(data.coins,0,100000)||!valid(data.kills,0,1000)
-    ||data.heroXP!==undefined&&!valid(data.heroXP,0,17))return false
+  if(!only(data,['name','wave','coins','lives','kills','hero','heroPad','heroXP','pads','sites','before','mode','endless','won']))return false
+  const long=longModes.includes(data.mode)
+  if(data.mode!==undefined&&!long)return false
+  const rules=modes[data.mode??'quick']
+  if(data.endless!==undefined&&(!long||data.endless!==true||data.wave<=rules.waves))return false
+  if(data.won!==undefined&&(!long||nested||data.won!==true||data.wave!==rules.waves||data.before))return false
+  if(data.before!==undefined&&(nested||!data.before||data.before.wave!==data.wave||data.before.mode!==data.mode
+    ||data.before.endless!==data.endless||!validRound(map,data.before,true)))return false
+  const max=Number.MAX_SAFE_INTEGER
+  if(data.name!==map.name||!valid(data.wave,1,data.endless?max:rules.waves)||!valid(data.hero,0,powers.length-1)
+    ||!valid(data.lives,1,rules.lives)||!valid(data.coins,0,long?max:100000)||!valid(data.kills,0,long?max:1000)
+    ||data.heroXP!==undefined&&!valid(data.heroXP,0,long?max:17))return false
   const {pads,heroPad=-1,sites=[]}=data,base=map.pads.length
   if(!Array.isArray(pads)||!Array.isArray(sites)||pads.length!==base+sites.length
     ||!valid(heroPad,-1,pads.length-1)||pads[heroPad]||!pads.every(validTower))return false
+  if(long&&pads.filter(t=>t?.type===5).length>1)return false
   if(!sites.length)return true
   const occupied=map.pads.map(([x,z],i)=>({x,z,hero:heroPad===i,tower:pads[i]}))
   for(const [j,point] of sites.entries()){
@@ -41,17 +72,18 @@ export function validRound(map,data,nested=false){
   return true
 }
 
-export function readProgress(){
+export function readProgress(mode='quick'){
   return maps.map((m,i)=>{
     let raw
-    try{raw=localStorage.getItem(roundKey(i))}catch{failed.add(i);return null}
-    corrupt.delete(i)
+    const key=roundKey(i,mode)
+    try{raw=localStorage.getItem(key)}catch{failed.add(key);return null}
+    corrupt.delete(key)
     if(raw===null)return null
     try{
       const data=JSON.parse(raw)
-      if(validRound(m,data))return data
+      if(validRound(m,data)&&(data.mode??'quick')===mode)return data
     }catch{}
-    corrupt.add(i)
+    corrupt.add(key)
     return null
   })
 }
@@ -62,12 +94,16 @@ function snapshot(game){
   return data
 }
 export function checkpoint(game){
-  const i=game.index,data=game.done?null:snapshot(game)
+  const key=roundKey(game.index,game.mode)
+  // Efter en lang kamp kan man stadig vælge frit spil eller prøve en tabt bølge igen.
+  let data=null
+  if(!game.done)data=snapshot(game)
+  else if(game.long)data=game.state==='won'?{...roundState(game),won:true}:game.before??null
   try{
-    if(game.done)localStorage.removeItem(roundKey(i))
-    else localStorage.setItem(roundKey(i),JSON.stringify(data))
-    failed.delete(i);corrupt.delete(i)
-  }catch{failed.add(i)}
+    if(!data)localStorage.removeItem(key)
+    else localStorage.setItem(key,JSON.stringify(data))
+    failed.delete(key);corrupt.delete(key)
+  }catch{failed.add(key)}
   return data
 }
 export function roundState(game){
@@ -86,23 +122,27 @@ export function roundState(game){
     pads.push(t?{type:t.type,rank:t.rank,path:t.path??0,invested:t.invested,aim:t.aim,cd:t.cd,angle:t.angle}:null)
   }
   const data={name:game.map.name,wave,coins,lives,kills,hero,heroPad,heroXP,pads}
+  if(game.long)data.mode=game.mode
+  if(game.endless)data.endless=true
   if(sites.length)data.sites=sites
   return data
 }
-export function loadRound(id,saved,event){
-  const game=new Game(id,event)
-  const validSave=validRound(game.map,saved)
+export function loadRound(id,saved,event,mode=longModes.includes(saved?.mode)?saved.mode:'quick'){
+  const game=new Game(id,event,mode)
+  const validSave=validRound(game.map,saved)&&(saved.mode??'quick')===mode
   if(validSave){
     // Old saves had a global hero and earned one rank at waves 4 and 8.
     const {wave,coins,lives,kills,hero,pads,heroPad=-1,heroXP=wave-1,sites=[]}=saved
     Object.assign(game,{wave,coins,lives,kills,hero,heroPad,heroXP})
+    game.endless=!!saved.endless
+    if(saved.won)game.state='won'
     for(const [x,z] of sites)game.pads.push(freePad(game.pads.length,x,z))
     if(heroPad!==-1)game.pads[heroPad].hero=true
     for(const [i,t] of pads.entries())if(t){
       const p=game.pads[i]
       p.tower={type:t.type,rank:t.rank,path:t.path??0,invested:t.invested,aim:t.aim,
         cd:t.cd??0,angle:t.angle??0,focus:null,heat:0,copy:false,deposit:0,chime:0,
-        stats:specs(t.type,t.rank,p.y>0,t.path)}
+        stats:game.specs(t.type,t.rank,p.y>0,t.path)}
     }
     game.syncSupport()
   }
@@ -132,7 +172,7 @@ export function validJourney(data){
   if(!only(trip,['stage','origin','types','hero'])||!valid(trip.stage,0,itinerary.length-1)
     ||!valid(trip.origin,0,maps.length-1)||!valid(trip.hero,0,powers.length-1)
     ||!Array.isArray(trip.types)||trip.types.length!==4||new Set(trip.types).size!==4
-    ||!trip.types.every(i=>valid(i,0,towers.length-1))||!validRound(maps[itinerary[trip.stage]],round))return false
+    ||!trip.types.every(i=>valid(i,0,towers.length-1))||round?.mode!==undefined||!validRound(maps[itinerary[trip.stage]],round))return false
   const matches=r=>r.hero===trip.hero&&r.pads.every(t=>!t||trip.types.includes(t.type))
   return matches(round)&&(!round.before||matches(round.before))
 }

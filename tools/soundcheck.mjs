@@ -36,7 +36,7 @@ async function run(touch){
   await tap('#listen')
   await page.waitForFunction(()=>app.audio.previewing&&[...app.audio.voices].some(v=>v.score&&v.source.buffer))
   assert.ok(await page.evaluate(()=>app.paused&&app.game.time===0))
-  const music=await checkVolume('music',38),effects=await checkVolume('effects',57)
+  const music=await checkVolume('music',38),effects=await checkVolume('effects',57),speech=await checkVolume('speech',43)
   if(process.env.SHOTS)await page.screenshot({path:process.env.SHOTS+(touch?'/Mobil.png':'/Lydindstillinger.png')})
   await tap('#music')
   assert.ok(await button('#listen').isDisabled())
@@ -47,7 +47,7 @@ async function run(touch){
   await tap('#listen');await tap('.exit')
   assert.ok(await page.evaluate(()=>app.audio.timer&&!app.audio.previewing&&!app.paused))
   await page.reload();await ready()
-  assert.deepEqual(await page.evaluate(()=>app.audio.levels),{music,effects})
+  assert.deepEqual(await page.evaluate(()=>app.audio.levels),{music,effects,speech})
   await page.evaluate(()=>{
     const sound=app.audio,original=sound.sample.bind(sound)
     window.heard=[]

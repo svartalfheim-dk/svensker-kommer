@@ -1,12 +1,13 @@
-import {heroSkills,towerSkills,towers,canAim,targets} from './game.js'
-import {skillTargets} from './evner.js'
+import {heroSkills,canAim,targets,towerFor} from './game.js'
+import {skillTargets,towerSkill} from './evner.js'
+import {beamLimit,queueLimit,trayLimit} from './nye-forsvar.js'
 import {helte} from './helte.js'
 import {svg,art} from './icons.js'
-import {portrait,icon,fairy} from './collection.js'
+import {portrait,icon,fairy,felttogArt} from './collection.js'
 
 export const cost=n=>`<span class="cost">${art(6)}${n}</span>`
 export const pretty=n=>n.toFixed(1).replace('.',',')
-export const towerArt=i=>i<4?art(i):i<6?icon(i):fairy(i-6)
+export const towerArt=i=>i<4?art(i):i<6?icon(i):i<9?fairy(i-6):felttogArt(i-9)
 const close=`<button id="unpick" aria-label="Luk">${svg('close')}</button>`
 const action=(id,label,used)=>`<button id="${id}" class="magic" ${used?'disabled':''}>${svg('star')} ${used?'Brugt i denne bølge':label}</button>`
 
@@ -33,7 +34,8 @@ function heroPanel(g,p){
 }
 
 function towerPanel(g,p){
-  const a=p.tower,t=a.stats,s=towerSkills[a.type],live=g.state==='running'
+  const a=p.tower,t=a.stats,s=towerSkill(g,a.type),live=g.state==='running'
+  const bonus=towerFor(g,a.type).max
   const buy=(id,label,name,desc)=>`<button class="upgrade-choice" id="${id}" data-cost="${t.upgrade}">
     <span><small>${label}</small>${cost(t.upgrade)}</span><b>${name}</b>${desc}</button>`
   const stats=a.type===5?`+${t.income} guld pr. hel bølge · ${live?'Nu +'+a.deposit:'Salgsværdi 30 %'}`:
@@ -43,15 +45,18 @@ function towerPanel(g,p){
     a.type===3?'Lyn til '+t.jumps+' mål':
     a.type===6?'Varme · '+a.heat+' / '+(t.tier===3?8:4)+' · '+(g.enemies.find(e=>e.id===a.focus)?.stats.name??'Intet mål')+' · Nulstilles ved målskift':
     a.type===7?'Rune · +'+Math.round(t.rune*100)+' % skade':
-    a.type===8?'Skubber op til '+(t.tier+2)+' mål':''
+    a.type===8?'Skubber op til '+(t.tier+2)+' mål':
+    a.type===9?'Lys · Op til '+beamLimit(a)+' på række':
+    a.type===10?'Kø · '+queueLimit(a)+' hurtige i 0,7 sekund':
+    a.type===11?'På bakken · '+(live?a.pastries:2)+' / '+trayLimit(a)+' kringler':''
   const choice=a.rank===1?`<p class="next-rank">${s.second}</p>
     <button class="buy" id="upgrade" data-cost="${t.upgrade}">Opgradér til niveau 2 ${cost(t.upgrade)}</button>`:
     a.rank===2?`<small>Niveau 3 · Vælg én vej</small>
-      ${buy('upgrade','Fast bonus',s.master,t.max)}
+      ${buy('upgrade','Fast bonus',s.master,bonus)}
       ${buy('specialize','Delt · 1 pr. type pr. bølge',s.active,s.activeDesc+' Du beholder specialet fra niveau 2.')}`:
     a.path===1?`<small>Aktiv · 1 pr. type pr. bølge</small><h3>${s.active}</h3><p>${s.activeDesc}</p>
       ${live?action('castNow','Aktivér '+s.active,!g.canCast(p.i)):''}`:
-    `<small>Fast bonus · ${s.master}</small><p>${t.max}</p>`
+    `<small>Fast bonus · ${s.master}</small><p>${bonus}</p>`
   return `${close}<small>Niveau ${a.rank}${p.y?' · Tagplads':''}</small><h3>${t.name}</h3><p class="origin">${t.origin}</p><p>${effect?effect+'<br>':''}${stats}</p>
     ${canAim(a.type)?`<button id="aim" title="Skift målprioritet">Mål · ${targets[a.aim]} ${svg('restart')}</button>`:''}
     ${a.copy?'<small>Bronzekopi · Forsvinder efter bølgen</small>':choice+`<button id="sell">Sælg ${cost(g.refund(p.i))}</button>`}`
@@ -121,7 +126,7 @@ export function tray(h){
   const skill=(i,image,name,tip,used,k='')=>`<button class="plate" data-skill="${i}" aria-label="${name}" title="${tip}" ${used?'disabled':''}>${image}<span><b>${name}</b><small>${used?'Brugt':''}</small></span>${k?`<kbd>${k}</kbd>`:''}</button>`
   const s=heroSkills[g.hero]
   bar.innerHTML=(burst?skill(-1,portrait(g.hero),s.burst,s.burstDesc,g.burstUsed,'E'):'')+list.map((p,j)=>{
-    const type=p.tower.type,t=towerSkills[type],multiple=list.some(q=>q!==p&&q.tower.type===type)
+    const type=p.tower.type,t=towerSkill(g,type),multiple=list.some(q=>q!==p&&q.tower.type===type)
     return skill(p.i,towerArt(type),t.active+(multiple?' · '+(p.i+1):''),t.activeDesc,!g.canCast(p.i),j===0?'R':'')
   }).join('')
   bar.hidden=!bar.childElementCount
