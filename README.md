@@ -9,6 +9,7 @@
   <a href="https://svenskerne-kommer.svartalfheim.dk/"><strong>▶ Spil nu</strong></a>
   &nbsp;·&nbsp; <a href="docs/spilguide.md">Spilguide</a>
   &nbsp;·&nbsp; <a href="docs/udvikling.md">Udvikling</a>
+  &nbsp;·&nbsp; <a href="docs/opskrift.md">Byg dit eget spil</a>
   &nbsp;·&nbsp; <a href="LICENSE.md">MIT</a>
 </p>
 
@@ -59,6 +60,14 @@ Slå **Bygningsquiz** til i pausen, hvis du vil have overraskelsesspørgsmål mi
 [Åbn spillet](https://svenskerne-kommer.svartalfheim.dk/) i en browser med WebGL 2. Du kan spille uden konto, dreje skærmen og styre kameraet med to fingre. Under **Pause → App og gemte spil** kan du føje spillet til hjemmeskærmen og se, hvornår det er klar til offlinebrug.
 
 Spillet gemmer lokalt. Lukker du midt i en bølge, begynder den forfra med din opstilling fra bølgens start. [Flyt dit spil med en kode eller fil](docs/spilguide.md#tag-dit-spil-med-dig), hvis du skifter enhed eller vil tage en sikkerhedskopi.
+
+## Byg dit eget tower defense-spil
+
+**[Følg opskriften fra idé til spilbar bane](docs/opskrift.md)**. Prøv først [Duglygten](docs/duglygte.md), der rammer begge ender af en flok. Byg derefter [Nattevagten](docs/nattevagt.md), hvor én opgradering kan afgøre den sidste bølge. Begge eksempler kører i din egen kopi.
+
+Giv en anden agent dette udgangspunkt og skift temaet ud.
+
+> Brug https://github.com/svartalfheim-dk/svensker-kommer som reference. Læs docs/opskrift.md og .agents/skills/byg-tower-defense/SKILL.md. Byg et selvstændigt spil om en have efter mørkets frembrud. Lav én bane med tre bølger, en helt, fire forsvar og en fjende, der kræver et nyt modtræk. Spil det, justér det, og vis mig, hvad der ændrede sig.
 
 ## Kør lokalt
 

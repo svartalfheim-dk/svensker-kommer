@@ -1,0 +1,68 @@
+# Spilplan for et nyt tema
+
+[Tilbage til opskriften](opskrift.md) · [Et færdigt forsøg](nattevagt.md)
+
+Kopiér denne side til `docs/mit-spil.md` i det nye projekt. Skriv så kort, at en anden udvikler kan overtage efter én gennemlæsning. Erstat eksemplerne i tabellerne, når du har valgt dit tema.
+
+## Hvad prøver spilleren at gøre?
+
+- **Arbejdstitel og målgruppe** — Hvem er spillet til, på hvilken skærm, og hvor lang tid tager den første kamp?
+- **Sted og indsats** — Hvad må ikke nå frem? Hvad sker der, hvis det når frem? Hvordan ser man straks indgangen, målet og resterende liv?
+- **Det første køb** — Hvilke to rimelige placeringer konkurrerer om det samme startbudget?
+- **Overraskelsen** — Hvilket senere besøg gør det første valg utilstrækkeligt? Hvilket synligt kendetegn varsler det?
+- **Vejen tilbage** — Hvad får spilleren at vide efter et nederlag? Hvilken tidligere beslutning må ændres?
+- **Stemning** — Vælg tre farver, ét genkendeligt omrids, en lyd for en god beslutning og én sætning, en figur kunne finde på at sige.
+
+## Første bane
+
+Tegn en lille skitse. Markér to steder, hvor man kan bygge fornuftigt, og en fristende plads med en reel ulempe. Beskriv først spillets geometri i ord.
+
+```text
+Indgang ── A ──┐        A ser de første gæster og får tid til at lade op.
+               │        B kan nå to vejstykker, men koster dyr plads.
+Mål ── C ──┐   B        C er sidste chance. Hurtige gæster når let forbi.
+           └───┘
+```
+
+Skriv banens id, længde, forventet tid til første fare, startguld, liv, terræn, to kendemærker og eventuelle tage. Angiv hvilket kamera der bedst viser valget. Til et spil om virkelige steder skal du vedlægge kilder og markere hvor proportioner er ændret for at give plads.
+
+## Hold og modtræk
+
+| Rolle | Grundregel | Begrænsning | Synligt tegn |
+| --- | --- | --- | --- |
+| Billigt forsvar | Et hurtigt træf på ét mål | Kan blive overhalet af en flok | Korte gentagne glimt |
+| Særligt forsvar | Ram begge ender af rækken | Virker dårligt mod én stærk gæst | To adskilte glimt |
+| Kontrol | Forlæng tiden i svinget | Nogle gæster kan gå fri | Langsommere skridt og et tydeligt spor |
+| Støtte | Hjælp naboer | Har ingen værdi alene | Ring og tæller over berørte naboer |
+| Helt | Gratis placering, evne, bonus og områdevirkning | Tidspunktet afgør værdien | Område, klar knap og kvittering |
+
+Udfyld dette kort for hver ny type.
+
+- **Id, navn, genvej og pris** —
+- **Mål, rækkevidde, tid mellem handlinger og styrke** —
+- **Træf, undtagelser og adfærd ved nul mål** —
+- **Varighed, genbrugstid, overlap og nulstilling** —
+- **Niveau 2, fast niveau 3 og aktivt niveau 3** —
+- **Model, ikon, effekt fra oven, effekt fra jorden og lyd** —
+- **Tekst før køb, råd efter nederlag og en kort vittighed** —
+- **Prøve med ét, mange og immune mål** —
+
+## De første tre bølger
+
+| Bølge | Hvad opdager spilleren? | Forsøg og modprøve | Det jeg vil måle |
+| --- | --- | --- | --- |
+| 1 | Hvor det nye forsvar virker | Første sving mod sidste sving | Tid til første træf, liv og guld |
+| 2 | Hvilken type går fri | Ens hold mod blandet hold | Hvem slipper forbi, og kan man betale for et svar? |
+| 3 | Hvornår en opgradering giver mening | Samme køb, forskelligt valg på sidste trin | Resultat, overskud og brugte evner |
+
+## Før aflevering
+
+| Prøve | Før | Én ændring | Efter | Behold eller forkast og hvorfor |
+| --- | --- | --- | --- | --- |
+| Første køb med normal økonomi | | | | |
+| Ensidigt hold mod blandet hold | | | | |
+| Lille mobil, begge retninger | | | | |
+| Luk og genåbn under en bølge | | | | |
+| Spil uden lyd eller quizbonus | | | | |
+
+Afslut med **hvad kan spilles nu**, **hvilke dele kommer stadig fra originalen**, **hvilke prøver er kørt** og **hvad er næste konkrete forbedring**. Angiv startkommandoer og den commit, du har målt på.

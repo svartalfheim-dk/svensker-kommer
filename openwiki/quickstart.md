@@ -5,10 +5,14 @@ description: Begynd med øvebanen, lær at bygge under bølgens pause, og gå vi
 tags: [quickstart, denmark, tower-defense]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-16T08:11:57.000Z
+    at: 2026-12-16T09:33:18.855Z
 sources:
+  - id: openwiki-source-fb36ccbec7cdfe80f8484f2d
+    resource: repo://docs/opskrift.md
   - id: openwiki-source-06fcc74a77d8f3c58a207e2f
     resource: repo://docs/spilguide.md
+  - id: openwiki-source-7e8465a20cf8fb0dec46d599
+    resource: repo://examples/nattevagt.patch
   - id: openwiki-source-42f767c1a3898e2de8c4737e
     resource: repo://LICENSE.md
   - id: openwiki-source-e3e64164b557b7d90f59d4c9
@@ -81,7 +85,7 @@ sources:
     resource: repo://tools/practice.mjs
   - id: openwiki-source-da38d7a15473edf5bbb0a3db
     resource: repo://tools/skills.mjs
-generated: { by: "codex", at: "2026-12-16T08:11:57.000Z" }
+generated: { by: "codex", at: "2026-12-16T09:33:18.855Z" }
 ---
 
 # Find rundt i Svenskerne Kommer!
@@ -162,6 +166,7 @@ Alle seks missioner har deres egne gemte hold og fremskridt. Spilkopier tager og
 
 | Spørgsmål | Læs først | Gå til grundlaget |
 | --- | --- | --- |
+| Hvordan bygger jeg et spil med et andet tema? | [Opskrift og opgave til en agent](../docs/opskrift.md) | [Duglygten](../docs/duglygte.md), [Nattevagten](../docs/nattevagt.md) og [den selvstændige kopi](udvikling/byg-og-test.md#prøv-et-nyt-forsvar-i-en-selvstændig-kopi) |
 | Hvilken helt passer til situationen? | [Tretten helte og deres niveauer](spil/helte.md) | [13 historiske personer og sagnfigurer med kilder](../research/helte.md) |
 | Hvad får jeg på niveau 3? | [Alle helte, tårne og Ravdragen](../research/evner.md) | [Områdeevner og flyvning](../src/evner.js) |
 | Hvornår betaler Den Kgl. Mønt sig? | [Strategi og balance](spil/strategi.md) | [Seks spilreferencer og simuleringer](../research/spildesign.md) |

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:a2bdc488a37864b718239fe57ab98fdf8eba2a3b98012737271f673ba1877aba",
+  "pageVersion": "sha256:6e26533c1e8e8ed8b52f1c5ba81ae723212487eb91c3b3d64c5cf28674b30cb6",
   "claims": [
     {
       "id": "claim_dd354d4747c3421f88e100496150646c",
@@ -373,10 +373,34 @@
           "version": "repo-lines-v1:sha256:92739146b3e2343612fe5cd8f163513c4cb0749df001b2c1cb94aab536dc6673:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjYmJjYzk2YmM5NWQ4MTQzZTc0YTNlNzU0NDYwMWNjNzBlY2QzZTFiYmYzNGEwYzc0ZjExOWY4YjJhZWI5YWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxNTIwZjMzZjExZThkNDM1NjMwMTRkYTJkODEwYzM3MDUzMWNiNzY4NjYwZDkzMTU1YzQ1MDUzOGNlODZmMDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQwYzEwYjA0NTEzNTE1OTY3YWE3YzU5N2U4NDJiZWMzNWRiZmMwNGQ0ZjdiZmRjNDkxNmUyNTUwMTUxYzc0YzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImViNTkwOTY5MmRmNzc2MDU0YWY5OGM0OTkwNTdjNmU4YzBlNGM4M2NlOWNlNzAyNDg1MDM4Nzc5Mjg3NTVkZjIifQ"
         }
       ]
+    },
+    {
+      "id": "claim_9332d11b3b6f488c9b91edf8172de59f",
+      "statement": "Spilkopien dannes fra seneste commit i en ny mappe uden den oprindelige opsætning for hosting. Kun tilvalget --eksempel anvender begge ændringsfiler i kopien.",
+      "evidence": [
+        {
+          "resource": "repo://tools/spilkopi.mjs#L10-L37",
+          "version": "repo-lines-v1:sha256:c79ff475473fdbdeda06ab9c533d85408966b66b134967707ded499a3b76a242:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYTM1NGZiNjZhM2E3Y2FiOTRjYWMwMjY0MDBkZDdmNWIxNDE4ODU1ZWI4ZDg5NjY1NWRhM2JlZTUxYmVkMzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ2MmU4NzNhMTZjY2Y5YTZmY2NmZThmNjAzMTdhNmJlMWM0YTFmYjczMWYwMjBmY2NhODg1NDI0ODczZDRmMTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ5NDhlZjZjZWFlZTM3ZGE2YTRiZThkMjZhY2U1ZTc3MDVmNzAzNmIxOTdmODJmYTEwZWU3NDBjZjgzZDFhYmYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4f381abce8764966becaa7e39f1a9243",
+      "statement": "Øvekopiens browserprøver kontrollerer Duglygtens aktive opgradering og genindlæsning af Nattevagten før bølge to.",
+      "evidence": [
+        {
+          "resource": "repo://examples/duglygte.patch#L447-L479",
+          "version": "repo-lines-v1:sha256:f7c6e82566ef84b5bfd3190b817ad355d6f33d96b8b21501ba15a31ab6053a05:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxY2EyNTAyNTNmNjc2YTE5ZGJjNzEyNzc5NDllZThmNDU0NTQxODkxMDY5OWZkYjYxMmYwMmQwN2MxOGUyNTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3ZTkxYmM2YzdjMzYxZDQxNDM3ZDQwMmQ4ZWJlOGZjZDhlZWZmNTJiZjdiNDk3N2Q4NTEwYzI0YTRlNDViZDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmMWFlZTJkZjg0ZDM5YjE0YmFlM2NhNDU5YWQ1Zjg5YmM4ZjRmODNhNDNmMjdlMTM0MDk4MjhiYzU5OWFkMWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRmNDdiOGU2Zjg0ZDllZmVjNWRiNDY1ODQwNTRhOTRlYjIwYzM1N2M1Njg5MTRjMTRhM2ZiNDRjMjQ2MDVlYjEifQ"
+        },
+        {
+          "resource": "repo://examples/nattevagt.patch#L104-L136",
+          "version": "repo-lines-v1:sha256:07ffe6017739313ea4b7107ffa8712f34e3c92a58ee264e8632f102b92c7603a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwM2ViNDg0N2E2ZmE5MmY3NWRhY2U3OTc3OWUwNGE2YzlmMGUyZjg3YTNhNWYyZjQ2MmE5MjYwZDU4Njk4OGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjNDA0MmVmNjQ3ODVhZjMzMTk2ODBkODk0YjgxZTc5ZWNiMzRkMzdhODg2MDAwNzE2Y2Q3NWU2Y2NkMjVjNjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgzMGQ4ZTFmZjQwNzg3YWY3MGUzNjc2YTYyNjk1ZmNhMTEzNDk1NDVlODkzNDU1NzBjMmYwZjRlNmE2MGQxZjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-16T08:11:57.000Z"
+    "at": "2026-12-16T09:33:18.855Z"
   }
 }

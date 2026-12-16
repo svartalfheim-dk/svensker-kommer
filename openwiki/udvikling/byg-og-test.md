@@ -5,7 +5,7 @@ description: Saml og afprøv spillets geometri, regler, brugerflade og lyd i bro
 tags: [solidcraft, webgl, build, testing]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-16T08:11:57.000Z
+    at: 2026-12-16T09:33:18.855Z
 sources:
   - id: openwiki-source-cbb06d97ba6060270bf5d3dc
     resource: repo://cad/enheder.mjs
@@ -17,6 +17,10 @@ sources:
     resource: repo://capacitor.config.json
   - id: openwiki-source-4fa84f3bd12b79bef52b5bb4
     resource: repo://docs/udvikling.md
+  - id: openwiki-source-ba14ce8763de6c331b24dc71
+    resource: repo://examples/duglygte.patch
+  - id: openwiki-source-7e8465a20cf8fb0dec46d599
+    resource: repo://examples/nattevagt.patch
   - id: openwiki-source-42f767c1a3898e2de8c4737e
     resource: repo://LICENSE.md
   - id: openwiki-source-e3e64164b557b7d90f59d4c9
@@ -87,9 +91,11 @@ sources:
     resource: repo://tools/skills.mjs
   - id: openwiki-source-b84498e76fda2eb9dea2d981
     resource: repo://tools/soundcheck.mjs
+  - id: openwiki-source-3ea3d9546045e3fba68bdd0e
+    resource: repo://tools/spilkopi.mjs
   - id: openwiki-source-befde9ab9e00284521b2781d
     resource: repo://tools/stemmer.mjs
-generated: { by: "codex", at: "2026-12-16T08:11:57.000Z" }
+generated: { by: "codex", at: "2026-12-16T09:33:18.855Z" }
 ---
 
 # Fra SolidCraft til en afprøvet browserfil
@@ -108,6 +114,12 @@ node tools/browser.mjs
 Installér først Playwrights Chromium med `npx playwright install chromium`, hvis browseren mangler. [Byggescriptet](../../tools/build.mjs) bruger esbuild med `src/main.js` som indgang. JavaScript, stilark, licenser, skrifter, billeder, WAV-lyde og GLB-data kommer i samme HTML-fil. Åbn `dist/index.html` direkte i en browser med WebGL 2. Den lille fil i projektroden er en skabelon.
 
 [MIT-licensen](../../LICENSE.md) og [tredjepartslicenserne](../../LICENSER.md) følger med i HTML-filen under `id="licenses"`. Se [udviklingsvejledningen](../../docs/udvikling.md) for valg af værktøjer, bygningskilder og prøver.
+
+## Prøv et nyt forsvar i en selvstændig kopi
+
+Kør `node tools/spilkopi.mjs ../oevespil --eksempel` fra en klon og fortsæt med `npm ci`, `npm test` og `npm run dev` i den nye mappe. [Kopieringsværktøjet](../../tools/spilkopi.mjs) tager den seneste commit, udelader projektets udgivelsesopsætning og opretter et separat Git-repo. Uden `--eksempel` begynder du med originalens tolv forsvar. Giv et nyt spil [egne gemmenøgler og app-id](../../docs/proevning.md#giv-spillet-sin-egen-identitet).
+
+I øvekopien afprøver `node tools/duglygte.mjs` det trettende forsvar og dets aktive evne. `node tools/nattevagt.mjs` genåbner en kort mission og spiller videre på banens terræn. Se [målvalg og grafik](../../docs/duglygte.md) og [to forsøg med forskellig opgradering](../../docs/nattevagt.md).
 
 ## Udgiv webappen
 

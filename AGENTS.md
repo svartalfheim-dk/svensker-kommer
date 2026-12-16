@@ -1,3 +1,7 @@
+# Nye tower defense-spil
+
+Hvis opgaven er at bruge dette repo som udgangspunkt for et nyt tema, læs [opskriften](docs/opskrift.md) og [agentvejledningen](.agents/skills/byg-tower-defense/SKILL.md). Arbejd i en selvstændig kopi. Eksemplerne i `examples/` er til øvelser. Det almindelige spil bygger direkte fra `src/`.
+
 <!-- OPENWIKI:START -->
 
 ## OpenWiki
