@@ -1,6 +1,6 @@
 # Fra faste plusser til fri placering
 
-**Sådan udviklede vi Svenskerne Kommer!** · [Spil](https://svenskerne-kommer.svartalfheim.dk/) · [Byg et nyt spil](opskrift.md#begynd-på-dit-eget-spil) · [Find alle 17 undersøgelser](#find-de-oprindelige-undersøgelser)
+**Sådan udviklede vi Svenskerne Kommer!** · [Spil](https://svenskerne-kommer.svartalfheim.dk/) · [Byg et nyt spil](opskrift.md#begynd-på-dit-eget-spil) · [Designtjekliste](design-tjekliste.md) · [Find undersøgelserne](#find-de-oprindelige-undersøgelser)
 
 Ved Aarhus Rådhus kan du sætte Holger i det sidste sving. Hvor skal Livgarden så stå? Tæt på indgangen får du et tidligt træf. Inde i svinget kan den samme garder nå en langt større del af vejen. Flyt markøren en smule, og følg den turkise streg. **Spilleren skal selv kunne opdage den forskel.**
 
@@ -28,6 +28,8 @@ Her er de valg, vi endte med i 0.1.1. Antal baner, figurer og beløb er sammenli
 **Prøv det i Aarhus.** [Browserprøven](../tools/free-placement.mjs) bruger begge rækkefølger og afviser bl.a. vej og overlap. Den flytter helten, udnytter den frigjorte plads og genåbner spillet. Med mus og ekstra testguld bygger den 12 forsvar på en bane med syv gamle jordpunkter og to tage. Med berøring afprøver den også et køb og salg på taget.
 
 ## Kamera, bygninger og kampens tempo
+
+Til næste spil anbefaler vi [én bred spilleplade](bredformat.md), der kan tilpasses både en lav telefon og en tablet. Originalen understøtter begge skærmretninger. [Sammenlign samme opslag før og efter rul](bredformat.md#hvad-kunne-man-se-uden-at-rulle), før du giver en fast sidemenu plads.
 
 En troværdig bygning hjælper kun spilleren, hvis vejen stadig kan læses. Da Aarhus fyldte en smal stribe på skærmen, ændrede vi [kameraets udsnit og vinkel](../src/framing.js). Ruten og tagpladserne skal være fri af knapperne. Giv derefter plads til bygningens kendetegn. Brug kilder til proportioner, materialer og placering. Bevar fx uret, tårnets åbne top og fløjenes indbyrdes retning. Forkort først derefter afstande, hvor spillet kræver det. [Se arbejdet med arkitekturen](udvikling.md#arkitektur-og-kilder).
 
@@ -62,6 +64,8 @@ I de [lange forløb](../src/felttog.js) er indtægten fra Mønten begrænset, og
 
 ## Humor og viden skal hjælpe i kampen
 
+[Prøv kortet uden billede](forstaar-spilleren.md#prøv-teksten-alene), før du finpudser animationen. Kan en ny spiller forudsige, hvad der sker, når den sidste kringle er kastet? Prøv derefter, om spilleren selv kan finde og bruge forklaringen på en telefon.
+
 **“Hvad gør den kringle?”** Et navn og en flyvende kringle fortalte for lidt. Kronkringlen starter med to på bakken, bager én hvert 1,6 sekund og gemmer op til fire. Derfor kan den ved sidste sving nå at sende fire kringler af sted hurtigt efter hinanden. Vis lager og ventetid. Lad spilleren vælge mellem større bakke og straks at fylde den igen. Pølsevognen viser samme princip med en kø. Den forsinker de to hurtigste. Selv en travl svensker har tid til ristede løg.
 
 Lad spilleren gå fra bølgevarsel til [leksikon](../src/leksikon.js), se figuren, høre den og slå et modtræk op. Tilbage skal føre til det oprindelige valg. Alle elleve svenskere kan ses fra start. **Mødt** følger faktisk besøg. [Bybogen](spilguide.md#gå-på-opdagelse) har tre fortællinger pr. sted og egne stempler. Den valgfrie [bygningsquiz](spilguide.md#bygningsquiz) overrasker midt i kampen. Korrekt svar giver 20 guld. Forkert og spring over er gratis. Afprøv balancen med quizzen slået fra.
@@ -91,6 +95,9 @@ Spilleren kan blive i browseren, [installere webappen](spilguide.md#spil-fra-hje
 
 | Det vil jeg undersøge | Læs i denne rækkefølge |
 | --- | --- |
+| Hvordan hænger skærmene sammen? | [Skærmkort og 48 prøver](design-tjekliste.md) · [Bredformat, fuldskærm og vending](bredformat.md) · [Prøv hele spillerens vej](design-tjekliste.md#spil-hele-vejen-igennem) |
+| Hvem slipper forbi, og hvad kan spilleren ændre? | [Alle 11 typer](fjender.md#de-elleve-svenskere) · [Fra varsel til valg](fjender.md#fra-ski-til-ristede-løg) · [Lav en ny gæst](nyt-indhold.md#lav-en-ny-gæst) |
+| Hvordan kan spilleren læse op på et valg? | [11 skærmbilleder fra Bloons TD 6](../research/bloons-opslag.md) · [Bagerens første kort](../research/leksikon-og-missioner.md) · [Tjeklister og prøver med en ny spiller](forstaar-spilleren.md) |
 | Hvordan giver en bølge spilleren et nyt valg? | [Grunddesign](../research/spildesign.md) · [Genren og 527 forsøg](../research/tower-defense.md) · [Optog og finale](../research/optog.md) |
 | Hvad lærte vi om sværhedsgrad? | [Bloons TD 6](../research/bloons-svaerhed.md) · [Andre spil](../research/svaerhed-i-genren.md) · [Førmåling](../research/balance-foer.md) · [Plan](../research/felttog-plan.md) · [Resultater](../research/felttog-proever.md) |
 | Hvem hører hjemme i det nye tema? | [Helte](../research/helte.md) · [Evner](../research/evner.md) · [Svenske figurer](../research/svenske-figurer.md) · [Danske forsvar](../research/danske-forsvar.md) |

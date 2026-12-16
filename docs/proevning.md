@@ -1,6 +1,6 @@
 # Test, justér og udgiv dit spil
 
-[Opskriften](opskrift.md) · [Eksempel med målinger](nattevagt.md) · [Øvrige udviklingskommandoer](udvikling.md#kontrol)
+[Opskriften](opskrift.md) · [Seks sammenhængende spilprøver](design-tjekliste.md#spil-hele-vejen-igennem) · [Bredformat og automatisk rul](bredformat.md#hvad-kunne-man-se-uden-at-rulle) · [Eksempel med målinger](nattevagt.md) · [Øvrige udviklingskommandoer](udvikling.md#kontrol)
 
 Et mål for den første version kan være, at en ny spiller kan vinde med et blandet hold, forklare et nederlag med ét bestemt tårn og prøve igen med et andet køb. Det gør det muligt at afprøve en påstand som *“her er det altid bedst bare at opgradere”*.
 
@@ -71,10 +71,13 @@ Sammenlign samme bane, strategi, helt, timing og startbudget. Notér bølgen ved
 
 ## Hvilke prøver skal jeg køre?
 
+Ved ændringer i kort og hjælp skal du både sammenholde teksten med reglerne og [prøve den på en ny læser](forstaar-spilleren.md#prøv-teksten-alene). [Prøveskemaet](forstaar-spilleren.md#skriv-hvad-du-fandt) holder styr på, hvad der stadig mangler at blive prøvet.
+
 Kør `npm ci` i et nyt projekt, `npm test` og `npm run build`. Brug `npx playwright install chromium` til browserprøver, eventuelt også `npx playwright install webkit`.
 
 | Ændring | Regler uden grafik | Prøve i browseren |
 | --- | --- | --- |
+| Kort, opslag og retur | `node --test tests/forklaring.test.js tests/leksikon.test.js tests/nye-forsvar.test.js` | `node tools/forklaring.mjs`, `node tools/leksikon.mjs` og `node tools/build-menu.mjs` |
 | Tårn eller helt | `node --test tests/evner.test.js tests/nye-forsvar.test.js tests/forklaring.test.js` | `node tools/build-menu.mjs`, `node tools/forklaring.mjs` og `node tools/skills.mjs` |
 | Bane eller kamera | `node --test tests/placement.test.js tests/framing.test.js tests/touch.test.js` | `node tools/scenes.mjs 0 3` for bane 0 og 3, `node tools/free-placement.mjs` for Aarhus og `node tools/gade.mjs` |
 | Bølger eller gæster | `node --test tests/procession.test.js tests/felttog.test.js tests/wave-guide.test.js` | `node tools/felttog-browser.mjs` og `node tools/leksikon.mjs` |

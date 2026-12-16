@@ -2,6 +2,8 @@
 
 [Opskriften](opskrift.md) · [Spilplan](spilplan.md) · [Tårne og effekter](duglygte.md) · [Bølger](nattevagt.md) · [Test](proevning.md)
 
+Brug [tjeklisten til hvert kort](forstaar-spilleren.md#tjekliste-for-hvert-nyt-kort). Skriv først, hvad en spiller skal kunne vælge ud fra to linjer. Afgør derefter, [hvad der skal stå i menuen, på banen og i leksikonet](forstaar-spilleren.md#hvor-skal-svaret-stå).
+
 Start med en lille tabel, der knytter hvert stykke indhold til en beslutning. En have kan fx bruge følgende fire roller. De gamle id'er er forslag til prototypen. Nye regler kræver også nye prøver.
 
 | I haven | Mulig model for reglen | Hvad spilleren kan se og høre |
@@ -25,6 +27,8 @@ Brug fire gennemspilninger til at finde rester fra originalen.
 Søg fx med `git grep -nEi 'svensker|dansk|Holger|Christiansborg|Kanel|konge|kringle' -- src index.html public android/app/src/main tools` i et repo, hvor filerne er tilføjet til Git. Inspicér også billedark, lyde og modelnavne, som søgningen ikke afslører. Bevar ophav og kredittekster for det materiale, du genbruger.
 
 ## Lav en ny gæst
+
+Udfyld først [kortet til en ny fjendetype](fjender.md#lav-en-ny-fjendetype). Sammenlign med [de elleve svenskere](fjender.md#de-elleve-svenskere) og planlæg [hvordan spilleren finder et modtræk i kampen](design-tjekliste.md#4-kamp-og-fjender).
 
 Alle bølger bruger tegn som nøgler. `s` er Blåfrakke, `r` Fikaløber, `h` Dalahest, `v` Skjoldbærer og `b` Kong Kanel. `k c m i l f` er de seks ekstra typer. Du kan se deres egenskaber i [game.js](../src/game.js) og [felttog.js](../src/felttog.js).
 

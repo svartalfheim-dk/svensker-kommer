@@ -1,6 +1,6 @@
 # Spilplan for et nyt tema
 
-[Spillets designvalg](spillets-valg.md) · [Tilbage til opskriften](opskrift.md) · [Et færdigt forsøg](nattevagt.md)
+[Spillets designvalg](spillets-valg.md) · [Designtjekliste](design-tjekliste.md) · [Tilbage til opskriften](opskrift.md) · [Et færdigt forsøg](nattevagt.md)
 
 Kopiér denne side til `docs/mit-spil.md` i det nye projekt. Skriv så kort, at en anden udvikler kan overtage efter én gennemlæsning. Erstat eksemplerne i tabellerne, når du har valgt dit tema.
 
@@ -21,6 +21,8 @@ Spil den tilsvarende situation i originalen først. Skriv **behold**, **tilpas**
 | --- | --- | --- |
 | Fri jord, forskellige størrelser, særlige tage og styret træning | | Prøv en placering mellem gamle punkter. Flyt helten og genåbn spillet. |
 | Genkendelige steder og brugbart udsnit | | Find to gode sving i begge skærmretninger uden først at zoome. |
+| [Bred spilleplade](bredformat.md) og sammenhæng mellem skærme | | Prøv samme valg på en lav telefon og en tablet. Find vejen videre med telefonen i et fast stativ. |
+| [Fjendetyper og modtræk](fjender.md#lav-en-ny-fjendetype) | | Vis hvilket køb det næste varsel kan ændre, og hvordan spilleren finder rådet igen. |
 | Pause ved valg, fortsat kamp i Gadeblik | | Følg samme figur og tid under begge handlinger. |
 | Helte, to opgraderingsveje, varsler og modtræk | | Kan spilleren se, hvorfor et ellers stærkt hold svigter? |
 | Sværhedsgrader, finale og nyt forsøg | | Sammenlign samme hold med og uden aktivering. |
@@ -60,6 +62,8 @@ Udfyld dette kort for hver ny type.
 - **Niveau 2, fast niveau 3 og aktivt niveau 3** —
 - **Model, ikon, effekt fra oven, effekt fra jorden og lyd** —
 - **Tekst før køb, råd efter nederlag og en kort vittighed** —
+- **Hvad skal en ny spiller kunne forudsige [ud fra teksten alene](forstaar-spilleren.md#prøv-teksten-alene)?** — Vælg en situation, skriv spørgsmålet og hold dit forventede svar skjult.
+- **Hvordan finder man reglen igen?** — Angiv [søgeord for navn, evne, problem og kendetegn](forstaar-spilleren.md#når-spilleren-har-glemt-navnet), en vej fra kampen til et opslag og hvad Tilbage skal genskabe.
 - **Prøve med ét, mange og immune mål** —
 
 ## De første tre bølger
@@ -92,8 +96,14 @@ Skriv et kort pr. rolle. Brug [de danske optagelser](../research/stemmer.md#fra-
 
 ## Før aflevering
 
+Kopiér [skemaet til hver ny skærm](design-tjekliste.md#kopiér-til-en-ny-skærm-eller-et-nyt-tema). Skriv hvilke veje der er afprøvet fra start til slut, og hvad der skete ved første fejl.
+
+Brug [prøveskemaet for forståelse](forstaar-spilleren.md#skriv-hvad-du-fandt) til at gemme spillerens forudsigelse før første forsøg. Markér det, der stadig mangler en læser.
+
 | Prøve | Før | Én ændring | Efter | Behold eller forkast og hvorfor |
 | --- | --- | --- | --- | --- |
+| Forudsig virkningen af et ukendt tårn alene ud fra teksten | | | | |
+| Find et modtræk i leksikonet og vend tilbage til samme bølge | | | | |
 | Første køb med normal økonomi | | | | |
 | Ensidigt hold mod blandet hold | | | | |
 | Lille mobil, begge retninger | | | | |

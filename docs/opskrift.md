@@ -13,6 +13,9 @@ Her lærer du at bygge det valg ind i et rigtigt spil. Eksemplerne er to små ud
 | Give opgaven til en anden agent | [Kopiér opgaven](#giv-opgaven-til-en-agent) og [spilplanen](spilplan.md) | En konkret bestilling og en prøve på, om spillet virker |
 | Prøve koden | [Lav en øvekopi](#spil-eksemplet) | Et spil med et nyt tårn, en mission og tilhørende tests |
 | Ændre et tårn eller en effekt | [Duglygten](duglygte.md) | Målvalg, to opgraderingsveje, immunitet, lyd og grafik i to kameraer |
+| Gøre et valg forståeligt | [Kan spilleren forklare sit valg?](forstaar-spilleren.md) | Tjeklister for tekster, opgraderinger, helte, fjender og vejen tilbage fra et opslag |
+| Forbinde skærmene | [Designtjekliste](design-tjekliste.md) og [bredformat](bredformat.md) | Tegn de vigtigste veje. Afprøv menuer, betjening, pause og retur på forskellige skærme |
+| Designe nye fjender | [Fjender og modtræk](fjender.md) | Knyt figuren til et valg fra varslet til det næste forsøg |
 | Designe et forløb | [Nattevagten](nattevagt.md) | Tre bølger, et modtræk, en gemt mission og tal fra afprøvningen |
 | Lave et nyt univers | [Figurer, baner og lyd](nyt-indhold.md) | En arbejdsrækkefølge fra første skitse til leksikon og quiz |
 | Kontrollere og udgive | [Test, gemte spil og udgivelse](proevning.md) | Kontrol af balance, mobil, web, PWA og Android |
@@ -42,6 +45,12 @@ og undtagelser synlige i begge kameraer. Afprøv først en kort mission.
 Fortsæt med opgraderingsvalg, forskellige sværhedsgrader, finale,
 nye forsøg, gemte rejser og hjælp. Giv tempo, lydeffekter og stemmer
 samme opmærksomhed som figurerne. Tilpas omfanget til det nye tema.
+
+Tegn skærmene efter docs/design-tjekliste.md. Brug docs/bredformat.md
+til at afprøve pladsen og docs/fjender.md til at designe modtræk.
+Brug docs/forstaar-spilleren.md til at prøve kortene før køb og turen
+fra bølgevarsel til modtræk og tilbage. Skeln mellem det, du har målt
+i spillet, og det, en ny spiller faktisk har forstået.
 
 Spil fra åbning til afslutning. Test ensidige og blandede hold,
 genindlæsning, lyd og berøring i begge skærmretninger. Justér ud fra

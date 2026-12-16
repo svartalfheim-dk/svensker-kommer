@@ -64,11 +64,15 @@ Spillet gemmer lokalt. Lukker du midt i en bølge, begynder den forfra med din o
 
 ## Byg dit eget tower defense-spil
 
-**[Begynd med de valg, der formede spillet](docs/spillets-valg.md)**. Her kan du se, hvordan vi gik fra faste plusser til fri placering, hvorfor vi opgav kortere rækkevidde på Svær, og hvordan Holger fik sit brøl. [Find de 17 undersøgelser](docs/spillets-valg.md#find-de-oprindelige-undersøgelser) eller [følg opskriften i en selvstændig kopi](docs/opskrift.md#begynd-på-dit-eget-spil).
+**[Begynd med de valg, der formede spillet](docs/spillets-valg.md)**. Her kan du se, hvordan vi gik fra faste plusser til fri placering, hvorfor vi opgav kortere rækkevidde på Svær, og hvordan Holger fik sit brøl. [Find undersøgelserne efter emne](docs/spillets-valg.md#find-de-oprindelige-undersøgelser) eller [følg opskriften i en selvstændig kopi](docs/opskrift.md#begynd-på-dit-eget-spil).
+
+**[Designtjeklisten med 48 prøver](docs/design-tjekliste.md)** følger en hel kamp fra åbning til nyt forsøg. Se [hvordan skærmene hænger sammen](docs/design-tjekliste.md#tegn-forbindelserne), [hvad der er plads til i bredformat](docs/bredformat.md) og [hvordan man forklarer alle 11 fjendetyper](docs/fjender.md).
+
+**[Kan spilleren forklare sit valg?](docs/forstaar-spilleren.md)** Prøv et tårnkort på en ny læser, sammenlign to opgraderinger og følg en spiller fra bølgevarslet til et modtræk og tilbage igen.
 
 Giv en anden agent denne opgave og skift temaet ud.
 
-> Brug https://github.com/svartalfheim-dk/svensker-kommer til at bygge et selvstændigt tower defense-spil om en have efter mørkets frembrud. Læs AGENTS.md, docs/spillets-valg.md og .agents/skills/byg-tower-defense/SKILL.md. Tag udgangspunkt i hele det færdige spil. Bevar fri placering af helte og tårne, dybden i kampene og kvaliteten af lyd og mobilbetjening. Giv det nye tema egne steder, evner, stemmer og humor. Spil det, justér det og vis, hvad der blev bedre.
+> Brug https://github.com/svartalfheim-dk/svensker-kommer til at bygge et selvstændigt tower defense-spil om en have efter mørkets frembrud. Læs AGENTS.md, docs/spillets-valg.md og .agents/skills/byg-tower-defense/SKILL.md. Tag udgangspunkt i hele det færdige spil. Bevar fri placering af helte og tårne, dybden i kampene og kvaliteten af lyd og mobilbetjening. Giv det nye tema egne steder, evner, stemmer og humor. Brug docs/design-tjekliste.md fra første skitse til sidste spilprøve. Spil det, justér det og vis, hvad der blev bedre.
 
 Vil du øve én mekanik ad gangen, så prøv [Duglygten](docs/duglygte.md) og [Nattevagten](docs/nattevagt.md) i en øvekopi.
 
