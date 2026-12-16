@@ -1,47 +1,45 @@
 # Stemmer fra begge sider af Sundet
 
-Åbn heltene og tryk på **Hør kampråb** for at skifte mellem tre råb. Når helten sættes på banen, får du en fjerde replik. Tryk på et citat i bølgeoversigten for at høre svenskeren. I pausen har **Stemmer** sin egen lydstyrke. En stum stemme fjerner ingen talebobler.
+Åbn **Menu → Leksikon → Helte**, vælg en helt og tryk på **Hør kampråb**. På både heltekortet og i leksikonet kan du nu høre alle fire klip. Du hører de to skiftende evneråb først, så områdeevnen og til sidst hilsenen fra placeringen. I pausen har **Stemmer** sin egen lydstyrke. En stum stemme fjerner ingen talebobler.
 
-De 220 klip blev lavet til spillet med [ElevenLabs Eleven v4](https://elevenlabs.io/docs/overview/models). Rollenavnene nedenfor henviser til syntetiske standardstemmer. Ingen stemmer er klonet, og alle replikker er fiktive.
+De 220 klip blev lavet til spillet med [ElevenLabs Eleven v4](https://elevenlabs.io/docs/overview/models). De 13 helte bruger danske biblioteksstemmer. Vi har ikke brugt optagelser af de historiske personer. Alle replikker er fiktive.
 
 ## Den danske rollebesætning
 
-Første replik hører til placeringen. De næste to skiftes ved den blå evne. Sidste kolonne er til områdeevnen på niveau 3. En gentaget bølge fra Inge Lehmann udløser kun ét råb.
+Stemmerne følger [portrætterne](../assets/Illustrationer.md#heltegalleriet). Bohr skal lyde som en venlig, ældre professor. Arne Jacobsen har en moden baryton og kan blive distraheret af en manglende blyant. Inge Lehmann tiltaler spilleren med De. Holger brummer søvnigt, da han vågner, og gemmer sit store brøl til områdeevnen.
 
-| Helt | Stemme | Placering | Evne A | Evne B | Områdeevne |
+| Helt | Stemme og instruktion | Placering | Evne A | Evne B | Områdeevne |
 |---|---|---|---|---|---|
-| Holger Danske | Brian | Hvem vækker mig nu? | Tilbage over Øresund! | Ét skridt er nok! | Hør mit kæmpebrøl! |
-| Niels Bohr | Bill | Lad os prøve et forsøg. | Spring, små elektroner! | Det kalder jeg et kvantespring! | Alle regnbuens farver! |
-| H.C. Andersen | George | Der var engang en svensker. | Og så blev de til ællinger! | Rap jer lidt! | Og så var det eventyr ude! |
-| Tycho Brahe | Daniel | Stjernerne står godt i aften. | Sigt efter Nordstjernen! | Nu kan vi nå dem! | Lad stjernerne falde! |
-| Gefion | Lily | Spænd okserne for! | Træk så, mine okser! | Så pløjer vi! | Tilbage i furen! |
-| Anne Marie Carl-Nielsen | Matilda | Hvor skal skulpturen stå? | Se min flotte kopi! | Støbt i samme form! | Stå helt stille! |
-| Arne Jacobsen | Chris | Her mangler en stol. | Vi bygger om! | Frem med tegnebrættet! | Giv plads på torvet! |
-| Dronning Dagmar | Sarah | Jeg passer på jer. | Jeg beskytter porten! | Ingen liv går tabt her! | Lad dem passere! |
-| Anna Ancher | Laura | Sikke et lys! | Solen gør det til guld! | Nu skinner solen! | En stribe Skagenslys! |
-| Inge Lehmann | Alice | Kan I mærke jorden? | Hør ekkoet! | Nu ryster jorden igen! | Tre bølger fra dybet! |
-| Margrete 1. | Bella | Her samles Norden. | Tre riger, én vilje! | Løft i flok! | Stærkere sammen! |
-| H.C. Ørsted | Roger | Nålen rører på sig. | Følg kompasnålen! | Saml strømmen! | Fra pol til pol! |
-| Carl Nielsen | Charlie | Alle klar til første takt? | Én, to, én, to! | I takt, tak! | Skru op for tempoet! |
+| Holger Danske | Klaus Moller, dyb og ru | Hvem i alverden vækker mig nu? | Tilbage over Øresund med jer! | Ét skridt, så ryger I baglæns! | Så ryster hele Danmark! |
+| Niels Bohr | Constantin Birkedal, ældre og nysgerrig | Skal vi prøve et lille forsøg? | Spring så, små elektroner! | Dét kalder jeg et kvantespring! | Se alle regnbuens farver! |
+| H.C. Andersen | Frank, lun fortæller | Der var engang en svensker. | Og så blev de til ællinger! | Rap jer lidt, mine små! | Og så var dét eventyr ude! |
+| Tycho Brahe | Brian, myndig og højtidelig | Stjernerne står godt i aften. | Sigt efter Nordstjernen! | Nu kan vi nå dem helt herfra! | Lad stjernerne falde! |
+| Gefion | Astrid, kraftfuld med lidt rasp | Så spænder vi okserne for! | Træk så, mine stærke okser! | Nu pløjer vi lige igennem! | Tilbage i plovfuren med jer! |
+| Anne Marie Carl-Nielsen | Anja Lysholm, moden og legende | Hvor skal skulpturen stå? | Se, jeg har støbt en kopi! | De er støbt i samme form! | Så står I helt stille! |
+| Arne Jacobsen | Claus Christensen, ældre og tør | Næh, her mangler da en stol. | Så bygger vi det hele om. | Hvor har jeg nu lagt min blyant? | Fri bane på torvet, tak! |
+| Dronning Dagmar | Amalie, ung og beroligende | Jeg skal nok passe på jer. | Jeg holder øje med porten. | Vi skåner den næste i køen! | Lad de forreste gå i fred! |
+| Anna Ancher | Camilla, lys og begejstret | Sikke et dejligt lys! | Solen gør det hele til guld! | Nu bryder solen igennem! | En stribe lys fra Skagen! |
+| Inge Lehmann | Susan, ældre og eftertænksom | Kan De mærke jorden ryste? | Hør engang det ekko! | Ja, dér kom den igen. | Tre bølger fra dybet! |
+| Margrete 1. | Mia, moden og myndig | Her samles hele Norden. | Tre riger, én fælles vilje! | Nu løfter vi i flok! | Sammen står vi stærkere! |
+| H.C. Ørsted | Kresten, ivrig formidler | Se, nålen rører på sig! | Følg kompasnålen! | Send strømmen videre! | Hele vejen fra pol til pol! |
+| Carl Nielsen | Jan, munter dirigent | Er alle klar til første takt? | Én og to, og én og to! | I takt, tak, mine herrer! | Så skruer vi op for tempoet! |
 
 ## Én svensk stemme
 
 Callum lægger stemme til alle 168 svenske replikker, også når to i køen taler sammen. Hver taleboble har sit eget klip. Replikkerne dækker alle elleve figurer, 16 spørgsmål med svar, 17 lokale bemærkninger og reaktioner på frost, vind, ællinger og Ravdragen. [Se de svenske tekster](../src/replikker.js).
 
-Vi gav de korte sætninger forskellig betoning med [lydtags](https://elevenlabs.io/docs/help-center/product/core-capabilities/text-to-speech/how-do-audio-tags-work-with-eleven-v3-and-v4) og valgte sprog for hvert klip. De samme replikker har ingen tags i taleboblerne. Her er fem af anvisningerne.
+## Fra indlæsning til spil
 
-- `[confused] Är det här kön till Danmark?`
-- `[smug] Nej, det är kön till kön.`
-- `[sleepy] Hvem vækker mig nu?`
-- `[playful] Og så blev de til ællinger!`
-- `[nervous] Jag sa ANFALL, inte ANKA!`
+De første danske replikker i 0.1.0 var korte, enkeltstående optagelser med internationale standardstemmer. De havde allerede dansk som sprogvalg. Flere lød alligevel svenske. Fra 0.1.1 indtaler en dansk stemme hele rollen i sammenhæng. De svenske klip er bevaret byte for byte.
 
-## Fra optagelse til browser
+1. Vælg en dansk stemme efter portrættets alder, køn og udtryk. Giv rollen en hel sætning som optakt. Den skal ikke høres i spillet.
+2. Brug [tale med tidskoder](https://elevenlabs.io/docs/api-reference/text-to-speech/convert-with-timestamps) med `model_id` sat til `eleven_v4`, `language_code` til `da` og `[long pause]` mellem replikkerne. Vælg [lydtags](https://elevenlabs.io/docs/help-center/product/core-capabilities/text-to-speech/how-do-audio-tags-work-with-eleven-v3-and-v4) efter handlingen. Holger får fx `[growls]` og Arne `[dryly]`.
+3. Lyt til hele indlæsningen, vælg de bedste optagelser og klip i stilheden nær hver tidskode. Fjern optakten og de lange pauser. Bevar indånding, latter, brum og de sidste konsonanter. Holgers brøl er valgt fra en anden samlet indlæsning med samme stemme.
+4. Afstem klang, tempo og lydstyrke. Holgers toneleje er sænket mest, til ca. 83 % af indlæsningen, mens taletempoet stort set er bevaret. De 52 færdige klip er justeret mod −17 LUFS og et spidsniveau på højst −2,5 dBTP før komprimering.
+5. Kontrollér hver helts fire færdige klip samlet med automatisk sproggenkendelse uden at angive et sprog. Whisper large-v3 genkendte dansk for alle 13 roller i 0.1.1. Lyt også til de enkelte ord. Genkendelsen kan overse en accent og kan ikke afgøre, om stemmen passer til portrættet.
 
-Klip blev genereret med `eleven_v4`, `language_code` sat til `sv` eller `da` og MP3 i 44,1 kHz. Lokal automatisk transskription hjalp med at opdage utydelig udtale. Efter 31 nye indlæsninger er der 52 danske og 168 svenske klip i den endelige pakke. Kontrollen er maskinel og kan overse udtale og dialekt.
+Hvert klip er en selvstændig MP3 i mono ved 24 kHz og 48 kbit/s. [Indekset](../assets/stemmer.json) gemmer startposition og længde i bytes i `assets/stemmer.bin`. Klip til helte har nøgler som `hero0-1`. Svenske klip bruger selve teksten som nøgle. Appen indeholder pakken og kan spille offline uden en tjeneste eller nøgle. Ved udskiftning af et klip skal indekset opdateres med alle nye positioner og længder.
 
-Efter trimning og justering af lydstyrken er hvert klip en selvstændig MP3 i mono ved 24 kHz og 48 kbit/s. [Indekset](../assets/stemmer.json) gemmer startposition og længde i bytes i `assets/stemmer.bin`. Klip til helte har nøgler som `hero0-1`. Svenske klip bruger selve teksten som nøgle. Appen indeholder pakken og kan spille offline uden en tjeneste eller nøgle. Når man tilføjer et nyt klip med samme format, lægges det efter det sidste klip, og indekset udvides med filens hidtidige størrelse og klippets længde.
+[Afspilleren](../src/stemmer.js) afkoder ét klip ad gangen efter behov og gemmer højst tolv i hukommelsen. Talebobler bruger tid i virkelige sekunder, også når spillet kører ved tredobbelt fart. Et kampråb kan afbryde en svensk replik. En gentaget bølge fra Inge Lehmann udløser kun ét råb. En forsinket vittighed springes over, så lyden ikke kommer bagefter. En pause stopper talen.
 
-[Afspilleren](../src/stemmer.js) afkoder ét klip ad gangen efter behov og gemmer højst tolv i hukommelsen. Talebobler bruger tid i virkelige sekunder, også når spillet kører ved tredobbelt fart. Et kampråb kan afbryde en svensk replik. En forsinket vittighed springes over, så lyden ikke kommer bagefter. En pause stopper talen.
-
-[Browserprøven](../tools/stemmer.mjs) afkodede alle 220 i Chromium og WebKit. De indeholdt lyd og havde en samlet spilletid på knap otte minutter. Prøven kontrollerer også skift af kampråb, et citat, stop og lydstyrke nul.
+[Browserprøven](../tools/stemmer.mjs) afkodede alle 220 i Chromium og WebKit. De indeholdt lyd og havde en samlet spilletid på knap 8 minutter og 9 sekunder. Prøven kontrollerer også rækkefølgen af heltenes klip i begge menuer, et citat, stop og lydstyrke nul.

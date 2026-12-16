@@ -44,6 +44,15 @@ small,.caps{color:var(--gold);font:800 12px/1.4 Nunito;letter-spacing:1.7px;text
 #balance{color:var(--gold)}
 .square{width:58px;height:60px;flex-shrink:0}
 .square svg,.action svg{height:28px;width:28px;filter:drop-shadow(0 2px 1px #0005)}
+#pause{flex-direction:column;gap:1px;font:17px/1 Lilita}
+#pause svg{height:44%;width:auto}
+#pause span{color:var(--gold)}
+@media(max-width:1030px),(max-height:700px){
+  #pause{font-size:15px}
+}
+@media(max-width:740px),(max-height:520px){
+  #pause{font-size:12px}
+}
 #camera{position:absolute;right:var(--gutter);top:45%;display:flex;flex-direction:column;gap:10px;transform:translateY(-50%)}
 #camera .square{width:43px;height:44px;border-radius:11px;border:1px solid #ddbd7b;background:linear-gradient(#2c4054ed,#15273eea);box-shadow:0 2px 4px #0005,inset 0 0 0 1px #192c45}
 #camera svg{width:22px;height:22px}

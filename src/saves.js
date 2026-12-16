@@ -233,8 +233,13 @@ export function wireSaves(hud,modal){
       tell('Kopiér den markerede kode med enhedens egen kopifunktion.')
     }
   }
-  el('download').onclick=()=>{
+  el('download').onclick=async()=>{
     try{
+      if(ANDROID_APP){
+        const {saved}=await (await import('./android.js')).saveFile(exportCode())
+        tell(saved?'Din spilkopi er gemt.':'')
+        return
+      }
       const link=document.createElement('a')
       link.href=URL.createObjectURL(file());link.download=fileName
       body.append(link);link.click();link.remove()

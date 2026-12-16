@@ -17,7 +17,7 @@ export function showVisitor(view,canvas,type){
   const camera=new T.OrthographicCamera(-half,half,half,-half,.1,30)
   camera.position.set(0,center.y+2.5,12)
   camera.lookAt(0,center.y,0)
-  const target=new T.WebGLRenderTarget(size,size,{samples:4})
+  const target=new T.WebGLRenderTarget(size,size,{samples:ANDROID_APP?0:4})
   target.texture.colorSpace=T.SRGBColorSpace
   const context=canvas.getContext('2d')
   const pixels=new Uint8Array(size*size*4),image=context.createImageData(size,size)

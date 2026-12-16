@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Svenskerne Kommer!</string>
+    <string name="title_activity_main">Svenskerne Kommer!</string>
+    <string name="package_name">dk.svartalfheim.svenskernekommer</string>
+    <string name="custom_url_scheme">dk.svartalfheim.svenskernekommer</string>
+</resources>

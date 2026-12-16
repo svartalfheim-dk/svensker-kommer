@@ -6,7 +6,9 @@ const vertexShader='varying vec2 v;void main(){v=uv; gl_Position=vec4(position.x
 export class Still {
   constructor(renderer){
     this.r=renderer
-    this.src=new T.WebGLRenderTarget(1,1,{depthTexture:new T.DepthTexture(1,1),samples:4})
+    // Some Android drivers resolve a multisampled colour + depth target to
+    // all zeros, even with no WebGL error. Keep this pass single-sampled there.
+    this.src=new T.WebGLRenderTarget(1,1,{depthTexture:new T.DepthTexture(1,1),samples:ANDROID_APP?0:4})
     this.src.texture.colorSpace=T.SRGBColorSpace
     this.dest=new T.WebGLRenderTarget(1,1,{depthBuffer:false})
     this.cam=new T.Camera()

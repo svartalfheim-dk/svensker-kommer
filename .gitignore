@@ -3,3 +3,7 @@ dist/
 *.log
 *.bak
 .tur-felter.json
+dist-android/
+*.jks
+*.keystore
+*.p12

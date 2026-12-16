@@ -9,6 +9,13 @@ export const icon=i=>`<span aria-hidden="true" class="art new a${i}"></span>`
 export const portrait=i=>i<4?icon(i):`<span aria-hidden="true" class="art heroes-art a${i-4}"></span>`
 export const felttogArt=i=>`<span aria-hidden="true" class="art march-art a${i}"></span>`
 export const fairy=i=>`<span aria-hidden="true" class="art fairytale a${i}"></span>`
+export function hearHero(audio,hero,button){
+  // De to blå råb, områdeevnen og til sidst hilsenen ved placering.
+  const n=Number(button.dataset.take||0)%4+1
+  button.dataset.take=n
+  button.innerHTML=svg('sound')+' Hør kampråb · '+n+'/4'
+  audio.previewSpeech('hero'+hero+'-'+(n%4))
+}
 const source=(url,name)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${name} <span aria-hidden="true">↗</span></a>`
 const places=[
   [[0,12.4,-7.76,12,.49],[1.03,1.98,4.05,9,.56],[0,3,-3.44,11,.4]],
@@ -126,11 +133,7 @@ export class Collection{
         this.choice=+b.dataset.person;h.open('heroes')
         modal.querySelector(`[data-person="${this.choice}"]`).focus({preventScroll:true})
       }
-      let turn=1
-      modal.querySelector('[data-voice]').onclick=()=>{
-        this.app.audio.previewSpeech('hero'+this.choice+'-'+turn)
-        turn=turn%3+1
-      }
+      modal.querySelector('[data-voice]').onclick=e=>hearHero(this.app.audio,this.choice,e.currentTarget)
       const pick=modal.querySelector('[data-pick]')
       if(pick)pick.onclick=()=>{if(g.chooseHero(+pick.dataset.pick)){
         this.app.save();h.close()

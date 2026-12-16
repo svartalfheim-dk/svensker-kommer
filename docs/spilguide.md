@@ -42,11 +42,15 @@ Efter en lang sejr kan du vælge **Frit spil** med samme opstilling, guld og res
 
 ## Leksikon
 
-Åbn **Pause → Leksikon** eller brug **X**. I de seks kapitler kan du søge blandt svenskere, forsvar, helte, steder, missioner og spilleregler. Under **Steder** kan du læse alle historier med kilder, også før du spiller banen. På din aktuelle bane kan du åbne det tilhørende nærbillede direkte i Bybogen.
+Tryk på **Menu** under pausesymbolet øverst til højre. Det sætter spillet på pause. Vælg **Leksikon**, eller brug genvejen **X** fra banen. I de seks kapitler kan du søge blandt svenskere, forsvar, helte, steder, missioner og spilleregler. Under **Steder** kan du læse alle historier med kilder, også før du spiller banen. På din aktuelle bane kan du åbne det tilhørende nærbillede direkte i Bybogen.
 
 ![Den røde Dalahest kan drejes og fortæller, at den faktisk er lavet af træ](billeder/leksikon.jpg)
 
-Alle 11 svenske typer er synlige fra start. Træk i figuren eller tryk på pilene for at dreje den. Tryk på replikken for at høre den. **Mødt** kommer først, når typen går ind på en bane, også på øvebanen. Ældre spil har ingen oplysninger om tidligere møder.
+Bladr med **Forrige** og **Næste** eller med venstre og højre piletast. Har du søgt på fx “løber”, bladrer du kun i søgeresultaterne. Tælleren viser, hvor langt du er. På en smal skærm åbner **Oversigt** listen igen. På en bred skærm står listen til venstre.
+
+**Tilbage**, telefonens tilbageknap og Esc fører til det forrige opslag eller den oversigt, du kom fra. Du slipper for at bladre hele kapitlet baglæns. Ved direkte opslag viser knappen, hvor du kommer hen, fx **Bølge 5**. Krydset lukker hele leksikonet.
+
+Alle 11 svenske typer er synlige fra start. Træk i figuren eller tryk på de buede pile for at dreje den. Tryk på replikken for at høre den. **Mødt** kommer først, når typen går ind på en bane, også på øvebanen. Ældre spil har ingen oplysninger om tidligere møder.
 
 Tryk på bølgetallet og vælg **Slå op** på et portræt. Ved siden af kendetegn og modtræk står antallet i optoget, prisen i liv ved passage og livspoint ved ankomst. Ekstra Fikaløbere fra åbnede Fladpakker tæller med på vejen. Tryk på et foreslået forsvar for at læse om det. **Tilbage** fører dig til samme opslag eller den samme bølgeoversigt.
 
@@ -201,7 +205,7 @@ Du kan få ét spørgsmål i Hurtig og ét pr. stop på en mission. I de lange s
 
 Hver landsdel har sit eget stykke i 6/8. Tryk på en knap for at få lyd. I **Pause** kan du bruge **Lyt** til at høre banens melodi, mens du justerer **Musik**, **Effekter** og **Stemmer** hver for sig. Højttaleren i spillets hjørne styrer al lyd. Dine valg huskes i browseren.
 
-Tryk på **Hør kampråb** i heltebogen for at skifte mellem heltens tre evneråb. Ved placering har hver helt også sin egen hilsen. I bølgeoversigten kan du trykke på et svensk citat. [Se rollelisten](../research/stemmer.md).
+Tryk på **Hør kampråb** på heltekortet eller under **Leksikon → Helte**. De første to tryk spiller de to råb til den blå knap. Tredje tryk spiller områdeevnen. Ved fjerde tryk hører du hilsenen fra placeringen. I bølgeoversigten kan du trykke på et svensk citat. [Se rollelisten](../research/stemmer.md).
 
 Harpe og cello følger indkøbene, og orkestret tager fat, når en bølge starter. [Se lydbiblioteker, licenser og lytteguide](../research/lyd.md). [Instrumentoversigten](../assets/orchestra/Kilder.md) henviser til hver optagelse. De fire arrangementer ligger i [score.js](../src/score.js). Du kan ændre noder og tempo uden at hente nye lydklip.
 
@@ -216,6 +220,12 @@ Du vælger selv, om du vil installere spillet som en webapp. Se **Pause → App 
 Skærmen følger telefonen, når du drejer den. Flyt, drej og zoom ind på banen med to fingre. Fuld skærm i pausemenuen og lås til liggende format i appmenuen vises på enheder med de relevante browserfunktioner.
 
 Spillet leder efter opdateringer ved åbning, når du vender tilbage, når forbindelsen kommer igen og hvert tiende minut, mens spillet er synligt. En gul prik ved pauseknappen gør dig opmærksom på nyt. Brug **Pause → Ny version klar → Åbn ny version** mellem bølgerne. Du kan også spille videre og få den hentede udgave, næste gang du åbner spillet. Den aktuelle kamp fortsætter uafbrudt, mens filerne hentes og kontrolleres.
+
+### Android som APK
+
+Den installerede Android-udgave kan starte uden net fra første gang. Tryk på **Pause → App og gemte spil → Lås i liggende format**, hvis du vil spille på langs. Tilbageknappen lukker det åbne panel eller sætter kampen på pause. Ved appskift holder en aktiv bølge pause.
+
+Browseren og APK'en gemmer hver for sig. Brug trinene nedenfor, hvis du vil fortsætte din Københavnerrejse i appen. Du opdaterer testudgaven ved at installere den næste signerede APK oven på den nuværende. Gem en kopi, før du afinstallerer.
 
 ## Tag dit spil med dig
 

@@ -21,6 +21,28 @@ Du kan åbne `dist/index.html` direkte i en browser med WebGL 2. Grafik, skrifte
 
 Udgiv hele `dist/` over HTTPS. Sørg for, at browseren kan genvalidere `sw.js` ved hvert besøg. [Byggescriptet](../tools/build.mjs) beregner en version ud fra spillet, [service workeren](../src/service-worker.js), manifestet og ikonerne. Offlinekopien aktiveres først, når de enkelte filer har de forventede kontrolsummer. Udviklingsserveren bruger ingen service worker. Tilpas om nødvendigt ikonerne med `node tools/app-icons.mjs` inden bygning.
 
+## Byg en APK til Android
+
+Brug Node.js 24 eller nyere, JDK 21, Android SDK Platform 37.0 og Build Tools 36.0.0. Sæt `ANDROID_HOME` til SDK-mappen. På Linux og macOS kan du bygge fra projektets rod efter `npm ci`.
+
+```sh
+npm run android:apk
+```
+
+Kommandoen bygger `dist-android/`, kopierer filerne ind i [Capacitor-projektet](../capacitor.config.json) og kører Gradle. På Windows kan du køre `npm run android:sync` og derefter `gradlew.bat :app:assembleRelease` i mappen `android`. Til lokal udvikling kan du bruge `:app:assembleDebug` efter synkroniseringen. Den udgave har sit eget app-id med endelsen `.debug`.
+
+Udgaven til distribution ligger i `android/app/build/outputs/apk/release/app-release-unsigned.apk`. Signér den med Androids `apksigner`. Hold keystore og adgangskode uden for projektmappen. Her peger `SK_KEYSTORE` på din keystore, og `apksigner` spørger efter adgangskoden.
+
+```sh
+apksigner sign --ks "$SK_KEYSTORE" --out Svenskerne-Kommer.apk android/app/build/outputs/apk/release/app-release-unsigned.apk
+apksigner verify --verbose Svenskerne-Kommer.apk
+adb install -r Svenskerne-Kommer.apk
+```
+
+Behold samme signeringsnøgle og app-id til opdateringer. Øg `versionCode` i [app/build.gradle](../android/app/build.gradle) og ret den viste version i [package.json](../package.json). Test en opdatering med en gemt runde. Kontrollér bane, bølge, opstilling, liv og guld efter genstart.
+
+[Android-udgaven](../src/android.js) bruger den lokale WebView og WebGL 2. Den har sin egen mappe med grafik og skrifter og registrerer ingen service worker. Prøv første start i flytilstand. Placér en helt og et forsvar, start bølgen, og skift til en anden app. Kontrollér pause, tilbageknap, skærmrotation og eksport og import af en spilkopi gennem Androids filvælger. Se også efter, at selve byen er synlig under knapperne. På en Android 15-emulator gav flerdobbelt sampling af byens farve- og dybdedata en sort bane. Derfor bruger [bykortet](../src/light.js) én prøve pr. pixel på Android.
+
 ## Find rundt i koden
 
 Kameraet tilpasses i [framing.js](../src/framing.js). [terrain.js](../src/terrain.js) aflæser højder fra byen set lodret ovenfra og holder vand og rute fri. [placement.js](../src/placement.js) kontrollerer afstanden mellem enheder og finder plads til bronzekopier. [field.js](../src/field.js) viser mulige placeringer og omsætter skærmtryk til koordinater.

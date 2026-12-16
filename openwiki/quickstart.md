@@ -5,7 +5,7 @@ description: Begynd med øvebanen, lær at bygge under bølgens pause, og gå vi
 tags: [quickstart, denmark, tower-defense]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-16T06:32:25.772Z
+    at: 2026-12-16T08:11:57.000Z
 sources:
   - id: openwiki-source-06fcc74a77d8f3c58a207e2f
     resource: repo://docs/spilguide.md
@@ -21,6 +21,8 @@ sources:
     resource: repo://research/spildesign.md
   - id: openwiki-source-b7cf32026f92c22fe884c5ac
     resource: repo://src/abilities.js
+  - id: openwiki-source-7407d8500ae94d44a5ab9b47
+    resource: repo://src/android.js
   - id: openwiki-source-41821216e13f4680c1613489
     resource: repo://src/army.js
   - id: openwiki-source-22f83320e9e1f59e596cde64
@@ -73,11 +75,13 @@ sources:
     resource: repo://tests/leksikon.test.js
   - id: openwiki-source-522bdb7681740c200ac9c44d
     resource: repo://tools/build-menu.mjs
+  - id: openwiki-source-fe80f7af0935c1aec06cc2c8
+    resource: repo://tools/leksikon.mjs
   - id: openwiki-source-c49672d6172a61529c9775d7
     resource: repo://tools/practice.mjs
   - id: openwiki-source-da38d7a15473edf5bbb0a3db
     resource: repo://tools/skills.mjs
-generated: { by: "codex", at: "2026-12-16T06:32:25.772Z" }
+generated: { by: "codex", at: "2026-12-16T08:11:57.000Z" }
 ---
 
 # Find rundt i Svenskerne Kommer!
@@ -89,6 +93,12 @@ generated: { by: "codex", at: "2026-12-16T06:32:25.772Z" }
 Åbn **Pause → App og gemte spil**. Her kan du se, hvordan du installerer spillet, og hvornår det er klar til offlinebrug. Åbn appen med internet første gang. Den kontrollerer selv, om der er en ny version ved åbning, og tjekker igen hvert tiende minut, mens spillet er synligt. En gul prik ved pauseknappen viser, at der er nyt. Du kan vælge **Åbn ny version**, når alle aktive bølger er færdige.
 
 Safari og hjemmeskærmsappen kan have hvert sit lager. Vælg **Flyt dit spil eller gem en kopi**. Tag koden eller filen med til den anden udgave. Tjek antal runder og stjerner, før du bekræfter. Det erstatter det gemte spil på den modtagende enhed. Der er ingen løbende synkronisering.
+
+### Android som APK
+
+[Android-udgaven](../docs/spilguide.md#android-som-apk) kan starte uden net fra første gang. Vil du spille på langs, så vælg **Pause → App og gemte spil → Lås i liggende format**. Installér næste signerede APK oven på den nuværende, når der kommer en opdatering.
+
+Vil du have Københavnerrejsen med fra browseren, så vælg **Pause → App og gemte spil → Flyt dit spil eller gem en kopi → Kopiér kode** i browseren. Åbn samme menu i appen, indsæt koden og tryk **Tjek kode**. Se efter, at det er det rigtige spil, inden du vælger **Erstat mit spil**. Det overskriver appens egne fremskridt.
 
 ## Prøv øvebanen
 
@@ -122,7 +132,9 @@ I de lange kampe viser bølgetallet også næste bølge. Ved bølge 5 hjælper L
 
 ## Drej en svensker
 
-Åbn **Pause → Leksikon** eller tryk **X**. Her er alle 11 svenskere fra første spil. Træk i figuren for at dreje den. Tryk på citatet for at høre replikken. Mærket **Mødt** kommer først, når typen går ind på en bane. Tryk på **Slå op** i bølgeoversigten for at se et modtræk.
+Tryk på **Menu** under pausesymbolet øverst til højre. Spillet holder pause. Vælg **Leksikon**. Du kan også trykke **X** fra banen. Her er alle 11 svenskere fra første spil. Træk i figuren for at dreje den. Tryk på citatet for at høre replikken. Mærket **Mødt** kommer først, når typen går ind på en bane. Tryk på **Slå op** i bølgeoversigten for at se et modtræk.
+
+Brug **Forrige** og **Næste** til at bladre i kapitlet eller søgeresultaterne. Prøv at søge på “løber”. På telefonen åbner **Oversigt** listen igen. **Tilbage**, Esc og Androids tilbageknap følger din vej fra fx en svensker til et forsvar. Du kommer tilbage til samme sted i teksten. Krydset lukker leksikonet.
 
 Prøv **Pause → Missioner → Bagerens sidste chance** ved H.C. Andersens Hus. Tryk på Kronkringlen og se, om bakken er tom. Hvis du vil prøve et spørgsmål om stedet midt i en bølge, så slå **Bygningsquiz** til. [Se hvad et rigtigt svar giver](danmark/bybogen.md).
 

@@ -5,7 +5,7 @@ description: Vælg en af de 13 helte, placér den ved ruten og lås op for en bo
 tags: [heroes, progression, history]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-16T06:32:25.772Z
+    at: 2026-12-16T08:11:57.000Z
 sources:
   - id: openwiki-source-3d18fc8051c6ea9c6575b5fd
     resource: repo://research/evner.md
@@ -45,7 +45,9 @@ sources:
     resource: repo://tests/practice.test.js
   - id: openwiki-source-c5905cd6a41500e3a102556d
     resource: repo://tests/udvidelse.test.js
-generated: { by: "codex", at: "2026-12-16T06:32:25.772Z" }
+  - id: openwiki-source-befde9ab9e00284521b2781d
+    resource: repo://tools/stemmer.mjs
+generated: { by: "codex", at: "2026-12-16T08:11:57.000Z" }
 ---
 
 # Heltene og deres evner
@@ -58,7 +60,7 @@ På [øvebanen](../quickstart.md) begynder du altid med Holger. Første gang han
 
 Åbn helten under kampen for at se, hvor evnerne virker. Ved den lokale områdeevne viser spillet også antallet af mål. For Dronning Dagmar tæller højst fem.
 
-Vælg **Hør kampråb** på heltekortet for at høre de to varianter af den blå evne og råbet ved områdeevnen. Ved placering får hver helt sin egen hilsen. [Rollelisten](../../research/stemmer.md) viser alle 52 heltereplikker.
+Tryk på **Hør kampråb** på heltekortet eller i leksikonet. Du hører de to varianter af den blå evne, så råbet ved områdeevnen og til sidst heltens hilsen ved placering. Ved det fjerde tryk viser knappen **4/4**. Prøv Holgers søvnige brummen og Arnes bemærkning om den manglende stol. [Rollelisten](../../research/stemmer.md) viser alle 52 heltereplikker.
 
 ## Hvor kommer idéen fra?
 

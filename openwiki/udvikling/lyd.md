@@ -5,16 +5,20 @@ description: Hør banens melodi i pausen og find de 41 instrument- og effektklip
 tags: [audio, music, web-audio, performance]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-16T06:32:25.772Z
+    at: 2026-12-16T08:11:57.000Z
 sources:
   - id: openwiki-source-4a06cca645fd77f106b3ba64
     resource: repo://research/lyd.md
   - id: openwiki-source-4bf65f9bae2347a1ce509457
     resource: repo://research/stemmer.md
+  - id: openwiki-source-7407d8500ae94d44a5ab9b47
+    resource: repo://src/android.js
   - id: openwiki-source-77eb844581afe21436756ee8
     resource: repo://src/audio.js
   - id: openwiki-source-83de4b77bffb9021e224cd5f
     resource: repo://src/battle-hud.js
+  - id: openwiki-source-94799c4e01d976ae4e795b96
+    resource: repo://src/collection.js
   - id: openwiki-source-d677b01fbcd0b07ac8c82777
     resource: repo://src/formation.js
   - id: openwiki-source-677bca0bf1c40c06e51fe737
@@ -47,7 +51,9 @@ sources:
     resource: repo://tests/stemmer.test.js
   - id: openwiki-source-b9efe5e458387dd0e9920f9b
     resource: repo://tools/quiz.mjs
-generated: { by: "codex", at: "2026-12-16T06:32:25.772Z" }
+  - id: openwiki-source-befde9ab9e00284521b2781d
+    resource: repo://tools/stemmer.mjs
+generated: { by: "codex", at: "2026-12-16T08:11:57.000Z" }
 ---
 
 # Fire melodier og lyden af en bølge
@@ -73,6 +79,8 @@ Tryk for eksempel på **Byg forsvar** for at starte lyden. Tryk **P** og vælg *
 
 Ved første tryk eller tast aktiverer [spillet](../../src/main.js) browserens lyd. En skjult fane bliver stille. Musikken følger bølgens pause, også når du læser om et tårn eller vælger et sted på banen. Du kan stadig høre kvitteringen for et korrekt svar i Bybogen. Sejr og nederlag har hver sin afslutning.
 
+I [Android-appen](../../src/android.js) åbner pausemenuen, når du skifter til en anden app midt i en bølge. Når du vender tilbage, skal du selv sætte kampen i gang igen.
+
 De ti angribende forsvar har hver deres lyd. Tårnets placering på banen bidrager til placeringen i stereobilledet. Korte intervaller pr. type og en fælles grænse for gentagelser giver plads til [heltenes 13 signaler](../spil/helte.md). Ved træning og særlige evner sænker [lydmotoren](../../src/audio.js) musikken et øjeblik. En kompressor dæmper spidser i den samlede lyd.
 
 ## Hvad siger svenskerne?
@@ -83,9 +91,12 @@ En blåfrakke kan udbryde “Kungen tappade en krona!” En anden svarer “Jag 
 
 Spillet viser højst tre bobler i en bølge, én ad gangen. De har samme læsetid ved alle tre hastigheder. Hvis en figur forsvinder, bliver teksten ved dens sidste position, til boblen toner ud eller næste bølge starter. [Prøverne af replikkerne](../../tests/replikker.test.js) gennemgår de 170 bølger og kontrollerer bl.a. svar, rækkefølge og læsetid.
 
-Hver helt har en selvstændig syntetisk stemme. De 220 replikker er lavet med ElevenLabs Eleven v4. Browseren kan afspille dem offline og gemmer højst tolv afkodede klip ad gangen. Et kampråb får forrang for en svensk replik. [Se roller og lydtags](../../research/stemmer.md).
+## Hvordan taler heltene?
 
-Under **Pause → Leksikon** kan du høre en svensk replik ved at trykke på citatet. Vælg **Helte** og tryk på **Hør kampråb** for at skifte mellem heltens replikker. Ved en bygningsquiz venter musikken, indtil kampen fortsætter.
+Hver helt har en dansk biblioteksstemme, der er valgt efter portrættet. Arne Jacobsen er tør og eftertænksom, mens Holger Danske brummer ved placering og brøler ved områdeevnen. Ved indlæsningen af de 52 danske klip får hver stemme en dansk optakt og alle fire replikker med lange pauser imellem. Sproget er sat til dansk. Optakten og pauserne klippes væk ved tidskoderne, før klippene lægges i spillet.
+ De 220 replikker er lavet med ElevenLabs Eleven v4. Browseren kan afspille dem offline og gemmer højst tolv afkodede klip ad gangen. Et kampråb får forrang for en svensk replik. [Se roller og lydtags](../../research/stemmer.md).
+
+Under **Menu → Leksikon** kan du høre en svensk replik ved at trykke på citatet. Vælg **Helte** og tryk på **Hør kampråb** for at høre de to blå evneråb, områdeevnen og hilsenen ved placering. Ved en bygningsquiz venter musikken, indtil kampen fortsætter.
 
 ## Fra puls til Ravdrage
 

@@ -359,12 +359,14 @@ class App{
       }
       v.resize();h.layout();h.tip();this.redrawIfStopped()
     })
-    document.addEventListener('visibilitychange',()=>{
-      if(document.hidden&&this.game.state==='running'&&!this.stopped){
+    const pauseOnLeave=()=>{
+      if(this.game.state==='running'&&!this.stopped){
         if(this.street.active)this.street.exit()
         h.open('pause')
       }
-    })
+    }
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseOnLeave()})
+    if(ANDROID_APP)import('./android.js').then(m=>m.connect(this,pauseOnLeave))
     document.addEventListener('pointerdown',()=>this.audio.unlock())
     el.addEventListener('wheel',e=>{
       e.preventDefault()
@@ -472,4 +474,9 @@ async function main(){
   $('#loading').hidden=true
   if(DEBUG){window.app=app;window.view=app.view}
 }
-main().catch(e=>{console.error(e);$('#loading').textContent='Kunne ikke åbne spillet. Aktivér WebGL 2 i browseren, og prøv igen.'})
+main().catch(e=>{
+  console.error(e)
+  $('#loading').textContent=ANDROID_APP?
+    'Spillet kunne ikke starte. Opdatér Android System WebView og Chrome i Google Play, og prøv igen. Spillet kræver WebGL 2.':
+    'Kunne ikke åbne spillet. Aktivér WebGL 2 i browseren, og prøv igen.'
+})

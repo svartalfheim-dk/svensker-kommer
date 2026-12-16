@@ -4,7 +4,7 @@ Spillets eget materiale er udgivet under [MIT-licensen](LICENSE.md). Nedenfor st
 
 ## Spilstemmer
 
-De danske og svenske replikker blev skabt med [ElevenLabs](https://elevenlabs.io/) og modellen Eleven v4. Figurerne har syntetiske standardstemmer. Replikkerne er skrevet til spillet og gengiver ingen historiske optagelser eller citater. Se [rollelisten og oplysninger om klippene](research/stemmer.md).
+De danske og svenske replikker blev skabt med [ElevenLabs](https://elevenlabs.io/) og modellen Eleven v4. Heltene har 13 forskellige danske stemmer fra ElevenLabs’ stemmebibliotek. De svenske figurer bruger standardstemmen Callum. Replikkerne er skrevet til spillet og gengiver ingen historiske optagelser eller citater. Se [rollelisten og oplysninger om klippene](research/stemmer.md).
 
 ## Lydoptagelser
 

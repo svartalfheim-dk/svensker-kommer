@@ -5,7 +5,7 @@ description: Saml og afprøv spillets geometri, regler, brugerflade og lyd i bro
 tags: [solidcraft, webgl, build, testing]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-16T06:32:25.772Z
+    at: 2026-12-16T08:11:57.000Z
 sources:
   - id: openwiki-source-cbb06d97ba6060270bf5d3dc
     resource: repo://cad/enheder.mjs
@@ -13,12 +13,16 @@ sources:
     resource: repo://cad/felttog.mjs
   - id: openwiki-source-e70dfb66c6468e5b5c78305b
     resource: repo://cad/rav.mjs
+  - id: openwiki-source-7ca86d9fef650a50f87808b4
+    resource: repo://capacitor.config.json
   - id: openwiki-source-4fa84f3bd12b79bef52b5bb4
     resource: repo://docs/udvikling.md
   - id: openwiki-source-42f767c1a3898e2de8c4737e
     resource: repo://LICENSE.md
   - id: openwiki-source-e3e64164b557b7d90f59d4c9
     resource: repo://LICENSER.md
+  - id: openwiki-source-5b54a58d1b51cd490b0e7162
+    resource: repo://package.json
   - id: openwiki-source-2fdc06f06f2cb0073ae79101
     resource: repo://research/geometri.md
   - id: openwiki-source-4a06cca645fd77f106b3ba64
@@ -63,6 +67,8 @@ sources:
     resource: repo://tools/free-placement.mjs
   - id: openwiki-source-1efcfb0a3db77f4de98f5382
     resource: repo://tools/geometry.mjs
+  - id: openwiki-source-fe80f7af0935c1aec06cc2c8
+    resource: repo://tools/leksikon.mjs
   - id: openwiki-source-2a1353e915e65b85f7fadd4e
     resource: repo://tools/lydspor.mjs
   - id: openwiki-source-476977198447a8575ce6ffc0
@@ -83,7 +89,7 @@ sources:
     resource: repo://tools/soundcheck.mjs
   - id: openwiki-source-befde9ab9e00284521b2781d
     resource: repo://tools/stemmer.mjs
-generated: { by: "codex", at: "2026-12-16T06:32:25.772Z" }
+generated: { by: "codex", at: "2026-12-16T08:11:57.000Z" }
 ---
 
 # Fra SolidCraft til en afprøvet browserfil
@@ -109,6 +115,12 @@ Læg hele `dist` på samme HTTPS-adresse, og lad browseren genvalidere `sw.js`. 
 
 [Appmenuen](../../src/pwa.js) viser, om spillet er klar til offlinebrug, og om der er en opdatering. [Gemte spil](../../src/saves.js) kan flyttes mellem profiler med fil eller kode. En kontrolsum afviser beskadigede kopier. Kontrollér både annullering, bekræftelse og det gendannede spil efter genindlæsning.
 
+## Byg en APK til Android
+
+Kør `npm run android:apk` fra projektets rod på Linux eller macOS. [Byggescriptet](../../tools/build.mjs) lægger spillet og licenserne i `dist-android/`. [Capacitor](../../capacitor.config.json) kopierer filerne ind i Android-projektet, hvorefter Gradle bygger en usigneret APK. Følg [vejledningen til signering](../../docs/udvikling.md#byg-en-apk-til-android). Ved en opdatering skal du beholde app-id og signeringsnøgle, hæve `versionCode` og kontrollere en gemt kamp efter genstart.
+
+Kontrollér, at byen er synlig, når du starter en kamp og drejer skærmen. [Byens faste lag](../../src/light.js) tegnes uden multisampling på Android, da enkelte grafikdrivere ellers kan levere et sort billede. [Skyggekortet](../../src/render.js) er 2048 × 2048 i appen og 3072 × 3072 i browseren.
+
 ## Fra form til scene
 
 [SolidCraft-scriptet](../../cad/enheder.mjs) beskriver de farvede legemer i Rådhusklokken, Den Kgl. Mønt, Solvognen, Jellingstenen, Dybbøl Mølle, det separate vingesæt og ællingen. Kommandoen `node cad/enheder.mjs` overskriver deres genererede filer. Før eksport undersøger `solidcraft-cli eval` ydermål, antal legemer, eventuelle åbne legemer og summen af volumenerne. Rådhusklokken består af 27 legemer, Den Kgl. Mønt af 31 og ællingen af 15. Spiret på Christiansborg har et [særskilt script](../../cad/spir.mjs). De inkluderede eksportfiler er tilstrækkelige ved almindelige ændringer i spillet.
@@ -126,6 +138,8 @@ Med udviklingsserveren kørende kan du bruge `node tools/optog-browser.mjs` til 
 ## Prøv leksikonet, missionerne og kampquizzen
 
 Start udviklingsserveren og kør `node tools/leksikon.mjs`, `node tools/missioner.mjs` og `node tools/quiz.mjs`. De prøver opslag fra en kamp, holdskift, bagerens tre bølger og quiz midt i Gadeblik. Se også [balancetesten med 119 par spil](../../research/leksikon-og-missioner.md#resultater-og-begrænsninger).
+
+[Prøven af leksikonet](../../tools/leksikon.mjs) søger på “løber”, bladrer mellem de to fund og kontrollerer fokus og rulleposition efter et opslag i spillereglerne. [Stemmeprøven](../../tools/stemmer.mjs) kontrollerer de fire replikker på heltekortet og i leksikonet. Den kontrollerer også, at den forrige helt bliver stille, når du bladrer.
 
 ## Vælg den relevante prøve
 

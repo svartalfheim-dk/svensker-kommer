@@ -43,7 +43,8 @@ export class HUD{
           <span title="Guld">${art(6)}<b id="balance"></b></span><i></i>
           <button id="waves" title="Se den svenske hær">${art(7)}<span></span></button>
         </div>
-        ${btn('sound','Slå lyd fra')}${btn('pause','Pause og menu (Esc)')}
+        ${btn('sound','Slå lyd fra')}
+        <button id="pause" class="plate square" aria-haspopup="dialog" aria-label="Menu og pause" title="Sæt spillet på pause og åbn menuen (Esc)">${svg('pause')}<span>Menu</span></button>
       </header>
       <aside id="camera"><button id="bun" class="plate square" title="Kong Kanels udfordring (O)" aria-label="Kong Kanels udfordring">${fairy(8)}</button>${btn('plus','Zoom ind (+)')}${btn('minus','Zoom ud (−)')}${btn('center','Nulstil kamera (0)')}</aside>
       <button id="difficulty" title="Vælg sværhedsgrad" class="plate" hidden></button>

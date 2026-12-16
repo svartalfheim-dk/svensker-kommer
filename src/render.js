@@ -13,14 +13,15 @@ import {christiansborg,amalienborg,kastellet} from './buildings.js'
 export class View{
   constructor(el,spire){
     this.el=el;this.spire=spire
-    const r=this.renderer=new T.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'})
+    const r=this.renderer=new T.WebGLRenderer({antialias:!ANDROID_APP,alpha:false,powerPreference:'high-performance'})
     el.appendChild(r.domElement)
     r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;r.shadowMap.autoUpdate=false
     this.still=new Still(r);this.cam=new T.OrthographicCamera(-1,1,1,-1,.1,170)
     this.sun=new T.DirectionalLight('#ffe7c0',2.5)
     this.sun.position.set(-32,37,8);this.sun.castShadow=true
     const shadow=this.sun.shadow
-    shadow.mapSize.set(3072,3072)
+    const shadowSize=ANDROID_APP?2048:3072
+    shadow.mapSize.set(shadowSize,shadowSize)
     Object.assign(shadow.camera,{left:-33,right:33,bottom:-33,top:33,near:.1,far:90})
     shadow.normalBias=.026;shadow.bias=-.00015;shadow.radius=2
     this.sky=new T.HemisphereLight('#e7f2ff','#d4c6cf',1.61)

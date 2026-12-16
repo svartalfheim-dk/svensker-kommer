@@ -1,11 +1,11 @@
 import {art,svg} from './icons.js'
 import {storageWarning} from './progress.js'
 
-const onlineGame=/^https?:$/.test(location.protocol)
+const onlineGame=!ANDROID_APP&&/^https?:$/.test(location.protocol)
 const apple=/iPhone|iPad|iPod/.test(navigator.userAgent)||
   (navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
 const android=/Android/.test(navigator.userAgent)
-const fromHome=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches||
+const fromHome=ANDROID_APP||navigator.standalone===true||matchMedia('(display-mode: standalone)').matches||
   matchMedia('(display-mode: fullscreen)').matches
 const version=document.querySelector('meta[name=sk-version]').content
 const interval=10*60*1000
@@ -119,7 +119,7 @@ export class WebApp{
   }
   page(){
     return `<div class="app-name"><div>${art(4)}</div>
-      <header><small>${fromHome?'Hjemmeskærm':onlineGame?'Browser':'Lokal fil'}</small><h2>App og gemte spil</h2></header></div>
+      <header><small>${ANDROID_APP?'Android · '+version+' · Offline':fromHome?'Hjemmeskærm':onlineGame?'Browser':'Lokal fil'}</small><h2>App og gemte spil</h2></header></div>
       <section id="app-install" hidden>
         <h3>Spil fra hjemmeskærmen</h3>
         <p id="install-guide"></p>
@@ -159,7 +159,7 @@ export class WebApp{
     get('pause').classList.toggle('has-news',badge)
     if(get('app-menu')){
       get('app-menu').classList.toggle('has-update',badge)
-      get('app-menu').querySelector('span').textContent=warn?'Tjek gemt spil':this.available?'Ny version klar':onlineGame?'App og gemte spil':'Gemte spil'
+      get('app-menu').querySelector('span').textContent=warn?'Tjek gemt spil':this.available?'Ny version klar':onlineGame||ANDROID_APP?'App og gemte spil':'Gemte spil'
     }
     if(get('fullscreen')){
       const label=full()?'Forlad fuld skærm':'Fuld skærm'
@@ -173,11 +173,12 @@ export class WebApp{
       'Få dit eget ikon og spil uden adresselinjen. Du kan også fortsætte her i browseren.':instructions
     get('install-app').hidden=!installRequest
     get('save-info').textContent=warn||(
+      ANDROID_APP?'Dit spil gemmes automatisk i appen. Spiller du allerede i browseren? Brug en spilkode eller fil for at tage dine fremskridt med.':
       apple&&!fromHome&&onlineGame?
       'Safari og appen kan have hvert sit gemte spil. Kopiér din kode her, og indsæt den i appen, hvis du vil tage spillet med.':
       'Spillet gemmer automatisk på denne enhed. Afbryder du en bølge, starter den forfra med din opstilling fra bølgens start.')
     get('save-info').classList.toggle('save-error',!!warn)
-    get('app-screen').hidden=!(screen.orientation?.lock&&(canExpand()||fromHome)&&navigator.maxTouchPoints>0)
+    get('app-screen').hidden=!ANDROID_APP&&!(screen.orientation?.lock&&(canExpand()||fromHome)&&navigator.maxTouchPoints>0)
     get('orientation').textContent=this.locked?'Tillad fri rotation':'Lås i liggende format'
     get('app-release').hidden=!this.supported
     if(!this.supported)return
@@ -221,7 +222,8 @@ export class WebApp{
   }
   async rotate(){
     try{
-      if(this.locked)screen.orientation.unlock()
+      if(ANDROID_APP)await (await import('./android.js')).rotate(!this.locked)
+      else if(this.locked)screen.orientation.unlock()
       else{
         if(!full()&&!fromHome)await document.documentElement.requestFullscreen({navigationUI:'hide'})
         await screen.orientation.lock('landscape')

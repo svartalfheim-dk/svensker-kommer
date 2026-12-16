@@ -12,7 +12,7 @@ import {quizGold} from './quiz.js'
 import {lines} from './replikker.js'
 import {enemyArt} from './army.js'
 import {towerArt} from './abilities.js'
-import {portrait,icon} from './collection.js'
+import {portrait,icon,hearHero} from './collection.js'
 import {svg,art} from './icons.js'
 import {showVisitor} from './portraet.js'
 
@@ -61,7 +61,7 @@ function article(h,book,tab,entry,wave){
     const speed=t.speed>=4?'Lynhurtig':t.speed>=2.6?'Hurtig':t.speed>=2?'Mellem':'Langsom'
     const line=lines[id][(wave-1+g.index)%lines[id].length]
     const figure=`<div class="lex-stage"><canvas width="288" height="288" aria-label="${entry.name} på banen. Træk for at dreje."></canvas>
-      <button data-turn="-1" aria-label="Drej til venstre">‹</button><button data-turn="1" aria-label="Drej til højre">›</button></div>`
+      <button data-turn="-1" aria-label="Drej til venstre">${svg('restart')}</button><button data-turn="1" aria-label="Drej til højre">${svg('restart')}</button></div>`
     return head(entry.note||'Endnu ikke mødt',`<p>${look}</p>${audioButton(app.audio,'foe',`<em lang="sv">“${line}”</em>`)}`,figure)+
       `<div class="lex-stats"><span>Fart<b>${speed}</b></span><span>Liv ved passage<b>${loss}</b></span><span>Første bølge<b>${quickDebut[id]?'Hurtig '+quickDebut[id]+'<br>':''}Langt spil ${debut[id]}</b></span></div>
       ${hp.length?`<p class="lex-wave">Bølge ${wave} · ${count} i optoget${alive!=null?' · '+alive+' på vejen':''}<br>${hp.join(' eller ')} livspoint ved ankomst${hp.length>1?' · forstærket fortrop':''}</p>`:''}
@@ -116,16 +116,27 @@ export function openLexicon(h,tab='foes',key=null,wave=h.g.wave){
   const modal=document.createElement('dialog')
   modal.id='lexicon'
   modal.setAttribute('aria-label','Leksikon')
+  const origin=h.page==='army'?'Bølge '+wave:h.page==='pause'?'Menu':key!=null?'Tårn':'Spil'
   modal.innerHTML=`<div class="lex-shell">
-    <div class="lex-top"><button data-back>‹ Tilbage</button><h2>${icon(6)}Leksikon</h2>
-      <span> Mødt ${app.met.size} af ${visitors.length}</span><button aria-label="Luk leksikon" data-dismiss>${svg('close')}</button></div>
+    <div class="lex-top"><button data-back>${svg('chevron')}<b></b></button><h2>${icon(6)}Leksikon</h2>
+      <span class="lex-met">Mødt ${app.met.size} af ${visitors.length}</span>
+      <span class="lex-count" aria-live="polite"></span>
+      <button aria-label="Luk leksikon" title="Luk leksikon" data-dismiss>${svg('close')}</button></div>
     <nav aria-label="Kapitler">${Object.entries(titles).map(([id,title])=>`<button data-tab="${id}">${title}</button>`).join('')}</nav>
     <div class="lex-pages"><div class="lex-index"><input type="search" aria-label="Søg i kapitlet" autocomplete="off">
-      <div class="lex-grid"></div></div><article></article></div></div>`
+      <div class="lex-grid"></div></div>
+      <div class="lex-reader"><article></article>
+        <div class="lex-turn" role="group" aria-label="Bladr i kapitlet">
+          <button data-flip="-1">${svg('chevron')}Forrige</button>
+          <div><button data-index>${svg('grid')}Oversigt</button><span aria-live="polite"></span></div>
+          <button data-flip="1">Næste${svg('chevron')}</button>
+        </div>
+      </div>
+    </div></div>`
   document.body.append(modal)
   const q=s=>modal.querySelector(s),grid=q('.lex-grid'),detail=q('article'),search=q('input')
   const history=[]
-  let current=null,removeFigure,turn=0
+  let current=null,removeFigure,matches=[],position=-1
   function close(){
     removeFigure?.()
     audio.speech.stop()
@@ -140,14 +151,30 @@ export function openLexicon(h,tab='foes',key=null,wave=h.g.wave){
     removeFigure?.()
     removeFigure=null
     current=entry
-    turn=0
     modal.classList.toggle('reading',!!entry)
-    const display=entry??book[tab].find(r=>r.id===grid.firstElementChild?.dataset.entry)
+    const display=entry??matches[0]
+    position=matches.indexOf(display)
+    const prev=history.at(-1)
+    const destination=prev?book[prev.tab].find(r=>r.id===prev.key)?.name||titles[prev.tab]:origin
+    q('[data-back] b').textContent=prev?'Tilbage':origin
+    q('[data-back]').title='Tilbage til '+destination
+    q('[data-back]').setAttribute('aria-label','Tilbage til '+destination)
+    q('.lex-met').hidden=tab!=='foes'
+    q('.lex-turn').hidden=!display
+    const counter=display?(position+1)+' af '+matches.length:''
+    q('.lex-count').textContent=q('.lex-turn span').textContent=counter
+    for(const button of modal.querySelectorAll('[data-flip]')){
+      const neighbor=matches[position+Number(button.dataset.flip)]
+      button.disabled=!neighbor
+      button.setAttribute('aria-label',button.textContent+(neighbor?' · '+neighbor.name:''))
+    }
     for(const button of grid.querySelectorAll('button'))button.setAttribute('aria-pressed',String(button.dataset.entry===display?.id))
     detail.innerHTML=display?article(h,book,tab,display,wave):''
     if(!display)return
     if(tab==='foes')removeFigure=showVisitor(app.view,q('canvas'),display.id)
     detail.scrollTop=0
+    const active=q('[data-entry][aria-pressed=true]')
+    if(entry&&active.getClientRects().length)active.scrollIntoView({block:'nearest'})
     if(focus)q('h3').focus({preventScroll:true})
   }
   function render(key=null,top=0){
@@ -155,15 +182,14 @@ export function openLexicon(h,tab='foes',key=null,wave=h.g.wave){
     search.placeholder='Søg i '+titles[tab].toLowerCase()
     for(const button of modal.querySelectorAll('[data-tab]'))button.setAttribute('aria-pressed',String(button.dataset.tab===tab))
     const filter=search.value.trim().toLowerCase()
-    const matches=book[tab].filter(entry=>entry.find.includes(filter))
+    matches=book[tab].filter(entry=>entry.find.includes(filter))
     grid.innerHTML=matches.map(r=>`<button data-entry="${r.id}">${r.image}<b>${nameBreaks(r.name)}</b>${r.note?`<span class="lex-mark">${r.note}</span>`:''}</button>`).join('')||'<p>Ingen opslag. Prøv et andet ord.</p>'
-    grid.scrollTop=top
     const entry=key===null?null:matches.find(r=>r.id===String(key))
     show(entry)
-    if(entry)q('[aria-pressed=true][data-entry]').scrollIntoView({block:'nearest'})
+    if(!entry)grid.scrollTop=top
   }
-  function remember(){
-    history.push({tab,key:current?.id??null,filter:search.value,top:grid.scrollTop,articleTop:detail.scrollTop})
+  function remember(focus=matches[position]?.id){
+    history.push({tab,key:current?.id??null,filter:search.value,top:grid.scrollTop,articleTop:detail.scrollTop,focus})
   }
   function back(){
     const prev=history.pop()
@@ -172,9 +198,32 @@ export function openLexicon(h,tab='foes',key=null,wave=h.g.wave){
     search.value=prev.filter
     render(prev.key,prev.top)
     detail.scrollTop=prev.articleTop
-    q('[data-entry][aria-pressed=true]')?.focus({preventScroll:true})
+    const target=prev.key!=null?q('h3'):q('[data-entry="'+prev.focus+'"]')||q('[aria-pressed=true][data-tab]')
+    target?.focus({preventScroll:true})
+  }
+  function overview(){
+    const prev=history.at(-1)
+    if(prev?.tab===tab&&prev.key===null&&prev.filter===search.value)return back()
+    const id=current?.id
+    show(null)
+    const target=q('[data-entry="'+id+'"]')
+    target?.scrollIntoView({block:'nearest'})
+    target?.focus({preventScroll:true})
+  }
+  function flip(step){
+    const entry=matches[position+step]
+    if(!entry)return
+    if(!current)remember()
+    show(entry,true)
   }
   modal.oncancel=e=>{e.preventDefault();back()}
+  modal.onkeydown=e=>{
+    if(e.target===search||e.altKey||e.ctrlKey||e.metaKey||!detail.clientWidth)return
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+      e.preventDefault()
+      flip(e.key==='ArrowRight'?1:-1)
+    }
+  }
   search.oninput=()=>render()
   modal.onclick=e=>{
     const button=e.target.closest('button')
@@ -183,22 +232,26 @@ export function openLexicon(h,tab='foes',key=null,wave=h.g.wave){
     const data=button.dataset
     if('dismiss' in data)return close()
     if('back' in data)return back()
+    if('index' in data)return overview()
+    if(data.flip)return flip(Number(data.flip))
     if(data.speech){
-      const id=current?.id??grid.firstElementChild.dataset.entry
-      const line=data.speech==='hero'?'hero'+id+'-'+(turn++%3+1):lines[id][(wave-1+h.g.index)%lines[id].length]
-      return audio.previewSpeech(line)
+      const id=matches[position].id
+      if(data.speech==='hero')return hearHero(audio,id,button)
+      return audio.previewSpeech(lines[id][(wave-1+h.g.index)%lines[id].length])
     }
     if(data.entry!=null){
-      if(!current||!history.length)remember()
-      return show(book[tab].find(r=>r.id===data.entry),true)
+      if(!current)remember(data.entry)
+      return show(matches.find(r=>r.id===data.entry),true)
     }
     if(data.tab||data.ref){
       if(data.tab===tab&&!current&&!search.value)return
-      remember()
+      if(data.tab===tab&&current)return overview()
+      if(current||data.ref||search.value)remember()
       const [next,id]=data.ref?data.ref.split(':'):[data.tab,null]
       tab=next
       search.value=''
       render(id)
+      if(id!=null)q('h3').focus({preventScroll:true})
       return
     }
     if('openTrip' in data){
