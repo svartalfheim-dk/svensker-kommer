@@ -1,0 +1,506 @@
+diff --git a/public/manifest.webmanifest b/public/manifest.webmanifest
+index 2aea20e..c109989 100644
+--- a/public/manifest.webmanifest
++++ b/public/manifest.webmanifest
+@@ -2,5 +2,5 @@
+   "name": "Svenskerne Kommer!",
+   "short_name": "Svenskerne!",
+-  "description": "Forsvar Danmark i et dansk tower defense-spil med 17 baner, 13 helte og tolv forsvar.",
++  "description": "Forsvar Danmark i et dansk tower defense-spil med 17 baner, 13 helte og tretten forsvar.",
+   "lang": "da",
+   "dir": "ltr",
+diff --git a/src/abilities.js b/src/abilities.js
+index 8487035..ca2483c 100644
+--- a/src/abilities.js
++++ b/src/abilities.js
+@@ -9,5 +9,6 @@ import {portrait,icon,fairy,felttogArt} from './collection.js'
+ export const cost=n=>`<span class="cost">${art(6)}${n}</span>`
+ export const pretty=n=>n.toFixed(1).replace('.',',')
+-export const towerArt=i=>i<4?art(i):i<6?icon(i):i<9?fairy(i-6):felttogArt(i-9)
++const dewIcon='<svg class="art" viewBox="0 0 48 48" aria-hidden="true"><path fill="#5bffdc" stroke="#154858" stroke-width="3" d="M24 3Q40 22 40 30A16 16 0 0 1 8 30Q8 23 24 3Z"/><path fill="#fff" d="M24 14L27 25 36 28 27 31 24 41 21 31 12 28 21 25Z"/></svg>'
++export const towerArt=i=>i===12?dewIcon:i<4?art(i):i<6?icon(i):i<9?fairy(i-6):felttogArt(i-9)
+ const close=`<button id="unpick" aria-label="Luk">${svg('close')}</button>`
+ const action=(id,label,used)=>`<button id="${id}" class="magic" ${used?'disabled':''}>${svg('star')} ${used?'Brugt i denne bølge':label}</button>`
+diff --git a/src/audio.js b/src/audio.js
+index a439757..97a7d10 100644
+--- a/src/audio.js
++++ b/src/audio.js
+@@ -388,4 +388,8 @@ export class AudioFX{
+         fx('bell',888,.208,.032,893,.067)
+         break
++      case 12: // To dråber
++        fx('bell',698,.16,.031,757)
++        fx('bell',932,.16,.028,992,.067)
++        break
+       case 11: // En kringle lander på bakken
+         fx('pluck',360,.114,.046,538)
+@@ -594,4 +598,7 @@ export class AudioFX{
+         this.play('bell',886,.43,.048,.314,892,pan)
+         break
++      case 12: // Morgendug
++        this.phrase('bell',[12,8,5,1],.095,.32,.039)
++        break
+       case 11: // Søndagsåbent
+         this.phrase('pluck',[1,5,8,12,8],.087,.24,.059)
+diff --git a/src/byg.css b/src/byg.css
+index 8b0dd1a..b2a4af5 100644
+--- a/src/byg.css
++++ b/src/byg.css
+@@ -29,5 +29,5 @@
+   position:absolute;z-index:2;left:0;right:60px;
+   bottom:calc(100% + var(--bar-gap));max-width:1360px;
+-  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--card-gap);
++  display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--card-gap);
+   --card-h:clamp(122px,17vh,164px);--caption:70px;
+   --name-size:20px;--role-size:14px;
+@@ -35,5 +35,5 @@
+ }
+ @media(min-width:1620px){
+-  #deck{grid-template-columns:repeat(12,minmax(0,1fr));max-width:2050px}
++  #deck{grid-template-columns:repeat(13,minmax(0,1fr));max-width:2050px}
+ }
+ @keyframes show-deck{from{transform:translateY(14px);opacity:0}}
+@@ -119,5 +119,5 @@
+ @media(max-width:790px) and (min-width:566px),(max-width:1030px) and (max-height:520px) and (orientation:landscape){
+   #deck{
+-    grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;
++    grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;
+     --card-h:clamp(48px,calc((var(--safe-height) - 206px) / 3),72px);
+     --image:clamp(22px,calc((var(--safe-width) - 484px) / 4),calc(.86 * var(--card-h)));
+@@ -164,5 +164,5 @@
+   #deck{
+     grid-template-columns:repeat(3,minmax(0,1fr));right:0;
+-    --card-h:clamp(55px,min(15vh,calc((var(--safe-height) - 209px) / 4)),113px);
++    --card-h:clamp(55px,min(15vh,calc((var(--safe-height) - 209px) / 5)),113px);
+     --caption:56px;--name-size:16px;--role-size:11px
+   }
+diff --git a/src/coach.js b/src/coach.js
+index 9a75a0d..1c2f1b1 100644
+--- a/src/coach.js
++++ b/src/coach.js
+@@ -130,5 +130,5 @@ export function practiceResult(item,previous,won){
+     ${item('leave','Til '+previous,'play','buy')}
+     ${item('maps','Vælg bane','map')}
+-    ${item('handbook','De tolv forsvar','help')}
++    ${item('handbook','Alle forsvar','help')}
+     ${item('practice','Spil øvebanen igen','restart')}`
+ }
+diff --git a/src/evner.js b/src/evner.js
+index a5236b3..54a186e 100644
+--- a/src/evner.js
++++ b/src/evner.js
+@@ -272,4 +272,8 @@ export function pressTower(g,i){
+       t.baking=t.cd=0
+       break
++    case 12:
++      affected=affected.slice(0,5)
++      for(const e of affected){stop(e,2);hurt(e,48)}
++      break
+   }
+   g.event('cast',{p,affected,hero:g.hero,type:t.type,color:t.stats.color,radius:g.range(t)})
+diff --git a/src/felttog.js b/src/felttog.js
+index 34d0d96..099d093 100644
+--- a/src/felttog.js
++++ b/src/felttog.js
+@@ -8,5 +8,5 @@ export const modes={
+ export const longModes=['easy','normal','hard']
+ export const debut={s:1,r:2,h:3,v:4,k:5,i:7,b:10,c:12,m:15,l:18,f:22}
+-const blocked={k:[0],c:[1],i:[2],m:[3],l:[6,9],b:[10]}
++const blocked={k:[0],c:[1],i:[2],m:[3],l:[6,9,12],b:[10]}
+ export function canHit(type,e){
+   return type!==4&&type!==5&&!blocked[e.type]?.includes(type)
+diff --git a/src/forklaring.js b/src/forklaring.js
+index 905f53f..9b0c03b 100644
+--- a/src/forklaring.js
++++ b/src/forklaring.js
+@@ -65,4 +65,9 @@ const forsvar=[
+     tip:'Ved sidste sving når bageren at fylde bakken og kan kaste flere gange i træk. Løber han tør, må han bage først.',
+     joke:'Det er ikke smørret, der gør dem tunge. Det er landingen.'
++  },
++  {
++    summary:t=>`Rammer ${t.tier===3?'to i hver ende':'den forreste og den bageste'} i cirklen for ${t.hit} skade hver. Højst ét træf pr. mål. Luciabærere går fri.`,
++    tip:'Dæk to sving med samme lygte. Den når både dem på vej ind og dem på vej ud.',
++    joke:'Sidste mand slukker lyset. Hvis han når så langt.'
+   }
+ ]
+diff --git a/src/fx.js b/src/fx.js
+index 3990759..c5fbbcf 100644
+--- a/src/fx.js
++++ b/src/fx.js
+@@ -7,6 +7,6 @@ function projectTarget(view,target,y){
+ }
+
+-const muzzle=[1.8,1.86,2.38,3.23,0,0,2.4,1.88,2.1,2.94,1.62,1.75]
+-const shotLife=[.23,.43,.42,.29,0,0,.32,.54,.52,.34,.57,.29]
++const muzzle=[1.8,1.86,2.38,3.23,0,0,2.4,1.88,2.1,2.94,1.62,1.75,2.94]
++const shotLife=[.23,.43,.42,.29,0,0,.32,.54,.52,.34,.57,.29,.45]
+ const spellLife={placeHero:.93,trainHero:1.04,pulse:.56,burst:1.04,cast:1.08,dragon:.46}
+ const tau=Math.PI*2
+@@ -55,5 +55,5 @@ export class Effects{
+       if(type===2)puff({name:'freeze',...from,r:p.tower.stats.range},.6)
+       else{
+-        const to=(type===3||type===8||type===9||type===10?hit:[first]).map(e=>({...marchPosition(e),y:.82}))
++        const to=(type===3||type===8||type===9||type===10||type===12?hit:[first]).map(e=>({...marchPosition(e),y:.82}))
+         // Start med fjerneste træf, så lyset kun skal tegnes én gang.
+         if(type===9){
+@@ -137,4 +137,9 @@ export class Effects{
+             }
+             sparkle(ctx,b.x,b.y,u*.42*(1-t),'#fffaaf')
++          }else if(q.type===12){
++            const f=clamp(t*1.65),x=a.x+(b.x-a.x)*f
++            const y=a.y+(b.y-a.y)*f-u*1.6*Math.sin(f*Math.PI)
++            sparkle(ctx,x,y,u*(.25+.3*Math.sin(f*Math.PI)),c)
++            if(f===1)sparkle(ctx,b.x,b.y,u*(1-t)*1.6,'#fff')
+           }else if(q.type===10||q.type===11){
+             const cart=q.type===10,f=clamp(t*(cart?2.45:1.55))
+@@ -239,5 +244,5 @@ function drawBubble(ctx,v,{actor,text,t,life}){
+ }
+
+-// Små emblemer til de 13 helte og 12 forsvar. De tegnes én gang og kan også
++// Små emblemer til helte og forsvar. De tegnes én gang og kan også
+ // bruges som små partikler, f.eks. noder, snefnug, hjerter og runer.
+ const heroSigns=[
+@@ -268,5 +273,6 @@ const towerSigns=[
+   'M-5 10-3-3H3L5 10Z M-4-4V-7L0-10 4-7V-4Z M-6-4-11-2V-8L-6-6Z M6-4 11-2V-8L6-6Z',
+   'M-8-4H8Q12-4 10 0Q12 4 8 4H-8Q-12 4-10 0Q-12-4-8-4Z M-7 0-5-2-2 0 1-2 4 0 7-2 7 0 4 2 1 0-2 2-5 0-7 2Z',
+-  'M0-2C-9-16-16 7-4 6L0 3 4 6C16 7 9-16 0-2ZM-2 0Q-11-9-7 2Q-6 5-2 0ZM2 0Q11-9 7 2Q6 5 2 0Z'
++  'M0-2C-9-16-16 7-4 6L0 3 4 6C16 7 9-16 0-2ZM-2 0Q-11-9-7 2Q-6 5-2 0ZM2 0Q11-9 7 2Q6 5 2 0Z',
++  'M0-11Q9-1 9 2A9 9 0 0 1-9 2Q-9-1 0-11Z'
+ ]
+ const emblems=new Map()
+@@ -509,4 +515,5 @@ function towerMagic(ctx,v,q,pts,o,focus,t,w){
+         break
+       case 10:
++      case 12:
+       case 11:{
+         const x=focus.x+(b.x-focus.x)*f,y=focus.y+(b.y-focus.y)*f-u*2.2*Math.sin(f*Math.PI)
+diff --git a/src/gade-fx.js b/src/gade-fx.js
+index 426bad2..0ee5e51 100644
+--- a/src/gade-fx.js
++++ b/src/gade-fx.js
+@@ -76,5 +76,5 @@ export class StreetEffects{
+           for(let i=0;i<=steps;i++){
+             const u=beam?i/steps:Math.max(0,f-.016*i)
+-            const rise=q.type===11?1.25*Math.sin(u*Math.PI):q.type===1?1.52*Math.sin(u*Math.PI):q.type===3?.09*Math.sin(i*.65):0
++            const rise=q.type===12?1.6*Math.sin(u*Math.PI):q.type===11?1.25*Math.sin(u*Math.PI):q.type===1?1.52*Math.sin(u*Math.PI):q.type===3?.09*Math.sin(i*.65):0
+             dot(a.x+(b.x-a.x)*u,a.y+(b.y-a.y)*u+rise,a.z+(b.z-a.z)*u,
+               (1-t)*(beam?.14:.29*(1-i/13)))
+diff --git a/src/game.js b/src/game.js
+index b438bfe..a15174a 100644
+--- a/src/game.js
++++ b/src/game.js
+@@ -38,5 +38,5 @@ export const towers = [
+   ...newTowers
+ ]
+-export const towerKeys=[...'123456789ijl']
++export const towerKeys=[...'123456789ijlu']
+ const longMint={...towers[5],role:'+5 guld/bølge',desc:'Én mønt pr. bane. Tjen 5 guld pr. hel bølge. Salg giver 30 % tilbage.',max:'Giver 15 guld pr. hel bølge.'}
+ export const towerFor=(g,type)=>type===5&&g.long?longMint:towers[type]
+diff --git a/src/handbook.css b/src/handbook.css
+index 7420991..47a9084 100644
+--- a/src/handbook.css
++++ b/src/handbook.css
+@@ -7,5 +7,5 @@
+ .handbook.dialog-body h2:after{transform:rotate(180deg)}
+ .hb-spread{display:grid;grid-template-columns:42% 1fr;gap:26px;text-align:left}
+-.hb-index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,1fr);gap:10px}
++.hb-index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:10px}
+ .hb-index button{
+   position:relative;isolation:isolate;container-type:size;flex-direction:column;justify-content:flex-end;
+diff --git a/src/handbook.js b/src/handbook.js
+index 03a876a..f10bdcc 100644
+--- a/src/handbook.js
++++ b/src/handbook.js
+@@ -31,5 +31,5 @@ function entry(g,i){
+
+ export function handbook(g){
+-  return `<h2>De tolv forsvar</h2>
++  return `<h2>Alle forsvar</h2>
+     <div class="hb-spread">
+       <div class="hb-index" role="tablist" aria-label="Vælg et forsvar">
+diff --git a/src/nye-forsvar.js b/src/nye-forsvar.js
+index 4384388..bb17981 100644
+--- a/src/nye-forsvar.js
++++ b/src/nye-forsvar.js
+@@ -11,5 +11,9 @@ export const newTowers=[
+     role:'Hurtige kast',origin:'En kringle med krone er Københavns Bagerlaugs gamle kendetegn.',
+     desc:'Hver kringle tager 45 livspoint fra én svensker. Starter med to, bager én på 1,6 sekund og gemmer op til fire.',
+-    max:'Natbageren får plads til seks kringler på bakken.'}
++    max:'Natbageren får plads til seks kringler på bakken.'},
++  {name:'Duglygten',cost:120,range:6,hit:24,delay:1.2,color:'#5bffdc',
++    role:'Begge ender',origin:'I Nattehaven får ildfluerne fri, når duggen falder.',
++    desc:'Rammer den forreste og bageste i cirklen for 24 skade hver. Luciabærere går fri.',
++    max:'Dobbelt lys rammer to i hver ende, højst én gang pr. mål.'}
+ ]
+ export const newSkills=[
+@@ -19,5 +23,7 @@ export const newSkills=[
+     activeDesc:'Stop op til seks købeklare gæster i 3 sekunder og giv hver 65 skade.'},
+   {second:'84 skade pr. kringle og længere rækkevidde.',master:'Natbagning',active:'Søndagsåbent',
+-    activeDesc:'De fire forreste i cirklen får hver 90 skade. Bakken fyldes straks. Tryk, når bakken er tom og en flok er tæt på.'}
++    activeDesc:'De fire forreste i cirklen får hver 90 skade. Bakken fyldes straks. Tryk, når bakken er tom og en flok er tæt på.'},
++  {second:'45 skade pr. træf og længere rækkevidde.',master:'Dobbelt lys',active:'Morgendug',
++    activeDesc:'Stop op til fem forrest i cirklen i 2 sekunder og giv hver 48 skade. Luciabærere går fri.'}
+ ]
+
+@@ -61,4 +67,10 @@ export function newHits(g,p,list,first){
+   if(t.type===10)return guests(list).slice(0,queueLimit(t))
+   if(t.type===11)return t.pastries>0?[first]:[]
++  if(t.type===12){
++    // Uden frit målvalg er listen sorteret efter fremdrift på ruten.
++    // Et kort optog kan ligge i begge ender. Hvert mål tæller kun én gang.
++    const n=t.stats.tier===3?2:1
++    return list.length<=2*n?list:[...list.slice(0,n),...list.slice(-n)]
++  }
+   const dx=first.x-p.x,dz=first.z-p.z,len=Math.hypot(dx,dz)
+   if(!len)return [first]
+diff --git a/src/pieces.js b/src/pieces.js
+index 5dde8e5..15a5394 100644
+--- a/src/pieces.js
++++ b/src/pieces.js
+@@ -38,5 +38,5 @@ const enchanted=new T.MeshBasicMaterial({vertexColors:true})
+ const spentCrown=new T.MeshLambertMaterial({color:'#a58cce',emissive:'#351b5c'})
+ const assets=new Map()
+-const towerModels=['bell','mint','sun','rune','mill','beacon','cart','bakery']
++const towerModels=['bell','mint','sun','rune','mill','beacon','cart','bakery','beacon']
+ const accessories={k:'bread',c:'crayfish',m:'flowers',i:'skier',l:'candles',f:'parcel'}
+ // Reuse each coloured SolidCraft export as one drawable mesh, including the flock.
+@@ -399,5 +399,5 @@ export class Pieces{
+             o.glow.scale.setScalar(2.18)
+             o.halo.add(o.glow)
+-            o.haloY=[2.92,1.96,2.77,3.18,2.94,2.86,3.38,2.9,3.32,3.63,2.64,3.24][a.type]
++            o.haloY=[2.92,1.96,2.77,3.18,2.94,2.86,3.38,2.9,3.32,3.63,2.64,3.24,3.63][a.type]
+             m.add(o.halo)
+           }
+diff --git a/src/placement.js b/src/placement.js
+index 67a9d94..b4935e0 100644
+--- a/src/placement.js
++++ b/src/placement.js
+@@ -1,4 +1,4 @@
+-// Helten står først, derefter følger de tolv forsvar i byggepanelets rækkefølge.
+-const radii=[1.18,1.18,1.38,1.28,1.2,1.32,1.4,1.32,1.18,1.42,1.21,1.32,1.28]
++// Helten står først, derefter følger alle forsvar i byggepanelets rækkefølge.
++const radii=[1.18,1.18,1.38,1.28,1.2,1.32,1.4,1.32,1.18,1.42,1.21,1.32,1.28,1.21]
+ export const footprint=type=>Number.isInteger(type)?radii[type+1]:undefined
+ const snap=v=>Math.round(v*2)/2||0
+diff --git a/src/svenskere.js b/src/svenskere.js
+index f337898..59af24f 100644
+--- a/src/svenskere.js
++++ b/src/svenskere.js
+@@ -15,5 +15,5 @@ export const profiles={
+   c:['Røde kløer og festhat','Tivolikanonen kan ikke ramme. Sæt en garder der, hvor gæsterne går ind i svinget.',[0,6],'Klør sig i nakken. Meget forsigtigt.'],
+   m:['Blomsterkrans','Danser uden om lyn. Lad dem danse tæt sammen, og ram hele flokken med konfetti.',[1,0],'Kan danse som en lille frø hele vejen til København.'],
+-  l:['En krans af lys','Går fri af både Solvognen og fyret. Lynet kan stadig springe mellem flere i optoget.',[3,0],'Har lyskilder nok derhjemme, tak.'],
++  l:['En krans af lys','Går fri af Solvognen, fyret og Duglygten. Lynet kan stadig springe mellem flere i optoget.',[3,0],'Har lyskilder nok derhjemme, tak.'],
+   f:['Papkasse med blå bånd','Når kassen går i stykker, slipper to Fikaløbere ud. Dæk det sidste sving, så der også er plads til at fange dem.',[0,8,11],'Indeholder to løbere og en umbrakonøgle. Vejledning mangler.']
+ }
+diff --git a/src/ui.js b/src/ui.js
+index 3b166ba..9fac20f 100644
+--- a/src/ui.js
++++ b/src/ui.js
+@@ -449,5 +449,5 @@ export class HUD{
+         ${g.practice||g.trip||g.endless?'':item('quest','Kong Kanels udfordring','star')}${veteran}
+         ${item('book','Bybogen','map')}${item('heroes','Danske helte','star')}
+-      </div><div>${this.web.pauseRow()}${item('handbook','De tolv forsvar','help')}${item('guide','Sådan spiller du','help')}
++      </div><div>${this.web.pauseRow()}${item('handbook','Alle forsvar','help')}${item('guide','Sådan spiller du','help')}
+         ${g.practice?item('practice','Start øvebanen forfra','restart'):g.trip?'':again}${mixer(audio)}
+       </div></div>`,
+diff --git a/src/wave-guide.js b/src/wave-guide.js
+index 2892a74..79054c0 100644
+--- a/src/wave-guide.js
++++ b/src/wave-guide.js
+@@ -12,5 +12,5 @@ export const advice={
+   m:'Ørsteds lyn rammer ikke. Brug Livgarden eller Tivolikanonen.',
+   i:'Snedronningen kan hverken ramme eller bremse. Prøv Dybbøl Mølle eller Pølsevognen.',
+-  l:'Solvognen og Grisetåodde Fyr rammer ikke. Brug Ørsteds lyn eller Livgarden.',
++  l:'Solvognen, Grisetåodde Fyr og Duglygten rammer ikke. Brug Ørsteds lyn eller Livgarden.',
+   f:'Når pakken åbner, kommer to Fikaløbere. Stil Livgarden eller en mølle ved sidste sving.'
+ }
+diff --git a/tests/duglygte.test.js b/tests/duglygte.test.js
+new file mode 100644
+index 0000000..1f29b74
+--- /dev/null
++++ b/tests/duglygte.test.js
+@@ -0,0 +1,78 @@
++import test from 'node:test'
++import assert from 'node:assert/strict'
++import {Game,canAim,specs,towerKeys} from '../src/game.js'
++import {Effects} from '../src/fx.js'
++import {loadRound,roundState} from '../src/progress.js'
++
++const type=12
++function garden(rank=1,path=0){
++  const events=[]
++  const g=new Game(0,(kind,data)=>events.push({kind,...data}))
++  g.coins=2000
++  assert.ok(g.build(0,type))
++  if(rank>1)assert.ok(g.upgrade(0))
++  if(rank===3)assert.ok(g.upgrade(0,path))
++  g.start()
++  const p=g.pads[0],sample=g.enemies[0]
++  g.enemies=[]
++  function add(d,kind='s',x=1){
++    const e={...sample,id:g.enemies.length,type:kind,hp:500,max:500,x:p.x+x,z:p.z,d}
++    g.enemies.push(e)
++    return e
++  }
++  return {g,p,events,add}
++}
++
++test('Duglygten når begge ender i rutens rækkefølge og viser præcis de ramte mål',()=>{
++  assert.equal(towerKeys[type],'u')
++  assert.equal(canAim(type),false)
++  for(const [rank,path,expected] of [[1,0,[5,1]],[2,0,[5,1]],[3,0,[5,4,2,1]],[3,1,[5,1]]]){
++    const {g,p,events,add}=garden(rank,path)
++    p.y=4
++    for(const d of [3,5,1,2,4])add(d)
++    add(7,'l')
++    add(6,'s',20)
++    g.strike(p)
++    const shot=events.find(e=>e.kind==='shot')
++    assert.deepEqual(shot.hit.map(e=>e.d),expected)
++    for(const e of g.enemies)assert.equal(500-e.hp,expected.includes(e.d)?specs(type,rank).hit:0)
++    const fx={items:[]}
++    Effects.prototype.emit.call(fx,'shot',shot)
++    const [q]=fx.items
++    assert.equal(q.to.length,expected.length)
++    assert.equal(q.from.y,p.y+2.94)
++    assert.ok(q.life>0)
++  }
++})
++
++test('Ingen dobbelte træf, selv om enderne overlapper',()=>{
++  for(const count of [1,2,3,4]){
++    const {g,p,add}=garden(3)
++    for(let i=0;i<count;i++)add(i)
++    g.strike(p)
++    for(const e of g.enemies)assert.equal(500-e.hp,73)
++  }
++})
++
++test('Morgendug venter på gyldige mål, stopper kun fem og bruger ét tryk',()=>{
++  const {g,add}=garden(3,1)
++  const immune=add(9,'l')
++  assert.equal(g.castTower(0),false)
++  const last=add(1)
++  const front=[6,2,4,3,5].map(d=>add(d))
++  assert.ok(g.castTower(0))
++  assert.equal(g.castTower(0),false)
++  for(const e of front){assert.equal(e.hp,452);assert.equal(e.stop,2)}
++  for(const e of [immune,last]){assert.equal(e.hp,500);assert.equal(e.stop,0)}
++})
++
++test('En gemt Duglygte kan stadig lyse efter genindlæsning',()=>{
++  const game=new Game()
++  assert.ok(game.placeHero(5)&&game.build(0,type)&&game.upgrade(0))
++  const g=loadRound(0,roundState(game))
++  assert.equal(g.pads[0].tower.type,type)
++  assert.equal(g.pads[0].tower.stats.hit,45)
++  g.start()
++  g.tick(1/60)
++  assert.ok(g.pads[0].tower.cd>0)
++})
+diff --git a/tests/nye-forsvar.test.js b/tests/nye-forsvar.test.js
+index d6d3d59..9ca8682 100644
+--- a/tests/nye-forsvar.test.js
++++ b/tests/nye-forsvar.test.js
+@@ -29,6 +29,6 @@ function match(type,rank=1,path=0,mode='quick'){
+
+ test('Tre forsvar med hver sit valg og hver sin genvej',()=>{
+-  assert.deepEqual(towers.slice(9).map(t=>t.name),['Grisetåodde Fyr','Pølsevognen','Kronkringlen'])
+-  assert.deepEqual(towerKeys.slice(9),['i','j','l'])
++  assert.deepEqual(towers.slice(9,12).map(t=>t.name),['Grisetåodde Fyr','Pølsevognen','Kronkringlen'])
++  assert.deepEqual(towerKeys.slice(9,12),['i','j','l'])
+   assert.deepEqual([9,10,11].map(canAim),[true,false,true])
+   for(const type of [9,10,11]){
+diff --git a/tests/udvidelse.test.js b/tests/udvidelse.test.js
+index 094a355..d971250 100644
+--- a/tests/udvidelse.test.js
++++ b/tests/udvidelse.test.js
+@@ -27,5 +27,5 @@ test('De nye formationer ændrer rækkefølgen, men har samme fjender og belønn
+   assert.equal(helte.length,13)
+   assert.equal(powers.length,13)
+-  assert.equal(towers.length,12)
++  assert.equal(towers.length,13)
+   assert.equal(maps.length,17)
+   const expected={'Fikaløbere forrest':'r','Skjoldbærere forrest':'v','Rytterne først':'h'}
+diff --git a/tools/build-menu.mjs b/tools/build-menu.mjs
+index 4d374f2..eef464a 100644
+--- a/tools/build-menu.mjs
++++ b/tools/build-menu.mjs
+@@ -248,5 +248,5 @@ async function run(touch){
+   }
+   assert.deepEqual(errors,[])
+-  console.log(touch?'Touch':'Mus','· menu, tolv navne, roller og priser, terræn, tage, træning, kamp, rejse og automatisk pause OK')
++  console.log(touch?'Touch':'Mus','· menu, tretten navne, roller og priser, terræn, tage, træning, kamp, rejse og automatisk pause OK')
+   await page.close()
+ }
+diff --git a/tools/duglygte.mjs b/tools/duglygte.mjs
+new file mode 100644
+index 0000000..5bdc0e2
+--- /dev/null
++++ b/tools/duglygte.mjs
+@@ -0,0 +1,45 @@
++// Kør mod udviklingsserveren med et nyt, lokalt browserlager.
++import {chromium} from 'playwright'
++import assert from 'node:assert/strict'
++import {fieldFor} from './field-helper.mjs'
++import {trial} from './balance.mjs'
++
++const browser=await chromium.launch({args:['--enable-unsafe-swiftshader']})
++try{
++  const page=await browser.newPage({viewport:{width:1366,height:768}})
++  const errors=[]
++  page.on('pageerror',e=>errors.push(e.message))
++  await page.goto(process.env.URL||'http://127.0.0.1:4180/')
++  await page.waitForFunction(()=>window.app)
++  const field=fieldFor(page)
++  await page.click('#build-toggle')
++  await page.keyboard.press('u')
++  const lamp=await field.place(0,12)
++  await page.click('#start')
++  await field.place(1,-1)
++  await page.reload()
++  await page.waitForFunction(()=>window.app)
++  const saved=await field.occupied(lamp)
++  assert.equal(await page.locator('#balance').innerText(),'230')
++  // Giv forsøget råd til begge opgraderinger før den første bølge.
++  await page.evaluate(()=>{app.game.coins=600;app.hud.stats()})
++  await field.select(saved)
++  await page.click('#upgrade')
++  await page.click('#specialize')
++  await page.click('#unpick')
++  await page.click('#start')
++  await page.waitForFunction(()=>app.fx.items.some(q=>q.name==='shot'&&q.type===12&&q.to.length===2))
++  await page.keyboard.press('r')
++  await page.waitForFunction(()=>app.game.casts.has(12))
++  await page.waitForFunction(()=>app.game.state==='ready')
++  assert.equal(await page.evaluate(()=>app.game.wave),2)
++  assert.deepEqual(errors,[])
++  console.log('Bygning, genindlæsning og Morgendug i første bølge lykkedes.')
++}finally{await browser.close()}
++
++// Samme helt, indkøbsregel, rækkefølge og tid for helteevnen i alle ni spil.
++const orders=[[2,3,5,0,4,7,8,1,6],[3,6,2,1,5,0,4,8,7],[1,6,0,3,7,2,5,8,9,4]]
++for(const deck of [[0],[12],[12,0,2,3]]){
++  const results=orders.map((order,i)=>trial(i,deck,order,'mixed',8))
++  console.log(deck.join('+'),results.map(n=>n>0?n+' liv':'tab i bølge '+(n+11)).join(' · '))
++}
+diff --git a/tools/forklaring.mjs b/tools/forklaring.mjs
+index 8524a4d..3c8703d 100644
+--- a/tools/forklaring.mjs
++++ b/tools/forklaring.mjs
+@@ -28,4 +28,7 @@ async function run(touch){
+       assert.equal(await on('.pad.built').count(),0)
+     }
++    assert.match(await on('#tip').innerText(),/24 skade/)
++    if(touch)await click(card(11))
++    else await on(card(11)).hover()
+     assert.match(await on('#tip').innerText(),/45 livspoint/)
+     if(touch){
+@@ -52,5 +55,5 @@ async function run(touch){
+     await field.placing()
+     assert.deepEqual(errors,[])
+-    console.log(touch?'Touch':'Mus','· tolv opslag før køb, bevaret placering, bakke og opgraderinger OK')
++    console.log(touch?'Touch':'Mus','· tretten opslag før køb, bevaret placering, bakke og opgraderinger OK')
+   }finally{await page.close()}
+ }

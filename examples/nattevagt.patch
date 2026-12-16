@@ -1,0 +1,136 @@
+diff --git a/src/expedition.js b/src/expedition.js
+index 025b966..f667814 100644
+--- a/src/expedition.js
++++ b/src/expedition.js
+@@ -9,5 +9,5 @@ import {towerArt} from './abilities.js'
+ import {svg} from './icons.js'
+
+-const badges={bager:towerArt(11),ur:towerArt(4),ski:towerArt(10),kbh:portrait(0),jylland:towerArt(7),eventyr:portrait(2)}
++const badges={nattehave:towerArt(12),bager:towerArt(11),ur:towerArt(4),ski:towerArt(10),kbh:portrait(0),jylland:towerArt(7),eventyr:portrait(2)}
+ export const missionBadge=id=>badges[id]
+ export const storyAt=index=>index===7?1:0
+@@ -25,5 +25,5 @@ export function missionMenu(app){
+   }
+   return `<small>${app.completed.size} af ${Object.keys(missions).length} klaret</small><h2>Missioner</h2>
+-    <h3>Korte udfordringer</h3><div class="trip-grid">${['bager','ski','ur'].map(tile).join('')}</div>
++    <h3>Korte udfordringer</h3><div class="trip-grid">${['nattehave','bager','ski','ur'].map(tile).join('')}</div>
+     <h3>Rejser</h3><div class="trip-grid">${['kbh','jylland','eventyr'].map(tile).join('')}</div>
+     <p class="tiny">Hver mission husker sit eget hold og din seneste bølge. Dine almindelige baner bevares.</p>`
+diff --git a/src/missioner.js b/src/missioner.js
+index baaff96..7b95485 100644
+--- a/src/missioner.js
++++ b/src/missioner.js
+@@ -6,4 +6,10 @@ const stopBonus=[90,65,45]
+ // oprindelige tre stop i København.
+ export const missions={
++  nattehave:{
++    name:'Nattevagten',route:[0],waves:3,gold:240,lives:5,hero:0,types:[12,0,2,4],
++    description:'Hold porten i tre bølger. Duglygten dækker begge ender af køen, men en lyskrans går fri.',
++    tip:'Gem 75 guld til Livgarden før anden bølge.',
++    stops:['En lygte i svinget kan nå samme flok to gange.']
++  },
+   kbh:{
+     name:'Københavnerrejsen',route:[0,1,2],waves:10,gold:350,lives:20,
+@@ -71,4 +77,9 @@ export function missionBuildBlock(g,type){
+ // optoget. Lad dem ikke tælle med i forhåndsvisningens faste antal.
+ const challenges={
++  nattehave:[
++    ['Dug på broen','sssssrss',.85,'Prøv en Duglygte i første sving. Se efter glimt i begge ender.'],
++    ['Lys i mørket','lssrrlssrr',.66,'Luciabærerne går fri af Duglygten. Sæt Livgarden ved porten.'],
++    ['Sidste nattevagt','vslrrhsslrr',.7,'Opgradér Livgarden, og gem Holgers Kæmpeskridt til dem med lys.']
++  ],
+   bager:[
+     ['Dagens første hold','ssssrssr',1,'Kig på bakken i svinget. Fire kringler giver fire hurtige kast.'],
+diff --git a/tests/leksikon.test.js b/tests/leksikon.test.js
+index 6a44e60..a378b99 100644
+--- a/tests/leksikon.test.js
++++ b/tests/leksikon.test.js
+@@ -82,5 +82,5 @@ test('Rigtigt, forkert og spring over følger med ved genåbning og nyt forsøg
+ })
+
+-test('En kopi flytter alle seks missioner, valget før Aarhus, quizsvar og mødte svenskere',t=>{
++test('En kopi flytter alle missioner, valget før Aarhus, quizsvar og mødte svenskere',t=>{
+   storage(t)
+   const journeys={}
+diff --git a/tests/missioner.test.js b/tests/missioner.test.js
+index 000fafb..bfab593 100644
+--- a/tests/missioner.test.js
++++ b/tests/missioner.test.js
+@@ -196,2 +196,14 @@ for(const id of ['jylland','eventyr'])test(missions[id].name+' kan vindes med de
+   }
+ })
++
++test('Nattevagten kan vindes uden quizguld og genåbnes med samme hold',()=>{
++  const g=start('nattehave')
++  const saved=journeyState(g)
++  assert.ok(validJourney(saved))
++  const restored=loadRound(0,saved.round)
++  restored.trip=saved.trip
++  assert.equal(restored.waveCount,3)
++  assert.deepEqual(restored.trip.types,[12,0,2,4])
++  assert.equal(restored.planFor(2).queue,'lssrrlssrr')
++  play(restored,[[-8,7.5],[-13.5,1.5],[7,6.5],[10,2]],[12,0,2],[0,1,2,1])
++})
+diff --git a/tools/missioner.mjs b/tools/missioner.mjs
+index 5a1d55d..dd221d4 100644
+--- a/tools/missioner.mjs
++++ b/tools/missioner.mjs
+@@ -12,5 +12,5 @@ try{
+   page.setDefaultTimeout(45000)
+   page.on('pageerror',err=>{errors.push(err.message);console.error(err.message)})
+-  await page.goto('http://127.0.0.1:4180/')
++  await page.goto(process.env.URL||'http://127.0.0.1:4180/')
+   await page.waitForFunction(()=>window.app)
+   const tap=q=>page.locator(q).tap()
+@@ -25,5 +25,5 @@ try{
+     await page.waitForFunction(w=>app.view.w===w,width)
+     await shot('menu-'+width)
+-    for(const id of ['bager','ski','ur','kbh','eventyr','jylland']){
++    for(const id of ['nattehave','bager','ski','ur','kbh','eventyr','jylland']){
+       await page.locator('[data-mission='+id+']').evaluate(b=>b.click())
+       const issues=await page.evaluate(()=>[...document.querySelectorAll('#modal,.trip-route,.trip-route b,.crew-list,#crew,#captain,.dialog-body,.captain')].filter(el=>el.scrollWidth>el.clientWidth+1).map(el=>el.className||el.id))
+diff --git a/tools/nattevagt.mjs b/tools/nattevagt.mjs
+new file mode 100644
+index 0000000..e34c293
+--- /dev/null
++++ b/tools/nattevagt.mjs
+@@ -0,0 +1,39 @@
++// Åbn missionen med touch og spil uden ekstra guld på det rigtige terræn.
++import {chromium} from 'playwright'
++import assert from 'node:assert/strict'
++
++const browser=await chromium.launch({args:['--enable-unsafe-swiftshader']})
++try{
++  const page=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true})
++  const errors=[]
++  page.on('pageerror',e=>errors.push(e.message))
++  await page.goto(process.env.URL||'http://127.0.0.1:4180/')
++  await page.waitForFunction(()=>window.app)
++  for(const s of ['#pause','[data-page=missions]','[data-mission=nattehave]','#embark'])await page.tap(s)
++  for(const wave of [1,2,3]){
++    if(wave===2){
++      await page.reload()
++      await page.waitForFunction(()=>window.app)
++    }
++    const result=await page.evaluate(wave=>{
++      const g=app.game
++      if(g.trip?.id!=='nattehave'||g.wave!==wave||g.state!=='ready'||app.quizEnabled)throw Error('Uventet bølge')
++      const at=(x,z,type)=>g.locate(g.site(x,z,type),type)
++      if(wave===1){
++        if(!g.placeHero(at(-8,7.5,-1))||!g.build(at(-13.5,1.5,12),12)||!g.build(at(7,6.5,0),0))throw Error('Tjek felterne ved broen og porten')
++      }
++      if(wave===2&&!g.build(at(10,2,2),2))throw Error('Tjek feltet ved sidste sving')
++      if(wave===3&&!g.upgrade(g.pads.find(p=>p.tower?.type===0).i))throw Error('Mangler guld til Livgarden')
++      app.hud.action()
++      while(g.state==='running'&&g.spent<120){
++        if(!g.used&&g.enemies.some(e=>e.d>g.route.length*.48))g.rally()
++        g.tick(1/60)
++      }
++      return [g.state,g.lives,g.coins]
++    },wave)
++    console.log(wave,...result)
++    assert.equal(result[0],wave===3?'won':'ready')
++  }
++  assert.ok(await page.evaluate(()=>app.completed.has('nattehave')&&!app.journeys.nattehave))
++  assert.deepEqual(errors,[])
++}finally{await browser.close()}
