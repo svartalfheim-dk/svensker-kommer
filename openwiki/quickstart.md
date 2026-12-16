@@ -5,10 +5,8 @@ description: Begynd med øvebanen, lær at bygge under bølgens pause, og gå vi
 tags: [quickstart, denmark, tower-defense]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-16T22:47:41.144Z
+    at: 2026-12-16T23:36:15.798Z
 sources:
-  - id: openwiki-source-46b705f19e08a0fc4f3fa2cf
-    resource: repo://docs/bredformat.md
   - id: openwiki-source-fadc3d1213529e2e60203732
     resource: repo://docs/design-tjekliste.md
   - id: openwiki-source-6eff364a73551a61bf373544
@@ -21,6 +19,8 @@ sources:
     resource: repo://docs/spilguide.md
   - id: openwiki-source-f1333bceb9b0897d497fe096
     resource: repo://docs/spillets-valg.md
+  - id: openwiki-source-5d0a1da83f89a354ca44c23f
+    resource: repo://docs/spilproeve.md
   - id: openwiki-source-7e8465a20cf8fb0dec46d599
     resource: repo://examples/nattevagt.patch
   - id: openwiki-source-42f767c1a3898e2de8c4737e
@@ -49,8 +49,6 @@ sources:
     resource: repo://src/evner.js
   - id: openwiki-source-25455a37586d714db20f36aa
     resource: repo://src/felttog.js
-  - id: openwiki-source-460c615c58c59b9cb25a0fd9
-    resource: repo://src/field.js
   - id: openwiki-source-7568a58a5196694d0a798326
     resource: repo://src/framing.js
   - id: openwiki-source-c552e72213bd702aeb05f577
@@ -65,6 +63,8 @@ sources:
     resource: repo://src/missioner.js
   - id: openwiki-source-8634fadd8036282804bce28c
     resource: repo://src/mixer.js
+  - id: openwiki-source-11e494dea6d4e80350eb520c
+    resource: repo://src/opslag.js
   - id: openwiki-source-6a60e6743dca757d70be07f8
     resource: repo://src/portraet.js
   - id: openwiki-source-30ce55a69e666c089fae1867
@@ -91,13 +91,15 @@ sources:
     resource: repo://tests/leksikon.test.js
   - id: openwiki-source-522bdb7681740c200ac9c44d
     resource: repo://tools/build-menu.mjs
+  - id: openwiki-source-0f10d408dd629cecdfcad9d2
+    resource: repo://tools/design.mjs
   - id: openwiki-source-fe80f7af0935c1aec06cc2c8
     resource: repo://tools/leksikon.mjs
   - id: openwiki-source-c49672d6172a61529c9775d7
     resource: repo://tools/practice.mjs
   - id: openwiki-source-da38d7a15473edf5bbb0a3db
     resource: repo://tools/skills.mjs
-generated: { by: "codex", at: "2026-12-16T22:47:41.144Z" }
+generated: { by: "codex", at: "2026-12-16T23:36:15.798Z" }
 ---
 
 # Find rundt i Svenskerne Kommer!
@@ -109,6 +111,8 @@ generated: { by: "codex", at: "2026-12-16T22:47:41.144Z" }
 **Kan spilleren forklare, hvad et tårn gør, før hun køber det?** Brug [tjeklisterne til dit eget spil](../docs/forstaar-spilleren.md). Prøv først den korte tekst alene, og undersøg derefter, om spilleren selv kan finde en forklaring og komme tilbage til samme valg.
 
 **Hvordan hænger alle skærmene sammen?** Åbn [designtjeklisten i wikien](udvikling/design-tjekliste.md) eller kopiér [de 48 prøver til dit eget spil](../docs/design-tjekliste.md). Der er eksempler på både et nyt spil, en afbrudt kamp og en spiller, der kender fjenden på skiene alene.
+
+**Kan spilleren vælge uden at rulle?** [Se Bohr før og efter rettelsen](../docs/spilproeve.md#hvad-fandt-vi-i-svenskerne-kommer). Prøv [de samme spørgsmål](../docs/spilproeve.md#faste-spørgsmål-til-alle-testere) og [den automatiske prøve i otte skærmstørrelser](udvikling/byg-og-test.md#tjek-valg-uden-rul). Det afgørende er, om spilleren både kan se og forstå valget.
 
 ## Få spillet med på mobilen
 
@@ -130,7 +134,7 @@ I anden bølge bygger du Snedronningen, mens svenskerne er på vej. I tredje bø
 
 ## Spil en almindelig bølge
 
-Spil i en browser med WebGL 2. Har du [bygget spillet lokalt](../docs/udvikling.md), kan du også åbne `dist/index.html` direkte. Tryk på heltens portræt, vælg H.C. Andersen, bekræft og tryk på et grønt felt ved vejen. Tryk på **Byg forsvar** nederst til venstre. Vælg **Tivolikanonen** og tryk på græsset i svinget efter broen. Start bølgen. Når gruppen er samlet, tryk på **Ællingeflokken**. Læg mærke til, hvem der går fri af trylleriet. Brug derefter **Bybogen** for at undersøge Christiansborgs tre kroner, mens spillet venter.
+Spil i en browser med WebGL 2. Har du [bygget spillet lokalt](../docs/udvikling.md), kan du også åbne `dist/index.html` direkte. Tryk på heltens portræt og find H.C. Andersen. Bladr med pilene, hvis han står på en anden side. Læs om hans evne og vælg **Placér H.C. Andersen**. Tryk på et grønt felt ved vejen. Tryk på **Byg forsvar** nederst til venstre. Vælg **Tivolikanonen** og tryk på græsset i svinget efter broen. Start bølgen. Når gruppen er samlet, tryk på **Ællingeflokken**. Læg mærke til, hvem der går fri af trylleriet. Brug derefter **Bybogen** for at undersøge Christiansborgs tre kroner, mens spillet venter.
 
 ## Få frit udsyn
 
@@ -155,6 +159,8 @@ I de lange kampe viser bølgetallet også næste bølge. Ved bølge 5 hjælper L
 ## Drej en svensker
 
 Tryk på **Menu** under pausesymbolet øverst til højre. Spillet holder pause. Vælg **Leksikon**. Du kan også trykke **X** fra banen. Her er alle 11 svenskere fra første spil. Træk i figuren for at dreje den. Tryk på citatet for at høre replikken. Mærket **Mødt** kommer først, når typen går ind på en bane. Tryk på **Slå op** i bølgeoversigten for at se et modtræk.
+
+Skriv **Ravdrage** eller **Lysspektrum** i søgefeltet fra et vilkårligt kapitel. Du får den tilhørende enhed frem. [Se, hvad opslaget fortæller om pris og virkning](udvikling/spillerens-valg.md#hvem-har-ravdrage-og-lysspektrum).
 
 Brug **Forrige** og **Næste** til at bladre i kapitlet eller søgeresultaterne. Prøv at søge på “løber”. På telefonen åbner **Oversigt** listen igen. **Tilbage**, Esc og Androids tilbageknap følger din vej fra fx en svensker til et forsvar. Du kommer tilbage til samme sted i teksten. Krydset lukker leksikonet.
 
@@ -184,6 +190,7 @@ Alle seks missioner har deres egne gemte hold og fremskridt. Spilkopier tager og
 
 | Spørgsmål | Læs først | Gå til grundlaget |
 | --- | --- | --- |
+| Hvordan undgår vi at skulle rulle for at vælge? | [Plads til selve valget](udvikling/design-tjekliste.md#vælg-uden-at-rulle) | [Prøvespil og faste spørgsmål](../docs/spilproeve.md) |
 | Hvordan skal menuer og opslag foldes ud? | [Skærmkort og navigation](udvikling/design-tjekliste.md#hvordan-hænger-skærmene-sammen) | [Fra det første blik til et valg](../docs/design-tjekliste.md#hvad-skal-man-kunne-se-med-det-samme) |
 | Kan vi designe til bredformat? | [Mobil og tablet](udvikling/design-tjekliste.md#bredformat-på-mobil-og-tablet) | [Fem vinduesstørrelser](../docs/bredformat.md#hvad-kunne-man-se-uden-at-rulle) og [vending midt i kampen](../docs/bredformat.md#prøv-at-vende-skærmen) |
 | Hvorfor slipper bestemte fjender forbi? | [Kendetegn og modtræk for alle 11 typer](../docs/fjender.md#de-elleve-svenskere) | [Fra varsel til tårn](udvikling/design-tjekliste.md#fra-fjendetyper-til-et-modtræk) og [en ny type i et andet tema](../docs/fjender.md#lav-en-ny-fjendetype) |

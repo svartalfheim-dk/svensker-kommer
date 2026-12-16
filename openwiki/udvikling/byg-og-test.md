@@ -5,7 +5,7 @@ description: Saml og afprøv spillets geometri, regler, brugerflade og lyd i bro
 tags: [solidcraft, webgl, build, testing]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-16T22:47:41.144Z
+    at: 2026-12-16T23:36:15.798Z
 sources:
   - id: openwiki-source-10fc9f1db7ae1085d38833ae
     resource: repo://.agents/skills/byg-tower-defense/SKILL.md
@@ -27,6 +27,8 @@ sources:
     resource: repo://docs/proevning.md
   - id: openwiki-source-2afca51d9efc15c23c58bb82
     resource: repo://docs/spilplan.md
+  - id: openwiki-source-5d0a1da83f89a354ca44c23f
+    resource: repo://docs/spilproeve.md
   - id: openwiki-source-4fa84f3bd12b79bef52b5bb4
     resource: repo://docs/udvikling.md
   - id: openwiki-source-ba14ce8763de6c331b24dc71
@@ -75,6 +77,8 @@ sources:
     resource: repo://tools/campaign.mjs
   - id: openwiki-source-dd768c0829ca393b94a7a10b
     resource: repo://tools/collection.mjs
+  - id: openwiki-source-0f10d408dd629cecdfcad9d2
+    resource: repo://tools/design.mjs
   - id: openwiki-source-74d41a998af602e93effa063
     resource: repo://tools/expedition.mjs
   - id: openwiki-source-2d96b7aa18352ef1f40ba5e9
@@ -111,7 +115,7 @@ sources:
     resource: repo://tools/spilkopi.mjs
   - id: openwiki-source-befde9ab9e00284521b2781d
     resource: repo://tools/stemmer.mjs
-generated: { by: "codex", at: "2026-12-16T22:47:41.144Z" }
+generated: { by: "codex", at: "2026-12-16T23:36:15.798Z" }
 ---
 
 # Fra SolidCraft til en afprøvet browserfil
@@ -181,12 +185,19 @@ Start udviklingsserveren og kør `node tools/leksikon.mjs`, `node tools/missione
 
 Følg [Kronkringlen fra byggekort til opslag](spillerens-valg.md). Mens udviklingsserveren kører, afprøver `node tools/forklaring.mjs` alle tolv kort med mus og simuleret berøring, kontrollerer guldet under læsning og følger bageren frem til valget på niveau 3. Brug [prøven med teksten alene](../../docs/forstaar-spilleren.md#prøv-teksten-alene) til at undersøge, om en ny spiller forstår ventetiden.
 
-Kør også [navnesøgningerne](../../research/bloons-opslag.md#gentag-alle-navnesøgninger) for at finde navne, som står i et opslag uden at føre til det. Prøv fx både Kvantespring og Lysspektrum. Når du undersøger en knap på en lille skærm, så se først [hvad spilleren kan se uden at rulle](../../docs/forstaar-spilleren.md#to-skærme-at-prøve-på-en-telefon). Et testværktøj kan selv rulle hen til knappen ved et klik.
+## Tjek valg uden rul
+
+Kør `npm run check` før udgivelse. Den kører regelprøverne, [designprøven](../../tools/design.mjs) og bygger til sidst spilfilen. `npm run test:design` kan også køres alene med Playwrights Chromium. Den behøver ingen udviklingsserver.
+
+Lad helten stå på sidste side, drej skærmen og se efter navnet på valgknappen. Designprøven måler synlighed og dækning inden tryk i otte skærmstørrelser. Et almindeligt automatisk klik kan selv rulle hen til en skjult knap. [Prøv samme valg selv](../../docs/spilproeve.md#tjek-ved-hver-ændring) og brug de [faste spørgsmål](../../docs/spilproeve.md#faste-spørgsmål-til-alle-testere) til at undersøge, hvad spilleren forventer.
+
+[Navnesøgningerne](../../research/bloons-opslag.md#gentag-alle-navnesøgninger) tager udgangspunkt i kapitlet Svenskere. Første fund skal have korrekt kapitel, ejer og navn. Slå fx Lysspektrum og Ravdrage op og læs, hvad det koster at få dem i spil.
 
 ## Vælg den relevante prøve
 
 | Ændring | Kommando | Hvad undersøges? |
 | --- | --- | --- |
+| Valg uden rul og opslag på navn | `npm run test:design` | Synlighed før tryk, skift mellem skærme, søgning og vej tilbage |
 | Regler, quizdata eller målvalg | `npm test` | Tilstandsskift, indtjening, ruter, effekt og slutning på alle 17 baner |
 | Tal for styrke og økonomi | `node tools/strategies.mjs --sekund=16` | [Faste indkøbsplaner og starttidspunkter](../spil/strategi.md) |
 | Helten på banen | `node tools/skills.mjs` | Placering, flytning, træning, Lysspektrum og Ravdrage med normal økonomi på Christiansborg |

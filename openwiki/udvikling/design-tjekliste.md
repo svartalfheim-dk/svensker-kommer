@@ -5,7 +5,7 @@ description: Følg en spiller fra banevalg til nyt forsøg. Se hvad kortet skal 
 tags: [tower-defense, design, navigation, enemies, landscape, playtesting]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-16T22:47:41.144Z
+    at: 2026-12-16T23:36:15.798Z
 sources:
   - id: openwiki-source-46b705f19e08a0fc4f3fa2cf
     resource: repo://docs/bredformat.md
@@ -13,10 +13,10 @@ sources:
     resource: repo://docs/design-tjekliste.md
   - id: openwiki-source-6eff364a73551a61bf373544
     resource: repo://docs/fjender.md
+  - id: openwiki-source-5d0a1da83f89a354ca44c23f
+    resource: repo://docs/spilproeve.md
   - id: openwiki-source-e21de4e070e82eb7a1025ce0
     resource: repo://public/manifest.webmanifest
-  - id: openwiki-source-23775c3de52f3ab95a13cb8b
-    resource: repo://README.md
   - id: openwiki-source-41821216e13f4680c1613489
     resource: repo://src/army.js
   - id: openwiki-source-25455a37586d714db20f36aa
@@ -27,12 +27,18 @@ sources:
     resource: repo://src/leksikon.js
   - id: openwiki-source-1e45618076b7b7a063aaa73f
     resource: repo://src/pwa.js
-generated: { by: "codex", at: "2026-12-16T22:47:41.144Z" }
+generated: { by: "codex", at: "2026-12-16T23:36:15.798Z" }
 ---
 
 # Designtjekliste, bredformat og fjendetyper
 
 Begynd med [de 48 prøver i Markdown](../../docs/design-tjekliste.md). Vælg først den tur, spilleren skal kunne gennemføre. En ny type fjende berører fx både bølgevarslet, tårnets beskrivelse, kampens tegn på immunitet, leksikonet og forklaringen på et tab.
+
+## Vælg uden at rulle
+
+[Prøv det på alle 48 skærme og tilstande](../../docs/design-tjekliste.md#vælg-uden-at-rulle). Hvad vælger jeg, hvad sker der, hvad koster det, og hvor trykker jeg? Reservér først plads til svarene og vejen tilbage. Del lange samlinger i sider og bevar valget, når spilleren bladrer. En biografi må gerne rulle.
+
+[Se Bohr i 844 × 390](../../docs/billeder/bohr-uden-rul.png). Skift mellem heltene på samme fane og prøv også sidste side. Er både navnet og knappen til at vælge ham synlige? Brug [spilprøven](../../docs/spilproeve.md#faste-spørgsmål-til-alle-testere) til at få svar med spillerens egne ord. Notér, hvor der blev gættet, og gentag opgaven efter en rettelse.
 
 ## Hvordan hænger skærmene sammen?
 
@@ -54,7 +60,7 @@ Følg [Vasaløberen fra varsel til Pølsevognen](../../docs/fjender.md#fra-ski-t
 
 ## Bredformat på mobil og tablet
 
-[Prøven i fem liggende vinduer](../../docs/bredformat.md#hvad-kunne-man-se-uden-at-rulle) viste, at begge modtræk var synlige ved 1024 × 768. Ved 844 × 390 måtte vi rulle i opslaget. Returen til næste bølge fungerede ved begge størrelser. En automatiseret prøve kan selv hente knappen frem, så gem også udsnittet før trykket.
+I 0.1.1 blev nogle valg skjult. [Prøven i fem liggende vinduer](../../docs/bredformat.md#hvad-kunne-man-se-uden-at-rulle) viste, at begge modtræk var synlige ved 1024 × 768. Ved 844 × 390 måtte vi rulle i opslaget. Returen til næste bølge fungerede ved begge størrelser. I [opslaget fra 0.1.2](../../docs/billeder/vasaloeber-uden-rul.png) kan man straks se reglen om frost og prisen på begge modtræk. En automatiseret prøve kan selv hente knappen frem, så gem også udsnittet før trykket. [Sammenlign de to runder med prøvespillere](../../docs/spilproeve.md#hvad-fandt-vi-i-svenskerne-kommer).
 
 Det nuværende [manifest](../../public/manifest.webmanifest) tillader begge retninger. [Webappen](../../src/pwa.js) tilbyder et manuelt valg af lås, når betingelserne er opfyldt. Til nye spil foreslår guiden [én bred spilleplade og en vendebesked](../../docs/bredformat.md#prøv-at-vende-skærmen). Afprøv en vending med menu eller quiz åben. Fjern kun den pause, som vendingen selv udløste.
 

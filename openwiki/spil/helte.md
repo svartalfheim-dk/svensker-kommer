@@ -5,7 +5,7 @@ description: Vælg en af de 13 helte, placér den ved ruten og lås op for en bo
 tags: [heroes, progression, history]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-16T08:11:57.000Z
+    at: 2026-12-16T23:36:15.798Z
 sources:
   - id: openwiki-source-3d18fc8051c6ea9c6575b5fd
     resource: repo://research/evner.md
@@ -27,6 +27,8 @@ sources:
     resource: repo://src/game.js
   - id: openwiki-source-1bb3d19311cd1172fc0b5a03
     resource: repo://src/helte.js
+  - id: openwiki-source-fc46cba87d257a7d42f4df6c
+    resource: repo://src/heltevalg.css
   - id: openwiki-source-02e4578e0542d3da73a3885d
     resource: repo://src/leksikon.js
   - id: openwiki-source-af19782bf4a623a08a7984d3
@@ -45,14 +47,18 @@ sources:
     resource: repo://tests/practice.test.js
   - id: openwiki-source-c5905cd6a41500e3a102556d
     resource: repo://tests/udvidelse.test.js
+  - id: openwiki-source-0f10d408dd629cecdfcad9d2
+    resource: repo://tools/design.mjs
   - id: openwiki-source-befde9ab9e00284521b2781d
     resource: repo://tools/stemmer.mjs
-generated: { by: "codex", at: "2026-12-16T08:11:57.000Z" }
+generated: { by: "codex", at: "2026-12-16T23:36:15.798Z" }
 ---
 
 # Heltene og deres evner
 
-Tryk på **Placér helt** og vælg en grøn flade eller en gylden pil på et tag for at spille med Holger Danske. Du kan også trykke på et frit stykke græs eller flad belægning og vælge **Placér her** ved siden af den åbne byggemenu. Vælg en anden helt med **H** eller portrættet før første bølge. Helten er gratis. Sørg for, at hele foden kan være der. Vælg en tagplads, hvis du vil øge radius med 25 %. Tryk på portrættet mellem bølgerne for at flytte eller træne.
+Tryk på **Placér helt** og vælg en grøn flade eller en gylden pil på et tag for at spille med Holger Danske. Du kan også trykke på et frit stykke græs eller flad belægning og vælge **Placér her** ved siden af den åbne byggemenu. Tryk på **Vælg helt** ved portrættet eller brug **H** før første bølge. Helten er gratis. Sørg for, at hele foden kan være der. Vælg en tagplads, hvis du vil øge radius med 25 %. Tryk på portrættet mellem bølgerne for at flytte eller træne.
+
+På små skærme kan du bladre mellem portrætterne. Vælg **Niv. 2** eller **Niv. 3** og skift portræt for at sammenligne samme trin. Den valgte helts navn bliver på den grønne knap. [Se Bohr før placering](../../docs/billeder/bohr-uden-rul.png). På de mindste skærme har **Puls** sin egen fane.
 
 Når du placerer helten på en almindelig bane, viser den turkise streg på vejen, hvilke sving der er inden for rækkevidde.
 
@@ -77,7 +83,7 @@ Portrætter og biografier er faste kort. De fantastiske virkninger på banen er 
 
 Helten starter på niveau 1 i et nyt spil. En automatisk puls rammer normalt op til tre i cirklen hvert 1,65 sekund. Brug den blå knap til en selvstændig evne én gang pr. bølge.
 
-Hver gennemført bølge giver 1 erfaring. Efter 3 får du en fast bonus og efter 7 en ekstra områdeevne. Uden træning er du klar ved starten af bølge 4 og 8. Du kan betale 40 guld pr. manglende point på første trin og 55 på andet. På niveau 3 udløser **E** den nye evne én gang pr. bølge, når der er fjender i cirklen. Har du ingen mål, bevarer du aktiveringen.
+Hver gennemført bølge giver 1 erfaring. I kamp viser portrættet næste trin. Mellem bølgerne kan du se gevinsten ved siden af træningsprisen. Efter 3 får du en fast bonus og efter 7 en ekstra områdeevne. Uden træning er du klar ved starten af bølge 4 og 8. Du kan betale 40 guld pr. manglende point på første trin og 55 på andet. På niveau 3 udløser **E** den nye evne én gang pr. bølge, når der er fjender i cirklen. Har du ingen mål, bevarer du aktiveringen.
 
 Holger får Jernfod og senere Kæmpebrøl. Bohr rammer fem med pulsen på niveau 2, og Lysspektrum deler 520 skade mellem alle i cirklen, dog højst 260 til hver. [Alle 13 heltes evner](../../research/evner.md) beskriver valgene. [Spilreglerne](../../src/evner.js) og [scenarierne](../../tests/evner.test.js) viser, hvilke mål der kan påvirkes.
 

@@ -5,7 +5,7 @@ description: Vælg mellem faste bonusser og aktive tårnevner. Følg Ravdragen o
 tags: [game-design, economy, simulation]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-16T15:13:33.004Z
+    at: 2026-12-16T23:36:15.798Z
 sources:
   - id: openwiki-source-06fcc74a77d8f3c58a207e2f
     resource: repo://docs/spilguide.md
@@ -33,10 +33,14 @@ sources:
     resource: repo://src/game.js
   - id: openwiki-source-523c1cdad73c7d710dbf3450
     resource: repo://src/handbook.js
+  - id: openwiki-source-02e4578e0542d3da73a3885d
+    resource: repo://src/leksikon.js
   - id: openwiki-source-d108f687449b962ddcdaeba8
     resource: repo://src/main.js
   - id: openwiki-source-0471f53acef223bbba108e1d
     resource: repo://src/nye-forsvar.js
+  - id: openwiki-source-11e494dea6d4e80350eb520c
+    resource: repo://src/opslag.js
   - id: openwiki-source-af19782bf4a623a08a7984d3
     resource: repo://src/placement.js
   - id: openwiki-source-b6f95766d97314a99986f1f2
@@ -47,6 +51,8 @@ sources:
     resource: repo://src/terrain.js
   - id: openwiki-source-6eee6a84301809a2ccd46dea
     resource: repo://src/ui.js
+  - id: openwiki-source-3350ab70587f9687d9a90417
+    resource: repo://src/wave-guide.js
   - id: openwiki-source-f17dac415363235bca07c2b4
     resource: repo://tests/collection.test.js
   - id: openwiki-source-18b4b1b7d47750c5cc9c3117
@@ -65,7 +71,7 @@ sources:
     resource: repo://tools/free-placement.mjs
   - id: openwiki-source-f003df9e84f32e6129d751a9
     resource: repo://tools/strategies.mjs
-generated: { by: "codex", at: "2026-12-16T15:13:33.004Z" }
+generated: { by: "codex", at: "2026-12-16T23:36:15.798Z" }
 ---
 
 # Tårne, økonomi og balance
@@ -107,11 +113,13 @@ I en ny bane kan listen `map.pads` snyde. Den rummer også gamle jordpunkter, so
 
 ## Hvorfor står bageren stille?
 
-Tryk på **Læs kort** i byggemenuen på en telefon. Når du har købt Kronkringlen, kan du trykke på den og se, om bageren venter på et mål eller på næste kringle. Stil den ved sidste sving, så bakken kan fyldes. Fire kast på niveau 1 kan koste én svensker 180 livspoint.
+Tryk på **Læs kort** i byggemenuen på en telefon. Vælg **Til køb**, og find det senest læste kort på markeringen. Når du har købt Kronkringlen, kan du trykke på den og se, om bageren venter på et mål eller på næste kringle. Stil den ved sidste sving, så bakken kan fyldes. Fire kast på niveau 1 kan koste én svensker 180 livspoint.
 
 På niveau 3 giver **Natbagning** plads til seks. **Søndagsåbent** lader dig fylde en tom bakke og ramme de fire forreste i cirklen for 90 hver. Prøv den korte mission [Bagerens sidste chance](../../docs/spilguide.md#missioner).
 
 ## Sådan stopper du de nye svenskere
+
+Når varslet tilbyder **Slå op**, fører det til figuren i den varslede bølge. [Sammenlign rolle og pris i det første billede](../../docs/billeder/vasaloeber-uden-rul.png). Du har råd til Pølsevognen for 75 guld. Der mangler 50 til Dybbøl Mølle, hvis du spiller uden rabat. Knapperne åbner opslag, så du kan sammenligne uden at bruge guld.
 
 I de lange spil kan du trykke på bølgetallet og skifte mellem **Nu** og **Næste**. Knækbrødsvagten går fri af Livgarden, Vasaløberen slipper for frost, Krebsegæsten undviger Tivolikanonen og Midsommerdanseren undgår lyn. Solvognen og fyret springer Luciabæreren over. Gem plads til de to løbere, der kommer ud af en Fladpakke.
 
@@ -144,7 +152,7 @@ I Hurtig koster Den Kgl. Mønt 150 guld og giver 25 pr. hel bølge og 45 ved sal
 
 ## En fast bonus eller en ekstra knap?
 
-På niveau 3 koster de to veje det samme. Vil du have en fast bonus som Middagssol, der lader Solvognen nå tredobbelt styrke? Eller Ravdrage, der i syv sekunder søger tætte flokke over hele banen? Den aktive vej beholder grundskade og rækkevidde fra niveau 3 og den særlige virkning fra niveau 2.
+På niveau 3 koster de to veje det samme. Vil du have en fast bonus som Middagssol, der lader Solvognen nå tredobbelt styrke? Eller Ravdrage, der i syv sekunder søger tætte flokke over hele banen? Dragen kan sende ti glimt. Hvert glimt rammer op til fem mål for 48 skade hver. Den aktive vej beholder grundskade og rækkevidde fra niveau 3 og den særlige virkning fra niveau 2.
 
 Tryk på tårnets knap, når den lyser. Du har én aktivering pr. tårntype pr. bølge. Hvis to Snedronninger har Vintertid, bestemmer du, ved hvilken af dem fjenderne skal fryse. Et forsøg uden mål koster ingenting. Se [de første ni valg og priser](../../research/evner.md), [aktiveringerne i koden](../../src/evner.js) og [tårnmenuen](../../src/abilities.js).
 

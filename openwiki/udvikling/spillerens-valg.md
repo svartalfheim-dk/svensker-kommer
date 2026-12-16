@@ -5,7 +5,7 @@ description: Find tjeklister til byggekort, opgraderinger, helte, fjender og lek
 tags: [tower-defense, usability, information-architecture, playtesting]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-16T22:47:41.144Z
+    at: 2026-12-16T23:36:15.798Z
 sources:
   - id: openwiki-source-6eff364a73551a61bf373544
     resource: repo://docs/fjender.md
@@ -21,21 +21,23 @@ sources:
     resource: repo://src/collection.js
   - id: openwiki-source-e5805400b2a7497852ce86f1
     resource: repo://src/expedition.js
-  - id: openwiki-source-25455a37586d714db20f36aa
-    resource: repo://src/felttog.js
   - id: openwiki-source-bff2462e1e71d99305b18c81
     resource: repo://src/forklaring.js
   - id: openwiki-source-02e4578e0542d3da73a3885d
     resource: repo://src/leksikon.js
   - id: openwiki-source-0471f53acef223bbba108e1d
     resource: repo://src/nye-forsvar.js
+  - id: openwiki-source-11e494dea6d4e80350eb520c
+    resource: repo://src/opslag.js
   - id: openwiki-source-fbab837ca343b88513fd2ec6
     resource: repo://src/svenskere.js
+  - id: openwiki-source-0f10d408dd629cecdfcad9d2
+    resource: repo://tools/design.mjs
   - id: openwiki-source-09326379470a3449a6f41aaf
     resource: repo://tools/forklaring.mjs
   - id: openwiki-source-fe80f7af0935c1aec06cc2c8
     resource: repo://tools/leksikon.mjs
-generated: { by: "codex", at: "2026-12-16T22:47:41.144Z" }
+generated: { by: "codex", at: "2026-12-16T23:36:15.798Z" }
 ---
 
 # Forstår spilleren tårnet før køb?
@@ -68,17 +70,23 @@ Følg værdierne gennem [bagerens regler](../../src/nye-forsvar.js) og [kortteks
 
 [Browserprøven](../../tools/leksikon.mjs) kan kontrollere, hvor spilleren vender tilbage. [Kortprøven](../../tools/forklaring.mjs) kan kontrollere, at læsning er gratis. [Gem tre særskilte resultater](../../docs/forstaar-spilleren.md#skriv-hvad-du-fandt) for reglens virkning, betjening og læserens egen forklaring.
 
-## Hvorfor finder leksikonet hverken Ravdrage eller Lysspektrum?
+## Hvem har Ravdrage og Lysspektrum?
 
-I version 0.1.1 viser opslaget om Solvognen Ravdrage. Niels Bohrs opslag viser Lysspektrum. [Leksikonets søgning](../../src/leksikon.js) bruger for forsvar navn, rolle og kort beskrivelse. For helte bruger den navn, virke og den første aktive evne. Søg derfor på »Solvognen« eller »Kvantespring« for at finde de to opslag i denne version.
+I 0.1.2 kan du starte i Svenskere og søge på »Ravdrage«. [Søgningen](../../src/opslag.js) finder Solvognen. Åbn [resultatet](../../docs/billeder/ravdrage-opslag.png) og find de tre priser. Prøv derefter »Lysspektrum«. Hvem ejer evnen, og hvor meget erfaring kræver den? [Designprøven](../../tools/design.mjs) kontrollerer de to opslag og navne på tværs af kapitler. Alle 88 navne førte til den rigtige enhed i første resultat.
+
+### Hvad manglede før?
+
+I 0.1.1 stod begge evner i teksten. Søgningen i Forsvar brugte navn, rolle og kort beskrivelse. I Helte brugte den navn, virke og den første aktive evne.
 
 [Prøven med alle navnene](../../research/bloons-opslag.md#kan-man-finde-en-evne-på-navn) fandt alle 25 enheder og alle 13 første helteevner. Ingen af navnene på de 24 slutvalg eller de 26 senere heltebonusser og områdeevner førte til den rigtige enhed. [Gentag prøven](../../research/bloons-opslag.md#gentag-alle-navnesøgninger), når indhold eller søgning ændres.
 
-Et søgeresultat kan skyldes en undtagelse. »Løber« i Forsvar fandt Snedronningen, fordi Vasaløberen er immun over for frost. Under Svenskere kan du søge efter »ski«, vælge Vasaløber og følge henvisningen til Pølsevognen. [Fjendeprofilerne](../../src/svenskere.js) indeholder både kendetegn og forslag til modtræk.
+Et søgeresultat kan skyldes en undtagelse. »Løber« i Forsvar fandt i 0.1.1 Snedronningen, fordi Vasaløberen er immun over for frost. Under Svenskere kan du søge efter »ski«, vælge Vasaløber og følge henvisningen til Pølsevognen. [Fjendeprofilerne](../../src/svenskere.js) indeholder både kendetegn og forslag til modtræk.
 
 ## Hvad kan man se inden det første tryk?
 
-Brug [to skærme fra spillet](../../docs/forstaar-spilleren.md#to-skærme-at-prøve-på-en-telefon). I [heltevalget](../../src/collection.js) kan man læse om Bohr uden at ændre sit hold. Prøv at finde knappen til at vælge ham, før testværktøjet ruller. I [den gemte rejse](../../src/expedition.js) vises både startbeløbet og den aktuelle saldo. Bed spilleren forudsige, hvor meget hun kan købe for, når hun fortsætter. Sammenlign med [billedparrene fra Bloons](../../research/bloons-opslag.md#læs-to-billeder-sammen).
+Sammenlign [to skærme fra 0.1.1](../../docs/forstaar-spilleren.md#to-skærme-at-prøve-på-en-telefon) med [valget af Bohr i 0.1.2](../../docs/billeder/bohr-uden-rul.png). I [heltevalget](../../src/collection.js) kan man læse om en helt uden at ændre sit hold. Prøv selv at bladre og skifte helt. Hvilket navn står nu på knappen, og hvad sker der, hvis du lukker?
+
+I [en gemt rejse](../../src/expedition.js) står bølge, liv og aktuel saldo øverst. Ved en ny rejse vises startbeløbet. Bed spilleren forudsige, hvor meget der er at købe for efter genoptagelse. Brug [samme spørgsmål før og efter rettelsen](../../docs/spilproeve.md#faste-spørgsmål-til-alle-testere).
 
 ## Hvad kan vi lære af Bloons TD 6?
 
