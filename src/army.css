@@ -49,3 +49,8 @@
   .army .menurow{height:36px;margin-top:5px}
   .army .army-note{margin-top:5px}
 }
+.army-lookup{flex-direction:column;gap:4px}
+.army-list .enemy .army-lookup span:not(.art){font-size:12px;color:#ffdf91;text-decoration:underline}
+.army-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:none}
+.army-actions .menurow{font-size:15px;gap:5px}
+@media(max-width:355px){.army-actions .menurow{font-size:13px}}

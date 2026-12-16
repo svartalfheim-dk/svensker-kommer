@@ -44,6 +44,10 @@ function longGuide(g){
 
 export function waveGuide(g){
   if(g.practice||g.state!=='ready')return
+  if(g.customWaves&&(g.wave>1||g.heroPad>=0)){
+    const plan=g.plan
+    return [plan.name,plan.hint]
+  }
   if(g.wave===1&&g.heroPad>=0&&g.index===1)return ['Klar til bølge 1','Dæk to vejstykker med samme forsvar ved pladsen.']
   if(g.wave===1)return g.heroPad<0?
     ['Før du kan starte bølge 1','Tryk på Placér helt, og vælg en grøn flade.']:

@@ -17,7 +17,7 @@ try{
   }
   await reopen()
   await run(()=>{app.load(0,true);app.game.placeHero(2);app.game.build(1,0);app.hud.refresh()})
-  await tap('#pause');await menu('journey')
+  await tap('#pause');await menu('missions');await tap('[data-mission=kbh]')
   await page.selectOption('#captain','2')
   await tap('#embark')
   await run(()=>{
@@ -38,7 +38,7 @@ try{
   await tap('#pause');await menu('home')
   await reopen()
   assert.deepEqual(await run(()=>[app.game.coins,app.game.heroPad,!!app.game.trip]),[275,2,false])
-  await tap('#pause');await menu('journey')
+  await tap('#pause');await menu('missions');await tap('[data-mission=kbh]')
   assert.ok(await page.locator('#modal').getByText('Christiansborg',{exact:true}).filter({visible:true}).count()>0)
   await page.screenshot({path:'/tmp/sk-fortsaet.png'})
   await tap('#resume-trip')

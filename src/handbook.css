@@ -33,6 +33,7 @@
 .hb-gold .art{font-size:23px}
 .hb-page h4{margin:11px 0 0;padding-top:9px;border-top:1px solid #405776;font:20px/1.15 Lilita}
 .hb-details p{color:#dfeafa;font-size:15px;line-height:1.35;margin:5px 0 0}
+.hb-page .hb-joke{font-style:italic;color:#ffdd97;text-wrap:pretty}
 .hb-details .hb-tip{background:#07183178;padding:9px 12px;border-left:3px solid #f4bf68;border-radius:2px 9px 9px 2px;margin-top:10px}
 .hb-tip b{font:17px Lilita;color:var(--gold);margin-right:4px}
 .hb-branches{display:grid;grid-template-columns:1fr 1.15fr;gap:10px;margin-top:8px}
@@ -98,11 +99,11 @@
 @media(max-height:700px){
   #modal.handbook{max-height:96dvh}
 }
-@media(max-height:788px) and (max-width:729px){
+@media(max-height:890px) and (max-width:729px){
   .handbook.dialog-body{padding:10px}
   .handbook.dialog-body h2{margin-bottom:9px}
   .hb-index{margin-bottom:9px}
-  .hb-index button{height:clamp(43px,6.6dvh,55px)}
+  .hb-index button{height:clamp(43px,6.2dvh,55px)}
   .hb-details p{font-size:13px}
   .hb-details .hb-tip{padding:5px 8px;margin-top:5px}
   .hb-page h4{margin-top:5px;padding-top:4px}

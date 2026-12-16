@@ -1,14 +1,16 @@
 import {maps} from './game.js'
 import {modes,longModes} from './felttog.js'
 import {steder} from './steder.js'
-import {roundKey,starsKey,recordKey,modeKey,validRound,storageWarning,journeyKey,validJourney} from './progress.js'
+import {roundKey,starsKey,recordKey,modeKey,validRound,storageWarning,tripKey,validJourney,journalKey,validJournal,journal} from './progress.js'
+import {missions} from './missioner.js'
 import {svg} from './icons.js'
 
 const limit=4*1024*1024
 const fileName='Svenskerne-kommer.txt'
 const stamps=new Set(steder.flatMap((s,i)=>s.kort.map((_,j)=>i+'-'+j)))
 const fields=['rounds','stars','seals','buns','last','practice','sound','music','effectsVolume','musicVolume','speed']
-const optional=['journey','campaigns','speechVolume']
+const extraMissions=Object.keys(missions).filter(id=>id!=='kbh')
+const optional=['journey','campaigns','speechVolume','journal','missions']
 const integer=(n,max,min=0)=>Number.isInteger(n)&&n>=min&&n<=max
 const mapId=n=>integer(n,maps.length-1)
 const list=(a,count,test)=>Array.isArray(a)&&a.length<=count&&a.every(test)&&new Set(a).size===a.length
@@ -23,9 +25,16 @@ function validCampaigns(c){
   return only(c,['mode',...longModes])&&(c.mode==='quick'||longModes.includes(c.mode))
     &&longModes.every(mode=>only(c[mode],['rounds','stars','records'])&&validProfile(c[mode],mode))
 }
+function validTrips(d){
+  const valid=(data,id)=>validJourney(data)&&(data.trip.id??'kbh')===id
+  if('journey' in d&&!valid(d.journey,'kbh'))return false
+  if(!('missions' in d))return true
+  return only(d.missions,extraMissions)&&Object.entries(d.missions).every(([id,data])=>valid(data,id))
+    &&[d.journey,...Object.values(d.missions)].filter(t=>t?.active).length<=1
+}
 function check(d){
   if(!only(d,[...fields,...optional])||!fields.every(k=>Object.hasOwn(d,k))
-    ||('journey' in d&&!validJourney(d.journey))
+    ||!validTrips(d)||('journal' in d&&!validJournal(d.journal))
     ||!validProfile(d,'quick')||('campaigns' in d&&!validCampaigns(d.campaigns))
     ||('speechVolume' in d&&!integer(d.speechVolume,100))
     ||!list(d.seals,stamps.size,s=>stamps.has(s))||!list(d.buns,maps.length,mapId)||!mapId(d.last)
@@ -48,7 +57,11 @@ export function gameData(hud){
     campaigns[mode]={...profile(p),records:maps.map((_,i)=>p.records[i]??0)}
   }
   return check({
-    ...(app.journey?{journey:app.journey}:{}),
+    ...(app.journeys?{
+      ...(app.journeys.kbh?{journey:app.journeys.kbh}:{}),
+      missions:Object.fromEntries(extraMissions.filter(id=>app.journeys[id]).map(id=>[id,app.journeys[id]])),
+      journal:journal(app)
+    }:app.journey?{journey:app.journey}:{}),
     ...profile(profiles?.quick??app),
     ...(profiles?{campaigns}:{}),
     ...(audio.levels.speech===undefined?{}:{speechVolume:audio.levels.speech}),
@@ -98,7 +111,9 @@ function entries(d){
     ...(mode==='quick'?[]:[[recordKey(mode),p?JSON.stringify(p.records):null]])
   ]
   return [
-    [journeyKey,d.journey?JSON.stringify(d.journey):null],
+    [tripKey('kbh'),d.journey?JSON.stringify(d.journey):null],
+    ...extraMissions.map(id=>[tripKey(id),d.missions?.[id]?JSON.stringify(d.missions[id]):null]),
+    [journalKey,d.journal?JSON.stringify(d.journal):null],
     [modeKey,d.campaigns?.mode??'quick'],
     ...profile('quick',d),...longModes.flatMap(mode=>profile(mode,d.campaigns?.[mode])),
     ['kbh-stempler',JSON.stringify(d.seals)],
@@ -144,6 +159,8 @@ function summary(d){
   if(round)current.push(round.won?'Sejr':(round.endless?'Frit spil · ':'')+'Bølge '+round.wave)
   if(record)current.push('Rekord '+record)
   return [...(d.journey?['Københavnerrejsen · '+d.journey.round.name+' · bølge '+d.journey.round.wave]:[]),
+    ...Object.entries(d.missions||{}).map(([id,t])=>missions[id].name+' · bølge '+t.round.wave),
+    ...(d.journal?['Mødt '+d.journal.met.length+' svenskertyper',d.journal.completed.length+' missioner klaret']:[]),
     ...current,rounds===1?'1 runde':rounds+' runder',stars===1?'1 stjerne':stars+' stjerner',
     d.seals.length===1?'1 stempel':d.seals.length+' stempler',d.buns.length===1?'1 bolle':d.buns.length+' boller'].join(' · ')
 }

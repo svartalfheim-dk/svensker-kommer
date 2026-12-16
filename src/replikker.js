@@ -181,7 +181,7 @@ const plans=[
 ]
 
 function cues(g){
-  if(!g.long)return [...plans[g.wave-1]]
+  if(!g.long&&!g.customWaves)return [...plans[g.wave-1]]
   if(g.wave===1)return ['pair','s']
   if(g.wave===2)return ['local','r']
   // Give a new arrival the first line. Later waves rotate the speakers

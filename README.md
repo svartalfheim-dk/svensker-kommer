@@ -31,6 +31,18 @@ Kong Kanel har sendt sine fikaløbere over broen. Vælg en helt og hold stand i 
 
 [Se alle helte](docs/spilguide.md#vælg-en-helt) · [Sammenlign forsvar og priser](docs/spilguide.md#tolv-slags-forsvar) · [Find genvejene](docs/spilguide.md#betjening)
 
+## Hvad gør den kringle?
+
+Prøv **Pause → Missioner → Bagerens sidste chance**. Ved H.C. Andersens Hus venter en gratis Kronkringle og tre bølger. Tryk på bageren for at se, om bakken er tom, eller om han bare venter på en svensker. Gem Ællingeflokken, til Fladpakken åbner.
+
+[![Dalahesten i leksikonet med figur, replik og forslag til forsvar](docs/billeder/leksikon.jpg)](docs/spilguide.md#leksikon)
+
+Åbn **Pause → Leksikon** eller tryk **X**. Drej alle 11 svenskere, hør dem tale, og se hvem der kan stoppe dem. Du får et **Mødt** på kortet, første gang en figur kommer ind på banen.
+
+> Svenskerne kan ikke modstå en dansk pølse med ristede løg. Kongen har madpakke med.
+
+[Alle seks missioner](docs/spilguide.md#missioner) · [Sådan virker Kronkringlen](docs/spilguide.md#tolv-slags-forsvar) · [Spørgsmål om bygningerne](docs/spilguide.md#bygningsquiz)
+
 ## Danmark rundt
 
 | Kastellet · København | Rubjerg Knude Fyr · Vendsyssel |
@@ -39,6 +51,8 @@ Kong Kanel har sendt sine fikaløbere over broen. Vælg en helt og hold stand i 
 | Hold voldene med to opgraderede møller i sidste bølge, og vind Kong Kanels kanelbolle. | Åbn Bybogen og se, hvor langt fyrets lys kunne nå. |
 
 Alle [17 baner](docs/spilguide.md#danmark-rundt) er åbne fra start. Tryk på skjoldet for at rejse videre. I **Bybogen** forsvinder ruten, og kameraet går tæt på bygningerne. Hvert sted har tre små historier med kilder og en quiz til hver. Der er **51 stempler** at samle.
+
+Slå **Bygningsquiz** til i pausen, hvis du vil have overraskelsesspørgsmål midt i kampen. Svenskerne venter, mens du tænker. Rigtigt giver 20 guld. Forkert eller **Spring over** koster ingenting.
 
 ## Spil på telefon, tablet og computer
 
@@ -64,6 +78,7 @@ npm run dev
 - [Fra bygningsdata til miniaturebyer](docs/udvikling.md#arkitektur-og-kilder) · [SolidCraft-modeller](research/geometri.md)
 - [Spildesign og balance](research/spildesign.md) · [Helte og evner](research/evner.md) · [De svenske replikker](src/replikker.js)
 - [Hvad kan vi lære af Bloons TD 6?](research/tower-defense.md) · [527 simulerede spil](tools/boelgeproeve.mjs)
+- [Leksikon, missioner og balanceprøver](research/leksikon-og-missioner.md)
 - [Lange spil og sværhedsgrader](research/felttog-plan.md) · [Balancetest på 17 baner](research/felttog-proever.md) · [Spilstemmer](research/stemmer.md)
 - [Musik og lydeffekter](research/lyd.md) · [Test og udvikling](docs/udvikling.md) · [Projektets wiki](openwiki/quickstart.md)
 

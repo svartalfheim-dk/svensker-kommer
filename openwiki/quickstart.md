@@ -5,7 +5,7 @@ description: Begynd med øvebanen, lær at bygge under bølgens pause, og gå vi
 tags: [quickstart, denmark, tower-defense]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-15T23:34:25.013Z
+    at: 2026-12-16T06:32:25.772Z
 sources:
   - id: openwiki-source-06fcc74a77d8f3c58a207e2f
     resource: repo://docs/spilguide.md
@@ -19,6 +19,8 @@ sources:
     resource: repo://research/lyd.md
   - id: openwiki-source-b599c75cc50874dab9fc7073
     resource: repo://research/spildesign.md
+  - id: openwiki-source-b7cf32026f92c22fe884c5ac
+    resource: repo://src/abilities.js
   - id: openwiki-source-41821216e13f4680c1613489
     resource: repo://src/army.js
   - id: openwiki-source-22f83320e9e1f59e596cde64
@@ -37,10 +39,16 @@ sources:
     resource: repo://src/gade.js
   - id: openwiki-source-945324d469a9bd5bdcf56094
     resource: repo://src/game.js
+  - id: openwiki-source-02e4578e0542d3da73a3885d
+    resource: repo://src/leksikon.js
   - id: openwiki-source-d108f687449b962ddcdaeba8
     resource: repo://src/main.js
+  - id: openwiki-source-391d0ffe412bd8b78033e955
+    resource: repo://src/missioner.js
   - id: openwiki-source-8634fadd8036282804bce28c
     resource: repo://src/mixer.js
+  - id: openwiki-source-6a60e6743dca757d70be07f8
+    resource: repo://src/portraet.js
   - id: openwiki-source-30ce55a69e666c089fae1867
     resource: repo://src/practice.js
   - id: openwiki-source-caa3fdb5e9a561a0df6032be
@@ -61,13 +69,15 @@ sources:
     resource: repo://tests/evner.test.js
   - id: openwiki-source-30439285b3a14270a42fa27d
     resource: repo://tests/felttog.test.js
+  - id: openwiki-source-913f6c7be47b45004b701979
+    resource: repo://tests/leksikon.test.js
   - id: openwiki-source-522bdb7681740c200ac9c44d
     resource: repo://tools/build-menu.mjs
   - id: openwiki-source-c49672d6172a61529c9775d7
     resource: repo://tools/practice.mjs
   - id: openwiki-source-da38d7a15473edf5bbb0a3db
     resource: repo://tools/skills.mjs
-generated: { by: "codex", at: "2026-12-15T23:34:25.013Z" }
+generated: { by: "codex", at: "2026-12-16T06:32:25.772Z" }
 ---
 
 # Find rundt i Svenskerne Kommer!
@@ -110,6 +120,12 @@ Placér din helt for at åbne første bølge. I bølgeoversigten er prisen i liv
 
 I de lange kampe viser bølgetallet også næste bølge. Ved bølge 5 hjælper Livgarden stadig mod de hurtige løbere, men Knækbrødsvagten går fri. Vælg fx Ørsteds lyn. Stop den sidste konge for at vinde. Vælg så **Frit spil** for at fortsætte med samme forsvar.
 
+## Drej en svensker
+
+Åbn **Pause → Leksikon** eller tryk **X**. Her er alle 11 svenskere fra første spil. Træk i figuren for at dreje den. Tryk på citatet for at høre replikken. Mærket **Mødt** kommer først, når typen går ind på en bane. Tryk på **Slå op** i bølgeoversigten for at se et modtræk.
+
+Prøv **Pause → Missioner → Bagerens sidste chance** ved H.C. Andersens Hus. Tryk på Kronkringlen og se, om bakken er tom. Hvis du vil prøve et spørgsmål om stedet midt i en bølge, så slå **Bygningsquiz** til. [Se hvad et rigtigt svar giver](danmark/bybogen.md).
+
 ## Hør musikken
 
 Tryk på **Byg forsvar**, åbn **Pause** og tryk **Lyt**. Her kan du justere styrken på musik, effekter og stemmer hver for sig. Vælg **Hør kampråb** på et heltekort, eller tryk på en svensk replik i bølgeoversigten. Prøv at lytte før og efter start på bølge 5. Der kommer ekstra horn og rytme i kampen. [Lytteguiden](../research/lyd.md) viser, hvor de gratis optagelser kommer fra.
@@ -127,6 +143,8 @@ Efter et nederlag kan du vælge **Prøv bølgen igen**. Det fører dig tilbage t
 Københavnerrejsen gemmes særskilt og følger med i en spilkopi. Lukker du under en bølge, begynder den bølge forfra. Efter en sejr på Christiansborg eller Amalienborg er næste stop allerede gemt.
 
 Ved baneskift bliver den aktuelle kamp i fanen. Ved genindlæsning henter spillet en gemt opstilling med helteplads, erfaring og valgte tårnforbedringer. Hvis dit gamle spil mangler en helteplads, skal du vælge en fri flade inden næste bølge. Hvis du lukkede midt i en bølge, begynder den på ny med de køb og den saldo, du havde ved bølgens start. Hvert sted har et gemt spil pr. sværhedsgrad. I de lange spil kan du efter genåbning fortsætte fra en sejr i frit spil eller prøve en tabt bølge igen fra før indkøbene. Stjerner, stempler, kanelboller, tempo og lydvalg bliver i browserens lokale lager, hvis browseren tillader det. [Gemmekoden](../src/progress.js) afviser bl.a. forkerte banenavne, ugyldige koordinater og overlap på nye felter.
+
+Alle seks missioner har deres egne gemte hold og fremskridt. Spilkopier tager også quizsvar, gennemførte missioner og de mødte svenskere med.
 
 ## Hvad vil du undersøge?
 

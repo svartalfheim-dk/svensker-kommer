@@ -91,6 +91,14 @@ Kør `node cad/felttog.mjs` med SolidCraft CLI og dernæst `node cad/felttog-kor
 
 ## Kontrol
 
+De følgende prøver bruger udviklingsserveren fra `npm run dev`. Se [prøver og resultater](../research/leksikon-og-missioner.md#resultater-og-begrænsninger).
+
+- `node tools/forklaring.mjs` tester alle tolv kort med mus og berøring, pladsvalg, bagetid og opgraderinger.
+- `node tools/leksikon.mjs` drejer en spilfigur, afprøver alle kapitler, søger i kortene, følger genvejene fra tårn og næste bølge og afprøver holdskift i Aarhus. Brug `WEBKIT=1` for WebKit.
+- `node tools/missioner.mjs` gennemfører Bagerens sidste chance i browseren uden quizguld og prøver en mission med et gemt quizsvar bagefter. `node tools/rejse.mjs` tjekker den eksisterende Københavnerrejse.
+- `node tools/quiz.mjs` tester automatisk pause og genoptagelse i oversigt og Gadeblik. `node tools/quiz-balance.mjs` sammenligner 119 par spil på Svær.
+
+
 - [Regler og bølger](../src/felttog.js) styrer de lange spil. [Balancetesten](../research/felttog-proever.md) viser resultater og kommandoer. Start udviklingsserveren og kør `node tools/felttog-browser.mjs` for at teste et helt forløb til bølge 81, nederlag og genstart.
 - `node tools/stemmer.mjs` afkoder de 220 replikker i Chromium og prøver synlige afspilningsknapper. Brug `WEBKIT=1` for WebKit. [Rollelisten](../research/stemmer.md) beskriver lydpakken.
 

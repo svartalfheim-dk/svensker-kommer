@@ -2,7 +2,7 @@
 
 [Spil Svenskerne Kommer!](https://svenskerne-kommer.svartalfheim.dk/) · [Tilbage til forsiden](../README.md)
 
-[Øvebanen](#lær-at-spille-på-øvebanen) · [Baner](#danmark-rundt) · [Forsvar](#tolv-slags-forsvar) · [Helte](#vælg-en-helt) · [Betjening](#betjening) · [Webapp](#spil-fra-hjemmeskærmen) · [Gemte spil](#tag-dit-spil-med-dig)
+[Øvebanen](#lær-at-spille-på-øvebanen) · [Missioner](#missioner) · [Leksikon](#leksikon) · [Bygningsquiz](#bygningsquiz) · [Baner](#danmark-rundt) · [Forsvar](#tolv-slags-forsvar) · [Helte](#vælg-en-helt) · [Betjening](#betjening) · [Webapp](#spil-fra-hjemmeskærmen) · [Gemte spil](#tag-dit-spil-med-dig)
 
 ## Lær at spille på øvebanen
 
@@ -40,7 +40,19 @@ Hver tiende bølge i de lange spil kommer Kong Kanel. Han går forbi Pølsevogne
 
 Efter en lang sejr kan du vælge **Frit spil** med samme opstilling, guld og resterende liv. Presset stiger videre, og rekorden viser antal klarede bølger. Du kan lukke spillet på sejrsskærmen og fortsætte senere. Efter et nederlag i et langt spil kan du genåbne det ved begyndelsen af den tabte bølge før indkøb.
 
+## Leksikon
+
+Åbn **Pause → Leksikon** eller brug **X**. I de seks kapitler kan du søge blandt svenskere, forsvar, helte, steder, missioner og spilleregler. Under **Steder** kan du læse alle historier med kilder, også før du spiller banen. På din aktuelle bane kan du åbne det tilhørende nærbillede direkte i Bybogen.
+
+![Den røde Dalahest kan drejes og fortæller, at den faktisk er lavet af træ](billeder/leksikon.jpg)
+
+Alle 11 svenske typer er synlige fra start. Træk i figuren eller tryk på pilene for at dreje den. Tryk på replikken for at høre den. **Mødt** kommer først, når typen går ind på en bane, også på øvebanen. Ældre spil har ingen oplysninger om tidligere møder.
+
+Tryk på bølgetallet og vælg **Slå op** på et portræt. Ved siden af kendetegn og modtræk står antallet i optoget, prisen i liv ved passage og livspoint ved ankomst. Ekstra Fikaløbere fra åbnede Fladpakker tæller med på vejen. Tryk på et foreslået forsvar for at læse om det. **Tilbage** fører dig til samme opslag eller den samme bølgeoversigt.
+
 ## Byg i ro og mag
+
+På en trykskærm kan du vælge **Læs kort** i byggemenuen. Tryk på et eller flere forsvar, og vælg **Til køb**, når du er klar til at bygge. Har du valgt en plads, beholder du den. Med mus kan du pege på kortene. På et placeret tårn åbner **Leksikon** hele forklaringen uden at flytte kameraet.
 
 Bølgen holder automatisk pause, når du åbner byggemenuen, vælger et kort med 1–9, I, J eller L, vælger en fri flade eller åbner en helt eller et tårn. Fjenderne og tiden på aktive evner står stille. Du kan læse om en opgradering og købe den, mens panelet er åbent. Byg, luk panelet, brug den grønne pil eller tryk Esc for at fortsætte med samme fart. Musikken følger pausen.
 
@@ -73,9 +85,22 @@ Tryk på **Sidste bølge** efter et gennembrud. Procenten viser, hvor langt ad r
 
 Vælg **Veteran** i pausen på Christiansborg eller Kastellet. I pausen mellem optogene kan du kalde den næste gruppe frem og tjene guld. Du beholder kun de evner, du har tilbage i bølgen. Valget gælder den aktuelle bane i fanen.
 
-Vælg **Københavnerrejsen** i pausemenuen. Vælg fire forsvar og én helt, og gennemfør Christiansborg, Amalienborg og Kastellet. Du får nye liv og nyt guld på hver bane. Spillet gemmer rejsen lokalt på enheden. Lukker du spillet under rejsen, åbner det på samme bane igen. En igangværende bølge starter forfra. Efter en sejr er næste stop allerede gemt. Efter et nederlag kan du prøve igen fra før bølgens indkøb.
+## Missioner
 
-Vælg **Gem og gå tilbage til min bane** for at spille videre i den almindelige kampagne. Åbn **Pause → Københavnerrejsen → Fortsæt rejsen**, når du vil tilbage. Du kan have én gemt rejse ad gangen. Når du vinder på Kastellet, er rejsen slut. Rejsen følger også med, når du eksporterer en spilkopi.
+Vælg **Missioner** i pausen eller på Danmarkskortet. Se rute, startguld, hold og særlige regler, før du begynder. Tryk på banens navn undervejs for at se målet igen. Efter et stop kan du se en detalje i Bybogen eller gå direkte videre.
+
+| Mission | Bølger | Det særlige ved den |
+| --- | --- | --- |
+| Bagerens sidste chance | 3 | En gratis Kronkringle står ved H.C. Andersens Hus. Stop Fladpakken og begge løbere i den. Gem Andersens ællinger, til pakken åbner. |
+| Den store skitur | 3 | Gefion har ét liv ved Rubjerg Knude Fyr. Vælg mellem Dybbøl Mølle og Pølsevognen. Sælg for at skifte. |
+| Klokken slår | 5 | Lad Carl Nielsen og Rådhusklokken holde tempoet i Aarhus. Du har plads til tre angribende tårne og én klokke. |
+| Københavnerrejsen | 3 × 10 | Hold Christiansborg, Amalienborg og Kastellet med én helt og fire slags forsvar. |
+| På tværs af Jylland | 3 × 10 | Rejs fra Ribe Domkirke via Jelling til Aarhus Rådhus. Før sidste stop må du bytte ét af dine fire forsvar. |
+| Fra eventyr til ringborg | 3 × 10 | Tag Andersen og fire forsvar fra hans hus i Odense over Storebælt til Trelleborg. Pas på lyskranse og flade pakker. |
+
+Ved hvert stop får du nye liv og nyt guld. I Jylland og på Andersens rejse falder beløbet mellem bølgerne fra 90 guld til 65 og til sidst 45. Dusørerne kommer oveni.
+
+Hver mission gemmes for sig. Brug **Gem og gå tilbage til min bane** for at fortsætte din almindelige kamp. Vælg fx **Pause → Missioner → Københavnerrejsen → Fortsæt rejsen** for at vende tilbage. En igangværende bølge starter forfra efter genåbning. Efter sejr er næste stop allerede gemt. Efter nederlag kan du prøve igen fra før bølgens indkøb. Gennemførte missioner får mærket **Klaret**.
 
 ## Danmark rundt
 
@@ -103,7 +128,9 @@ Hvert sted har sin egen frivillige udfordring. Tryk på kanelbollen ved zoomknap
 | Dybbøl Mølle | 125 | Skubber grupper tilbage. Kong Kanel bliver stående |
 | Grisetåodde Fyr | 150 | Lyser gennem op til fire på række. Stil fyret for enden af en lige strækning |
 | Pølsevognen | 75 | De to hurtigste stiller sig i kø i 0,7 sekund. De skal vente fire sekunder før næste køb |
-| Kronkringlen | 100 | Bager hvert 1,6 sekund, gemmer op til fire kringler og sender dem ud i hurtige ryk |
+| Kronkringlen | 100 | Hver kringle tager 45 livspoint fra ét mål. Bageren har to ved bølgestart og bager én hvert 1,6 sekund, til bakken har fire. |
+
+**Kronkringlen ved sidste sving** kan fylde bakken, før de første svenskere kommer. Fire hurtige kast giver op til 180 i grundskade. Tårnets panel viser, om bageren mangler kringler eller venter på et mål. På niveau 2 tager en kringle 84 livspoint, på niveau 3 tager den 138. **Natbagning** giver plads til seks. **Søndagsåbent** beholder plads til fire og lader dig fylde bakken straks, mens de fire forreste i cirklen mister 90 livspoint hver. Gem det ene tryk til en tom bakke og en tæt kø.
 
 Tryk på Livgarden, Tivolikanonen, Ørsteds lyn, Solvognen, Jellingstenen, Grisetåodde Fyr eller Kronkringlen for at skifte mellem den forreste, den stærkeste og den hurtigste svensker. Den stærkeste er den med flest livspoint lige nu.
 
@@ -145,12 +172,20 @@ Alle evner er opfundet til spillet. Tabellen viser den første aktive evne. [Her
 
 Åbn **Bybogen** for at sætte kampen på pause og se byen uden spillets vej og byggepladser. Hver af de 17 baner rummer tre små fortællinger med et nærbillede, en faglig kilde og en quiz. Du kan prøve igen, indtil du får et stempel. Spørgsmålene påvirker hverken økonomi eller liv. Tryk på **Danmark rundt** for at rejse direkte til en anden bygning. De 51 stempler kan samles uafhængigt af kampene.
 
+## Bygningsquiz
+
+Slå **Bygningsquiz** til under **Sværhedsgrad**, før en mission eller i pausen. Den er slået fra første gang, og dit valg huskes. Spørgsmålet handler om stedet, hvor du spiller. Spillet og musikken venter uden tidsfrist, også i Gadeblik.
+
+Vælg et af tre svar eller **Spring over**. Du får **20 guld** for et rigtigt svar. Et forkert svar eller en overspringelse koster hverken liv, guld eller stjerner. Bagefter kan du læse forklaringen og se kilden. Tryk på **Fortsæt kampen** for at vende tilbage i samme tempo.
+
+Du kan få ét spørgsmål i Hurtig og ét pr. stop på en mission. I de lange spil kan du få op til tre forskellige spørgsmål, inklusive frit spil. Øvebanen har ingen kampquiz. Et svar tæller kun én gang ved genåbning, nyt forsøg og flytning med en spilkopi.
+
 ## Betjening
 
 | Handling | Mus, tastatur og berøring |
 | --- | --- |
 | Vælg forsvar | Byg forsvar eller T åbner og lukker menuen. Vælg direkte med 1–9, I, J og L. Esc afbryder. |
-| Danmarkskort, helte, Bybogen og udfordring | K, H, B og O |
+| Danmarkskort, helte, Bybogen, leksikon og udfordring | K, H, B, X og O |
 | Placér helt, start bølge eller brug heltens første evne | Rød eller blå knap, eller mellemrum |
 | Heltens områdeevne på niveau 3 | E eller knappen med heltens portræt |
 | Første aktive tårnevne | R eller den ønskede knap med den aktive evne |
@@ -184,7 +219,7 @@ Spillet leder efter opdateringer ved åbning, når du vender tilbage, når forbi
 
 ## Tag dit spil med dig
 
-Spillet gemmer lokalt på enheden. Det husker din seneste bane, opstilling, helt, opgraderinger, guld, liv, stjerner, stempler, kanelboller, tempo og lydvalg. Lukker du midt i en bølge, fortsætter du fra bølgens begyndelse.
+Spillet gemmer lokalt på enheden. Det husker din seneste bane, opstilling, helt, opgraderinger, guld, liv, stjerner, stempler, kanelboller, missioner, mødte svenskere, kampquizzer, tempo og lydvalg. Lukker du midt i en bølge, fortsætter du fra bølgens begyndelse.
 
 Safari og hjemmeskærmsappen kan have hvert sit lager. Brug også disse trin, hvis du skifter enhed eller vil sikre dine fremskridt, før du sletter browserdata.
 

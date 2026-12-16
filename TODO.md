@@ -2,6 +2,18 @@
 
 Se [målingerne fra 14. december](research/optog.md). Se [research og forsøgsresultater](research/tower-defense.md) og [testprogrammet](tools/boelgeproeve.mjs).
 
+## Lær spillet og Danmark at kende
+
+[Åbn arbejdsplanen med tekstforslag, alle 11 svenskere, missioner og prøveforløb](research/leksikon-og-missioner.md). Se også [resultater og begrænsninger](research/leksikon-og-missioner.md#resultater-og-begrænsninger).
+
+- [x] **1. Forklar forsvarene.** Start med Kronkringlen. Vis hvad én kringle gør, hvorfor bageren venter, og hvor den står godt. Gennemgå alle 12 forsvar, heltenes evner og hjælpen før og efter køb.
+- [x] **Giv kortene et glimt i øjet.** Lad Pølsevognen lokke med ristede løg, og giv hver figur en kort bemærkning, der passer til dens rolle. Hold tal og spilleregler lette at finde.
+- [x] **2. Saml leksikonet.** Vis alle 11 svenskere fra første spil, og markér dem, spilleren faktisk har mødt. Forbind billeder, replikker, modtræk, forsvar, helte, bygninger, spilleregler og missioner.
+- [x] **3. Tilbyd en bygningsquiz.** Når spilleren har slået den til, dukker et overraskelsesspørgsmål op midt i en bølge og sætter automatisk kampen på pause. Rigtigt svar giver ekstra guld. Forkert svar eller spring over koster ingenting.
+- [x] **4. Udvid Københavnerrejsen med flere missioner.** Lav både rejser med et fast hold og korte udfordringer med egne regler. Bevar spillerens nuværende rejse og gem fremskridt for hver mission.
+- [x] **5. Prøvespil og justér.** Kontrollér quiz med og uden belønning, sværhedsgrad, genoptagelse og betjening i browseren ved flere skærmstørrelser.
+- [ ] Lad nye spillere forklare Kronkringlen og afprøve missionerne uden vejledning. Gentag på fysiske telefoner og tablets.
+
 ## Første bølge
 
 Første gennemgang er afprøvet i Chromium med mus og simuleret berøring. Vejmarkering, startvejledning og forskudte rækker er på plads. Test med nye spillere og fysiske enheder mangler.

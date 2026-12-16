@@ -5,7 +5,7 @@ description: Saml og afprøv spillets geometri, regler, brugerflade og lyd i bro
 tags: [solidcraft, webgl, build, testing]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-15T23:34:25.013Z
+    at: 2026-12-16T06:32:25.772Z
 sources:
   - id: openwiki-source-cbb06d97ba6060270bf5d3dc
     resource: repo://cad/enheder.mjs
@@ -65,12 +65,16 @@ sources:
     resource: repo://tools/geometry.mjs
   - id: openwiki-source-2a1353e915e65b85f7fadd4e
     resource: repo://tools/lydspor.mjs
+  - id: openwiki-source-476977198447a8575ce6ffc0
+    resource: repo://tools/missioner.mjs
   - id: openwiki-source-f9cda9b7f7cf13be53f3bf58
     resource: repo://tools/optog-browser.mjs
   - id: openwiki-source-c49672d6172a61529c9775d7
     resource: repo://tools/practice.mjs
   - id: openwiki-source-d2dd4476d6c710a7f63a7a9a
     resource: repo://tools/pwa.mjs
+  - id: openwiki-source-5e4ade7c5fbce05a0b9b77f6
+    resource: repo://tools/quiz-balance.mjs
   - id: openwiki-source-bbec25c7e272162253fb16b9
     resource: repo://tools/scenes.mjs
   - id: openwiki-source-da38d7a15473edf5bbb0a3db
@@ -79,7 +83,7 @@ sources:
     resource: repo://tools/soundcheck.mjs
   - id: openwiki-source-befde9ab9e00284521b2781d
     resource: repo://tools/stemmer.mjs
-generated: { by: "codex", at: "2026-12-15T23:34:25.013Z" }
+generated: { by: "codex", at: "2026-12-16T06:32:25.772Z" }
 ---
 
 # Fra SolidCraft til en afprøvet browserfil
@@ -118,6 +122,10 @@ Geometrien er kontrolleret til visning i en miniatureverden. De farvede legemer 
 Med udviklingsserveren kørende kan du bruge `node tools/optog-browser.mjs` til at afprøve rejsevalg, veteranbonus, genforsøg og kongens fikavarsel i Chromium.
 
 [SolidCraft-modellerne til de lange kampe](../../cad/felttog.mjs) omfatter tre forsvar, bagværk og tilbehør til de seks nye figurer. Se [mål og lukkede legemer](../../docs/udvikling.md#modeller-til-de-lange-kampe).
+
+## Prøv leksikonet, missionerne og kampquizzen
+
+Start udviklingsserveren og kør `node tools/leksikon.mjs`, `node tools/missioner.mjs` og `node tools/quiz.mjs`. De prøver opslag fra en kamp, holdskift, bagerens tre bølger og quiz midt i Gadeblik. Se også [balancetesten med 119 par spil](../../research/leksikon-og-missioner.md#resultater-og-begrænsninger).
 
 ## Vælg den relevante prøve
 

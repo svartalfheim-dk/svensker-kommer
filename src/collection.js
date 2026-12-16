@@ -3,6 +3,7 @@ import {maps,powers,heroSkills} from './game.js'
 import {tour,numberFor} from './tour.js'
 import {steder} from './steder.js'
 import {svg} from './icons.js'
+import {heroText,powerScope,pulseText} from './forklaring.js'
 
 export const icon=i=>`<span aria-hidden="true" class="art new a${i}"></span>`
 export const portrait=i=>i<4?icon(i):`<span aria-hidden="true" class="art heroes-art a${i-4}"></span>`
@@ -31,11 +32,13 @@ export class Collection{
     b.title='Se bygningerne på tæt hold og saml stempler (B)'
     const hero=document.getElementById('hero')
     hero.innerHTML=portrait(g.hero)+`<span><small>${g.heroPad<0?(g.canChoose?'Vælg helt':'Din helt'):'Niveau '+g.heroRank+(g.heroRank<3&&g.state==='ready'?' · Træn':'')}</small><b>${person.navn}</b></span>`
-    hero.setAttribute('aria-label',person.navn+(g.heroPad<0?' · Vælg helt':' · Se evner og træning'))
+    hero.setAttribute('aria-label',person.navn+(g.heroPad<0?(g.canChoose?' · Vælg helt':' · Placér helt'):' · Se evner og træning'))
     hero.title=person.navn+' · '+g.power.describe(g.heroRank-1)+' (H)'
   }
   heroMenu(){
     const g=this.game,n=this.choice??g.hero,h=helte[n],p=powers[n],s=heroSkills[n]
+    const {tip,joke}=heroText(n)
+    const rank=g.canChoose||g.hero===n?g.heroRank:1
     return `<small>${g.map.name} · ${g.canChoose?'Før første bølge':'Valgt for denne bane'}</small>
       <h2>${g.canChoose?'Vælg din helt':'Danske helte'}</h2>
       <div class="lineup" aria-label="Alle helte">${helte.map((a,i)=>`<button title="${a.navn} · ${powers[i].role}" aria-label="${a.navn}" data-person="${i}" aria-pressed="${n===i}">
@@ -44,16 +47,20 @@ export class Collection{
       <div class="story">
         <section><small>${h.art} · ${h.tid}</small><h3>${h.navn}</h3>
         <p>${h.tekst}</p>${source(h.url,h.kilde)}
-        <button class="voice-demo" data-voice="${n}">${svg('sound')} Hør kampråb</button></section>
+        <button class="voice-demo" data-voice="${n}">${svg('sound')} Hør kampråb</button>
+        <p class="hero-joke">${joke}</p></section>
         <section class="skill-preview">
-          <div><small>1 · Aktiv</small><b>${p.name}</b> ${p.describe(0)}</div>
-          <div><small>2 · Fast</small><b>${s.passive}</b> ${s.passiveDesc}</div>
-          <div><small>3 · Område</small><b>${s.burst}</b> ${s.burstDesc}</div>
+          <div><small>Automatisk puls · Niveau ${rank}</small>${pulseText(n,rank)}</div>
+          <div><small>1 · Blå knap</small><b>${p.name}</b> ${powerScope[n]}. ${p.describe(rank-1)}</div>
+          <div><small>2 · Fast bonus</small><b>${s.passive}</b> ${s.passiveDesc}</div>
+          <div><small>3 · Områdeevne</small><b>${s.burst}</b> ${s.burstDesc}</div>
+          <div class="hero-advice"><b>Prøv selv</b> ${tip}</div>
         </section>
       </div>
       ${g.canChoose?`<button class="menurow buy" data-pick="${n}">${g.heroPad<0?'Placér':'Spil med'} ${h.navn} ${svg('play')}</button>`:
         `<button class="menurow buy" data-page="close">Fortsæt med ${helte[g.hero].navn}</button>`}
-      <p class="tiny">${g.canChoose?'Vælg en plads ved vejen. Pulsen rammer automatisk. Træn med guld, eller få 1 erfaring pr. bølge.':'Du kan vælge en ny helt, når du starter en ny runde.'}</p>`
+      <p class="tiny">Brug den blå knap og områdeevnen én gang hver pr. bølge.
+        ${g.canChoose?'Træn med guld, eller få 1 erfaring pr. bølge.':'Du kan vælge en ny helt, når du starter en ny runde.'}</p>`
   }
   atlas(){
     return `<small>Bybogen · ${this.app.seals.size}/${steder.length*3} stempler</small>
@@ -79,10 +86,10 @@ export class Collection{
              ${done?`<div class="seal">${icon(7)}<strong>${this.count()===3?'Alle tre stempler i hus!':'Du fik et stempel!'}</strong>
              <button data-quiz>Prøv igen</button></div>`:''}
              ${!done?`<button class="menurow buy" data-quiz>Tag quizzen ${svg('play')}</button>`:
-              this.count()===3?`<button class="menurow buy" data-page="maps">Se de andre baner</button>`:
+              this.count()===3?`<button class="menurow buy" data-page="${g.trip?'close':'maps'}">${g.trip?'Tilbage til missionen':'Se de andre baner'}</button>`:
               `<button class="menurow buy" data-next>Find næste stempel</button>`}`}
         </article>
-        <nav><button data-page="atlas">${svg('map')} Danmark rundt</button><button data-page="close">Til spillet ${svg('play')}</button></nav>`
+        <nav>${g.trip?`<button data-page="missions">${svg('map')} Missioner</button>`:`<button data-page="atlas">${svg('map')} Danmark rundt</button>`}<button data-page="close">Til spillet ${svg('play')}</button></nav>`
   }
   begin(){
     if(this.camera)return

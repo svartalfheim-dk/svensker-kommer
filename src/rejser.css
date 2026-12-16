@@ -1,0 +1,85 @@
+[data-toggle-quiz]{
+  width:100%;margin-top:10px;background:#1a304a;border:1px solid #536e88;gap:8px;
+  padding:8px 11px;text-align:left;border-radius:12px
+}
+[data-toggle-quiz] .art{font-size:35px}
+[data-toggle-quiz] b{font:18px Lilita}
+[data-toggle-quiz] span span{display:block;color:#cedff0;font-size:12px;line-height:1.28}
+[data-toggle-quiz] strong{font:16px Lilita;margin-left:auto;border-radius:16px;padding:5px 12px;background:#101e31;color:#c9d6ec}
+[data-toggle-quiz][aria-checked=true]{border-color:#6fe2bf;background:#154445}
+[data-toggle-quiz][aria-checked=true] strong{background:#96efd1;color:#11322b;text-shadow:none}
+#modal.missions{width:min(810px,94vw)}
+#modal.expedition{width:min(630px,94vw)}
+#modal.newJourney{width:min(630px,94vw)}
+#modal.missions h3{text-align:left;font:21px Bree;color:#ffe099;margin:13px 0 8px}
+.trip-grid,.trip-route{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.trip-grid button{display:grid;text-align:left;background:linear-gradient(120deg,#37587e,#1e3657);border:1px solid #536e88;box-shadow:0 3px #0e162a;border-radius:13px;overflow:hidden;grid-template-columns:1fr 30px}
+.trip-grid button:is(:hover,:focus-visible){border-color:var(--gold)}
+.trip-grid .preview{grid-column:span 2;display:flex;align-items:end;justify-content:space-between;width:100%;height:clamp(85px,15vh,143px);position:relative}
+.trip-grid em,.trip-grid .art{margin:6px;position:relative;background-color:#142945;border-radius:50%;font-size:58px;box-shadow:0 0 0 2px var(--gold)}
+.trip-grid em{font:15px Lilita;border-radius:24px;padding:4px 10px;color:#0f3443;background:#98f5ce;box-shadow:none}
+.trip-grid button>span:nth-child(2){padding:11px 0 11px 12px;color:#ffdc84;font-size:13px}
+.trip-grid button b{font:20px/1.1 Lilita;display:block;margin-bottom:3px;color:var(--ivory)}
+.trip-grid svg{width:17px;color:var(--gold)}
+.trip-route{margin-top:14px;display:flex;justify-content:center;gap:6px}
+.trip-route>div{flex:1;background:#17283f;border-radius:10px;overflow:hidden;border:1px solid #59799c}
+.trip-route .here{border-color:var(--gold);color:var(--gold)}
+.trip-route .preview{width:100%;height:88px}
+.trip-route b{font-size:14px;display:block;line-height:1.15;padding:6px;overflow-wrap:anywhere}
+.trip-back{color:var(--gold);font:17px Lilita;min-height:34px;margin:-12px 0 3px}
+#modal:is(.expedition,.newJourney) h2{margin-bottom:5px}
+#modal:is(.expedition,.newJourney) p{font-size:14px;line-height:1.3;margin:10px 0}
+.mission-tip,.trip-brief{background:#15263d;color:#ffe5a7!important;padding:9px 14px;border-radius:12px}
+.captain,.swap label{display:flex;justify-content:center;align-items:center;gap:10px;margin-bottom:9px;font:18px Lilita}
+.captain .art{font-size:42px}
+#captain,.swap select{max-width:70%;font:16px Nunito;background:#0e2037;color:var(--ivory);border:1px solid #6084a5;border-radius:9px;padding:7px}
+.crew-list,#modal #crew{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px auto}
+#modal #crew{grid-template-columns:repeat(3,minmax(0,1fr))}
+.crew-list span:not(.art),#modal #crew label{font-size:13px;background:#14233b;display:flex;gap:5px;line-height:1.15;cursor:pointer;text-align:left;overflow-wrap:anywhere;align-items:center;border-radius:8px;padding:6px}
+#modal #crew label:has(:checked){background:#20555b}
+#modal #crew input{margin:0;flex:none}
+.crew-list .art,#modal #crew .art{font-size:30px}
+#modal.pause{width:min(709px,95vw)}
+#modal.pause .dialog-body{display:block;padding:18px}
+#modal.pause h2{margin:4px 25px 9px}
+.pause-columns{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.pause-columns>div{min-width:0}
+#modal .pause-columns .menurow{min-height:41px;height:auto;padding:6px 9px;line-height:1.2;font-size:15px;margin-top:6px}
+#modal .pause-columns .menurow svg{flex:none}
+#modal .pause-columns .mixer{margin-top:12px}
+.trip-brief{margin:13px 0 3px}
+.trip-brief p{font-size:13px;line-height:1.25;margin:6px 0}
+.shortcuts{display:flex;gap:6px}
+#modal .shortcuts .menurow{color:#fff3cb;background:linear-gradient(#37648e,#27547c);border:1px solid #6494ba;font:19px Lilita}
+@media(max-width:640px){
+ .pause-columns{display:flex;flex-direction:column;gap:0}
+ #modal.pause{width:min(424px,95vw)}
+ #modal.pause .dialog-body,#modal:is(.missions,.newJourney,.expedition,.swap) .dialog-body{padding:16px 12px}
+ #modal.pause h2{font-size:22px}
+ #modal #crew{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #modal #crew label,.crew-list span:not(.art){font-size:12px}
+ #modal #crew .art,.crew-list .art{font-size:25px}
+ .trip-grid{grid-template-columns:1fr;gap:7px}
+ .trip-grid button{grid-template-columns:30% 1fr 25px}
+ .trip-grid button b{font-size:18px}
+ .trip-grid .preview{grid-column:1;align-self:stretch;height:auto;min-height:72px}
+ .trip-grid .art{font-size:38px}
+ .trip-grid em{font-size:12px;position:absolute;top:-3px;right:-3px;padding:2px 6px}
+ .trip-route b{font-size:12px;padding:5px 2px}
+ .trip-back{margin-top:-4px}
+ #modal:is(.missions,.newJourney,.expedition) h2{font-size:24px;margin-bottom:6px}
+ #modal.missions h3{margin:7px 0;font-size:18px}
+}
+.map-shortcuts{display:grid;grid-template-columns:2fr 1fr;gap:8px}
+.map-shortcuts .map-mode span{margin-left:-5px}
+@media(max-width:615px){
+ .map-shortcuts .map-mode span,.map-shortcuts .map-mode[data-page=difficulty] svg{display:none}
+ .map-shortcuts .map-mode{font-size:14px;gap:4px}
+}
+@media(max-width:375px){
+ .captain{gap:5px;font-size:16px}
+ .captain .art{font-size:33px}
+ #captain{min-width:0;max-width:68%}
+ .swap label{flex-direction:column;gap:4px}
+ .swap select{max-width:100%}
+}

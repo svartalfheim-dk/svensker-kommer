@@ -52,7 +52,8 @@ export function campaign(hud){
       ${art(4)}<div><small>Danmark rundt · ${cleared} af ${maps.length} baner vundet</small><h2>Svenskerne Kommer!</h2></div>
       <div class="collection-stats" title="Kanelboller, stjerner og stempler">${fairy(8)} ${app.buns.size}/${maps.length} ${svg('star')} ${score}/${maps.length*3} ${icon(7)} ${app.seals.size}/${maps.length*3}</div>
     </header>
-    ${g.practice?'':'<button class="map-mode" data-page="difficulty">Sværhedsgrad · '+modes[g.mode].name+' · '+modes[g.mode].waves+' bølger '+svg('chevron')+'</button>'}
+    ${g.practice?'':`<div class="map-shortcuts"><button class="map-mode" data-page="difficulty">Sværhedsgrad · ${modes[g.mode].name}<span> · ${modes[g.mode].waves} bølger</span>${svg('chevron')}</button>
+      <button class="map-mode" data-page="missions">${svg('flag')} Missioner</button></div>`}
     <button class="practice-entry" data-page="${g.practice?'close':'practice'}">${art(0)}
       <b>Øvebane</b><span>${g.practice?'Fortsæt øvelsen':'Lær at spille · 3 bølger'}</span>${svg('play')}</button>
     <div class="journey">

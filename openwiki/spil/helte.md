@@ -5,7 +5,7 @@ description: Vælg en af de 13 helte, placér den ved ruten og lås op for en bo
 tags: [heroes, progression, history]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-15T23:34:25.013Z
+    at: 2026-12-16T06:32:25.772Z
 sources:
   - id: openwiki-source-3d18fc8051c6ea9c6575b5fd
     resource: repo://research/evner.md
@@ -21,10 +21,14 @@ sources:
     resource: repo://src/evner.js
   - id: openwiki-source-460c615c58c59b9cb25a0fd9
     resource: repo://src/field.js
+  - id: openwiki-source-bff2462e1e71d99305b18c81
+    resource: repo://src/forklaring.js
   - id: openwiki-source-945324d469a9bd5bdcf56094
     resource: repo://src/game.js
   - id: openwiki-source-1bb3d19311cd1172fc0b5a03
     resource: repo://src/helte.js
+  - id: openwiki-source-02e4578e0542d3da73a3885d
+    resource: repo://src/leksikon.js
   - id: openwiki-source-af19782bf4a623a08a7984d3
     resource: repo://src/placement.js
   - id: openwiki-source-30ce55a69e666c089fae1867
@@ -41,7 +45,7 @@ sources:
     resource: repo://tests/practice.test.js
   - id: openwiki-source-c5905cd6a41500e3a102556d
     resource: repo://tests/udvidelse.test.js
-generated: { by: "codex", at: "2026-12-15T23:34:25.013Z" }
+generated: { by: "codex", at: "2026-12-16T06:32:25.772Z" }
 ---
 
 # Heltene og deres evner
@@ -85,6 +89,8 @@ Den oprindelige blå knap bliver også stærkere.
 | Stjernekort | 6 sekunder | 8 sekunder | 10 sekunder |
 
 En ælling bevæger sig med 35 % af det sædvanlige tempo og modtager 35 % ekstra skade. De svenskere, der kommer efter trylleriet, går fri. Stjernekort giver 50 % ekstra rækkevidde og 35 % ekstra angrebstempo. Det udvider ikke klokkens område. [Regeltestene](../../tests/collection.test.js) dækker varighed, låsning og udvalgte grænsetilfælde.
+
+Under **Pause → Leksikon → Helte** kan du se, hvordan pulsen og den blå knap udvikler sig, og høre helten råbe. Prøv at gemme H.C. Andersens ællinger, til en Fladpakke er åbnet. Så fanger du begge løbere.
 
 ## Hvem giver dig en anden måde at spille på?
 

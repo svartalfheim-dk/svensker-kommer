@@ -5,7 +5,7 @@ description: Hør banens melodi i pausen og find de 41 instrument- og effektklip
 tags: [audio, music, web-audio, performance]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-15T23:34:25.013Z
+    at: 2026-12-16T06:32:25.772Z
 sources:
   - id: openwiki-source-4a06cca645fd77f106b3ba64
     resource: repo://research/lyd.md
@@ -19,6 +19,8 @@ sources:
     resource: repo://src/formation.js
   - id: openwiki-source-677bca0bf1c40c06e51fe737
     resource: repo://src/fx.js
+  - id: openwiki-source-02e4578e0542d3da73a3885d
+    resource: repo://src/leksikon.js
   - id: openwiki-source-d108f687449b962ddcdaeba8
     resource: repo://src/main.js
   - id: openwiki-source-8634fadd8036282804bce28c
@@ -43,7 +45,9 @@ sources:
     resource: repo://tests/replikker.test.js
   - id: openwiki-source-fb6a178e2412a0889bd65e73
     resource: repo://tests/stemmer.test.js
-generated: { by: "codex", at: "2026-12-15T23:34:25.013Z" }
+  - id: openwiki-source-b9efe5e458387dd0e9920f9b
+    resource: repo://tools/quiz.mjs
+generated: { by: "codex", at: "2026-12-16T06:32:25.772Z" }
 ---
 
 # Fire melodier og lyden af en bølge
@@ -80,6 +84,8 @@ En blåfrakke kan udbryde “Kungen tappade en krona!” En anden svarer “Jag 
 Spillet viser højst tre bobler i en bølge, én ad gangen. De har samme læsetid ved alle tre hastigheder. Hvis en figur forsvinder, bliver teksten ved dens sidste position, til boblen toner ud eller næste bølge starter. [Prøverne af replikkerne](../../tests/replikker.test.js) gennemgår de 170 bølger og kontrollerer bl.a. svar, rækkefølge og læsetid.
 
 Hver helt har en selvstændig syntetisk stemme. De 220 replikker er lavet med ElevenLabs Eleven v4. Browseren kan afspille dem offline og gemmer højst tolv afkodede klip ad gangen. Et kampråb får forrang for en svensk replik. [Se roller og lydtags](../../research/stemmer.md).
+
+Under **Pause → Leksikon** kan du høre en svensk replik ved at trykke på citatet. Vælg **Helte** og tryk på **Hør kampråb** for at skifte mellem heltens replikker. Ved en bygningsquiz venter musikken, indtil kampen fortsætter.
 
 ## Fra puls til Ravdrage
 

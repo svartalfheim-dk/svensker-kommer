@@ -1,39 +1,27 @@
 import './handbook.css'
-import {towers,specs,towerFor,towerKeys} from './game.js'
+import {towers,towerFor,towerKeys} from './game.js'
 import {towerSkill} from './evner.js'
 import {towerArt} from './abilities.js'
 import {art} from './icons.js'
-
-const tips=[
-  'Stil garderen midt i et sving. Skift mål til Hurtigst, når fikaløberne kommer.',
-  'Lad Snedronningen bremse de forreste, så resten af flokken når med til braget.',
-  'Stil hende lige før Livgarden. Så får garderen flere skud, mens svenskerne har kolde tæer.',
-  'Sæt tårnet ved et sving, hvor flokken går tæt. En dalahest alene giver ingen spring.',
-  'Find en plads midt mellem flere tårne. Fra et tag rækker klokken 25 % længere.',
-  'Spar de gode sving til andre tårne. Byg før bølgen starter. Seks hele bølger betaler for byggeriet.',
-  'Lad strålen følge Kong Kanel gennem et langt sving. Slip Ravdragen løs, når flokken går tæt.',
-  'Stil stenen lige før Livgarden. Så kan garderen nå at ramme samme rune flere gange.',
-  'Stil møllen lige efter Snedronningen. Så blæser svenskerne tilbage i kulden.',
-  'Se langs vejen fra enden af en bro. Lysstriben går lige gennem det valgte mål.',
-  'Stil vognen ved andre forsvar. De får ekstra tid til at ramme gæsterne i køen.',
-  'Bageren kan nå at fylde bakken, mens gæsterne går hen til sidste sving.'
-]
+import {towerText,finalRankText} from './forklaring.js'
 
 const gold=n=>`<span class="hb-gold">${art(6)}${n} guld</span>`
 
 function entry(g,i){
-  const t=towerFor(g,i),skill=towerSkill(g,i),mint=i===5&&g?.long
-  const tip=mint?'Byg tidligt på en ledig plads. På niveau 1 tager det 30 hele bølger at tjene prisen hjem.':tips[i]
+  const t=towerFor(g,i),skill=towerSkill(g,i)
+  const {summary,tip,joke}=towerText(g,i)
   return `<section class="hb-page" id="hb-page-${i}" role="tabpanel" aria-labelledby="hb-tab-${i}" aria-hidden="${i!==0}" tabindex="${i===0?0:-1}">
     <div class="hb-summary">
       <span class="hb-portrait" style="--shine:${t.color}a3">${towerArt(i)}</span>
       <div><h3>${t.name}</h3><span>${t.role}</span></div>${gold(t.cost)}
     </div>
-    <p>${t.desc.replaceAll(' %',' %')}</p>
+    <p>${summary.replaceAll(' %',' %')}</p>
+    <p class="hb-joke">${joke}</p>
     <p class="hb-tip"><b>Prøv selv</b> ${tip}</p>
-    <h4>Niveau 2 ${gold(specs(i).upgrade)}</h4>
+    <h4>Niveau 2 ${gold(g.specs(i).upgrade)}</h4>
     <p>${skill.second}</p>
-    <h4>Niveau 3 · Vælg én vej ${gold(specs(i,2).upgrade)}</h4>
+    <h4>Niveau 3 · Vælg én vej ${gold(g.specs(i,2).upgrade)}</h4>
+    <p>${finalRankText(g,i)}</p>
     <div class="hb-branches">
       <div><small>Fast bonus</small><h5>${skill.master}</h5><p>${t.max}</p></div>
       <div><small>Aktiv evne</small><h5>${skill.active}</h5><p>${skill.activeDesc}</p></div>

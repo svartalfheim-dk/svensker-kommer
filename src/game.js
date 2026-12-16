@@ -1,6 +1,7 @@
 import {modes,visitors,canHit,debut,longPlan,visitorStats,longBonus} from './felttog.js'
 import {newTowers,newHits,onNewHit,tickBaker,resetBaker} from './nye-forsvar.js'
 import {parade,prepareMarch,marchTick,summon} from './procession.js'
+import {missionFor,missionBuildBlock,missionPlan,failedObjective} from './missioner.js'
 export {heroSkills,towerSkills} from './evner.js'
 import {pressBurst,pressTower,startSkills,endSkills,tickSkills,defeatBonus} from './evner.js'
 import {groundSite,locateGround,claimPad,copyPad} from './placement.js'
@@ -134,6 +135,11 @@ export function pathFor(map){
   return {at,length,line}
 }
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)
+// Brug samme tempo til angreb, bagning og det valgte tårns oplysninger.
+export function attackRate(g,t){
+  const tempo=g.hero===3&&g.buff>0?1.35:1
+  return tempo*(1+t.boost)*(t.roofTempo?1.18:1)*(t.chime>0?2:1)
+}
 export function specs(type,rank=1,roof=false,path=0){
   // Begge grene har samme rækkevidde og grundskade. Den aktive gren bytter
   // det sidste trin i specialet for en evne, der deles af hele tårntypen.
@@ -147,6 +153,16 @@ function makeTower(g,p,type,rank,copy=false){
   if(type===11)resetBaker(tower)
   return tower
 }
+export function arrivalStats(g,type,fragment=false){
+  const final=type==='b'&&(g.long||g.wave===10)
+  let stats=troops[type]
+  if(g.long)stats=visitorStats(g,type,stats,fragment)
+  else if(fragment)stats={...stats,bounty:0}
+  else if(final)stats={...stats,hp:stats.hp*1.35,bounty:stats.bounty*2}
+  const hp=g.long?stats.hp:Math.round(stats.hp*g.map.factor*(1+.102*(g.wave-1)+.0065*(g.wave-1)**2)*(type==='b'&&g.wave===5?.55:1))
+  return {stats,hp}
+}
+
 export class Game {
   constructor(index=0,onEvent=()=>{},mode='quick'){
     this.mode=mode
@@ -246,15 +262,24 @@ export class Game {
     return ''
   }
   price(type){return towers[type].cost-(isAttack(type)?this.discount:0)}
-  planFor(wave){return this.long?longPlan(this,wave):parade(this.index,wave,lineUp(this.index,wave))}
+  get customWaves(){return !!this.trip?.id&&this.trip.id!=='kbh'}
+  planFor(wave){
+    if(this.customWaves)return missionPlan(this.trip,wave)
+    return this.long?longPlan(this,wave):parade(this.index,wave,lineUp(this.index,wave))
+  }
   get plan(){return this.planFor(this.wave)}
   get formation(){return this.plan.name??mønstre[formationFor(this.index,this.wave)]}
   get preview(){return this.plan.queue}
   get newTroop(){
     if(this.long)return Object.keys(debut).find(id=>debut[id]===this.wave)
+    if(this.customWaves){
+      const seen=new Set()
+      for(let n=1;n<this.wave;n++)for(const type of this.planFor(n).queue)seen.add(type)
+      return [...this.preview].find(id=>!seen.has(id))
+    }
     return [...this.preview].find(id=>!waves.slice(0,this.wave-1).some(w=>w.includes(id)))
   }
-  get waveCount(){return this.endless?Infinity:modes[this.mode].waves}
+  get waveCount(){return this.trip?missionFor(this.trip).waves:this.endless?Infinity:modes[this.mode].waves}
   continueEndless(){
     if(!this.long||this.state!=='won'||this.endless)return false
     this.endless=true
@@ -274,7 +299,18 @@ export class Game {
     return true
   }
   get done(){return this.state==='won'||this.state==='lost'}
+  // En gave ved missionsstart har intet købsbeløb. Den må hverken give
+  // salgsguld eller sende købshændelser til banen, som spilleren forlader.
+  giftTower(x,z,type){
+    const i=this.locate(this.site(x,z,type),type)
+    const p=claimPad(this,i,type)
+    if(!p)throw Error('Mangler en ledig plads til missionens forsvar.')
+    p.tower=makeTower(this,p,type,1)
+    this.syncSupport()
+  }
   build(i,type){
+    this.buildBlock=missionBuildBlock(this,type)
+    if(this.buildBlock)return false
     if(this.trip&&!this.trip.types.includes(type))return false
     if(this.long&&type===5&&this.pads.some(q=>q.tower?.type===5))return false
     if(this.done||!Number.isInteger(type)||!towers[type]||this.coins<this.price(type))return false
@@ -321,6 +357,7 @@ export class Game {
     this.pendingSite=null
     startSkills(this)
     this.state='running'
+    this.missionFailure=''
     prepareMarch(this)
     this.spent=0;this.buff=0;this.used=false;this.payout=0
     for(const p of this.pads)if(p.tower?.type===5)p.tower.deposit=p.tower.stats.income
@@ -421,14 +458,15 @@ export class Game {
     }
   }
   spawn(d=0,fragment=false){
-    const type=fragment?'r':this.queue.shift(), final=type==='b'&&(this.long||this.wave===10)
+    const type=fragment?'r':this.queue.shift()
     if(!fragment)this.sent++
-    const stats=this.long?visitorStats(this,type,troops[type],fragment):final?{...troops.b,hp:troops.b.hp*1.35,bounty:troops.b.bounty*2}:troops[type]
-    const hp=this.long?stats.hp:Math.round(stats.hp*this.map.factor*(1+.102*(this.wave-1)+.0065*(this.wave-1)**2)*(type==='b'&&this.wave===5?.55:1))
+    const {stats,hp}=arrivalStats(this,type,fragment)
     const e={id:this.nextId++,type,stats,hp,max:hp,d,slow:0,stop:0,push:0,duck:0,flash:0,mark:0,echo:0,magnet:0,furrow:0,gust:0,sun:0,...this.route.at(d)}
+    if(fragment)e.fragment=true
     if(this.furrows>0&&type!=='b'){e.furrow=4+2*this.heroRank;this.furrows--}
-    if(final)this.boss=e
+    if(type==='b'&&(this.long||this.wave===10))this.boss=e
     this.enemies.push(e)
+    this.onVisitor?.(type)
   }
   strike(p,extra=false){
     const a=p.tower
@@ -526,11 +564,10 @@ export class Game {
         o.wait+=1
       }
     }
-    const tempo=this.hero===3&&this.buff>0?1.35:1
     for(const p of this.pads){
       const t=p.tower
       if(!isAttack(t?.type))continue
-      const rate=tempo*(1+t.boost)*(t.roofTempo?1.18:1)*(t.chime>0?2:1)
+      const rate=attackRate(this,t)
       if(t.chime>0)t.chime=Math.max(0,t.chime-dt)
       if(t.type===11)tickBaker(t,dt,rate)
       if((t.cd-=dt*rate)<=0)this.strike(p)
@@ -557,6 +594,7 @@ export class Game {
         e.loss=Math.min(this.lives,e.loss)
         this.leaks.push({type:e.type,loss:e.loss,cover:e.lastCover})
         this.lives-=e.loss
+        if(this.customWaves&&!this.missionFailure)this.missionFailure=failedObjective(this,e)
         if(e.magnet>0)this.buff=0
         this.event('leak',e)
         return false
@@ -567,7 +605,7 @@ export class Game {
       this.spawn(d,true)
       this.spawn(Math.max(0,d-.7),true)
     }
-    if(!this.lives){this.state='lost';this.finishPower();this.event('end');return}
+    if(!this.lives||this.missionFailure){this.state='lost';this.finishPower();this.event('end');return}
     if(this.remaining)return
     this.finishPower()
     for(const p of this.pads)if(p.tower?.type===6){p.tower.heat=0;p.tower.focus=null}
@@ -584,7 +622,8 @@ export class Game {
     if(this.wave===this.waveCount){this.state='won';this.event('end');return}
     this.state='ready';this.buff=0
     this.wave++
-    const bonus=this.long?longBonus(this.wave):55+this.wave*8
+    const stopBonus=this.trip&&missionFor(this.trip).stopBonus?.[this.trip.stage]
+    const bonus=this.long?longBonus(this.wave):stopBonus??(55+this.wave*8)
     this.coins+=bonus
     this.event('clear',bonus+this.payout)
   }

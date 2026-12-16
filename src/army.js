@@ -8,7 +8,7 @@ import {lines} from './replikker.js'
 
 const classic={s:3,r:4,h:5,v:6,b:7}
 const guests={k:3,c:4,m:5,i:6,l:7,f:8}
-const portrait=id=>id in classic?fairy(classic[id]):felttogArt(guests[id])
+export const enemyArt=id=>id in classic?fairy(classic[id]):felttogArt(guests[id])
 
 function ownAnswer(g,built,id){
   const answers=built.filter(type=>canHit(type,{type:id}))
@@ -18,14 +18,14 @@ function ownAnswer(g,built,id){
 }
 
 function report(g,wave){
-  const plan=g.long?g.planFor(wave):{queue:g.preview,name:g.formation}
+  const plan=g.long||g.customWaves?g.planFor(wave):{queue:g.preview,name:g.formation}
   const final=g.long&&wave===g.waveCount
   const types=[...new Set(plan.queue)]
-  if(!g.long)for(const id of Object.keys(classic))if(!types.includes(id))types.push(id)
+  if(!g.long&&!g.customWaves)for(const id of Object.keys(classic))if(!types.includes(id))types.push(id)
   const built=builtAttacks(g)
   const lead=id=>{
-    if(!g.long)return 0
-    if(id==='b'||debut[id]===wave)return 2
+    if(!g.long&&!g.customWaves)return 0
+    if(id==='b'||g.long&&debut[id]===wave)return 2
     return built.some(t=>canHit(t,{type:id}))?0:1
   }
   types.sort((a,b)=>lead(b)-lead(a))
@@ -34,11 +34,11 @@ function report(g,wave){
     const loss=final&&id==='b'?'Koster alle dine liv ved passage':'Koster '+t.cost+' liv ved passage'
     const text=lines[id][(wave-1+g.index)%lines[id].length]
     return `<div data-foe="${id}" class="enemy ${count?'':'dim'}">
-      ${portrait(id)}<div>
+      <button class="army-lookup" data-lex-foe="${id}" aria-label="Slå ${t.name} op">${enemyArt(id)}<span>Slå op</span></button><div>
         <b>${t.name}</b>
         <span>${loss}</span>
         <p>${advice[id]}</p>
-        ${g.long?ownAnswer(g,built,id):''}
+        ${g.long||g.customWaves?ownAnswer(g,built,id):''}
         <button class="voice-demo" data-quote="${text}" aria-label="Hør ${t.name}">${svg('sound')}<em lang="sv">“${text}”</em></button>
       </div>
       <strong>×${count}</strong>
@@ -46,7 +46,7 @@ function report(g,wave){
   }).join('')
   const details=[]
   if(plan.hint)details.push(plan.hint)
-  if(plan.royal)details.push(final?'Ved halvt liv kalder kongen på fire løbere.':'De fire løbere er talt med.')
+  if(plan.royal)details.push('De fire løbere ved halvt liv er talt med.')
   if(plan.split)details.push(`To optog med ${plan.gap} sekunders mellemrum.`)
   return `<div class="army-summary">
     <h3>${plan.name}</h3>
@@ -63,7 +63,7 @@ function heading(g,wave){
 
 export function army(g){
   const suffix=g.long?' · '+modes[g.mode].name:''
-  const switchable=g.long&&g.wave<g.waveCount
+  const switchable=(g.long||g.customWaves)&&g.wave<g.waveCount
   return `<small>Den svenske hær${suffix}</small>
     <h2>${heading(g,g.wave)}</h2>
     ${switchable?`<div class="army-switch" role="group" aria-label="Vælg bølge">
@@ -72,13 +72,15 @@ export function army(g){
     </div>`:''}
     <section class="army-report" aria-label="Hele bølgen" aria-live="polite" tabindex="0">${report(g,g.wave)}</section>
     ${g.long?'<div class="army-note">Helten kan ramme alle. Tjek rækkevidden på banen.</div>':''}
-    <button class="menurow buy" data-page="close">${svg('play')}Fortsæt</button>`
+    <div class="army-actions"><button class="menurow" data-page="lexicon">${svg('help')}Alle svenskere</button><button class="menurow buy" data-page="close">${svg('play')}Fortsæt</button></div>`
 }
 
-export function wireArmy(g,modal,audio){
+export function wireArmy(g,modal,audio,lookup){
   const buttons=modal.querySelectorAll('.army-switch button')
   const body=modal.querySelector('.army-report')
   body.onclick=e=>{
+    const foe=e.target.closest('[data-lex-foe]')
+    if(foe)return lookup(foe.dataset.lexFoe,Number(modal.querySelector('[data-wave][aria-pressed=true]')?.dataset.wave??g.wave))
     const button=e.target.closest('[data-quote]')
     if(button)audio.previewSpeech(button.dataset.quote)
   }
@@ -88,6 +90,7 @@ export function wireArmy(g,modal,audio){
     for(const button of buttons)button.setAttribute('aria-pressed',String(button===b))
     modal.querySelector('h2').textContent=heading(g,wave)
     body.innerHTML=report(g,wave)
+    for(const button of body.querySelectorAll('.voice-demo'))button.disabled=audio.muted||!audio.levels.speech
     body.scrollTop=0
   }
 }

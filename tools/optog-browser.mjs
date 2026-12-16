@@ -13,7 +13,7 @@ try{
   await page.waitForFunction(()=>window.app)
   await run(()=>{app.load(0,true);app.game.placeHero(2);app.game.build(1,0);app.hud.refresh()})
   await tap('#pause')
-  await menu('journey')
+  await menu('missions');await tap('[data-mission=kbh]')
   await on('#captain').selectOption('2')
   await tap('#crew input[value="1"]')
   assert.ok(await on('#embark').isDisabled())

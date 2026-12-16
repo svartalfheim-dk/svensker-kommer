@@ -17,6 +17,7 @@
 #tools i{display:flex;align-items:center;justify-content:center;flex:none;color:#b1bad1;font:14px Lilita;background:#142239;border-radius:50%;border:1px solid #506486;width:22px;height:22px}
 #tools .learned{color:#faf7e3}
 #tools .learned i{background:#137066;color:white;border:1px solid #68edd1}
+#tools .learned:first-of-type i,#tools #rallyNow{background:linear-gradient(#347eac,#145084);border-color:#9dd6ff}
 #tools .step b{display:block;font:16px/1.2 Lilita;color:#c5d5ef;margin-bottom:1px}
 #tools .learned b,.skill-preview b{color:#ffe499}
 #tools .xp{border-radius:9px;background:#071125;margin:7px 0 5px;overflow:hidden}
@@ -25,6 +26,17 @@
 #tools .hero-controls{display:flex;margin-top:3px}
 #tools .hero-controls button{font-size:14px;padding:8px 0}
 #tools .hero-controls button:hover,#tools #sell:hover{color:#ffdc76}
+#tools .tower-controls{display:flex;align-items:center;margin-top:3px}
+#tools #lex-tower{color:#ffdf91;gap:4px;padding-inline:0}
+#tools #lex-tower svg{width:18px}
+#tools .tower-controls #sell{padding-inline:0}
+#tools .baker-state,#tools .play-tip{padding:7px 10px 8px;background:#0a1a31aa;border-radius:8px;font-size:13px;margin:4px 0 8px}
+#tools .play-tip{border-left:3px solid #ffdc7a}
+#tools .baker-state b{font:17px Lilita;color:#ffe597}
+#tools .baker-state span{display:inline-flex;gap:4px;margin-left:10px}
+#tools .baker-state i{width:12px;height:12px;border-color:#96a5b6}
+#tools .baker-state i.filled{background:#ffbf58;border:2px solid #ffdc85;box-shadow:inset 0 0 0 1px #b66818}
+#tools .baker-state div{margin-top:3px}
 #tools #aim svg{width:16px;height:16px}
 #tools button.upgrade-choice{display:block;color:#e6fff6;font:800 13px/1.26 Nunito;text-align:left;margin:6px 0 0;border-radius:10px;border:1px solid #68cbbe;background:linear-gradient(120deg,#1d716d,#15414a);padding:6px 10px 9px}
 #tools .upgrade-choice>span{display:flex;justify-content:space-between;align-items:center}
@@ -34,7 +46,7 @@
 #tools #specialize,.magic{background:linear-gradient(120deg,#653d98,#382657);border:1px solid #c492f9;border-radius:10px}
 #tools .magic{margin:5px 0}
 #tools .magic svg{width:16px;color:#ffe386}
-#tools .next-rank{color:#98ebcc}
+#tools .next-rank,#tools .next-choice{color:#98ebcc}
 #tools .next-rank:before{content:'Niveau 2 · '}
 #tools button[aria-disabled=true]{filter:none}
 #tools button[aria-disabled=true] .cost{color:#ffaea5}

@@ -5,12 +5,16 @@ description: Vælg mellem faste bonusser og aktive tårnevner. Følg Ravdragen o
 tags: [game-design, economy, simulation]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-15T23:34:25.013Z
+    at: 2026-12-16T06:32:25.772Z
 sources:
+  - id: openwiki-source-06fcc74a77d8f3c58a207e2f
+    resource: repo://docs/spilguide.md
   - id: openwiki-source-3d18fc8051c6ea9c6575b5fd
     resource: repo://research/evner.md
   - id: openwiki-source-b599c75cc50874dab9fc7073
     resource: repo://research/spildesign.md
+  - id: openwiki-source-b7cf32026f92c22fe884c5ac
+    resource: repo://src/abilities.js
   - id: openwiki-source-41821216e13f4680c1613489
     resource: repo://src/army.js
   - id: openwiki-source-22f83320e9e1f59e596cde64
@@ -21,6 +25,8 @@ sources:
     resource: repo://src/felttog.js
   - id: openwiki-source-460c615c58c59b9cb25a0fd9
     resource: repo://src/field.js
+  - id: openwiki-source-bff2462e1e71d99305b18c81
+    resource: repo://src/forklaring.js
   - id: openwiki-source-945324d469a9bd5bdcf56094
     resource: repo://src/game.js
   - id: openwiki-source-523c1cdad73c7d710dbf3450
@@ -51,9 +57,11 @@ sources:
     resource: repo://tools/branches.mjs
   - id: openwiki-source-522bdb7681740c200ac9c44d
     resource: repo://tools/build-menu.mjs
+  - id: openwiki-source-09326379470a3449a6f41aaf
+    resource: repo://tools/forklaring.mjs
   - id: openwiki-source-f003df9e84f32e6129d751a9
     resource: repo://tools/strategies.mjs
-generated: { by: "codex", at: "2026-12-15T23:34:25.013Z" }
+generated: { by: "codex", at: "2026-12-16T06:32:25.772Z" }
 ---
 
 # Tårne, økonomi og balance
@@ -83,7 +91,13 @@ I **Pause → De tolv forsvar** kan du sammenligne alle kortene. Prøv at slå S
 | 9 | Dybbøl Mølle | Vinden puster de tre forreste i området tilbage |
 | I | Grisetåodde Fyr | Gennemlyser op til fire på række |
 | J | Pølsevognen | De to hurtigste stiller sig i kø i 0,7 sekund |
-| L | Kronkringlen | Bager i pauserne og gemmer op til fire kringler |
+| L | Kronkringlen | Starter med to kringler, bager én hvert 1,6 sekund og gemmer op til fire |
+
+## Hvorfor står bageren stille?
+
+Tryk på **Læs kort** i byggemenuen på en telefon. Når du har købt Kronkringlen, kan du trykke på den og se, om bageren venter på et mål eller på næste kringle. Stil den ved sidste sving, så bakken kan fyldes. Fire kast på niveau 1 kan koste én svensker 180 livspoint.
+
+På niveau 3 giver **Natbagning** plads til seks. **Søndagsåbent** lader dig fylde en tom bakke og ramme de fire forreste i cirklen for 90 hver. Prøv den korte mission [Bagerens sidste chance](../../docs/spilguide.md#missioner).
 
 ## Sådan stopper du de nye svenskere
 

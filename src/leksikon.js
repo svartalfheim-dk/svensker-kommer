@@ -1,0 +1,217 @@
+import './leksikon.css'
+import {maps,towers,troops,powers,heroSkills,towerFor,canAim,isAttack} from './game.js'
+import {helte} from './helte.js'
+import {steder} from './steder.js'
+import {towerText,heroText,finalRankText,pulseText,powerScope} from './forklaring.js'
+import {towerSkill} from './evner.js'
+import {debut,canHit} from './felttog.js'
+import {visitors,profiles,quickDebut,waveFacts} from './svenskere.js'
+import {missions} from './missioner.js'
+import {duration,missionBadge,stopMoney} from './expedition.js'
+import {quizGold} from './quiz.js'
+import {lines} from './replikker.js'
+import {enemyArt} from './army.js'
+import {towerArt} from './abilities.js'
+import {portrait,icon} from './collection.js'
+import {svg,art} from './icons.js'
+import {showVisitor} from './portraet.js'
+
+const rules=[
+  ['Første bølge',art(7),'Tryk på Placér helt, og vælg græs eller en gylden plads tæt på vejen. Når helten står der, kan du trykke på Start bølge. Et tryk på bølgetallet viser hele optoget.'],
+  ['Grundskade',towerArt(11),'Det antal livspoint et træf tager før bonusser. En Kronkringle tager 45 på niveau 1. Fire på bakken kan altså koste én svensker 180 livspoint. En rune kan øge skaden.'],
+  ['Immun',enemyArt('i'),'Tårnet kan hverken gøre skade eller bremse den type. En Vasaløber er immun over for Snedronningen. Stil en Pølsevogn ved siden af. Helten kan altid ramme med sin puls.'],
+  ['Målvalg',towerArt(0),'Tryk på tårnet for at vælge. Forrest går efter den nærmeste ved udgangen. Stærkest går efter flest livspoint tilbage. Hurtigst går efter den største grundfart. Det hjælper mod Fikaløbere.'],
+  ['Rækkevidde',art(4),'Cirklen viser, hvor tårnet kan nå. Kig på den markerede del af vejen før køb. En gylden tagplads øger rækkevidden med 25 %. Rådhusklokken styrker kun angribende tårne i cirklen.'],
+  ['Helteevner',portrait(0),'Pulsen virker af sig selv. Brug den blå knap én gang pr. bølge. Helten får 1 erfaring for hver klaret bølge. Ved 3 får du en fast bonus og ved 7 en ekstra knap til en områdeevne. Du kan også købe træning mellem bølgerne.'],
+  ['Tårnevner',towerArt(6),'På niveau 3 vælger du en fast bonus eller en knap, du kan bruge én gang pr. bølge. Alle tårne af samme slags deler ét tryk. Står der Klar, kan evnen bruges nu.'],
+  ['Liv ved passage',art(5),'Når en svensker når udgangen, mister du liv. Skjolde og nogle helteevner kan mindske tabet. I finalen på Let, Mellem og Svær koster Kong Kanel alle dine resterende liv.'],
+  ['Optog og bølger',enemyArt('b'),'En bølge kan være delt i to optog. Bølgens evner gælder for begge tilsammen. På Let, Mellem og Svær kommer kongen hver tiende bølge. Når du har vundet, kan du gå videre i frit spil.'],
+  ['Bygningsquiz',icon(6),`Slå quizzen til i pausen eller før start. Kampen venter, mens du svarer. Rigtigt giver ${quizGold} guld. Forkert og Spring over koster ingenting. Bybogens øvespørgsmål giver stempler. Læs alle historierne under Steder.`],
+  ['Gemte spil',icon(7),'Hver bane, sværhedsgrad og mission huskes lokalt. Lukker du midt i en bølge, starter den bølge forfra med opstillingen fra starten. Dine quizsvar følger med. Under Pause → App og gemte spil kan du flytte en kopi til en anden enhed.']
+]
+const ruleLinks=[['heroes',0],['towers',11],['foes','i'],['foes','r'],['towers',4],['heroes',1],['towers',6],['foes','b'],['foes','b']]
+const titles={foes:'Svenskere',towers:'Forsvar',heroes:'Helte',sites:'Steder',trips:'Missioner',rules:'Spilleregler'}
+const source=c=>`<a href="${c.url}" target="_blank" rel="noopener noreferrer">${c.kilde} ↗</a>`
+const text=(label,body)=>`<h4>${label}</h4><p>${body}</p>`
+const aside=s=>`<blockquote>${s}</blockquote>`
+const audioButton=(audio,line,label)=>`<button class="voice-demo" data-speech="${line}" ${audio.muted||!audio.levels.speech?'disabled title="Slå stemmer til i pausen"':''}>${svg('sound')}${label}</button>`
+const nameBreaks=s=>s.replace('Midsommerdanser','Midsommer&shy;danser').replace('Knækbrødsvagt','Knækbrøds&shy;vagt').replace('Storebæltsforbindelsen','Storebælts&shy;forbindelsen').replace('Jellingmonumenterne','Jelling&shy;monumenterne')
+const row=(id,name,image,note='',find='')=>({id:String(id),name,image,note,find:(name+' '+find).toLowerCase()})
+function index(app){
+  return {
+    foes:visitors.map(id=>row(id,troops[id].name,enemyArt(id),app.met.has(id)?'✓ Mødt':'',profiles[id][0])),
+    towers:towers.map((t,i)=>row(i,t.name,towerArt(i),'',t.role+' '+towerText(app.game,i).summary)),
+    heroes:helte.map((person,i)=>row(i,person.navn,portrait(i),'',person.art+' '+powers[i].name)),
+    sites:maps.map((m,i)=>row(i,m.name,`<span class="preview m${i}"></span>`,'',steder[i].kort.map(c=>c.titel).join(' '))),
+    trips:Object.entries(missions).map(([id,m])=>row(id,m.name,missionBadge(id),app.completed.has(id)?'✓ Klaret':'',m.route.map(i=>maps[i].name).join(' '))),
+    rules:rules.map(([name,image,body],i)=>row(i,name,image,'',body))
+  }
+}
+
+function article(h,book,tab,entry,wave){
+  const g=h.g,app=h.app,id=entry.id,i=Number(id)
+  const link=(section,key)=>{
+    const choice=book[section].find(r=>r.id===String(key))
+    return `<button data-ref="${section}:${key}">${choice.image}${choice.name}${svg('chevron')}</button>`
+  }
+  const links=(label,section,keys)=>keys.length?`<h4>${label}</h4><div class="lex-links">${keys.map(key=>link(section,key)).join('')}</div>`:''
+  const head=(subtitle,extra='',image=entry.image)=>`<div class="lex-head">${image}<div><small>${subtitle}</small><h3 tabindex="-1">${entry.name}</h3>${extra}</div></div>`
+  if(tab==='foes'){
+    const [look,tip,counters,joke]=profiles[id],t=troops[id],{count,alive,hp,loss}=waveFacts(g,id,wave)
+    const speed=t.speed>=4?'Lynhurtig':t.speed>=2.6?'Hurtig':t.speed>=2?'Mellem':'Langsom'
+    const line=lines[id][(wave-1+g.index)%lines[id].length]
+    const figure=`<div class="lex-stage"><canvas width="288" height="288" aria-label="${entry.name} på banen. Træk for at dreje."></canvas>
+      <button data-turn="-1" aria-label="Drej til venstre">‹</button><button data-turn="1" aria-label="Drej til højre">›</button></div>`
+    return head(entry.note||'Endnu ikke mødt',`<p>${look}</p>${audioButton(app.audio,'foe',`<em lang="sv">“${line}”</em>`)}`,figure)+
+      `<div class="lex-stats"><span>Fart<b>${speed}</b></span><span>Liv ved passage<b>${loss}</b></span><span>Første bølge<b>${quickDebut[id]?'Hurtig '+quickDebut[id]+'<br>':''}Langt spil ${debut[id]}</b></span></div>
+      ${hp.length?`<p class="lex-wave">Bølge ${wave} · ${count} i optoget${alive!=null?' · '+alive+' på vejen':''}<br>${hp.join(' eller ')} livspoint ved ankomst${hp.length>1?' · forstærket fortrop':''}</p>`:''}
+      <p>${tip}</p>`+links('Prøv mod '+entry.name,'towers',counters)+aside(joke)+
+      (id==='f'||id==='b'?links('Se også','foes',['r']):'')
+  }
+  if(tab==='towers'){
+    const t=towerFor(g,i),s=towerSkill(g,i),card=towerText(g,i)
+    const missed=isAttack(i)?visitors.filter(key=>!canHit(i,{type:key})):[]
+    const hits=visitors.filter(key=>profiles[key][2].includes(i))
+    const special=i===11?`<p>Fire hurtige kast kan tage ${4*g.specs(i).hit} livspoint på under ét sekund. En Pølsevogn kan holde flokken tilbage, mens bageren arbejder.</p>`:''
+    return head(t.cost+' guld · '+t.role,`<p>${t.origin}</p>`)+`<p>${card.summary}</p>`+aside(card.joke)+text('God placering',card.tip)+special+
+      text('Niveau 2 · '+g.specs(i).upgrade+' guld',s.second)+text('Niveau 3 · vælg én for '+g.specs(i,2).upgrade+' guld',finalRankText(g,i))+
+      text('Fast · '+s.master,t.max)+text('Tryk · '+s.active,s.activeDesc+' Alle af denne slags deler ét tryk pr. bølge.')+
+      links('Virker godt mod','foes',hits)+links('Går fri','foes',missed)+
+      (i===11?links('Giv bageren tid','towers',[10]):'')+links('Spilleregler','rules',canAim(i)?[1,3,6]:[4,6])
+  }
+  if(tab==='heroes'){
+    const hero=helte[i],power=powers[i],s=heroSkills[i],card=heroText(i)
+    return head(hero.art+' · '+hero.tid,audioButton(app.audio,'hero','Hør kampråb'))+
+      text('Automatisk puls',pulseText(i))+text(power.name+' · '+powerScope[i],power.describe(0)+' Tryk på den blå knap én gang pr. bølge.')+
+      text('God timing',card.tip)+aside(card.joke)+text('Niveau 2 · '+s.passive,s.passiveDesc+' '+pulseText(i,2))+text('Blå knap · '+power.name,power.describe(1))+
+      text('Niveau 3 · '+s.burst,s.burstDesc+' Tryk én gang pr. bølge. '+pulseText(i,3))+text('Blå knap · '+power.name,power.describe(2))+
+      text('Historien bag helten',hero.tekst)+source(hero)+links('Spilleregler','rules',[5])
+  }
+  if(tab==='sites'){
+    const place=steder[i]
+    return head(h.collection.count(i)+' af 3 stempler',`<p>${place.intro}</p>`)+place.kort.map((c,n)=>
+      text((app.seals.has(i+'-'+n)?'✓ ':'')+c.titel,c.tekst)+source(c)+
+      (i===g.index?`<button class="lex-visit" data-chapter="${n}">${svg('map')}Se nærbillede i Bybogen</button>`:'')).join('')+
+      links('Missioner her','trips',Object.keys(missions).filter(key=>missions[key].route.includes(i)))
+  }
+  if(tab==='trips'){
+    const m=missions[id]
+    return head(duration(m),`<p>${m.lives} liv · ${m.gold} guld</p>`)+`<p>${m.description} ${stopMoney(m)}</p>`+aside(m.tip)+links('Ruten','sites',m.route)+
+      (g.practice?'':'<button class="menurow buy" data-open-trip>Se hold og mission</button>')+
+      (m.hero!=null?links('Helt','heroes',[m.hero]):'')+(m.types?links('Forsvar','towers',m.types):'')
+  }
+  const ref=ruleLinks[i]
+  return head('Spilleregler')+`<p>${rules[i][2]}</p>`+(ref?links('Se et eksempel',ref[0],[ref[1]]):i===9?links('Læs om stedet','sites',[g.index]):'')
+}
+
+// Et selvstændigt vindue bevarer valgt plads, udsnit og rulleposition, også
+// når spilleren åbner en artikel fra næste bølge i et andet vindue.
+export function openLexicon(h,tab='foes',key=null,wave=h.g.wave){
+  if(document.getElementById('lexicon'))return
+  const app=h.app,audio=app.audio,book=index(app),paused=app.paused
+  app.paused=true
+  audio.speech.stop()
+  if(audio.previewing)audio.stopMusic()
+  app.soundScene()
+  const modal=document.createElement('dialog')
+  modal.id='lexicon'
+  modal.setAttribute('aria-label','Leksikon')
+  modal.innerHTML=`<div class="lex-shell">
+    <div class="lex-top"><button data-back>‹ Tilbage</button><h2>${icon(6)}Leksikon</h2>
+      <span> Mødt ${app.met.size} af ${visitors.length}</span><button aria-label="Luk leksikon" data-dismiss>${svg('close')}</button></div>
+    <nav aria-label="Kapitler">${Object.entries(titles).map(([id,title])=>`<button data-tab="${id}">${title}</button>`).join('')}</nav>
+    <div class="lex-pages"><div class="lex-index"><input type="search" aria-label="Søg i kapitlet" autocomplete="off">
+      <div class="lex-grid"></div></div><article></article></div></div>`
+  document.body.append(modal)
+  const q=s=>modal.querySelector(s),grid=q('.lex-grid'),detail=q('article'),search=q('input')
+  const history=[]
+  let current=null,removeFigure,turn=0
+  function close(){
+    removeFigure?.()
+    audio.speech.stop()
+    modal.close()
+    modal.remove()
+    app.paused=paused
+    app.last=performance.now()
+    app.soundScene()
+  }
+  function show(entry,focus=false){
+    audio.speech.stop()
+    removeFigure?.()
+    removeFigure=null
+    current=entry
+    turn=0
+    modal.classList.toggle('reading',!!entry)
+    const display=entry??book[tab].find(r=>r.id===grid.firstElementChild?.dataset.entry)
+    for(const button of grid.querySelectorAll('button'))button.setAttribute('aria-pressed',String(button.dataset.entry===display?.id))
+    detail.innerHTML=display?article(h,book,tab,display,wave):''
+    if(!display)return
+    if(tab==='foes')removeFigure=showVisitor(app.view,q('canvas'),display.id)
+    detail.scrollTop=0
+    if(focus)q('h3').focus({preventScroll:true})
+  }
+  function render(key=null,top=0){
+    modal.dataset.section=tab
+    search.placeholder='Søg i '+titles[tab].toLowerCase()
+    for(const button of modal.querySelectorAll('[data-tab]'))button.setAttribute('aria-pressed',String(button.dataset.tab===tab))
+    const filter=search.value.trim().toLowerCase()
+    const matches=book[tab].filter(entry=>entry.find.includes(filter))
+    grid.innerHTML=matches.map(r=>`<button data-entry="${r.id}">${r.image}<b>${nameBreaks(r.name)}</b>${r.note?`<span class="lex-mark">${r.note}</span>`:''}</button>`).join('')||'<p>Ingen opslag. Prøv et andet ord.</p>'
+    grid.scrollTop=top
+    const entry=key===null?null:matches.find(r=>r.id===String(key))
+    show(entry)
+    if(entry)q('[aria-pressed=true][data-entry]').scrollIntoView({block:'nearest'})
+  }
+  function remember(){
+    history.push({tab,key:current?.id??null,filter:search.value,top:grid.scrollTop,articleTop:detail.scrollTop})
+  }
+  function back(){
+    const prev=history.pop()
+    if(!prev)return close()
+    tab=prev.tab
+    search.value=prev.filter
+    render(prev.key,prev.top)
+    detail.scrollTop=prev.articleTop
+    q('[data-entry][aria-pressed=true]')?.focus({preventScroll:true})
+  }
+  modal.oncancel=e=>{e.preventDefault();back()}
+  search.oninput=()=>render()
+  modal.onclick=e=>{
+    const button=e.target.closest('button')
+    if(e.target===modal)return close()
+    if(!button)return
+    const data=button.dataset
+    if('dismiss' in data)return close()
+    if('back' in data)return back()
+    if(data.speech){
+      const id=current?.id??grid.firstElementChild.dataset.entry
+      const line=data.speech==='hero'?'hero'+id+'-'+(turn++%3+1):lines[id][(wave-1+h.g.index)%lines[id].length]
+      return audio.previewSpeech(line)
+    }
+    if(data.entry!=null){
+      if(!current||!history.length)remember()
+      return show(book[tab].find(r=>r.id===data.entry),true)
+    }
+    if(data.tab||data.ref){
+      if(data.tab===tab&&!current&&!search.value)return
+      remember()
+      const [next,id]=data.ref?data.ref.split(':'):[data.tab,null]
+      tab=next
+      search.value=''
+      render(id)
+      return
+    }
+    if('openTrip' in data){
+      h.missionId=current?.id??grid.firstElementChild.dataset.entry
+      close()
+      h.open('expedition')
+    }
+    if(data.chapter!=null){
+      close()
+      h.collection.entries[h.g.index]=Number(data.chapter)
+      h.open('book')
+    }
+  }
+  modal.showModal()
+  render(key)
+}

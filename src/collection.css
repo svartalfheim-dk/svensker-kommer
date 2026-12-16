@@ -33,6 +33,8 @@ dialog.heroes{width:min(720px,94vw)}
 .story small{font-size:10px;letter-spacing:1.4px}
 .story h3{margin-top:3px;font:22px Bree}
 .story p,.dialog-body .byline{font-size:15px;line-height:1.4;margin:8px 0}
+.story .hero-joke{font-style:italic;color:#ffdd97;text-wrap:pretty;margin-top:10px}
+.heroes .skill-preview .hero-advice{border-left:3px solid #ffda7c;background:#07183178;padding:7px 10px;border-radius:2px 8px 8px 2px;margin:8px 0 0}
 .story .up,.dialog-body .tiny{color:#adc7e0;font-size:13px}
 .dialog-body .tiny{margin:11px 0 0}
 dialog.atlas{width:min(556px,95vw)}

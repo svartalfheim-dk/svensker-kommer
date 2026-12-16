@@ -34,6 +34,10 @@ async function fieldsFromBrowser(){
   }finally{await b.close()}
 }
 
+export async function campaignFields(){
+  return existsSync(cache)?JSON.parse(readFileSync(cache)):fieldsFromBrowser()
+}
+
 export const decks={
   sne:[2],kringle:[11],poelse:[10],lygte:[9],rune:[7],vind:[8],sollys:[1,2,0,3,4,6,7,2,1,3],skagen:[1,2,0,3,4,6,9,2,11,6,10,0],vagt:[0],tivoli:[1],lyn:[3],par:[0,3],frost:[2,3],sol:[6],toLyn:[3,3],
   blandet:[0,3,2,1,6,4,0,3,2,1,6,0],ny:[0,9,10,3,2,4,6,1,11,0,3,7],
@@ -86,6 +90,7 @@ export function play(fields,id,mode,name,options={}){
         if(g.spent>7)for(const p of ids)if(g.canCast(p.i))g.castTower(p.i)
       }
       g.tick(options.dt||1/60)
+      options.onTick?.(g)
       if(options.detail)for(const e of g.enemies)max=Math.max(max,e.d/g.route.length)
       if(g.spent>180)throw Error('bølge hænger '+[mode,id,w])
     }
@@ -96,7 +101,7 @@ export function play(fields,id,mode,name,options={}){
   return {mode,id,name,lives:g.lives,w:g.wave,time:Math.round(g.time),won:g.state==='won'||g.endless&&g.wave>modes[mode].waves,rows}
 }
 if(import.meta.url===pathToFileURL(process.argv[1]).href){
-  const fields=existsSync(cache)?JSON.parse(readFileSync(cache)):await fieldsFromBrowser()
+  const fields=await campaignFields()
   const [mode='hard',names='vagt,tivoli,lyn,blandet,aktiv,ny',ids=Array.from(maps.keys()).join(',')]=process.argv.slice(2)
   for(const name of names.split(',')){
     const results=ids.split(',').map(id=>play(fields,+id,mode,name,{detail:!ids.includes(','),endless:!!process.env.FRIT}))

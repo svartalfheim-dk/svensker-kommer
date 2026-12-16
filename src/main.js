@@ -19,7 +19,10 @@ import {heroSkills,towerSkills} from './evner.js'
 import {loadPieces} from './pieces.js'
 import {loadVest} from './vest.js'
 import {loadOest} from './oest.js'
-import {itinerary,readJourney,writeJourney,journeyState,readProfiles,currentMode,modeKey,starsKey,recordKey,loadRound,checkpoint,roundState} from './progress.js'
+import {missions,missionFor,setupMission} from './missioner.js'
+import {quizDue} from './quiz.js'
+import {showQuiz} from './quiz-ui.js'
+import {readJournal,writeJournal,quizCheckpoint,writeCheckpoint,readJourney,writeJourney,journeyState,readProfiles,currentMode,modeKey,starsKey,recordKey,loadRound,checkpoint,roundState} from './progress.js'
 import {View} from './render.js'
 import {pinchCamera,watchViewport} from './touch.js'
 import {getSpire} from './kit.js'
@@ -36,6 +39,7 @@ import {Banter} from './replikker.js'
 import {Effects} from './fx.js'
 
 class App{
+  get journey(){return this.journeys[this.game?.trip?.id??'kbh']}
   get profile(){return this.profiles[this.mode]}
   get sessions(){return this.profile.sessions}
   get progress(){return this.profile.progress}
@@ -44,6 +48,8 @@ class App{
     this.view=new View($('#view'),spire)
     this.fx=new Effects(this.view)
     this.profiles=readProfiles()
+    Object.assign(this,readJournal())
+    this.journeys=Object.fromEntries(Object.keys(missions).map(id=>[id,readJourney(id)]))
     this.mode=currentMode()
     this.speed=1
     try{
@@ -61,8 +67,8 @@ class App{
     this.street=new Gade(this)
     let last=0
     try{const id=Number(localStorage.getItem('sk-senest'));if(Number.isInteger(id)&&id>=0&&id<this.progress.length)last=id}catch{}
-    this.journey=readJourney()
-    if(this.journey?.active)this.resumeJourney()
+    const active=Object.values(this.journeys).find(t=>t?.active)
+    if(active)this.resumeJourney(active)
     else this.load(last)
     this.controls()
     this.hud.web.start()
@@ -89,27 +95,70 @@ class App{
     if(fresh)this.save()
     try{localStorage.setItem('sk-senest',index)}catch{}
   }
-  resumeJourney(origin=this.journey.trip.origin){
-    const {trip,round,veteran}=this.journey
+  resumeJourney(saved=this.journey,origin=saved.trip.origin){
+    const {trip,round,veteran}=saved
     this.travel({...trip,origin},round,veteran)
   }
   leaveJourney(){
-    if(this.journey){
-      this.journey.active=false
-      writeJourney(this.journey)
+    const {origin}=this.game.trip
+    this.deactivateTrips()
+    this.load(origin)
+  }
+  deactivateTrips(except){
+    for(const [id,t] of Object.entries(this.journeys))if(t?.active&&id!==except){
+      t.active=false
+      writeJourney(t,id)
     }
-    this.load(this.game.trip.origin)
   }
   travel(trip,round=null,veteran=false){
-    const g=loadRound(itinerary[trip.stage],round,(type,data)=>this.event(type,data))
+    this.deactivateTrips(trip.id??'kbh')
+    const g=loadRound(missionFor(trip).route[trip.stage],round,(type,data)=>this.event(type,data))
     g.trip=trip
     g.veteran=veteran
     if(!round){
-      g.hero=trip.hero
+      setupMission(g)
       g.before=roundState(g)
     }
     this.show(g)
     this.save()
+    if(trip.swap)this.hud.open('swap')
+  }
+  swapTeam(types){
+    const g=this.game
+    if(!g.trip.swap||types.length!==4||new Set(types).size!==4||types.filter(i=>!g.trip.types.includes(i)).length>1)return
+    delete g.trip.swap
+    g.trip.types=types
+    this.hud.close()
+    this.hud.init()
+    this.save()
+  }
+  toggleQuiz(){
+    this.quizEnabled=!this.quizEnabled
+    writeJournal(this)
+  }
+  tryQuiz(){
+    if(!this.quizEnabled||this.stopped||this.street.drag||this.touching.size||document.hidden)return
+    const card=quizDue(this.game)
+    if(card===null)return
+    this.paused=true
+    this.soundScene()
+    showQuiz(this,card,()=>{
+      this.paused=false
+      this.last=performance.now()
+      this.soundScene()
+    })
+  }
+  saveQuiz(){
+    const g=this.game
+    if(g.trip){
+      const trip=this.journey
+      trip.round=quizCheckpoint(g,trip.round)
+      writeJourney(trip)
+    }else{
+      const data=quizCheckpoint(g,this.progress[g.index])
+      this.progress[g.index]=writeCheckpoint(g,data)
+    }
+    this.hud.web.sync()
   }
   continueEndless(){
     const g=this.game
@@ -136,6 +185,12 @@ class App{
     $('#modal').close()
     this.paused=false
     this.game=game
+    game.onVisitor=type=>{
+      if(!this.met.has(type)){
+        this.met.add(type)
+        writeJournal(this)
+      }
+    }
     this.fx.clear()
     this.view.load(this.game)
     this.game.terrain??=createTerrain(this.view)
@@ -154,9 +209,14 @@ class App{
     const g=this.game
     if(g.practice)return
     if(g.trip){
-      if(g.done||g.state==='ready'||!g.spent)this.journey=journeyState(g)
+      const id=g.trip.id??'kbh'
+      if(g.done||g.state==='ready'||!g.spent)this.journeys[id]=journeyState(g)
       else if(this.journey)this.journey.veteran=!!g.veteran
-      writeJourney(this.journey)
+      if(g.state==='won'&&!this.journey&&!this.completed.has(id)){
+        this.completed.add(id)
+        writeJournal(this)
+      }
+      writeJourney(this.journey,id)
       this.hud.web.sync()
     }else if(g.done||g.state==='ready'||!g.spent){
       this.progress[g.index]=checkpoint(g)
@@ -256,6 +316,7 @@ class App{
     if(this.street.looking)this.street.draw()
     else this.view.draw(this.clock)
     this.fx.render(dt,this.street.looking)
+    if(running)this.tryQuiz()
   }
   zoom(mult,x=innerWidth*.5,y=innerHeight*.5){
     const v=this.view,old=v.zoom
@@ -279,6 +340,10 @@ class App{
   controls(){
     const v=this.view,el=$('#view'),h=this.hud
     const fingers=new Map()
+    const touching=this.touching=new Set()
+    addEventListener('pointerdown',e=>touching.add(e.pointerId),true)
+    for(const type of ['pointerup','pointercancel'])addEventListener(type,e=>touching.delete(e.pointerId),true)
+    addEventListener('blur',()=>touching.clear())
     let moving=false,pinch=false,motion=0
     // Both touch points may move within one frame. Only bake the city once.
     const moveCamera=()=>{
@@ -368,8 +433,9 @@ class App{
     }
     addEventListener('keydown',e=>{
       this.audio.unlock()
+      if(this.paused)return
       if(this.street.active)return this.street.key(e)
-      if(this.paused||e.ctrlKey||e.altKey||e.metaKey||e.repeat)return
+      if(e.ctrlKey||e.altKey||e.metaKey||e.repeat)return
       const k=e.key.toLowerCase()
       if(k==='escape'){
         e.preventDefault()
@@ -380,10 +446,11 @@ class App{
         e.preventDefault();h.action()
       }else if(k==='t')h.toggleMenu()
       else if(k==='h')h.open('heroes')
+      else if(k==='x')h.open('lexicon')
       else if(k==='e')$('#skills [data-skill="-1"]')?.click()
       else if(k==='r')$('#skills [data-skill]:not([data-skill="-1"])')?.click()
       else if(k==='b')h.open('book')
-      else if(towerKeys.includes(k))h.choose(towerKeys.indexOf(k))
+      else if(towerKeys.includes(k))h.cards[towerKeys.indexOf(k)].click()
       else if(k==='k')h.open('maps')
       else if(k==='o')h.open('quest')
       else if(k==='+'||k==='=')this.zoom(1.18)

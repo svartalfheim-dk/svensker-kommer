@@ -60,6 +60,10 @@
 }
 #tip{width:min(270px,86vw);bottom:calc(100% + 17px)}
 #tip small{text-transform:none;letter-spacing:0;font-size:13px}
+#tip em{display:none}
+@media(min-height:780px){
+  #hud:not(.practice) #tip em{display:block;color:#ffdd97;margin-top:5px;font-size:13px;text-wrap:pretty}
+}
 
 /* Aktive evner ligger i den frie plads mellem de to knapgrupper. */
 #skills{position:static;grid-column:2;max-width:100%;margin-inline:auto}
@@ -219,4 +223,39 @@
   #hud.practice:has(#deck:not([hidden])) :is(#camera,.resources){visibility:hidden}
   #hud.practice:has(#deck:not([hidden])) #coach{top:calc(var(--gutter) + 52px)}
   .practice #deck{--card-h:clamp(50px,calc((var(--safe-height) - 213px) / 4),65px)}
+}
+
+/* Mobil har ingen pålidelig musemarkør. Læseknappen skifter kortene
+   over til opslag og beholder en eventuelt valgt plads på banen. */
+#read-cards{display:none}
+@media(hover:none),(any-pointer:coarse){
+  #deck{--read-width:90px}
+  #hud:not(.practice) #read-cards{
+    position:absolute;display:flex;left:0;bottom:calc(100% + 10px);
+    width:var(--read-width);height:40px;gap:4px;padding:0;
+    background:#182e49;color:#ffe597;border:1px solid #e1b979;
+    border-radius:11px;box-shadow:0 3px 4px #0005;font:15px Lilita
+  }
+  #read-cards svg{width:20px}
+  #hud #deck #read-cards[aria-pressed=true]{color:#10213c;background:#ffdd85}
+  #deck .reading{border-color:#ffed9e;box-shadow:0 0 0 2px #ffc14c,0 0 14px #ffe79396}
+  #hud:not(.practice) #tip{
+    left:calc(var(--read-width) + 8px)!important;
+    width:min(520px,100% - var(--read-width) - 8px);
+    bottom:calc(100% + 10px);font-size:13px;line-height:1.24;padding:7px 10px
+  }
+  #tip strong,#tip small{display:inline;margin:0 5px 0 0;font-size:inherit}
+  #tip small{margin-left:5px;color:#99eedb}
+}
+@media(hover:none) and (max-width:500px),(any-pointer:coarse) and (max-width:500px){
+  #deck{--read-width:61px}
+  #hud:not(.practice) #read-cards{flex-direction:column;gap:2px;height:53px;font-size:13px}
+}
+@media(hover:none) and (max-height:650px),(any-pointer:coarse) and (max-height:650px){
+  #hud:not(.practice) #tip{font-size:12px;padding:5px 8px}
+}
+@media(hover:none) and (max-height:285px),(any-pointer:coarse) and (max-height:285px){
+  #hud:not(.practice) #tip,#hud:not(.practice) #read-cards{bottom:calc(100% + 5px)}
+  #hud:not(.practice) #tip{font-size:11px;line-height:1.14;padding:2px 6px}
+  #read-cards[aria-pressed=true]+#tip small{display:none}
 }

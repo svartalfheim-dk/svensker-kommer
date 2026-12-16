@@ -8,8 +8,8 @@ export const newTowers=[
     desc:'De to hurtigste stiller sig i kø i 0,7 sekund. Hver gæst venter 4 sekunder før næste køb. Kong Kanel går forbi.',
     max:'Tre ad gangen kan stille sig i kø.'},
   {name:'Kronkringlen',cost:100,range:5,hit:45,delay:.2,color:'#ffb940',
-    role:'Bager i pauserne',origin:'En kringle med krone er Københavns Bagerlaugs gamle kendetegn.',
-    desc:'Begynder med to kringler og bager én hvert 1,6 sekund. Bakken rummer fire og tømmes i hurtige ryk.',
+    role:'Hurtige kast',origin:'En kringle med krone er Københavns Bagerlaugs gamle kendetegn.',
+    desc:'Hver kringle tager 45 livspoint fra én svensker. Starter med to, bager én på 1,6 sekund og gemmer op til fire.',
     max:'Natbageren får plads til seks kringler på bakken.'}
 ]
 export const newSkills=[
@@ -18,15 +18,17 @@ export const newSkills=[
   {second:'32 skade pr. gæst og længere rækkevidde.',master:'Ristede løg',active:'Med det hele',
     activeDesc:'Stop op til seks købeklare gæster i 3 sekunder og giv hver 65 skade.'},
   {second:'84 skade pr. kringle og længere rækkevidde.',master:'Natbagning',active:'Søndagsåbent',
-    activeDesc:'De fire forreste i området får hver 90 skade. Bakken fyldes straks igen.'}
+    activeDesc:'De fire forreste i cirklen får hver 90 skade. Bakken fyldes straks. Tryk, når bakken er tom og en flok er tæt på.'}
 ]
 
 export const beamLimit=t=>t.stats.tier===3?6:4
 export const queueLimit=t=>t.stats.tier===3?3:2
 export const trayLimit=t=>t.stats.tier===3?6:4
+export const initialPastries=2
+export const bakeSeconds=1.6
 
 export function resetBaker(t){
-  t.pastries=2
+  t.pastries=initialPastries
   t.baking=0
   t.cd=0
 }
@@ -35,9 +37,9 @@ export function tickBaker(t,dt,rate){
   const max=trayLimit(t)
   if(t.pastries>=max)return
   t.baking+=dt*rate
-  while(t.baking>=1.6-1e-8&&t.pastries<max){
+  while(t.baking>=bakeSeconds-1e-8&&t.pastries<max){
     t.pastries++
-    t.baking-=1.6
+    t.baking-=bakeSeconds
   }
   if(t.pastries===max)t.baking=0
 }

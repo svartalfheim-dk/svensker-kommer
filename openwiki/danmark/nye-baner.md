@@ -5,7 +5,7 @@ description: De fire landsdele, alle 17 steder og deres opgaver i sidste bølge.
 tags: [level-design, architecture, landmarks, campaign]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-15T23:34:25.013Z
+    at: 2026-12-16T06:32:25.772Z
 sources:
   - id: openwiki-source-fa7dd566ce666c98ed26d300
     resource: repo://research/steder.md
@@ -21,6 +21,8 @@ sources:
     resource: repo://src/game.js
   - id: openwiki-source-d108f687449b962ddcdaeba8
     resource: repo://src/main.js
+  - id: openwiki-source-391d0ffe412bd8b78033e955
+    resource: repo://src/missioner.js
   - id: openwiki-source-374ced9fdd2fac350a6352f2
     resource: repo://src/mode-menu.js
   - id: openwiki-source-685cf0bb7ff861124f5cce5d
@@ -35,6 +37,8 @@ sources:
     resource: repo://src/render.js
   - id: openwiki-source-9cc4ea7cbd0f2f976e4f6550
     resource: repo://src/tour.js
+  - id: openwiki-source-6eee6a84301809a2ccd46dea
+    resource: repo://src/ui.js
   - id: openwiki-source-f4b9ece17b2f45ea11f3e9e3
     resource: repo://src/vest.js
   - id: openwiki-source-f7e0aadf3706849a01c6c8dd
@@ -43,7 +47,7 @@ sources:
     resource: repo://tests/quests.test.js
   - id: openwiki-source-4e276734d0f7a365e7e8ad2b
     resource: repo://tests/touch.test.js
-generated: { by: "codex", at: "2026-12-15T23:34:25.013Z" }
+generated: { by: "codex", at: "2026-12-16T06:32:25.772Z" }
 ---
 
 # Danmarks 17 baner og deres vartegn
@@ -56,7 +60,9 @@ Tryk på skjoldet i spillet eller brug **K**. Vælg et område på kortet. Alle 
 
 På tværs af banerne kan helte og tårne stå frit på græs og flad belægning med plads til hele foden. Mens du placerer, viser en gylden pil et højt sted med ekstra rækkevidde. Sælger du enheden, forsvinder soklen igen. [Kameraet](../../src/framing.js) tager højde for skærmens form, pladsen til knapperne og enhedens skærmhak. Flyt, drej og zoom med [to fingre](../../src/touch.js). På en høj telefon drejer ruten i Rådhusparken ned langs skærmen. Tryk 0 for at få standardudsnittet tilbage efter et træk eller zoom.
 
-Åbn **Københavnerrejsen** fra pausen og vælg én helt og fire forsvar til Christiansborg, Amalienborg og Kastellet. En aktiv rejse åbner automatisk igen på enheden. Vælger du at gå tilbage til kampagnen, kan du fortsætte fra rejsemenuen.
+Åbn **Pause → Missioner → Københavnerrejsen** og vælg én helt og fire forsvar til Christiansborg, Amalienborg og Kastellet. En aktiv rejse åbner automatisk igen på enheden. Vælger du at gå tilbage til kampagnen, kan du fortsætte fra rejsemenuen.
+
+I [missionerne](../../docs/spilguide.md#missioner) kan du også følge Andersen fra Odense til Trelleborg eller krydse Jylland med ét valgfrit bytte før Aarhus. De tre korte udfordringer lader dig prøve en bager ved sidste sving, en skitur med ét liv og en rådhusklokke med højst tre angribende tårne. Du kan skifte mellem missionerne og gemme hvert hold for sig.
 
 ## Fra Slotsholmen til Bornholm
 

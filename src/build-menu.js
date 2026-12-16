@@ -1,5 +1,6 @@
 import {towers,towerKeys,towerFor,isAttack} from './game.js'
 import {cost,pretty,towerArt} from './abilities.js'
+import {towerText} from './forklaring.js'
 import {svg} from './icons.js'
 
 // Et lille borgtårn med Dannebrog, også synligt når kortene er gemt.
@@ -32,7 +33,8 @@ export function buildMenu(){
         <span class="portrait">${towerArt(i)}</span><kbd>${towerKeys[i].toUpperCase()}</kbd>
         <strong>${t.name}</strong><span class="role">${t.role}</span>${cost(t.cost)}
       </button>`).join('')}
-      <div id="tip" class="bubble" hidden></div>
+      <button id="read-cards" aria-pressed="false" aria-controls="tip">${svg('help')} <span>Læs kort</span></button>
+      <div id="tip" class="bubble" role="status" hidden></div>
     </div>`
 }
 
@@ -56,12 +58,17 @@ export function wireBuildMenu(h){
   }
   button.onclick=e=>{if(!dragged||!e.detail)h.toggleMenu()}
   const hover=i=>{h.cardHover=i;h.tip();h.range()}
+  const read=document.getElementById('read-cards')
+  read.onclick=()=>{
+    h.readCards=!h.readCards
+    hover(-1)
+  }
   h.cards.forEach((card,i)=>{
-    card.onclick=()=>h.choose(i)
-    card.onpointerenter=e=>{if(e.pointerType==='mouse')hover(i)}
-    card.onpointerleave=()=>hover(-1)
-    card.onfocus=()=>{if(card.matches(':focus-visible'))hover(i)}
-    card.onblur=()=>hover(-1)
+    card.onclick=()=>h.readCards?hover(i):h.choose(i)
+    card.onpointerenter=e=>{if(!h.readCards&&e.pointerType==='mouse')hover(i)}
+    card.onpointerleave=()=>{if(!h.readCards)hover(-1)}
+    card.onfocus=()=>{if(!h.readCards&&card.matches(':focus-visible'))hover(i)}
+    card.onblur=()=>{if(!h.readCards)hover(-1)}
   })
 }
 
@@ -69,6 +76,7 @@ export function showMenu(h,open){
   const button=document.getElementById('build-toggle'),deck=document.getElementById('deck')
   if(!open&&deck.contains(document.activeElement))button.focus({preventScroll:true})
   h.deckOpen=open
+  h.readCards=false
   h.cardHover=-1
   deck.hidden=!open
   button.setAttribute('aria-expanded',open)
@@ -80,7 +88,11 @@ export function showMenu(h,open){
 export function explainCard(h){
   const i=h.cardHover,p=h.g.pads[h.spot]||h.pending
   const tip=document.getElementById('tip')
-  tip.hidden=!h.deckOpen||i<0&&!p
+  const read=document.getElementById('read-cards')
+  read.setAttribute('aria-pressed',String(h.readCards))
+  read.querySelector('span').textContent=h.readCards?'Til køb':'Læs kort'
+  h.cards.forEach((card,n)=>card.classList.toggle('reading',!!h.readCards&&i===n))
+  tip.hidden=!h.deckOpen||i<0&&!p&&!h.readCards
   if(tip.hidden)return
   const t=towerFor(h.g,i)
   if(t){
@@ -91,7 +103,10 @@ export function explainCard(h){
       info=g.long&&g.pads.some(q=>q.tower?.type===5)?'Du har allerede bygget Den Kgl. Mønt.':
         g.endless?'Frit spil · '+stats.income+' guld pr. hel bølge':rounds*stats.income+' guld inden finalen på niveau 1'
     }
-    tip.innerHTML=`<strong>${t.name}</strong>${t.desc}<small>${info}</small>`
+    const {summary,joke}=towerText(g,i)
+    tip.innerHTML=`<strong>${t.name}</strong>${summary}<small>${info}</small><em>${joke}</em>`
+  }else if(h.readCards){
+    tip.innerHTML='<strong>Hvad gør de?</strong>Tryk på kortene for at læse. Vælg »Til køb«, når du vil bygge.'
   }else{
     const where=p.y?'Tagplads · +25 % rækkevidde':'Vælg et forsvar'
     tip.innerHTML=`<strong>${where}</strong>Tryk på et kort for at bygge her.${h.g.heroPad<0?'<small>Du kan også trykke på Placér her.</small>':''}`
