@@ -5,8 +5,16 @@ description: Begynd med øvebanen, lær at bygge under bølgens pause, og gå vi
 tags: [quickstart, denmark, tower-defense]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-16T15:13:33.004Z
+    at: 2026-12-16T22:47:41.144Z
 sources:
+  - id: openwiki-source-46b705f19e08a0fc4f3fa2cf
+    resource: repo://docs/bredformat.md
+  - id: openwiki-source-fadc3d1213529e2e60203732
+    resource: repo://docs/design-tjekliste.md
+  - id: openwiki-source-6eff364a73551a61bf373544
+    resource: repo://docs/fjender.md
+  - id: openwiki-source-e50832b74c13bee0bb322d43
+    resource: repo://docs/forstaar-spilleren.md
   - id: openwiki-source-fb36ccbec7cdfe80f8484f2d
     resource: repo://docs/opskrift.md
   - id: openwiki-source-06fcc74a77d8f3c58a207e2f
@@ -21,6 +29,8 @@ sources:
     resource: repo://LICENSER.md
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
+  - id: openwiki-source-1ca442b5224341027c6b4637
+    resource: repo://research/bloons-opslag.md
   - id: openwiki-source-4a06cca645fd77f106b3ba64
     resource: repo://research/lyd.md
   - id: openwiki-source-b599c75cc50874dab9fc7073
@@ -87,14 +97,18 @@ sources:
     resource: repo://tools/practice.mjs
   - id: openwiki-source-da38d7a15473edf5bbb0a3db
     resource: repo://tools/skills.mjs
-generated: { by: "codex", at: "2026-12-16T15:13:33.004Z" }
+generated: { by: "codex", at: "2026-12-16T22:47:41.144Z" }
 ---
 
 # Find rundt i Svenskerne Kommer!
 
 [Spil i browseren](https://svenskerne-kommer.svartalfheim.dk/) eller føj spillet til hjemmeskærmen. Se [vejledningen til iPhone, iPad og Android](../docs/spilguide.md#spil-fra-hjemmeskærmen).
 
-**Vil du bygge et andet spil med samme dybde?** Begynd med [de valg, der formede spillet](../docs/spillets-valg.md). Find de [17 undersøgelser efter emne](../docs/spillets-valg.md#find-de-oprindelige-undersøgelser), og læs [vejledningen til en ny agent](udvikling/byg-og-test.md#byg-et-helt-nyt-spil-med-en-agent).
+**Vil du bygge et andet spil med samme dybde?** Begynd med [de valg, der formede spillet](../docs/spillets-valg.md). Find [undersøgelserne efter emne](../docs/spillets-valg.md#find-de-oprindelige-undersøgelser), og læs [vejledningen til en ny agent](udvikling/byg-og-test.md#byg-et-helt-nyt-spil-med-en-agent).
+
+**Kan spilleren forklare, hvad et tårn gør, før hun køber det?** Brug [tjeklisterne til dit eget spil](../docs/forstaar-spilleren.md). Prøv først den korte tekst alene, og undersøg derefter, om spilleren selv kan finde en forklaring og komme tilbage til samme valg.
+
+**Hvordan hænger alle skærmene sammen?** Åbn [designtjeklisten i wikien](udvikling/design-tjekliste.md) eller kopiér [de 48 prøver til dit eget spil](../docs/design-tjekliste.md). Der er eksempler på både et nyt spil, en afbrudt kamp og en spiller, der kender fjenden på skiene alene.
 
 ## Få spillet med på mobilen
 
@@ -170,10 +184,14 @@ Alle seks missioner har deres egne gemte hold og fremskridt. Spilkopier tager og
 
 | Spørgsmål | Læs først | Gå til grundlaget |
 | --- | --- | --- |
+| Hvordan skal menuer og opslag foldes ud? | [Skærmkort og navigation](udvikling/design-tjekliste.md#hvordan-hænger-skærmene-sammen) | [Fra det første blik til et valg](../docs/design-tjekliste.md#hvad-skal-man-kunne-se-med-det-samme) |
+| Kan vi designe til bredformat? | [Mobil og tablet](udvikling/design-tjekliste.md#bredformat-på-mobil-og-tablet) | [Fem vinduesstørrelser](../docs/bredformat.md#hvad-kunne-man-se-uden-at-rulle) og [vending midt i kampen](../docs/bredformat.md#prøv-at-vende-skærmen) |
+| Hvorfor slipper bestemte fjender forbi? | [Kendetegn og modtræk for alle 11 typer](../docs/fjender.md#de-elleve-svenskere) | [Fra varsel til tårn](udvikling/design-tjekliste.md#fra-fjendetyper-til-et-modtræk) og [en ny type i et andet tema](../docs/fjender.md#lav-en-ny-fjendetype) |
 | Hvor er de faste plusser blevet af? | [Fri placering af helte og tårne](spil/strategi.md#fri-placering-af-helte-og-tårne) | [Aarhus Rådhus i praksis](../docs/spillets-valg.md#fri-placering-af-helte-og-tårne) og [browserprøven](../tools/free-placement.mjs) |
 | Hvordan kan jeg høre helten gennem en tæt flok? | [Lydeffekter ved tredobbelt fart](udvikling/lyd.md#lydeffekter-ved-tredobbelt-fart) | [Lydmotor og lytteprøve](../research/lyd.md#lydeffekter-i-en-tæt-bølge) |
 | Hvordan blev heltenes stemmer danske? | [ElevenLabs Eleven v4 og dansk udtale](udvikling/lyd.md#elevenlabs-eleven-v4-og-dansk-udtale) | [Manuskripter til Arne, Holger og Bohr](../research/stemmer.md#fra-manuskript-til-fire-klip) |
 | Hvordan bygger jeg et spil med et andet tema? | [Opskrift og opgave til en agent](../docs/opskrift.md) | [Duglygten](../docs/duglygte.md), [Nattevagten](../docs/nattevagt.md) og [den selvstændige kopi](udvikling/byg-og-test.md#prøv-et-nyt-forsvar-i-en-selvstændig-kopi) |
+| Hvordan fordeler jeg viden mellem byggekort, opgraderinger og leksikon? | [Forstår spilleren tårnet før køb?](udvikling/spillerens-valg.md) | [Valgene i 11 billeder fra Bloons TD 6](../research/bloons-opslag.md) og [en prøve med Kronkringlen](../docs/forstaar-spilleren.md#prøv-teksten-alene) |
 | Hvilken helt passer til situationen? | [Tretten helte og deres niveauer](spil/helte.md) | [13 historiske personer og sagnfigurer med kilder](../research/helte.md) |
 | Hvad får jeg på niveau 3? | [Alle helte, tårne og Ravdragen](../research/evner.md) | [Områdeevner og flyvning](../src/evner.js) |
 | Hvornår betaler Den Kgl. Mønt sig? | [Strategi og balance](spil/strategi.md) | [Seks spilreferencer og simuleringer](../research/spildesign.md) |

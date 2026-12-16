@@ -5,7 +5,7 @@ description: Saml og afprøv spillets geometri, regler, brugerflade og lyd i bro
 tags: [solidcraft, webgl, build, testing]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-16T15:13:33.004Z
+    at: 2026-12-16T22:47:41.144Z
 sources:
   - id: openwiki-source-10fc9f1db7ae1085d38833ae
     resource: repo://.agents/skills/byg-tower-defense/SKILL.md
@@ -17,8 +17,16 @@ sources:
     resource: repo://cad/rav.mjs
   - id: openwiki-source-7ca86d9fef650a50f87808b4
     resource: repo://capacitor.config.json
+  - id: openwiki-source-fadc3d1213529e2e60203732
+    resource: repo://docs/design-tjekliste.md
+  - id: openwiki-source-e50832b74c13bee0bb322d43
+    resource: repo://docs/forstaar-spilleren.md
   - id: openwiki-source-fb36ccbec7cdfe80f8484f2d
     resource: repo://docs/opskrift.md
+  - id: openwiki-source-ad737d87d329f019ded90644
+    resource: repo://docs/proevning.md
+  - id: openwiki-source-2afca51d9efc15c23c58bb82
+    resource: repo://docs/spilplan.md
   - id: openwiki-source-4fa84f3bd12b79bef52b5bb4
     resource: repo://docs/udvikling.md
   - id: openwiki-source-ba14ce8763de6c331b24dc71
@@ -31,6 +39,8 @@ sources:
     resource: repo://LICENSER.md
   - id: openwiki-source-5b54a58d1b51cd490b0e7162
     resource: repo://package.json
+  - id: openwiki-source-1ca442b5224341027c6b4637
+    resource: repo://research/bloons-opslag.md
   - id: openwiki-source-2fdc06f06f2cb0073ae79101
     resource: repo://research/geometri.md
   - id: openwiki-source-4a06cca645fd77f106b3ba64
@@ -71,6 +81,8 @@ sources:
     resource: repo://tools/felttog-browser.mjs
   - id: openwiki-source-4065ffeb0908a3476508c857
     resource: repo://tools/field-helper.mjs
+  - id: openwiki-source-09326379470a3449a6f41aaf
+    resource: repo://tools/forklaring.mjs
   - id: openwiki-source-077d4d7195a7846a799bd0cd
     resource: repo://tools/free-placement.mjs
   - id: openwiki-source-1efcfb0a3db77f4de98f5382
@@ -99,7 +111,7 @@ sources:
     resource: repo://tools/spilkopi.mjs
   - id: openwiki-source-befde9ab9e00284521b2781d
     resource: repo://tools/stemmer.mjs
-generated: { by: "codex", at: "2026-12-16T15:13:33.004Z" }
+generated: { by: "codex", at: "2026-12-16T22:47:41.144Z" }
 ---
 
 # Fra SolidCraft til en afprøvet browserfil
@@ -124,6 +136,10 @@ Installér først Playwrights Chromium med `npx playwright install chromium`, hv
 Begynd med [de valg, der formede spillet](../../docs/spillets-valg.md) og [agentvejledningen](../../.agents/skills/byg-tower-defense/SKILL.md). Prøv først selv at flytte en helt til fri jord, læse et bølgevarsel og se kampen fortsætte fra gaden. Åbn også en helts fire replikker i leksikonet.
 
 Brug `node tools/spilkopi.mjs ../nyt-spil` i en klon, når du vil tage hele spillet med til en ny mappe. Følg [opskriften](../../docs/opskrift.md#begynd-på-dit-eget-spil) og skriv i [spilplanen](../../docs/spilplan.md), hvad der skal bevares, tilpasses og udgå. En kort mission kan afprøve et modtræk. Prøv også en finale, et nederlag, en genåbning og [lyden i en tæt bølge](lyd.md) i det nye spil.
+
+Brug [tjeklisterne for spillerens valg](../../docs/forstaar-spilleren.md) i det nye tema. Skriv i spilplanen, hvad en læser skal kunne forudsige inden køb, og hvor man kan slå reglen op igen. Aflever observationer om læserens forståelse særskilt fra resultaterne af de automatiske prøver. Skriv »uprøvet«, hvis en ny læser endnu ikke har deltaget.
+
+Tegn en tur gennem spillet med [skærmkort og designtjekliste](design-tjekliste.md). Tag fx en fjende fra næste bølge og følg den gennem opslag og valg af forsvar. Prøv den samme tur på en tablet og en lav telefon. Brug [skemaet til en ny skærm](../../docs/design-tjekliste.md#kopiér-til-en-ny-skærm-eller-et-nyt-tema) til at fastholde indgang, pris, retur og observationer.
 
 ## Prøv et nyt forsvar i en selvstændig kopi
 
@@ -162,6 +178,10 @@ Med udviklingsserveren kørende kan du bruge `node tools/optog-browser.mjs` til 
 Start udviklingsserveren og kør `node tools/leksikon.mjs`, `node tools/missioner.mjs` og `node tools/quiz.mjs`. De prøver opslag fra en kamp, holdskift, bagerens tre bølger og quiz midt i Gadeblik. Se også [balancetesten med 119 par spil](../../research/leksikon-og-missioner.md#resultater-og-begrænsninger).
 
 [Prøven af leksikonet](../../tools/leksikon.mjs) søger på “løber”, bladrer mellem de to fund og kontrollerer fokus og rulleposition efter et opslag i spillereglerne. [Stemmeprøven](../../tools/stemmer.mjs) kontrollerer de fire replikker på heltekortet og i leksikonet. Den kontrollerer også, at den forrige helt bliver stille, når du bladrer.
+
+Følg [Kronkringlen fra byggekort til opslag](spillerens-valg.md). Mens udviklingsserveren kører, afprøver `node tools/forklaring.mjs` alle tolv kort med mus og simuleret berøring, kontrollerer guldet under læsning og følger bageren frem til valget på niveau 3. Brug [prøven med teksten alene](../../docs/forstaar-spilleren.md#prøv-teksten-alene) til at undersøge, om en ny spiller forstår ventetiden.
+
+Kør også [navnesøgningerne](../../research/bloons-opslag.md#gentag-alle-navnesøgninger) for at finde navne, som står i et opslag uden at føre til det. Prøv fx både Kvantespring og Lysspektrum. Når du undersøger en knap på en lille skærm, så se først [hvad spilleren kan se uden at rulle](../../docs/forstaar-spilleren.md#to-skærme-at-prøve-på-en-telefon). Et testværktøj kan selv rulle hen til knappen ved et klik.
 
 ## Vælg den relevante prøve
 

@@ -16,11 +16,11 @@
       "completedRunId": "eb486232-f74d-434d-9f2c-bd1ca37840e6"
     },
     "/openwiki/quickstart.md": {
-      "pageVersion": "sha256:7b6c9e7f7df782380c2de87ff3839a7e3c4bb0d82547819bc9db987be8adf603",
+      "pageVersion": "sha256:f56be46908c7ecd34d498e8947bd534590cbb510548efabedd6c0c06c0c9a517",
       "completedBy": "codex",
-      "completedRunId": "09af7cf6-5d59-4232-b856-0057b7cb7a67",
-      "gitHead": "b254e3136fea2ee4436319920610c2374f742eae",
-      "sourceFingerprint": "sha256:f252d9433bdf6b9d5de5a3ffda1c245038eadcdf836b72f9ea9d85ab2f9ec06a"
+      "completedRunId": "34c433e7-7f6c-4025-a741-8103426e8a22",
+      "gitHead": "2ac53c34593d172d09f8526b2f8e430bca1b8951",
+      "sourceFingerprint": "sha256:a791d1a0388d1ddfa1c5e4d1ead09fad7fb6ed9ec6aa0dc8eca80c62d613f40c"
     },
     "/openwiki/spil/helte.md": {
       "gitHead": "209c0c0f510d1ce33d63c2e6ef775facea615568",
@@ -30,25 +30,39 @@
       "completedRunId": "33246c05-a135-453d-a7ea-46849478ab41"
     },
     "/openwiki/spil/strategi.md": {
+      "gitHead": "b254e3136fea2ee4436319920610c2374f742eae",
+      "sourceFingerprint": "sha256:f252d9433bdf6b9d5de5a3ffda1c245038eadcdf836b72f9ea9d85ab2f9ec06a",
       "pageVersion": "sha256:866b968effb696b516c45f7b0110721736f56ea252fdfaf5043fabfb54dc99eb",
       "completedBy": "codex",
-      "completedRunId": "09af7cf6-5d59-4232-b856-0057b7cb7a67",
-      "gitHead": "b254e3136fea2ee4436319920610c2374f742eae",
-      "sourceFingerprint": "sha256:f252d9433bdf6b9d5de5a3ffda1c245038eadcdf836b72f9ea9d85ab2f9ec06a"
+      "completedRunId": "09af7cf6-5d59-4232-b856-0057b7cb7a67"
     },
     "/openwiki/udvikling/byg-og-test.md": {
-      "pageVersion": "sha256:5d062dab830957dd1780bf3653010fe38beb5cbfee70055f7d00c31917958ad2",
+      "pageVersion": "sha256:574322fcb517ff9a3f2c710cea1078a32bc45564ac02cd8356093a0369218bbe",
       "completedBy": "codex",
-      "completedRunId": "09af7cf6-5d59-4232-b856-0057b7cb7a67",
-      "gitHead": "b254e3136fea2ee4436319920610c2374f742eae",
-      "sourceFingerprint": "sha256:f252d9433bdf6b9d5de5a3ffda1c245038eadcdf836b72f9ea9d85ab2f9ec06a"
+      "completedRunId": "34c433e7-7f6c-4025-a741-8103426e8a22",
+      "gitHead": "2ac53c34593d172d09f8526b2f8e430bca1b8951",
+      "sourceFingerprint": "sha256:a791d1a0388d1ddfa1c5e4d1ead09fad7fb6ed9ec6aa0dc8eca80c62d613f40c"
+    },
+    "/openwiki/udvikling/design-tjekliste.md": {
+      "pageVersion": "sha256:07849f17cdfb85ecd4fc08a033033d48ee445069e0c1f366061ba8eb117cef4d",
+      "completedBy": "codex",
+      "completedRunId": "34c433e7-7f6c-4025-a741-8103426e8a22",
+      "gitHead": "2ac53c34593d172d09f8526b2f8e430bca1b8951",
+      "sourceFingerprint": "sha256:a791d1a0388d1ddfa1c5e4d1ead09fad7fb6ed9ec6aa0dc8eca80c62d613f40c"
     },
     "/openwiki/udvikling/lyd.md": {
+      "gitHead": "b254e3136fea2ee4436319920610c2374f742eae",
+      "sourceFingerprint": "sha256:f252d9433bdf6b9d5de5a3ffda1c245038eadcdf836b72f9ea9d85ab2f9ec06a",
       "pageVersion": "sha256:e22057c78ecbfdcdc7863aa6810c050e01bf155edb6a3f16fbf45a4a3058845b",
       "completedBy": "codex",
-      "completedRunId": "09af7cf6-5d59-4232-b856-0057b7cb7a67",
-      "gitHead": "b254e3136fea2ee4436319920610c2374f742eae",
-      "sourceFingerprint": "sha256:f252d9433bdf6b9d5de5a3ffda1c245038eadcdf836b72f9ea9d85ab2f9ec06a"
+      "completedRunId": "09af7cf6-5d59-4232-b856-0057b7cb7a67"
+    },
+    "/openwiki/udvikling/spillerens-valg.md": {
+      "pageVersion": "sha256:42fffaf8e4fe95e3a41c18d364301197cd6a7347cd3cfeb8cea65b10ebf9480a",
+      "completedBy": "codex",
+      "completedRunId": "34c433e7-7f6c-4025-a741-8103426e8a22",
+      "gitHead": "2ac53c34593d172d09f8526b2f8e430bca1b8951",
+      "sourceFingerprint": "sha256:a791d1a0388d1ddfa1c5e4d1ead09fad7fb6ed9ec6aa0dc8eca80c62d613f40c"
     }
   }
 }
