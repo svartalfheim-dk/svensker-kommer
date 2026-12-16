@@ -24,7 +24,7 @@ export const towerSkills=[
   {second:'63 skade på første mål og længere rækkevidde.',master:'Fem gnister',active:'Nordlys',activeDesc:'Et lysbånd springer fra den forreste i området til op til 11 naboer. Hver mister 120 livspoint.'},
   {second:'Giver 40 % højere tempo og større radius.',master:'Klokkespil',active:'Kimning',activeDesc:'Alle angribende forsvar i området angriber dobbelt så hurtigt i 7 sekunder.'},
   {second:'55 guld pr. hel bølge.',master:'Kongemønt',active:'Guldregn',activeDesc:'De syv forreste på hele banen giver hver 10 ekstra guld, hvis de vender om.'},
-  {second:'22 skade ved første træf og længere rækkevidde.',master:'Middagssol',active:'Ravdrage',activeDesc:'I 7 sekunder opsøger dragen tætte flokke over hele banen og rammer med solglimt.'},
+  {second:'22 skade ved første træf og længere rækkevidde.',master:'Middagssol',active:'Ravdrage',activeDesc:'Jager flokke på hele banen i 7 sekunder. Højst 10 glimt. Hvert glimt giver op til 5 mål 48 skade hver.'},
   {second:'Runen øger skaden med 50 %.',master:'Runemester',active:'Runekreds',activeDesc:'Alle i området tager dobbelt skade fra tårnene i 7 sekunder.'},
   {second:'Vinden skubber fire ad gangen.',master:'Vestenvind',active:'Stormstød',activeDesc:'Ram alle i området for 75 skade og skub dem 8 skridt tilbage. Kong Kanel står fast.'},
   ...newSkills

@@ -1,4 +1,4 @@
-import {maps,towers,troops} from './game.js'
+import {maps,towers,troops,powers} from './game.js'
 import {helte} from './helte.js'
 import {steder} from './steder.js'
 import {advice} from './wave-guide.js'
@@ -19,35 +19,48 @@ export function missionMenu(app){
     const m=missions[id],save=app.journeys[id],stage=save?.trip.stage??0
     const status=save?'Fortsæt · '+(m.route.length>1?'Stop '+(stage+1)+' · ':'')+'Bølge '+save.round.wave:duration(m)
     return `<button data-mission="${id}">
-      <span class="preview m${m.route[stage]}">${badges[id]}${app.completed.has(id)?'<em>✓ Klaret</em>':''}</span>
-      <span><b>${m.name}</b><span>${status}</span></span>${svg('chevron')}
+      <span class="preview m${m.route[stage]}">${save?portrait(save.trip.hero):badges[id]}${app.completed.has(id)?'<em>✓ Klaret</em>':''}</span>
+      <span><b>${m.name.replace('Københavnerrejsen','Københavner<wbr>rejsen')}</b><span>${status}</span></span>${svg('chevron')}
     </button>`
   }
   return `<small>${app.completed.size} af ${Object.keys(missions).length} klaret</small><h2>Missioner</h2>
     <h3>Korte udfordringer</h3><div class="trip-grid">${['bager','ski','ur'].map(tile).join('')}</div>
     <h3>Rejser</h3><div class="trip-grid">${['kbh','jylland','eventyr'].map(tile).join('')}</div>
-    <p class="tiny">Hver mission husker sit eget hold og din seneste bølge. Dine almindelige baner bevares.</p>`
+    <p class="tiny">Når du starter, gemmes hold og bølge for hver mission. Dine andre baner bevares.</p>`
 }
 const kit=types=>`<div class="crew-list">${types.map(i=>`<span>${towerArt(i)}${towers[i].name}</span>`).join('')}</div>`
 const title=(m,stage=0)=>`<div class="trip-route">${m.route.map((i,n)=>`<div class="${n===stage?'here':''}">
   <div class="preview m${i}"></div><b>${maps[i].name.replace('Jellingmonumenterne','Jelling&shy;monumenterne').replace('Storebæltsforbindelsen','Storebælts&shy;forbindelsen')}</b></div>`).join('')}</div>`
+const captainInfo=i=>`<button data-captain="${i}" aria-label="${powers[i].name} · ${powers[i].role}">${powers[i].name}<span> · ${powers[i].role}</span> ${svg('chevron')}</button>`
 export function journeyForm(h,newTeam=false){
   const app=h.app,id=h.missionId,m=missions[id],saved=!newTeam&&app.journeys[id],one=m.route.length===1
-  const hero=saved?saved.trip.hero:m.hero??h.g.hero
+  const draft=h.teamDrafts.get(id)
+  const hero=saved?saved.trip.hero:m.hero??draft?.hero??h.g.hero
+  const chosen=draft?.types??[0,1,2,6]
   const types=saved?saved.trip.types:m.types
   const stage=saved?saved.trip.stage:0
   const same=!h.g.done&&h.g.trip&&(h.g.trip.id??'kbh')===id
   const form=`<label class="captain">${portrait(hero)}${m.hero!=null||saved?helte[hero].navn:`Helt <select id="captain">${helte.map((person,i)=>`<option value="${i}" ${hero===i?'selected':''}>${person.navn}</option>`).join('')}</select>`}</label>
-    ${types?kit(types):`<b>Vælg fire forsvar</b><div id="crew">${towers.map((t,i)=>`<label><input type="checkbox" value="${i}" ${[0,1,2,6].includes(i)?'checked':''}>${towerArt(i)}${t.name}</label>`).join('')}</div>`}`
-  return `<button class="trip-back" data-page="missions">‹ Missioner</button>
-    <h2>${m.name}</h2><small>${duration(m)} · ${m.lives} liv · ${m.gold} guld</small>${title(m,stage)}
-    <p>${m.description} ${stopMoney(m)}</p><p class="mission-tip">${saved?m.stops[stage]:m.tip}</p>
-    ${saved?`<b>${one?'':'Stop '+(stage+1)+' · '}Bølge ${saved.round.wave} · ${saved.round.lives} liv · ${saved.round.coins} guld</b>`:''}
-    ${form}${quizToggle(app)}
-    ${saved?`<button class="menurow buy" id="resume-trip">${svg('play')}Fortsæt ${one?'udfordringen':'rejsen'}</button>
-      <button class="menurow" data-page="newJourney">${one?'Start forfra':'Vælg et nyt hold'}</button>`:
-    `<button class="menurow buy" id="embark">${newTeam?'Erstat gemt spil og start':one?'Start udfordringen':'Start rejsen'}</button>`}
-    <p class="tiny">${same&&saved?'Fortsæt fra samme øjeblik.':'Lukker du spillet under en bølge, starter den bølge forfra.'}</p>`
+    ${captainInfo(hero)}
+    ${types?kit(types):`<b>Vælg fire forsvar</b><div id="crew">${towers.map((t,i)=>`<label><input type="checkbox" value="${i}" ${chosen.includes(i)?'checked':''}>${towerArt(i)}<span>${t.name.replace('Snedronningen','Sne&shy;dronningen').replace('Tivolikanonen','Tivoli&shy;kanonen').replace('Rådhusklokken','Rådhus&shy;klokken')}</span></label>`).join('')}</div>`}`
+  const round=same?h.g:saved?.round
+  const status=saved?`${one?'':'Stop '+(stage+1)+' · '}Bølge ${round.wave} · ${round.lives} liv · ${round.coins} guld`:
+    `${duration(m)} · ${m.lives} liv · ${m.gold} guld`
+  return `<header><button class="trip-back" data-page="missions">‹ Missioner</button><h2>${m.name}</h2></header>
+    <div class="trip-body">
+      <section class="trip-plan"><small>${status}</small>
+        <nav>${['Rute og mål','Tip og quiz'].map((name,i)=>`<button data-plan="${i}" aria-pressed="${i===0}">${name}</button>`).join('')}</nav>
+        <div class="trip-sheet">${title(m,stage)}<p>${m.description}</p></div>
+        <div class="trip-sheet" hidden>${quizToggle(app)}
+          <p class="mission-tip">${saved?m.stops[stage]:m.tip} ${stopMoney(m)}</p>
+          <p class="tiny">${same&&saved?'Fortsæt fra samme øjeblik.':'Lukker du spillet under en bølge, starter den bølge forfra.'}</p>
+        </div>
+      </section>
+      <section class="trip-team">${form}</section>
+    </div>
+    <footer>${saved?`<button class="menurow" data-page="newJourney">${one?'Start forfra':'Vælg et nyt hold'}</button>
+      <button class="menurow buy" id="resume-trip">${svg('play')}Fortsæt ${one?'udfordringen':'rejsen'}</button>`:
+    `<button class="menurow buy" id="embark">${newTeam?'Erstat gemt spil og start':one?'Start udfordringen':'Start rejsen'}</button>`}</footer>`
 }
 
 const options=types=>types.map(i=>`<option value="${i}">${towers[i].name}</option>`).join('')
@@ -59,7 +72,7 @@ export function swapForm(g){
     <label>Tag med <select id="incoming">${options(towers.map((_,i)=>i).filter(i=>!team.includes(i)))}</select></label>
     <button class="menurow buy" id="swap-team">Byt og fortsæt</button><button class="menurow" id="keep-team">Behold holdet</button>`
 }
-export function wireJourney(h,modal){
+export function wireJourney(h,modal,readHero){
   const {app,g}=h,origin=g.trip?.origin??g.index
   for(const button of modal.querySelectorAll('[data-mission]'))button.onclick=()=>{
     h.missionId=button.dataset.mission
@@ -74,6 +87,20 @@ export function wireJourney(h,modal){
     return
   }
   const id=h.missionId,m=missions[id],resume=modal.querySelector('#resume-trip')
+  const sheets=modal.querySelectorAll('.trip-sheet')
+  const pages=modal.querySelectorAll('[data-plan]')
+  pages.forEach((b,i)=>b.onclick=()=>{
+    pages.forEach((tab,j)=>{
+      tab.setAttribute('aria-pressed',String(i===j))
+      sheets[j].hidden=i!==j
+    })
+    modal.querySelector('.trip-plan').scrollTop=0
+  })
+  const team=modal.querySelector('.trip-team')
+  if(team)team.onclick=e=>{
+    const button=e.target.closest('[data-captain]')
+    if(button)readHero(+button.dataset.captain)
+  }
   if(resume){
     resume.onclick=()=>{
       if(!g.done&&g.trip&&(g.trip.id??'kbh')===id)h.close()
@@ -84,15 +111,25 @@ export function wireJourney(h,modal){
   const button=modal.querySelector('#embark')
   if(!button)return
   const captain=modal.querySelector('#captain'),crew=modal.querySelector('#crew')
-  if(captain)captain.onchange=()=>modal.querySelector('.captain .art').outerHTML=portrait(+captain.value)
+  const leader=()=>m.hero??+captain.value
+  const keepDraft=()=>h.teamDrafts.set(id,{hero:leader(),types:types()})
+  if(captain)captain.onchange=()=>{
+    keepDraft()
+    modal.querySelector('.captain .art').outerHTML=portrait(+captain.value)
+    modal.querySelector('[data-captain]').outerHTML=captainInfo(+captain.value)
+  }
   const types=()=>m.types?[...m.types]:Array.from(crew.querySelectorAll('input:checked'),el=>+el.value)
   const label=button.textContent
-  if(crew)crew.onchange=()=>{
+  const checkTeam=()=>{
     button.disabled=types().length!==4
     button.textContent=button.disabled?'Vælg fire forsvar · '+types().length+' valgt':label
   }
+  if(crew){
+    crew.onchange=()=>{keepDraft();checkTeam()}
+    checkTeam()
+  }
   button.onclick=()=>{
-    if(types().length===4)app.travel({id,hero:m.hero??+captain.value,types:types(),stage:0,origin})
+    if(types().length===4)app.travel({id,hero:leader(),types:types(),stage:0,origin})
   }
 }
 

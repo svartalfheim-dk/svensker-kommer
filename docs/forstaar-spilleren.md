@@ -126,14 +126,14 @@ I originalen kan du følge bageren fra [bakke og bagetid](../src/nye-forsvar.js)
 
 ## Når spilleren har glemt navnet
 
-*»Jeg kan huske, at der var en drage, man kunne sende ud. Hvem havde den?«* Den spiller kender allerede en del af svaret. Lad ordet »Ravdrage« føre til Solvognen, markér den aktive vej, og vis hvornår dragen kan bruges. Det er et forslag til et nyt spil. [Prøven i originalen](../research/bloons-opslag.md#kan-man-finde-en-evne-på-navn) viser, hvor en ellers udførlig forklaring kan forsvinde for læseren.
+*»Jeg kan huske, at der var en drage, man kunne sende ud. Hvem havde den?«* Den spiller kender allerede en del af svaret. Lad ordet »Ravdrage« føre til Solvognen, markér den aktive vej, og vis hvornår dragen kan bruges. [Målingen før ændringen](../research/bloons-opslag.md#kan-man-finde-en-evne-på-navn) viser, hvilke navne der manglede. I 0.1.2 prioriterer [søgningen](../src/opslag.js) navne, evner og kendetegn på tværs af kapitler. [Prøv det fra et andet kapitel](spilproeve.md#kør-den-faste-kontrol).
 
 Planlæg flere veje ind til **samme opslag**. Start med de ord, folk bruger, når de spørger om hjælp. Lad et kort referere til den samme figur, uanset om man kommer fra et varsel, en søgning eller en opgradering.
 
 | Det husker spilleren | Forventet vej | Det skal resultatet forklare |
 | --- | --- | --- |
 | Et navn · »Pølsevognen« | Forsvar → Pølsevognen | Hvem der stopper, hvor længe og hvem der går forbi. |
-| Et problem · »De hurtige slipper igennem« | En rolle som »Stopper de hurtige« eller en hurtig fjende → mulige modtræk | Hvorfor netop dette forsvar hjælper. Et tårn, der selv skyder hurtigt, kan have en helt anden rolle. |
+| Et problem · »De hurtige slipper igennem« | En rolle som »Stopper 2 hurtige« eller en hurtig fjende → mulige modtræk | Hvorfor netop dette forsvar hjælper. Et tårn, der selv skyder hurtigt, kan have en helt anden rolle. |
 | Et kendetegn · »Ham med skiene« | Svenskere → ski → Vasaløber → Pølsevognen | Hvorfor frost svigter her, og hvad der stadig virker. |
 | En evne · »Lysspektrum« | Helte → Niels Bohr → niveau 3 | Hvem der har evnen, hvornår den åbner, og at spilleren selv skal trykke. |
 | En undtagelse · »Virker frost mod skiløberen?« | Se både opslaget om fjenden og opslaget om frost | Skeln mellem »virker mod« og »går fri«. Et fund på grund af en undtagelse kan ellers ligne et godt råd. |
@@ -168,4 +168,6 @@ Brug [billedparrene fra Bloons TD 6](../research/bloons-opslag.md#læs-to-billed
 | ![Heltevalget viser alle tre trin. Kun en del af den grønne knap er synlig nederst.](billeder/bohr-foer-rul.jpg) | ![Den gemte rejse viser 181 guld i bølge 2. Øverst står rejsens startbeløb på 350 guld.](billeder/fortsaet-stop.png) |
 | »Hvad kan du gøre herfra?« Læg mærke til, om spilleren opdager, at der er mere at rulle ned til. | »Hvor meget har du at købe for, når du fortsætter?« 350 er startbeløbet. I dette forsøg er der 181 tilbage. |
 
-Begge billeder er fra *Svenskerne Kommer!* i Chromium ved 390 × 844. Den automatiske prøve kunne rulle og bekræfte helten. En ny spillers svar på de to spørgsmål er stadig uprøvet.
+Begge billeder er fra 0.1.1 i Chromium ved 390 × 844. Den automatiske prøve kunne rulle og bekræfte helten. En ny spillers svar på de to spørgsmål er stadig uprøvet.
+
+**Genprøve i 0.1.2.** [Se den faste bekræftelse ved Bohr](billeder/bohr-uden-rul.png) og [valget af hold](billeder/rejse-uden-rul.png). Ved en gemt rejse vises aktuel saldo øverst. Brug [den samme opgave før og efter rettelsen](spilproeve.md#giv-prøvespilleren-en-opgave).

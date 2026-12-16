@@ -4,6 +4,8 @@
 
 Et mål for den første version kan være, at en ny spiller kan vinde med et blandet hold, forklare et nederlag med ét bestemt tårn og prøve igen med et andet køb. Det gør det muligt at afprøve en påstand som *“her er det altid bedst bare at opgradere”*.
 
+**Før du ændrer balancen**, bed en prøvespiller vise sit første valg og forklare virkningen. Måske lå det afgørende modtræk uden for skærmen. [Gentag prøven uden rul](spilproeve.md) efter ændringen, og kør `npm run check` før udgivelse.
+
 ## Begynd med det mindste forsøg
 
 Dette lille program spiller en bølge uden grafik med helten og to forsvar. Kør det fra projektets rod. De faste numre er pejlemærker på Christiansborg. Den normale spiller vælger selv en flade med plads nok til sin enhed. Brug `site` og `locate` til frie placeringer. [Prøv også med terrænet indlæst i browseren](spillets-valg.md#fri-placering-af-helte-og-tårne). Uden scenen kan prøven fx bygge et sted, hvor en facade ville have spærret for trykket.

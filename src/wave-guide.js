@@ -28,17 +28,17 @@ export function builtAttacks(g){
 
 function longGuide(g){
   const {wave,plan}=g
-  if(wave===g.waveCount)return ['Finale · Kong Kanel koster alle liv',plan.hint]
+  if(wave===g.waveCount)return ['Finale · Kong Kanel koster alle liv',plan.hint,'b']
   if(plan.sprint||plan.shell)return [plan.name,plan.hint]
   // Give the player one extra shopping round before the new rule.
   const next=firstVisit.find(id=>debut[id]===wave+1)
-  if(next)return ['I næste bølge · '+troops[next].name,welcome[next]||advice[next]]
+  if(next)return ['I næste bølge · '+troops[next].name,welcome[next]||advice[next],next,wave+1]
   const id=g.newTroop
-  if(id)return ['Ny i bølge '+wave+' · '+troops[id].name,welcome[id]||advice[id]]
-  if(plan.royal)return ['Kong Kanel · Bølge '+wave,welcome.b]
+  if(id)return ['Ny i bølge '+wave+' · '+troops[id].name,welcome[id]||advice[id],id]
+  if(plan.royal)return ['Kong Kanel · Bølge '+wave,welcome.b,'b']
   const built=builtAttacks(g)
   const gap=built.length&&[...plan.queue].find(type=>!built.some(t=>canHit(t,{type})))
-  if(gap)return ['Kun helten kan ramme · '+troops[gap].name,advice[gap]]
+  if(gap)return ['Kun helten kan ramme · '+troops[gap].name,advice[gap],gap]
   if(plan.hint)return [plan.name,plan.hint]
 }
 
@@ -50,11 +50,11 @@ export function waveGuide(g){
   }
   if(g.wave===1&&g.heroPad>=0&&g.index===1)return ['Klar til bølge 1','Dæk to vejstykker med samme forsvar ved pladsen.']
   if(g.wave===1)return g.heroPad<0?
-    ['Før du kan starte bølge 1','Tryk på Placér helt, og vælg en grøn flade.']:
+    ['Før du kan starte bølge 1',g.canChoose?'Vælg helt på portrættet, eller tryk Placér helt og vælg grønt.':'Tryk på Placér helt, og vælg en grøn flade.']:
     ['Klar til bølge 1',g.pads.some(p=>p.tower)?'Tryk på Start bølge.':'Byg et forsvar, eller start med helten alene.']
   if(g.long)return longGuide(g)
   const id=g.newTroop
-  if(id)return ['Ny i bølge '+g.wave+' · '+troops[id].name,advice[id]]
-  if(g.wave===10)return ['Kong Kanels finale','Ved halvt liv kalder kongen på fire løbere.']
+  if(id)return ['Ny i bølge '+g.wave+' · '+troops[id].name,advice[id],id]
+  if(g.wave===10)return ['Kong Kanels finale','Ved halvt liv kalder kongen på fire løbere.','b']
   if(g.plan.hint)return [g.formation,g.plan.hint]
 }

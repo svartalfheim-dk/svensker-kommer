@@ -78,6 +78,7 @@ try{
   assert.ok(await page.evaluate(()=>app.met.has('f')))
   // Et korrekt svar på en mission må ikke flytte guld til kampagnen.
   await tap('[data-mission=bager]')
+  await tap('[data-plan="1"]')
   await tap('[data-toggle-quiz]')
   await tap('#embark')
   const coins=await page.evaluate(()=>{

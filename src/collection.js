@@ -1,5 +1,5 @@
 import {helte} from './helte.js'
-import {maps,powers,heroSkills} from './game.js'
+import {maps,powers,heroSkills,trainingCost} from './game.js'
 import {tour,numberFor} from './tour.js'
 import {steder} from './steder.js'
 import {svg} from './icons.js'
@@ -38,6 +38,7 @@ export class Collection{
     b.innerHTML=icon(6)+`<span>Bybogen</span><em>${this.count()}/3</em>`
     b.title='Se bygningerne på tæt hold og saml stempler (B)'
     const hero=document.getElementById('hero')
+    hero.classList.toggle('choose',g.canChoose&&!g.practice&&g.heroPad<0)
     hero.innerHTML=portrait(g.hero)+`<span><small>${g.heroPad<0?(g.canChoose?'Vælg helt':'Din helt'):'Niveau '+g.heroRank+(g.heroRank<3&&g.state==='ready'?' · Træn':'')}</small><b>${person.navn}</b></span>`
     hero.setAttribute('aria-label',person.navn+(g.heroPad<0?(g.canChoose?' · Vælg helt':' · Placér helt'):' · Se evner og træning'))
     hero.title=person.navn+' · '+g.power.describe(g.heroRank-1)+' (H)'
@@ -46,28 +47,38 @@ export class Collection{
     const g=this.game,n=this.choice??g.hero,h=helte[n],p=powers[n],s=heroSkills[n]
     const {tip,joke}=heroText(n)
     const rank=g.canChoose||g.hero===n?g.heroRank:1
-    return `<small>${g.map.name} · ${g.canChoose?'Før første bølge':'Valgt for denne bane'}</small>
-      <h2>${g.canChoose?'Vælg din helt':'Danske helte'}</h2>
-      <div class="lineup" aria-label="Alle helte">${helte.map((a,i)=>`<button title="${a.navn} · ${powers[i].role}" aria-label="${a.navn}" data-person="${i}" aria-pressed="${n===i}">
-        <span class="portrait" style="--glow:${powers[i].color}">${portrait(i)}</span>
-        <b>${a.navn.replace('Anne Marie Carl-Nielsen','A.M. Carl-Nielsen').replace('Dronning Dagmar','Dagmar')}</b></button>`).join('')}</div>
+    const pick=g.canChoose?`<button class="buy" data-pick="${n}">${g.heroPad<0?'Placér':'Spil med'} ${h.navn} ${svg('play')}</button>`:
+      `<button class="buy" data-page="close">Fortsæt med ${helte[g.hero].navn}</button>`
+    return `<header><h2>${g.canChoose?'Vælg din helt':'Danske helte'}</h2>
+        <small>${g.canChoose?'Gratis · Vælg før første bølge':'Fast helt på denne bane'}</small></header>
+      <section class="team">
+        <div class="lineup" aria-label="Alle helte">${helte.map((a,i)=>`<button title="${a.navn} · ${powers[i].role}" aria-label="${a.navn}" data-person="${i}" aria-pressed="${n===i}">
+          <span class="portrait" style="--glow:${powers[i].color}">${portrait(i)}</span>
+          <b>${a.navn.replace('Anne Marie Carl-Nielsen','A.M. Carl-Nielsen')}</b></button>`).join('')}</div>
+        <nav class="browse">${pageArrows(-1,'Forrige helte','prev')}<span aria-live="polite"></span>${pageArrows(1,'Næste helte','next')}</nav>
+      </section>
       <div class="story">
-        <section><small>${h.art} · ${h.tid}</small><h3>${h.navn}</h3>
-        <p>${h.tekst}</p>${source(h.url,h.kilde)}
-        <button class="voice-demo" data-voice="${n}">${svg('sound')} Hør kampråb</button>
-        <p class="hero-joke">${joke}</p></section>
-        <section class="skill-preview">
-          <div><small>Automatisk puls · Niveau ${rank}</small>${pulseText(n,rank)}</div>
-          <div><small>1 · Blå knap</small><b>${p.name}</b> ${powerScope[n]}. ${p.describe(rank-1)}</div>
-          <div><small>2 · Fast bonus</small><b>${s.passive}</b> ${s.passiveDesc}</div>
-          <div><small>3 · Områdeevne</small><b>${s.burst}</b> ${s.burstDesc}</div>
-          <div class="hero-advice"><b>Prøv selv</b> ${tip}</div>
-        </section>
+        <div class="identity"><h3>${h.navn}</h3>
+          <button class="voice-demo" aria-label="Hør kampråb" data-voice="${n}">${svg('sound')} Hør kampråb</button></div>
+        <nav class="hero-tabs">${['Evne','Niv. 2','Niv. 3','Historie','Puls'].map((name,i)=>`<button data-detail="${i}" aria-pressed="${i===0}">${name}</button>`).join('')}</nav>
+        <div class="skill-preview" aria-live="polite">
+          <section><small><span>${p.role} · </span>Blå knap én gang pr. bølge</small>
+            <p><b>${p.name}</b> ${powerScope[n]}. ${p.describe(rank-1)}</p>
+            <div class="puls"><small>Automatisk puls · Niveau ${rank}</small><p>${pulseText(n,rank)}</p></div>
+            <p class="hero-advice">${tip}</p></section>
+          <section hidden><small>2 · Fast bonus ved 3 erfaring</small>
+            <p><b>${s.passive}</b> ${s.passiveDesc}</p>
+            <p class="hero-advice">+1 erfaring pr. bølge. Træn mellem bølgerne for højst ${trainingCost(0)} guld.</p></section>
+          <section hidden><small>3 · Områdeevne ved 7 erfaring</small>
+            <p><b>${s.burst}</b> ${s.burstDesc} Én gang pr. bølge.</p>
+            <p class="hero-advice">+1 erfaring pr. bølge. Træn fra niveau 2 for højst ${trainingCost(3)} guld.</p></section>
+          <section hidden><small>${h.art} · ${h.tid}</small>
+            <p>${h.tekst}</p>${source(h.url,h.kilde)}<p class="hero-joke">${joke}</p></section>
+          <section hidden><small>Automatisk puls · Niveau ${rank}</small>
+            <p>${pulseText(n,rank)}</p><p class="hero-advice">${tip}</p></section>
+        </div>
       </div>
-      ${g.canChoose?`<button class="menurow buy" data-pick="${n}">${g.heroPad<0?'Placér':'Spil med'} ${h.navn} ${svg('play')}</button>`:
-        `<button class="menurow buy" data-page="close">Fortsæt med ${helte[g.hero].navn}</button>`}
-      <p class="tiny">Brug den blå knap og områdeevnen én gang hver pr. bølge.
-        ${g.canChoose?'Træn med guld, eller få 1 erfaring pr. bølge.':'Du kan vælge en ny helt, når du starter en ny runde.'}</p>`
+      ${pick}`
   }
   atlas(){
     return `<small>Bybogen · ${this.app.seals.size}/${steder.length*3} stempler</small>
@@ -83,7 +94,7 @@ export class Collection{
     const cards=steder[id].kort,card=cards[i],done=this.app.seals.has(sealId(id,i))
     return `<div class="page-head">${icon(6)}<div><small>Bybogen · ${this.count()}/3 stempler</small>
         <h2>${g.map.name}</h2></div></div>
-        <div class="pages">${cards.map((c,j)=>`<button data-entry="${j}" aria-label="${c.titel}" aria-pressed="${i===j}">${this.app.seals.has(sealId(id,j))?icon(7):j+1}</button>`).join('')}</div>
+        <div class="pages"><button class="book-index" data-page="lexicon">Leksikon ${svg('chevron')}</button>${cards.map((c,j)=>`<button data-entry="${j}" aria-label="${c.titel}" aria-pressed="${i===j}">${this.app.seals.has(sealId(id,j))?icon(7):j+1}</button>`).join('')}</div>
         <article>
           <div class="chapter">${pageArrows(-1,'Forrige historie','prev')}<h3>${this.ask?"Hvad husker du?":card.titel}</h3>${pageArrows(1,'Næste historie','next')}</div>
           ${this.ask?`<p>${card.sporgsmaal}</p><div class="answers">${card.svar.map((s,j)=>`<button data-answer="${j}">${s}</button>`).join('')}</div>
@@ -127,10 +138,40 @@ export class Collection{
     v.resize();v.draw(this.app.clock);this.h.layout()
   }
   wire(modal,page){
+    this.resizeTeam?.disconnect()
     const h=this.h,g=this.game,id=g.index,i=this.entries[id],card=steder[id].kort[i]
     if(page==='heroes'){
-      for(const b of modal.querySelectorAll('[data-person]'))b.onclick=()=>{
+      const people=[...modal.querySelectorAll('[data-person]')]
+      const browse=modal.querySelector('.browse')
+      let first=this.choice,perPage
+      const showPage=i=>{
+        perPage=Number(getComputedStyle(modal).getPropertyValue('--per-page'))
+        const pages=Math.ceil(people.length/perPage)
+        const page=(Math.floor(i/perPage)+pages)%pages
+        first=page*perPage
+        people.forEach((b,j)=>b.hidden=j<first||j>=first+perPage)
+        browse.hidden=pages===1
+        browse.querySelector('span').textContent=`Helte · ${page+1} / ${pages}`
+      }
+      showPage(first)
+      this.resizeTeam=new ResizeObserver(()=>{
+        const selected=people[this.choice]
+        showPage(selected.hidden?first:this.choice)
+        if(!tabs[4].offsetWidth&&tabs[4].getAttribute('aria-pressed')==='true')tabs[0].click()
+      })
+      this.resizeTeam.observe(modal)
+      for(const b of browse.querySelectorAll('button'))b.onclick=()=>showPage(first+Number(b.dataset.step)*perPage)
+      const tabs=modal.querySelectorAll('[data-detail]')
+      const preview=modal.querySelector('.skill-preview')
+      tabs.forEach((b,i)=>b.onclick=()=>{
+        tabs.forEach(t=>t.setAttribute('aria-pressed',String(t===b)))
+        Array.from(preview.children).forEach((panel,j)=>panel.hidden=i!==j)
+        preview.scrollTop=0
+      })
+      for(const b of people)b.onclick=()=>{
+        const active=modal.querySelector('[data-detail][aria-pressed=true]').dataset.detail
         this.choice=+b.dataset.person;h.open('heroes')
+        modal.querySelector(`[data-detail="${active}"]`).click()
         modal.querySelector(`[data-person="${this.choice}"]`).focus({preventScroll:true})
       }
       modal.querySelector('[data-voice]').onclick=e=>hearHero(this.app.audio,this.choice,e.currentTarget)

@@ -46,17 +46,19 @@ Tryk på **Menu** under pausesymbolet øverst til højre. Det sætter spillet p�
 
 ![Den røde Dalahest kan drejes og fortæller, at den faktisk er lavet af træ](billeder/leksikon.jpg)
 
+Søgningen går på tværs af alle seks kapitler. Skriv fx **Ravdrage** eller **Lysspektrum**, og vælg resultatet. Øverst i opslaget finder du ejeren, virkningen og vejen til evnen. Du kan også åbne leksikonet direkte fra Bybogen.
+
 Bladr med **Forrige** og **Næste** eller med venstre og højre piletast. Har du søgt på fx “løber”, bladrer du kun i søgeresultaterne. Tælleren viser, hvor langt du er. På en smal skærm åbner **Oversigt** listen igen. På en bred skærm står listen til venstre.
 
 **Tilbage**, telefonens tilbageknap og Esc fører til det forrige opslag eller den oversigt, du kom fra. Du slipper for at bladre hele kapitlet baglæns. Ved direkte opslag viser knappen, hvor du kommer hen, fx **Bølge 5**. Krydset lukker hele leksikonet.
 
 Alle 11 svenske typer er synlige fra start. Træk i figuren eller tryk på de buede pile for at dreje den. Tryk på replikken for at høre den. **Mødt** kommer først, når typen går ind på en bane, også på øvebanen. Ældre spil har ingen oplysninger om tidligere møder.
 
-Tryk på bølgetallet og vælg **Slå op** på et portræt. Ved siden af kendetegn og modtræk står antallet i optoget, prisen i liv ved passage og livspoint ved ankomst. Ekstra Fikaløbere fra åbnede Fladpakker tæller med på vejen. Tryk på et foreslået forsvar for at læse om det. **Tilbage** fører dig til samme opslag eller den samme bølgeoversigt.
+Tryk på **Slå op** i varslet, når det viser en ny svensker. Du kan også trykke på bølgetallet og vælge **Slå op** på et portræt. Forslagene viser pris, rolle og eventuelt manglende guld eller en begrænsning i missionen. Ved siden af kendetegn og modtræk står antallet i optoget, prisen i liv ved passage og livspoint ved ankomst. Ekstra Fikaløbere fra åbnede Fladpakker tæller med på vejen. Tryk på et foreslået forsvar for at læse om det. **Tilbage** fører dig til samme opslag eller den samme bølgeoversigt.
 
 ## Byg i ro og mag
 
-På en trykskærm kan du vælge **Læs kort** i byggemenuen. Tryk på et eller flere forsvar, og vælg **Til køb**, når du er klar til at bygge. Har du valgt en plads, beholder du den. Med mus kan du pege på kortene. På et placeret tårn åbner **Leksikon** hele forklaringen uden at flytte kameraet.
+På en trykskærm kan du vælge **Læs kort** i byggemenuen. Tryk på et eller flere forsvar, og vælg **Til køb**, når du er klar til at bygge. Det sidst læste kort er stadig markeret. Tryk på selve kortet for at bygge eller vælge placering. Har du valgt en plads, beholder du den. Med mus kan du pege på kortene. På et placeret tårn åbner **Leksikon** hele forklaringen uden at flytte kameraet.
 
 Bølgen holder automatisk pause, når du åbner byggemenuen, vælger et kort med 1–9, I, J eller L, vælger en fri flade eller åbner en helt eller et tårn. Fjenderne og tiden på aktive evner står stille. Du kan læse om en opgradering og købe den, mens panelet er åbent. Byg, luk panelet, brug den grønne pil eller tryk Esc for at fortsætte med samme fart. Musikken følger pausen.
 
@@ -91,7 +93,7 @@ Vælg **Veteran** i pausen på Christiansborg eller Kastellet. I pausen mellem o
 
 ## Missioner
 
-Vælg **Missioner** i pausen eller på Danmarkskortet. Se rute, startguld, hold og særlige regler, før du begynder. Tryk på banens navn undervejs for at se målet igen. Efter et stop kan du se en detalje i Bybogen eller gå direkte videre.
+Vælg **Missioner** i pausen eller på Danmarkskortet. Se **Rute og mål** eller **Tip og quiz**. Tryk på evnen under helten for at læse om den. Du kan gå tilbage til missionslisten og undersøge andre hold uden at miste dine foreløbige valg. Når du starter, gemmes hold og bølge. Ved **Fortsæt** ser du den aktuelle saldo. Tryk på banens navn undervejs for at se målet igen. Efter et stop kan du se en detalje i Bybogen eller gå direkte videre.
 
 | Mission | Bølger | Det særlige ved den |
 | --- | --- | --- |
@@ -142,11 +144,13 @@ Tryk på Livgarden, Tivolikanonen, Ørsteds lyn, Solvognen, Jellingstenen, Grise
 
 Niveau 2 gør tårnet stærkere. På niveau 3 giver den grønne knap en fast bonus. Den lilla knap giver en evne, du selv bruger. Begge veje har samme pris, grundskade og rækkevidde. Den aktive vej beholder tårnets særlige virkning fra niveau 2. Vælger du Guldregn til Den Kgl. Mønt, får du derfor 10 guld pr. hel bølge i de lange spil og 55 i de korte.
 
-Tryk på en lysende evne under bølgen. Du kan bruge evnerne med byggemenuen lukket. Tårne af samme type deler én aktivering i hver bølge. Solvognens **Ravdrage** flyver i syv sekunder og søger tætte flokke langs hele ruten. Læs om [de første ni forsvars evner](../research/evner.md) og en afprøvet åbning ved Christiansborg. Fyrets **Fjordlys** rammer op til ti på én gang. Pølsevognens **Med det hele** giver op til seks gæster tre sekunders ventetid. Kronkringlens **Søndagsåbent** rammer de fire forreste i området og fylder straks bakken igen.
+Tryk på en lysende evne under bølgen. Du kan bruge evnerne med byggemenuen lukket. Tårne af samme type deler én aktivering i hver bølge. Solvognens **Ravdrage** flyver i syv sekunder og søger tætte flokke langs hele ruten. Op til ti glimt giver hver op til fem mål 48 skade pr. mål. Læs om [de første ni forsvars evner](../research/evner.md) og en afprøvet åbning ved Christiansborg. Fyrets **Fjordlys** rammer op til ti på én gang. Pølsevognens **Med det hele** giver op til seks gæster tre sekunders ventetid. Kronkringlens **Søndagsåbent** rammer de fire forreste i området og fylder straks bakken igen.
 
 ## Vælg en helt
 
-![Heltemenuen med H.C. Andersen og hans tre evner valgt](billeder/helte.jpg)
+![Niels Bohr med sin første evne og knappen Placér Niels Bohr](billeder/bohr-uden-rul.png)
+
+Tryk på **Vælg helt** ved portrættet. Brug pilene til at bladre på små skærme. **Niv. 2** og **Niv. 3** viser de næste evner og kravene. Skift portræt for at sammenligne samme trin. **Placér** bekræfter dit valg. Trykker du i stedet direkte på **Placér helt** fra banen, kan du sætte den nuværende helt på græs eller en ledig tagplads.
 
 Vælg frit inden første bølge. Helten koster intet og skal have plads på samme måde som et tårn. Tryk på helten mellem bølgerne for at flytte eller træne. Pulsen rammer automatisk op til tre fjender ad gangen i området hvert 1,65 sekund. Den blå knap kan bruges én gang pr. bølge.
 

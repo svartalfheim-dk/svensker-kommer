@@ -1,4 +1,5 @@
 import './leksikon.css'
+import {heroEntries,towerEntries,lookup,buildAdvice} from './opslag.js'
 import {maps,towers,troops,powers,heroSkills,towerFor,canAim,isAttack} from './game.js'
 import {helte} from './helte.js'
 import {steder} from './steder.js'
@@ -36,16 +37,29 @@ const text=(label,body)=>`<h4>${label}</h4><p>${body}</p>`
 const aside=s=>`<blockquote>${s}</blockquote>`
 const audioButton=(audio,line,label)=>`<button class="voice-demo" data-speech="${line}" ${audio.muted||!audio.levels.speech?'disabled title="Slå stemmer til i pausen"':''}>${svg('sound')}${label}</button>`
 const nameBreaks=s=>s.replace('Midsommerdanser','Midsommer&shy;danser').replace('Knækbrødsvagt','Knækbrøds&shy;vagt').replace('Storebæltsforbindelsen','Storebælts&shy;forbindelsen').replace('Jellingmonumenterne','Jelling&shy;monumenterne')
-const row=(id,name,image,note='',find='')=>({id:String(id),name,image,note,find:(name+' '+find).toLowerCase()})
+const row=(id,name,image,note='',find='',skills=[],look='')=>({id:String(id),name,image,note,find,skills,look})
 function index(app){
-  return {
-    foes:visitors.map(id=>row(id,troops[id].name,enemyArt(id),app.met.has(id)?'✓ Mødt':'',profiles[id][0])),
-    towers:towers.map((t,i)=>row(i,t.name,towerArt(i),'',t.role+' '+towerText(app.game,i).summary)),
-    heroes:helte.map((person,i)=>row(i,person.navn,portrait(i),'',person.art+' '+powers[i].name)),
+  const book={
+    foes:visitors.map(id=>row(id,troops[id].name,enemyArt(id),app.met.has(id)?'✓ Mødt':'',profiles[id][1],[],profiles[id][0])),
+    towers:towers.map((t,i)=>row(i,t.name,towerArt(i),'',towerFor(app.game,i).role+' '+towerText(app.game,i).summary,towerEntries(app.game,i))),
+    heroes:helte.map((person,i)=>row(i,person.navn,portrait(i),'',person.art+' '+powers[i].role,heroEntries(i))),
     sites:maps.map((m,i)=>row(i,m.name,`<span class="preview m${i}"></span>`,'',steder[i].kort.map(c=>c.titel).join(' '))),
     trips:Object.entries(missions).map(([id,m])=>row(id,m.name,missionBadge(id),app.completed.has(id)?'✓ Klaret':'',m.route.map(i=>maps[i].name).join(' '))),
     rules:rules.map(([name,image,body],i)=>row(i,name,image,'',body))
   }
+  for(const [section,entries] of Object.entries(book))for(const r of entries)r.section=section
+  return book
+}
+
+function counter(g,i){
+  const {price,reason,missing}=buildAdvice(g,i)
+  const note=reason||(missing?'Mangler '+missing:'Du har råd')
+  return `<button data-ref="towers:${i}">${towerArt(i)}<span>${towers[i].name}<span class="counter-role">${towerFor(g,i).role}</span>
+    <strong>${price} guld · ${note}</strong></span></button>`
+}
+function highlight(skill){
+  return skill?`<section class="lex-highlight"><b>${skill.name} · Niveau ${skill.level} · ${skill.kind}</b>
+    <p>${skill.desc}</p><p>${skill.how}</p></section>`:''
 }
 
 function article(h,book,tab,entry,wave){
@@ -62,10 +76,13 @@ function article(h,book,tab,entry,wave){
     const line=lines[id][(wave-1+g.index)%lines[id].length]
     const figure=`<div class="lex-stage"><canvas width="288" height="288" aria-label="${entry.name} på banen. Træk for at dreje."></canvas>
       <button data-turn="-1" aria-label="Drej til venstre">${svg('restart')}</button><button data-turn="1" aria-label="Drej til højre">${svg('restart')}</button></div>`
-    return head(entry.note||'Endnu ikke mødt',`<p>${look}</p>${audioButton(app.audio,'foe',`<em lang="sv">“${line}”</em>`)}`,figure)+
+    const rule=tip.slice(0,tip.indexOf('.')+1)
+    return head(entry.note||'Endnu ikke mødt',`<p>${look}</p><p class="lex-rule">${rule}</p>`,figure)+
+      `<div class="lex-counters">${counters.map(i=>counter(g,i)).join('')}</div>
+      ${audioButton(app.audio,'foe',`<em lang="sv">“${line}”</em>`)}`+
       `<div class="lex-stats"><span>Fart<b>${speed}</b></span><span>Liv ved passage<b>${loss}</b></span><span>Første bølge<b>${quickDebut[id]?'Hurtig '+quickDebut[id]+'<br>':''}Langt spil ${debut[id]}</b></span></div>
       ${hp.length?`<p class="lex-wave">Bølge ${wave} · ${count} i optoget${alive!=null?' · '+alive+' på vejen':''}<br>${hp.join(' eller ')} livspoint ved ankomst${hp.length>1?' · forstærket fortrop':''}</p>`:''}
-      <p>${tip}</p>`+links('Prøv mod '+entry.name,'towers',counters)+aside(joke)+
+      <p>${tip.slice(rule.length)}</p>`+aside(joke)+
       (id==='f'||id==='b'?links('Se også','foes',['r']):'')
   }
   if(tab==='towers'){
@@ -73,7 +90,7 @@ function article(h,book,tab,entry,wave){
     const missed=isAttack(i)?visitors.filter(key=>!canHit(i,{type:key})):[]
     const hits=visitors.filter(key=>profiles[key][2].includes(i))
     const special=i===11?`<p>Fire hurtige kast kan tage ${4*g.specs(i).hit} livspoint på under ét sekund. En Pølsevogn kan holde flokken tilbage, mens bageren arbejder.</p>`:''
-    return head(t.cost+' guld · '+t.role,`<p>${t.origin}</p>`)+`<p>${card.summary}</p>`+aside(card.joke)+text('God placering',card.tip)+special+
+    return head(g.price(i)+' guld · '+t.role)+highlight(entry.match)+`<p>${card.summary}</p><p>${t.origin}</p>`+aside(card.joke)+text('God placering',card.tip)+special+
       text('Niveau 2 · '+g.specs(i).upgrade+' guld',s.second)+text('Niveau 3 · vælg én for '+g.specs(i,2).upgrade+' guld',finalRankText(g,i))+
       text('Fast · '+s.master,t.max)+text('Tryk · '+s.active,s.activeDesc+' Alle af denne slags deler ét tryk pr. bølge.')+
       links('Virker godt mod','foes',hits)+links('Går fri','foes',missed)+
@@ -81,10 +98,10 @@ function article(h,book,tab,entry,wave){
   }
   if(tab==='heroes'){
     const hero=helte[i],power=powers[i],s=heroSkills[i],card=heroText(i)
-    return head(hero.art+' · '+hero.tid,audioButton(app.audio,'hero','Hør kampråb'))+
+    return head(hero.art+' · '+hero.tid,audioButton(app.audio,'hero','Hør kampråb'))+highlight(entry.match)+
       text('Automatisk puls',pulseText(i))+text(power.name+' · '+powerScope[i],power.describe(0)+' Tryk på den blå knap én gang pr. bølge.')+
-      text('God timing',card.tip)+aside(card.joke)+text('Niveau 2 · '+s.passive,s.passiveDesc+' '+pulseText(i,2))+text('Blå knap · '+power.name,power.describe(1))+
-      text('Niveau 3 · '+s.burst,s.burstDesc+' Tryk én gang pr. bølge. '+pulseText(i,3))+text('Blå knap · '+power.name,power.describe(2))+
+      text('God timing',card.tip)+aside(card.joke)+text('Niveau 2 · '+s.passive,'Ved 3 erfaring. '+s.passiveDesc+' '+pulseText(i,2))+text('Blå knap · '+power.name,power.describe(1))+
+      text('Niveau 3 · '+s.burst,'Ved 7 erfaring. '+s.burstDesc+' Tryk én gang pr. bølge. '+pulseText(i,3))+text('Blå knap · '+power.name,power.describe(2))+
       text('Historien bag helten',hero.tekst)+source(hero)+links('Spilleregler','rules',[5])
   }
   if(tab==='sites'){
@@ -116,14 +133,14 @@ export function openLexicon(h,tab='foes',key=null,wave=h.g.wave){
   const modal=document.createElement('dialog')
   modal.id='lexicon'
   modal.setAttribute('aria-label','Leksikon')
-  const origin=h.page==='army'?'Bølge '+wave:h.page==='pause'?'Menu':key!=null?'Tårn':'Spil'
+  const origin=h.page==='army'?'Bølge '+wave:h.page==='pause'?'Menu':h.page==='book'?'Bybogen':['expedition','newJourney'].includes(h.page)?'Hold':tab==='towers'&&key!=null?'Tårn':'Spil'
   modal.innerHTML=`<div class="lex-shell">
     <div class="lex-top"><button data-back>${svg('chevron')}<b></b></button><h2>${icon(6)}Leksikon</h2>
       <span class="lex-met">Mødt ${app.met.size} af ${visitors.length}</span>
       <span class="lex-count" aria-live="polite"></span>
       <button aria-label="Luk leksikon" title="Luk leksikon" data-dismiss>${svg('close')}</button></div>
     <nav aria-label="Kapitler">${Object.entries(titles).map(([id,title])=>`<button data-tab="${id}">${title}</button>`).join('')}</nav>
-    <div class="lex-pages"><div class="lex-index"><input type="search" aria-label="Søg i kapitlet" autocomplete="off">
+    <div class="lex-pages"><div class="lex-index"><input type="search" aria-label="Søg i hele leksikonet" enterkeyhint="search" placeholder="Søg navn, evne eller kendetegn" autocomplete="off">
       <div class="lex-grid"></div></div>
       <div class="lex-reader"><article></article>
         <div class="lex-turn" role="group" aria-label="Bladr i kapitlet">
@@ -155,11 +172,13 @@ export function openLexicon(h,tab='foes',key=null,wave=h.g.wave){
     const display=entry??matches[0]
     position=matches.indexOf(display)
     const prev=history.at(-1)
-    const destination=prev?book[prev.tab].find(r=>r.id===prev.key)?.name||titles[prev.tab]:origin
+    const destination=prev?book[prev.section].find(r=>r.id===prev.key)?.name||titles[prev.tab]:origin
     q('[data-back] b').textContent=prev?'Tilbage':origin
     q('[data-back]').title='Tilbage til '+destination
     q('[data-back]').setAttribute('aria-label','Tilbage til '+destination)
-    q('.lex-met').hidden=tab!=='foes'
+    const section=display?.section??tab
+    q('.lex-met').hidden=section!=='foes'
+    for(const button of modal.querySelectorAll('[data-tab]'))button.setAttribute('aria-pressed',String(button.dataset.tab===section))
     q('.lex-turn').hidden=!display
     const counter=display?(position+1)+' af '+matches.length:''
     q('.lex-count').textContent=q('.lex-turn span').textContent=counter
@@ -168,45 +187,50 @@ export function openLexicon(h,tab='foes',key=null,wave=h.g.wave){
       button.disabled=!neighbor
       button.setAttribute('aria-label',button.textContent+(neighbor?' · '+neighbor.name:''))
     }
-    for(const button of grid.querySelectorAll('button'))button.setAttribute('aria-pressed',String(button.dataset.entry===display?.id))
-    detail.innerHTML=display?article(h,book,tab,display,wave):''
+    for(const button of grid.querySelectorAll('button'))button.setAttribute('aria-pressed',String(button.dataset.entry===display?.id&&button.dataset.kind===section))
+    detail.innerHTML=display?article(h,book,section,display,wave):''
     if(!display)return
-    if(tab==='foes')removeFigure=showVisitor(app.view,q('canvas'),display.id)
+    if(section==='foes')removeFigure=showVisitor(app.view,q('canvas'),display.id)
     detail.scrollTop=0
     const active=q('[data-entry][aria-pressed=true]')
-    if(entry&&active.getClientRects().length)active.scrollIntoView({block:'nearest'})
+    if(entry&&active.getClientRects().length){
+      const choice=active.getBoundingClientRect(),list=grid.getBoundingClientRect()
+      if(choice.top<list.top)grid.scrollTop+=choice.top-list.top
+      else if(choice.bottom>list.bottom)grid.scrollTop+=choice.bottom-list.bottom
+    }
     if(focus)q('h3').focus({preventScroll:true})
   }
-  function render(key=null,top=0){
-    modal.dataset.section=tab
-    search.placeholder='Søg i '+titles[tab].toLowerCase()
-    for(const button of modal.querySelectorAll('[data-tab]'))button.setAttribute('aria-pressed',String(button.dataset.tab===tab))
-    const filter=search.value.trim().toLowerCase()
-    matches=book[tab].filter(entry=>entry.find.includes(filter))
-    grid.innerHTML=matches.map(r=>`<button data-entry="${r.id}">${r.image}<b>${nameBreaks(r.name)}</b>${r.note?`<span class="lex-mark">${r.note}</span>`:''}</button>`).join('')||'<p>Ingen opslag. Prøv et andet ord.</p>'
-    const entry=key===null?null:matches.find(r=>r.id===String(key))
+  function render(key=null,top=0,section=tab){
+    const searching=!!search.value.trim()
+    modal.dataset.section=searching?'search':tab
+    matches=lookup(book,tab,search.value)
+    grid.innerHTML=matches.map(r=>`<button data-kind="${r.section}" data-entry="${r.id}">${r.image}
+      <b>${nameBreaks(r.name)}</b>${searching?`<span class="lex-match">${r.match?r.match.name+' · Niveau '+r.match.level:titles[r.section]}</span>`:''}
+      ${r.note?`<span class="lex-mark">${r.note}</span>`:''}</button>`).join('')||'<p>Ingen opslag. Prøv et andet ord.</p>'
+    const entry=key===null?null:matches.find(r=>r.id===String(key)&&r.section===section)
     show(entry)
     if(!entry)grid.scrollTop=top
   }
-  function remember(focus=matches[position]?.id){
-    history.push({tab,key:current?.id??null,filter:search.value,top:grid.scrollTop,articleTop:detail.scrollTop,focus})
+  function remember(focus=matches[position]){
+    history.push({tab,section:focus?.section??tab,key:current?.id??null,filter:search.value,top:grid.scrollTop,articleTop:detail.scrollTop,focus:focus?.id})
   }
+  const rowFor=(section,id)=>q(`[data-kind="${section}"][data-entry="${id}"]`)
   function back(){
     const prev=history.pop()
     if(!prev)return close()
     tab=prev.tab
     search.value=prev.filter
-    render(prev.key,prev.top)
+    render(prev.key,prev.top,prev.section)
+    grid.scrollTop=prev.top
     detail.scrollTop=prev.articleTop
-    const target=prev.key!=null?q('h3'):q('[data-entry="'+prev.focus+'"]')||q('[aria-pressed=true][data-tab]')
+    const target=prev.key!=null?q('h3'):rowFor(prev.section,prev.focus)||q('[aria-pressed=true][data-tab]')
     target?.focus({preventScroll:true})
   }
   function overview(){
     const prev=history.at(-1)
     if(prev?.tab===tab&&prev.key===null&&prev.filter===search.value)return back()
-    const id=current?.id
+    const target=rowFor(current?.section,current?.id)
     show(null)
-    const target=q('[data-entry="'+id+'"]')
     target?.scrollIntoView({block:'nearest'})
     target?.focus({preventScroll:true})
   }
@@ -218,6 +242,11 @@ export function openLexicon(h,tab='foes',key=null,wave=h.g.wave){
   }
   modal.oncancel=e=>{e.preventDefault();back()}
   modal.onkeydown=e=>{
+    if(e.target===search&&e.key==='Enter'&&matches.length){
+      e.preventDefault()
+      grid.querySelector('button').click()
+      return
+    }
     if(e.target===search||e.altKey||e.ctrlKey||e.metaKey||!detail.clientWidth)return
     if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
       e.preventDefault()
@@ -240,12 +269,13 @@ export function openLexicon(h,tab='foes',key=null,wave=h.g.wave){
       return audio.previewSpeech(lines[id][(wave-1+h.g.index)%lines[id].length])
     }
     if(data.entry!=null){
-      if(!current)remember(data.entry)
-      return show(matches.find(r=>r.id===data.entry),true)
+      const entry=matches.find(r=>r.id===data.entry&&r.section===data.kind)
+      if(!current)remember(entry)
+      return show(entry,true)
     }
     if(data.tab||data.ref){
       if(data.tab===tab&&!current&&!search.value)return
-      if(data.tab===tab&&current)return overview()
+      if(data.tab===tab&&current&&!search.value)return overview()
       if(current||data.ref||search.value)remember()
       const [next,id]=data.ref?data.ref.split(':'):[data.tab,null]
       tab=next

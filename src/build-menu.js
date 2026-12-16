@@ -61,7 +61,7 @@ export function wireBuildMenu(h){
   const read=document.getElementById('read-cards')
   read.onclick=()=>{
     h.readCards=!h.readCards
-    hover(-1)
+    hover(h.readCards?-1:h.cardHover)
   }
   h.cards.forEach((card,i)=>{
     card.onclick=()=>h.readCards?hover(i):h.choose(i)
@@ -91,7 +91,7 @@ export function explainCard(h){
   const read=document.getElementById('read-cards')
   read.setAttribute('aria-pressed',String(h.readCards))
   read.querySelector('span').textContent=h.readCards?'Til køb':'Læs kort'
-  h.cards.forEach((card,n)=>card.classList.toggle('reading',!!h.readCards&&i===n))
+  h.cards.forEach((card,n)=>card.classList.toggle('reading',i===n))
   tip.hidden=!h.deckOpen||i<0&&!p&&!h.readCards
   if(tip.hidden)return
   const t=towerFor(h.g,i)

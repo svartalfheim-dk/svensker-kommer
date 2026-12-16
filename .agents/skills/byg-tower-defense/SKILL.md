@@ -15,6 +15,8 @@ Find projektroden tre niveauer over denne fil. Til en afgrænset ændring følge
 
 ## Når du bygger og prøver
 
+- Hold valget, virkningen og bekræftelsen synlige samtidig. Lad spilleren bladre, når der er mange valg. Følg [prøverne uden rul](../../../docs/spilproeve.md) med de faste spørgsmål og en ny prøve efter rettelser. Kør `npm run check` før udgivelse, og tilpas [browserprøven](../../../tools/design.mjs) til et nyt temas navne og valg.
+
 - Tegn vejen fra valg til konsekvens og tilbage med [designtjeklisten](../../../docs/design-tjekliste.md). Prøv [en bred spilleplade](../../../docs/bredformat.md) på både tablet og en lav telefon. Brug [fjendeguiden](../../../docs/fjender.md) til at give hver ny type et kendetegn, et varsel og mulige modtræk. Prøv opslag fra både fjenden og forsvaret.
 - Bevar fri placering som udgangspunkt. Spilleren vælger selv egnet jord. `map.pads` er ingen facitliste over byggefelter. Tagpladser og styring på øvebanen er særtilfælde. Prøv begge købsrækkefølger og placering uden for de gamle punkter.
 - Følg reglen fra simulation til effekter, menuer, lyd og gemt spil. [Duglygten](../../../docs/duglygte.md) og [Nattevagten](../../../docs/nattevagt.md) er øvelser. Anvend kun deres patches i en særskilt øvekopi, hvis eksemplerne ønskes.

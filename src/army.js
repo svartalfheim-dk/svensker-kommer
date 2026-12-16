@@ -78,9 +78,11 @@ export function army(g){
 export function wireArmy(g,modal,audio,lookup){
   const buttons=modal.querySelectorAll('.army-switch button')
   const body=modal.querySelector('.army-report')
+  const selectedWave=()=>Number(modal.querySelector('[data-wave][aria-pressed=true]')?.dataset.wave??g.wave)
+  modal.querySelector('[data-page=lexicon]').onclick=()=>lookup(null,selectedWave())
   body.onclick=e=>{
     const foe=e.target.closest('[data-lex-foe]')
-    if(foe)return lookup(foe.dataset.lexFoe,Number(modal.querySelector('[data-wave][aria-pressed=true]')?.dataset.wave??g.wave))
+    if(foe)return lookup(foe.dataset.lexFoe,selectedWave())
     const button=e.target.closest('[data-quote]')
     if(button)audio.previewSpeech(button.dataset.quote)
   }

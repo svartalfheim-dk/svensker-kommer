@@ -57,6 +57,8 @@ Læg billederne ved siden af hinanden. Dæk det andet til og bed en spiller foru
 
 I Gwendolins beskrivelse møder man navne på andre forbedringer. Vi prøvede derfor at gå den modsatte vej i *Svenskerne Kommer!* Hvis en ven nævner Ravdrage, kan man så finde ud af, at den hører til Solvognen?
 
+**Genprøve i 0.1.2.** [Den faste browserprøve](../tools/design.mjs) starter i Svenskere og søger på de samme 88 navne på tværs af kapitler. Alle 88 gav den rigtige enhed som første fund. [Se resultaterne med og uden forhåndsviden](../docs/spilproeve.md#hvad-fandt-vi-i-svenskerne-kommer). Tabellen herunder er førmålingen.
+
 **Afprøvet i 0.1.1** med Chromium på et tomt spil ved Christiansborg, 390 × 844 med simuleret berøring og 1280 × 720 med mus. Begge størrelser gav samme resultat. Hver søgning foregik i det relevante kapitel. Tabellen tæller, hvor tit det rigtige opslag var blandt resultaterne ved søgning på hele navnet.
 
 | Hvad blev skrevet i søgefeltet? | Fandt det rigtige opslag | Eksempel |
@@ -67,7 +69,7 @@ I Gwendolins beskrivelse møder man navne på andre forbedringer. Vi prøvede de
 | Heltens første aktive evne | 13 af 13 | Kvantespring |
 | Heltens faste bonus eller områdeevne | 0 af 26 | Flere baner, Lysspektrum |
 
-Vi åbnede også alle 25 opslag via enhedernes navne. Alle 24 slutvalg og alle 39 navne på heltenes evner og bonusser stod i teksten. [Søgningen](../src/leksikon.js) sammenligner søgeordet med navnet og udvalgte felter i hvert kapitel. For forsvar er det rolle og kort beskrivelse. For helte er det personens virke og den første aktive evne. Det forklarer, hvordan man kan læse noget i et opslag og bagefter søge forgæves efter det.
+Vi åbnede også alle 25 opslag via enhedernes navne. Alle 24 slutvalg og alle 39 navne på heltenes evner og bonusser stod i teksten. Den daværende søgning sammenlignede søgeordet med navnet og udvalgte felter i hvert kapitel. For forsvar var det rolle og kort beskrivelse. For helte var det personens virke og den første aktive evne. Det forklarer, hvordan man kan læse noget i et opslag og bagefter søge forgæves efter det.
 
 **Et fund kan også betyde det modsatte af det, spilleren ønsker.** »Løber« i Forsvar gav kun Snedronningen. Navnet Vasaløber indgår i teksten, fordi skiløberen går fri af frost. »Stop« førte til Pølsevognen, mens »sinke« og »hurtige fjender« intet gav. »Løber« i Svenskere gav to fund. Herfra kunne vi gå via Fikaløber til Pølsevognen og tilbage til de to fund med uændret søgning, 350 guld og ingen nye mødemærker.
 
@@ -75,11 +77,13 @@ Vi åbnede også alle 25 opslag via enhedernes navne. Alle 24 slutvalg og alle 3
 
 ## Når en automatisk prøve ruller for spilleren
 
-Vi åbnede en ny kamp med Holger og læste om Niels Bohr. I [heltevalget](../src/collection.js) kan man se alle tre trin uden at have valgt ham. Lukning bevarede Holger. Efter bekræftelse og afbrudt placering var Bohr valgt, ingen helt stod på banen, og alle 350 guld var i behold.
+**I 0.1.1** åbnede vi en ny kamp med Holger og læste om Niels Bohr. I [heltevalget](../src/collection.js) kan man se alle tre trin uden at have valgt ham. Lukning bevarede Holger. Efter bekræftelse og afbrudt placering var Bohr valgt, ingen helt stod på banen, og alle 350 guld var i behold.
 
 På 390 × 844 og 1280 × 720 var kun en del af knappen til at placere Bohr synlig før rulning. Ved 844 × 390 lå hele knappen under det synlige område. Efter rulning virkede den alle tre steder. En bestået klikprøve kan derfor følges op med [en prøve af det første skærmbillede](../docs/forstaar-spilleren.md#to-skærme-at-prøve-på-en-telefon). Om en ny spiller opdager knappen på egen hånd, er uprøvet.
 
 I samme version gennemførte vi også [fri placering i Aarhus](../tools/free-placement.mjs) og [valg, træning og brug af evner](../tools/skills.mjs) med mus og simuleret berøring. [Prøven af Københavnerrejsen](../tools/rejse.mjs) genåbnede en afbrudt bølge 2 med opstilling og træning bevaret. Prøven springer derefter frem til sidste bølge på hvert stop for at afprøve lagring ved baneskift og afslutning. Disse prøver gælder vores eget spil.
+
+I 0.1.2 holder [heltevalget](../src/heltevalg.css) bekræftelsen i en fast række. [Se den nye skærm](../docs/billeder/bohr-uden-rul.png). Brug `npm run test:design` til at kontrollere alle helte og otte vinduesstørrelser.
 
 ### Gentag alle navnesøgninger
 
@@ -111,7 +115,7 @@ try {
         for (const [id,names] of rows.entries()) {
           for (const name of names) {
             await page.locator('#lexicon input').fill(name)
-            if (!await page.locator('#lexicon .lex-grid [data-entry="'+id+'"]').count()) missing.push(name)
+            if (!await page.locator('#lexicon .lex-grid [data-kind="'+chapter+'"][data-entry="'+id+'"]').count()) missing.push(name)
           }
         }
         const total=rows.flat().length

@@ -8,6 +8,12 @@ Brug listen sammen med [spilplanen](spilplan.md). Kopiér den til dit eget spil,
 
 Eksemplerne bygger på [Svenskerne Kommer!](spilguide.md) og [11 skærmbilleder fra Bloons TD 6](../research/bloons-opslag.md). Listen beskriver, hvad vi vil opnå i et nyt spil. Nogle forslag går videre end originalen. Se fx [hvad søgningen finder i dag](../research/bloons-opslag.md#kan-man-finde-en-evne-på-navn) og [hvordan et bredt spilleformat kan fungere](bredformat.md).
 
+## Vælg uden at rulle
+
+**Brug denne prøve på hver af de 48 skærme og tilstande.** Skriv ned, hvad spilleren skal beslutte. Gem det mindste skærmbillede før første tryk. Kan spilleren se sit valg, den afgørende virkning, prisen og hele knappen på samme tid? Er det muligt at gå tilbage? En nødvendig rulning tæller som en fejl, også når en automatisk klikprøve består.
+
+Brug sider til mange enheder og faner til forskellige spørgsmål om samme enhed. Lad bekræftelsen blive på plads ved rotation og ved det længste navn. Biografier og kilder må gerne rulle. [Prøv opgaven med en ny spiller, stil de seks spørgsmål og gentag efter rettelsen](spilproeve.md).
+
 ## Tegn forbindelserne
 
 En skærm kan være en hel side, et kort oven på banen eller en ny tilstand af samme knap. Tegn en pil for, hvad spilleren vil gøre. Skriv, hvor spilleren vender tilbage, inden du designer den næste side.
@@ -97,7 +103,7 @@ Fordel viden efter det valg, spilleren er ved at træffe. Hold navn, billede og 
   Se figuren, bølgens tal og første optræden          v
 ```
 
-Her åbner begge rækker et opslag, også når pengene mangler. Først **Vælg til byggeri** skal føre til placering. Et tryk på **Bølge 7** vender tilbage til varslet. En særregel i en mission skal erstatte et ubrugeligt købsråd. Skitsen er et forslag. [Sammenlign med spillets nuværende panel](bredformat.md#hvad-kunne-man-se-uden-at-rulle).
+Her åbner begge rækker et opslag, også når pengene mangler. Først **Vælg til byggeri** skal føre til placering. Et tryk på **Bølge 7** vender tilbage til varslet. En særregel i en mission skal erstatte et ubrugeligt købsråd. Skitsen er et forslag. [Sammenlign den første måling med den nye udgave](bredformat.md#hvad-kunne-man-se-uden-at-rulle).
 
 ## 1. Åbning og valg af spil
 
@@ -117,7 +123,7 @@ Her åbner begge rækker et opslag, også når pengene mangler. Først **Vælg t
 - [ ] **07 · Missionsoversigt.** Vis forskellen på en kort udfordring og en rejse. Lad spilleren finde varighed, særlige regler, gennemførte missioner og næste gemte stop. Vis, at den almindelige bane kan genoptages.
 - [ ] **08 · Missionskort og hold.** Fold rute og begrænsninger ud, før man starter. Prøv et hold med for få forsvar. Vis hvad der mangler, hvilke valg der er faste, og hvordan man ser virkningen af en ukendt figur uden at miste sine valg.
 - [ ] **09 · Rejsens næste stop.** Vis hvad spilleren beholder, og hvad der fyldes op. Prøv både at beholde holdet og at bytte ét forsvar, hvor reglen tillader det. Genåbn midt i dette valg. Et eventuelt nyt hold må først erstatte det gamle efter tydelig bekræftelse.
-- [ ] **10 · Helteoversigt og portræt.** Lad en spiller undersøge Bohr, mens en anden helt er valgt. Vis forskellen på den man læser om, den man har valgt, og den der står på banen. Placér bekræftelsen synligt, også efter et langt navn.
+- [ ] **10 · Helteoversigt og portræt.** Lad en spiller undersøge Bohr, mens en anden helt er valgt. Vis forskellen på den man læser om, den man har valgt, og den der står på banen. Vælg også den sidste helt, drej skærmen og sammenlign samme niveau hos to helte. Kræv nul rul frem til og med bekræftelsen. Ved træning skal både prisen og gevinsten være synlige.
 - [ ] **11 · Heltens evner.** Vis første evne og angreb med det samme. Fold hvert senere trin ud med pris eller erfaringskrav, mål, tidspunkt, varighed og om spilleren selv skal trykke. Afspil en stemme uden at vælge helten.
 - [ ] **12 · Første bølge.** Tryk Start uden helt. Forklar det manglende trin, vis ledig jord, og skift til **Start bølge**, når placeringen er gyldig. Bevis at en gratis helt kan starte alene. Prøv derefter at flytte og træne mellem bølger.
 
@@ -221,6 +227,7 @@ Vælg en rute. Læs kun opgaven højt. Giv spilleren den nødvendige starttilsta
 | Punkt, version og enhed | Forventet | Iagttaget eller ordret svar | Status | Ændring og ny prøve |
 | --- | --- | --- | --- | --- |
 | 22 · 0.1.1 · Chromium 844 × 390 | Spilleren kan se et modtræk i opslaget uden rul | [Knapperne ligger længere nede](bredformat.md#hvad-kunne-man-se-uden-at-rulle). Varslet nævner begge. | Målt i browser. Forståelse uprøvet. | Prøv et kort svar øverst og gentag med en ny læser. |
+| 22 · 0.1.2 · Chromium 844 × 390 | Samme prøve efter ændring | [Begge modtræk og deres priser](billeder/vasaloeber-uden-rul.png) kan ses med det samme. | Målt og genprøvet af en agent. | [Prøv også med en ny spiller](spilproeve.md#faste-spørgsmål-til-alle-testere). |
 | … | … | … | … | … |
 
 Hold **regel**, **betjening** og **forståelse** hver for sig. En automatiseret prøve kan sammenligne livspoint eller returnere til bølge 7. Den kan ikke afgøre, om spilleren selv ville finde modtrækket. [Kør de relevante prøver](proevning.md#hvilke-prøver-skal-jeg-køre) og lad de ubesvarede spørgsmål stå åbne.

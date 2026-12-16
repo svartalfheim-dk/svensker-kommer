@@ -2,6 +2,10 @@
 
 Når du bygger et nyt spil ud fra dette repo, begynd med [spillets designvalg og undersøgelser](docs/spillets-valg.md), [agentvejledningen](.agents/skills/byg-tower-defense/SKILL.md) og [opskriften](docs/opskrift.md). Tag udgangspunkt i det færdige spil i `src/`. Bevar som udgangspunkt fri placering af helt og tårne på egnet jord. Følg også beslutningerne om kamera, balance, lydeffekter og stemmer. Arbejd i en selvstændig kopi. Tre bølger i `examples/` er en øvelse.
 
+## Spilprøver ved ændringer
+
+Følg [princippet om valg uden rul](docs/spilproeve.md) og de berørte punkter på [designtjeklisten](docs/design-tjekliste.md). Vis valget, virkningen og handlingen samtidig. Kontrollér synligheden før et tryk. Kør `npm run check` før udgivelse og notér hvilke skærme, spillere og enheder der er afprøvet.
+
 <!-- OPENWIKI:START -->
 
 ## OpenWiki

@@ -22,16 +22,17 @@ function heroPanel(g,p){
   const step=(level,label,text)=>`<div class="step ${rank>=level?'learned':''}"><i>${level}</i><div><b>${label}</b> ${text}</div></div>`
   return `${close}<small>Helt · Niveau ${rank}${p.y?' · Tagplads':''}</small>
     <h3>${helte[g.hero].navn}</h3>
+    ${rank<3?`<div class="xp"><span style="width:${100*g.heroXP/next}%"></span></div>
+      <p>${g.heroXP} / ${next} erfaring · Gratis om ${next-g.heroXP} ${next-g.heroXP===1?"bølge":"bølger"}</p>
+      <p class="gain">Næste · ${rank===1?`<b>${s.passive}</b> ${s.passiveDesc}`:`<b>${s.burst}</b> ${s.burstDesc}`}</p>
+      ${ready?`<button class="buy" id="train" data-cost="${g.trainCost}">Træn til niveau ${rank+1} ${cost(g.trainCost)}</button>`:'<p class="when-train">Træn med guld mellem bølgerne.</p>'}`:''}
+    ${ready?`<div class="hero-controls"><button id="moveHero">Flyt gratis</button><button id="roster">${g.canChoose?'Skift helt':'Heltebogen'}</button></div>`:
+    action('rallyNow',g.power.name,g.used)+(rank===3?action('burstNow',s.burst,g.burstUsed):'')}
     <p><b>Automatisk puls · Radius ${pretty(g.heroRadius)}</b><br>${pulseText(g.hero,rank,g.crescendo>0)}</p>
     ${step(1,g.power.name+' · Blå knap',powerScope[g.hero]+'. '+g.power.describe(rank-1)+now)}
-    ${step(2,s.passive+' · Fast bonus',s.passiveDesc)}
-    ${step(3,s.burst+' · Områdeevne',s.burstDesc+(ready||rank<3||g.burstUsed?'':' '+count+' mål i cirklen nu.'))}
-    ${g.practice?'':`<p class="play-tip">${heroText(g.hero).tip}</p>`}
-    ${rank<3?`<div class="xp"><span style="width:${100*g.heroXP/next}%"></span></div>
-      <p>${g.heroXP} / ${next} erfaring · Næste niveau om ${next-g.heroXP} ${next-g.heroXP===1?"bølge":"bølger"}</p>
-      ${ready?`<button class="buy" id="train" data-cost="${g.trainCost}">Træn til niveau ${rank+1} ${cost(g.trainCost)}</button>`:''}`:''}
-    ${ready?`<div class="hero-controls"><button id="moveHero">Flyt gratis</button><button id="roster">${g.canChoose?'Skift helt':'Heltebogen'}</button></div>`:
-    action('rallyNow',g.power.name,g.used)+(rank===3?action('burstNow',s.burst,g.burstUsed):'')}`
+    ${rank===1?'':step(2,s.passive+' · Fast bonus',s.passiveDesc)}
+    ${rank===2?'':step(3,s.burst+' · Områdeevne',s.burstDesc+(ready||rank<3||g.burstUsed?'':' '+count+' mål i cirklen nu.'))}
+    ${g.practice?'':`<p class="play-tip">${heroText(g.hero).tip}</p>`}`
 }
 
 function bakery(g,p){
@@ -59,14 +60,15 @@ function towerPanel(g,p){
     <button class="buy" id="upgrade" data-cost="${t.upgrade}">Opgradér til niveau 2 ${cost(t.upgrade)}</button>`:
     a.rank===2?`<small>Niveau 3 · Vælg én vej</small><p class="next-choice">${finalRankText(g,a.type)}</p>
       ${buy('upgrade','Fast bonus',s.master,bonus)}
-      ${buy('specialize','Aktiv · 1 pr. type pr. bølge',s.active,s.activeDesc+(a.type===11?` Der er stadig plads til ${trayLimit(a)}.`:' Du beholder specialet fra niveau 2.'))}`:
+      ${buy('specialize','Aktiv · 1 pr. type pr. bølge',s.active,s.activeDesc+(a.type===11?` Der er stadig plads til ${trayLimit(a)}.`:''))}`:
     a.path===1?`<small>Aktiv · 1 pr. type pr. bølge</small><h3>${s.active}</h3><p>${s.activeDesc}</p>
       ${live?action('castNow','Aktivér '+s.active,!g.canCast(p.i)):''}`:
     `<small>Fast bonus · ${s.master}</small><p>${bonus}</p>`
   return `${close}<small>Niveau ${a.rank}${p.y?' · Tagplads':''}</small><h3>${t.name}</h3>
+    ${a.copy?'<small>Bronzekopi · Forsvinder efter bølgen</small>':`<div class="options">${choice}</div>`}
+    ${a.rank===2&&a.type!==11?'<p>Med den aktive evne beholder du specialet fra niveau 2.</p>':''}
     <p>${summary}</p>${a.type===11?bakery(g,p):''}<p><b>${stats}</b>${heat}</p>
     ${canAim(a.type)?`<button id="aim" title="Skift målprioritet">Mål · ${targets[a.aim]} ${svg('restart')}</button>`:''}
-    ${a.copy?'<small>Bronzekopi · Forsvinder efter bølgen</small>':choice}
     <div class="tower-controls">
       ${g.practice?'':`<button id="lex-tower" data-lex-tower="${a.type}">${svg('help')} Leksikon</button>`}
       ${a.copy?'':`<button id="sell">Sælg ${cost(g.refund(p.i))}</button>`}
@@ -78,6 +80,7 @@ export function tools(h,p){
   const g=h.g,el=document.getElementById('tools')
   el.hidden=!p?.tower&&!p?.hero
   if(el.hidden){el.replaceChildren();return}
+  el.scrollTop=0
   el.innerHTML=p.hero?heroPanel(g,p):towerPanel(g,p)
   const on=(id,fn)=>{const b=el.querySelector('#'+id);if(b)b.onclick=fn}
   const invest=fn=>event=>{

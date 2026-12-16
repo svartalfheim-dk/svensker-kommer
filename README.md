@@ -31,6 +31,8 @@ Kong Kanel har sendt sine fikaløbere over broen. Vælg en helt og hold stand i 
 2. **Byg i det første sving.** Sæt Snedronningen dér, hvor hun kan bremse flokken, og giv Livgarden 25 % ekstra rækkevidde fra taget. Du kan roligt kigge på priserne. Bølgen holder pause, mens du bygger.
 3. **Vælg din opgradering.** På niveau 3 får hvert tårn enten en fast bonus eller en evne, du selv aktiverer. I kampagnen kan du sende Solvognens Ravdrage efter en tæt flok fikaløbere.
 
+[![Heltevalg med Niels Bohrs evne og placeringsknap på samme skærm](docs/billeder/bohr-uden-rul.png)](docs/spilguide.md#vælg-en-helt)
+
 [Se alle helte](docs/spilguide.md#vælg-en-helt) · [Sammenlign forsvar og priser](docs/spilguide.md#tolv-slags-forsvar) · [Find genvejene](docs/spilguide.md#betjening)
 
 ## Hvad gør den kringle?
@@ -67,6 +69,8 @@ Spillet gemmer lokalt. Lukker du midt i en bølge, begynder den forfra med din o
 **[Begynd med de valg, der formede spillet](docs/spillets-valg.md)**. Her kan du se, hvordan vi gik fra faste plusser til fri placering, hvorfor vi opgav kortere rækkevidde på Svær, og hvordan Holger fik sit brøl. [Find undersøgelserne efter emne](docs/spillets-valg.md#find-de-oprindelige-undersøgelser) eller [følg opskriften i en selvstændig kopi](docs/opskrift.md#begynd-på-dit-eget-spil).
 
 **[Designtjeklisten med 48 prøver](docs/design-tjekliste.md)** følger en hel kamp fra åbning til nyt forsøg. Se [hvordan skærmene hænger sammen](docs/design-tjekliste.md#tegn-forbindelserne), [hvad der er plads til i bredformat](docs/bredformat.md) og [hvordan man forklarer alle 11 fjendetyper](docs/fjender.md).
+
+**[Kan man vælge uden at rulle?](docs/spilproeve.md)** Se, hvad fire agenter fandt, og brug de samme opgaver og spørgsmål til næste udgave. `npm run check` prøver regler, søgning og synlige valg i browseren, før den bygger webudgaven.
 
 **[Kan spilleren forklare sit valg?](docs/forstaar-spilleren.md)** Prøv et tårnkort på en ny læser, sammenlign to opgraderinger og følg en spiller fra bølgevarslet til et modtræk og tilbage igen.
 

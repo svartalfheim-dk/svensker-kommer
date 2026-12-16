@@ -6,6 +6,8 @@
 
 ## Fra ski til ristede løg
 
+**Korteste vej i 0.1.2.** Tryk på **Slå op** i varslet på banen. [Det første billede](billeder/vasaloeber-uden-rul.png) viser begge modtræk, deres virkning og pris. [Prisen og adgang til holdet](../src/opslag.js) følger den aktuelle kamp. En mission kan fx kræve, at du først sælger alle møller. Krydset lukker opslaget direkte til banen. Prøv også den længere vej via bølgetallet herunder.
+
 ![Næste bølge på Christiansborg. En Vasaløber koster to liv ved passage. Varslet forklarer, at Snedronningen hverken rammer eller bremser ham.](billeder/boelge-7.jpg)
 
 *Christiansborg, Svær, før bølge 6. Spilleren ser frem til bølge 7. [Sådan blev situationen sat op](bredformat.md#hvad-kunne-man-se-uden-at-rulle).*

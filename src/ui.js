@@ -111,6 +111,7 @@ export class HUD{
     this.stats()
   }
   init(){
+    this.teamDrafts=new Map()
     const g=this.app.game
     this.g=g;this.clearToast();this.placing=false;this.pending=null;this.trayKey=''
     this.spot=this.picked=this.hover=this.cardHover=-1
@@ -177,7 +178,12 @@ export class HUD{
     const tip=!this.deckOpen&&!this.placing&&this.picked<0&&this.spot<0&&waveGuide(g)
     $('#difficulty').hidden=!ready||g.practice||!!g.trip||g.wave!==1||this.placing||this.spot>=0||this.deckOpen||this.picked>=0
     guide.hidden=!tip
-    if(tip)guide.innerHTML='<b>'+tip[0]+'</b>'+tip[1]
+    if(tip){
+      const [title,message,visitor,wave]=tip
+      const label=`<b>${title}${visitor?'<em>Slå op ›</em>':''}</b>${message}`
+      guide.innerHTML=visitor?`<button>${label}</button>`:label
+      if(visitor)guide.firstElementChild.onclick=()=>openLexicon(this,'foes',visitor,wave)
+    }
     a.classList.toggle('first-step',!!tip&&g.wave===1)
     a.innerHTML=this.placing?svg('close')+'Annullér':needsHero?svg('flag')+(this.pending||g.pads[this.spot]&&!g.pads[this.spot].tower?'Placér her':'Placér helt'):ready?svg('play')+'Start bølge':g.buff>0?`${g.power.name} · ${Math.ceil(g.buff)} s`:g.used?g.powerStatus||`${g.remaining} tilbage`:svg('flag')+g.power.name
     a.title=this.placing?'Afbryd placering (Esc)':needsHero?'Placér '+helte[g.hero].navn+' på en fri flade (mellemrum)':ready?'Start næste bølge (mellemrum)':g.power.describe(g.heroRank-1)+' (mellemrum)'
@@ -503,7 +509,7 @@ export class HUD{
         }
       }
     }
-    if(['missions','expedition','newJourney','swap'].includes(page))wireJourney(this,modal)
+    if(['missions','expedition','newJourney','swap'].includes(page))wireJourney(this,modal,i=>openLexicon(this,'heroes',i))
     if(page==='army')wireArmy(g,modal,audio,(id,wave)=>openLexicon(this,'foes',id,wave))
     if(page==='handbook')wireHandbook(modal)
     wireQuizToggle(this.app,modal)
@@ -517,6 +523,7 @@ export class HUD{
   }
   close(){
     if(this.g.trip?.swap)return
+    this.collection.resizeTeam?.disconnect()
     this.collection.end()
     if(this.g.done){if(this.page!=='result')this.open('result');return}
     if(this.page==='book'||this.page==='atlas')this.app.audio.emit('closeBook')

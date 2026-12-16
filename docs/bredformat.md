@@ -21,13 +21,17 @@ En fast højremenu er værd at afprøve, når den giver plads til vejen. Mål me
 
 ## Hvad kunne man se uden at rulle?
 
-I *Svenskerne Kommer!* kan man slå Vasaløberen op, før han dukker op. På en lav skærm kan man få øje på skiene og læse fart og pris i liv. Den vigtigste oplysning for et køb ligger længere nede.
+**Ny måling i 0.1.2.** Tryk på **Slå op** direkte i varslet før bølge 6. Nu står reglen om frost ved figuren. Begge modtræk viser rolle og pris i det første billede. [Prøv samme opgave i otte størrelser](spilproeve.md#kør-den-faste-kontrol).
+
+![Vasaløber og begge modtræk med 75 guld tilbage ved 844 × 390.](billeder/vasaloeber-uden-rul.png)
+
+**Før ændringen i 0.1.1** lå den vigtigste oplysning for købet længere nede. Gem billedet ved åbning, før du trykker eller ruller.
 
 | [844 × 390 ved åbning](billeder/vasaloeber-foer-rul.jpg) | [Samme opslag efter rul](billeder/vasaloeber-efter-rul.jpg) |
 | --- | --- |
 | ![Figur, replik og fart fylder den synlige del af opslaget.](billeder/vasaloeber-foer-rul.jpg) | ![Længere nede står reglen om frost samt knapper til Dybbøl Mølle og Pølsevognen.](billeder/vasaloeber-efter-rul.jpg) |
 
-**Forsøg til næste udgave** · Prøv »Glider gennem frost. Prøv Pølsevognen« ved navnet. Lad et tryk på vognen åbne dens kort. Behold muligheden for at dreje figuren og høre en replik længere nede. Sammenlign med [det nuværende opslag på 1024 × 768](billeder/vasaloeber-tablet.jpg). Bed en ny spiller med 75 guld finde noget, der kan forsinke skiløberen. Notér det første valg og årsagen.
+**Forslaget fra den første måling** · Prøv »Glider gennem frost. Prøv Pølsevognen« ved navnet. Lad et tryk på vognen åbne dens kort. Behold muligheden for at dreje figuren og høre en replik længere nede. Sammenlign med [det tidligere opslag på 1024 × 768](billeder/vasaloeber-tablet.jpg). Bed en ny spiller med 75 guld finde noget, der kan forsinke skiløberen. Notér det første valg og årsagen.
 
 | Chromium med berøring i 0.1.1 | Hele knappen til Vasaløber i varslet | Hele knappen til Pølsevognen i opslaget | To gange Tilbage fører til Næste · 7 |
 | --- | --- | --- | --- |

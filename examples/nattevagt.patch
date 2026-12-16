@@ -15,7 +15,7 @@ index 025b966..f667814 100644
 -    <h3>Korte udfordringer</h3><div class="trip-grid">${['bager','ski','ur'].map(tile).join('')}</div>
 +    <h3>Korte udfordringer</h3><div class="trip-grid">${['nattehave','bager','ski','ur'].map(tile).join('')}</div>
      <h3>Rejser</h3><div class="trip-grid">${['kbh','jylland','eventyr'].map(tile).join('')}</div>
-     <p class="tiny">Hver mission husker sit eget hold og din seneste bølge. Dine almindelige baner bevares.</p>`
+     <p class="tiny">Når du starter, gemmes hold og bølge for hver mission. Dine andre baner bevares.</p>`
 diff --git a/src/missioner.js b/src/missioner.js
 index baaff96..7b95485 100644
 --- a/src/missioner.js

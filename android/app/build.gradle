@@ -13,7 +13,7 @@ android {
     defaultConfig {
         applicationId "dk.svartalfheim.svenskernekommer"
         minSdkVersion rootProject.ext.minSdkVersion
-        versionCode 2
+        versionCode 3
         versionName new groovy.json.JsonSlurper().parse(rootProject.file('../package.json')).version
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {

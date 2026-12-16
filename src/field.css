@@ -106,3 +106,7 @@
 #hud:has(#royal:not([hidden]))+#message{top:auto;bottom:calc(var(--bar-h) + var(--safe-bottom) + 77px)}
 #hud:has(#royal:not([hidden])):has(#deck:not([hidden]))+#message{visibility:hidden}
 #hud:has(#crest:not([hidden])) #tools{z-index:2}
+
+#wave-guide button{display:block;pointer-events:auto;font:inherit;width:100%;text-align:center}
+#wave-guide em{color:#a7ffeb;margin-left:10px;font:14px Lilita;white-space:nowrap}
+#tools .when-train{color:var(--gold)}

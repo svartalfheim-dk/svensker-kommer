@@ -54,3 +54,15 @@
 .army-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:none}
 .army-actions .menurow{font-size:15px;gap:5px}
 @media(max-width:355px){.army-actions .menurow{font-size:13px}}
+
+@media(max-height:345px) and (orientation:landscape){
+  .army .dialog-body.army{padding:7px 10px 8px}
+  .army .dialog-body:has(.army-switch) h2{position:absolute;top:10px;left:13px;font-size:15px}
+  .army .army-switch{margin:0 40px 5px 136px}
+  .army .army-switch button{min-height:32px}
+  .army .army-note{display:none}
+  .army .army-summary{padding:2px 0 6px}
+  .army .army-summary h3{display:inline;font-size:15px}
+  .army .army-summary p{display:inline;margin-left:6px;font-size:12px}
+  .army .army-list .enemy{padding:5px 7px}
+}

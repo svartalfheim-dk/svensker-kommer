@@ -163,6 +163,10 @@ export function arrivalStats(g,type,fragment=false){
   return {stats,hp}
 }
 
+export function trainingCost(xp){
+  return xp<3?(3-xp)*40:xp<7?(7-xp)*55:0
+}
+
 export class Game {
   constructor(index=0,onEvent=()=>{},mode='quick'){
     this.mode=mode
@@ -186,9 +190,7 @@ export class Game {
   get heroRank(){return this.heroXP>=7?3:this.heroXP>=3?2:1}
   get heroRadius(){return this.heroRangeAt(this.heroPad)}
   heroRangeAt(i){return (6.2+.5*(this.heroRank-1))*(this.pads[i]?.y>0?1.25:1)}
-  get trainCost(){
-    return this.heroXP<3?(3-this.heroXP)*40:this.heroXP<7?(7-this.heroXP)*55:0
-  }
+  get trainCost(){return trainingCost(this.heroXP)}
   site(x,z,type){return groundSite(this,x,z,type)}
   locate(site,type){return locateGround(this,site,type)}
   placeHero(i){

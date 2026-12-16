@@ -113,6 +113,8 @@ Kør `node cad/felttog.mjs` med SolidCraft CLI og dernæst `node cad/felttog-kor
 
 ## Kontrol
 
+Kør `npm run check` før udgivelse. Det kører enhedsprøverne, [kontrollen af valg uden rul](spilproeve.md#kør-den-faste-kontrol) og `npm run build`. `npm run test:design` bruger Playwright og sin egen lokale side. Følg op med [spørgsmålene til prøvespilleren](spilproeve.md#faste-spørgsmål-til-alle-testere).
+
 De følgende prøver bruger udviklingsserveren fra `npm run dev`. Se [prøver og resultater](../research/leksikon-og-missioner.md#resultater-og-begrænsninger).
 
 - `node tools/forklaring.mjs` tester alle tolv kort med mus og berøring, pladsvalg, bagetid og opgraderinger.

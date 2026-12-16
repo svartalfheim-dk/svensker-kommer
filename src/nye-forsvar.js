@@ -4,7 +4,7 @@ export const newTowers=[
     desc:'En lysstribe gennem det valgte mål rammer op til fire på række. Luciabærere går fri.',
     max:'Lyset kan ramme seks på række.'},
   {name:'Pølsevognen',cost:75,range:4.8,hit:17,delay:2,color:'#ff865a',
-    role:'Stopper de hurtige',origin:'De første pølsevogne rullede ud i København i 1921.',
+    role:'Stopper 2 hurtige',origin:'De første pølsevogne rullede ud i København i 1921.',
     desc:'De to hurtigste stiller sig i kø i 0,7 sekund. Hver gæst venter 4 sekunder før næste køb. Kong Kanel går forbi.',
     max:'Tre ad gangen kan stille sig i kø.'},
   {name:'Kronkringlen',cost:100,range:5,hit:45,delay:.2,color:'#ffb940',

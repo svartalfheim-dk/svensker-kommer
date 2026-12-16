@@ -91,3 +91,30 @@
   #skills button{padding:3px}
   #skills .art{font-size:29px}
 }
+#tools .gain{padding:6px 8px;border-radius:8px;background:#10223d}
+#tools .gain b{color:#ffe497}
+#tools .options{margin-bottom:9px}
+@media(max-height:520px) and (orientation:landscape){
+  #hud:not(.practice) #tools:has(.upgrade-choice){width:min(485px,82vw)}
+  #tools .options:has(.upgrade-choice){display:grid;grid-template-columns:1fr 1.15fr;column-gap:6px}
+  #tools .options :is(small,.next-choice){grid-column:span 2}
+  #tools .options .next-choice{margin-bottom:1px}
+  #tools .options button.upgrade-choice:not(#unpick){margin-top:3px;padding:5px 7px;font:800 12px/1.15 Nunito}
+  #tools .options .upgrade-choice small{font-size:10px;letter-spacing:0}
+  #tools .options .upgrade-choice b{font-size:16px}
+  #hud:not(.practice) #tools{padding:9px 11px 6px}
+  #tools .gain{font-size:12px;line-height:1.2}
+  #tools .hero-controls button{padding:5px 0}
+}
+@media(max-height:345px) and (orientation:landscape){
+  #hud:not(.practice) #tools:has(.upgrade-choice){width:min(510px,92vw);max-height:calc(var(--safe-height) - 32px)}
+  #tools:has(.upgrade-choice)>small{float:left;margin:6px 9px 0 0}
+  #tools:has(.upgrade-choice) h3{margin:0 38px 4px 0}
+  #tools .options:has(.upgrade-choice)>small{font-size:10px}
+}
+
+@media(max-height:285px) and (orientation:landscape){
+  #hud:not(.practice) #tools:has(.gain){width:min(380px,78vw);max-height:calc(var(--safe-height) - 32px)}
+  #tools:has(.gain)>small{float:left;margin:6px 9px 0 0}
+  #tools:has(.gain) h3{margin:0 36px 0 0}
+}
