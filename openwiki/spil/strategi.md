@@ -5,10 +5,12 @@ description: Vælg mellem faste bonusser og aktive tårnevner. Følg Ravdragen o
 tags: [game-design, economy, simulation]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-16T06:32:25.772Z
+    at: 2026-12-16T15:13:33.004Z
 sources:
   - id: openwiki-source-06fcc74a77d8f3c58a207e2f
     resource: repo://docs/spilguide.md
+  - id: openwiki-source-f1333bceb9b0897d497fe096
+    resource: repo://docs/spillets-valg.md
   - id: openwiki-source-3d18fc8051c6ea9c6575b5fd
     resource: repo://research/evner.md
   - id: openwiki-source-b599c75cc50874dab9fc7073
@@ -59,9 +61,11 @@ sources:
     resource: repo://tools/build-menu.mjs
   - id: openwiki-source-09326379470a3449a6f41aaf
     resource: repo://tools/forklaring.mjs
+  - id: openwiki-source-077d4d7195a7846a799bd0cd
+    resource: repo://tools/free-placement.mjs
   - id: openwiki-source-f003df9e84f32e6129d751a9
     resource: repo://tools/strategies.mjs
-generated: { by: "codex", at: "2026-12-16T06:32:25.772Z" }
+generated: { by: "codex", at: "2026-12-16T15:13:33.004Z" }
 ---
 
 # Tårne, økonomi og balance
@@ -92,6 +96,14 @@ I **Pause → De tolv forsvar** kan du sammenligne alle kortene. Prøv at slå S
 | I | Grisetåodde Fyr | Gennemlyser op til fire på række |
 | J | Pølsevognen | De to hurtigste stiller sig i kø i 0,7 sekund |
 | L | Kronkringlen | Starter med to kringler, bager én hvert 1,6 sekund og gemmer op til fire |
+
+## Fri placering af helte og tårne
+
+De gamle plusser på jorden er væk. Vælg selv blandt de synlige grønne flader. På **Aarhus Rådhus** kan du fx placere Holger i højre sving og prøve Livgarden i det venstre. Flyt markøren lidt og se, hvor meget mere af vejen den turkise streg dækker. [Se et billede og prøv samme opstilling](../../docs/spillets-valg.md#fri-placering-af-helte-og-tårne).
+
+Midten afrundes til halve enheder. Tårnets størrelse og afstanden til naboerne afgør, om der er plads. De gyldne pile er faste tagpladser med 25 % ekstra rækkevidde. På øvebanen viser en ring, hvor du skal bygge.
+
+I en ny bane kan listen `map.pads` snyde. Den rummer også gamle jordpunkter, som bruges i målinger. [Aarhusprøven](../../tools/free-placement.mjs) bygger med ekstra testguld tolv forsvar på jorden og tjekker deres koordinater efter genindlæsning. Brug den sammen med [terrænet i browseren](../../src/field.js), når du bygger et nyt tema.
 
 ## Hvorfor står bageren stille?
 

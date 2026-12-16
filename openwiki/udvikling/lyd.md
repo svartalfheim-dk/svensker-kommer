@@ -5,7 +5,7 @@ description: Hør banens melodi i pausen og find de 41 instrument- og effektklip
 tags: [audio, music, web-audio, performance]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-16T08:11:57.000Z
+    at: 2026-12-16T15:13:33.004Z
 sources:
   - id: openwiki-source-4a06cca645fd77f106b3ba64
     resource: repo://research/lyd.md
@@ -53,7 +53,7 @@ sources:
     resource: repo://tools/quiz.mjs
   - id: openwiki-source-befde9ab9e00284521b2781d
     resource: repo://tools/stemmer.mjs
-generated: { by: "codex", at: "2026-12-16T08:11:57.000Z" }
+generated: { by: "codex", at: "2026-12-16T15:13:33.004Z" }
 ---
 
 # Fire melodier og lyden af en bølge
@@ -83,6 +83,10 @@ I [Android-appen](../../src/android.js) åbner pausemenuen, når du skifter til 
 
 De ti angribende forsvar har hver deres lyd. Tårnets placering på banen bidrager til placeringen i stereobilledet. Korte intervaller pr. type og en fælles grænse for gentagelser giver plads til [heltenes 13 signaler](../spil/helte.md). Ved træning og særlige evner sænker [lydmotoren](../../src/audio.js) musikken et øjeblik. En kompressor dæmper spidser i den samlede lyd.
 
+## Lydeffekter ved tredobbelt fart
+
+Prøv et sving fuldt af Livgarden og lyt efter helten. Der er plads til tre hurtige angrebslyde, og puljen fyldes op med ti i sekundet på lydkortets ur. Musikken dæmpes kort ved træning og særlige evner. Hvert træf tæller i spillet, også når der er stille mellem signalerne. [Se grænserne og lytteprøven](../../research/lyd.md#lydeffekter-i-en-tæt-bølge).
+
 ## Hvad siger svenskerne?
 
 De elleve slags svenskere har tilsammen 103 personlige replikker. Dertil kommer 16 samtaler med to replikker, en lokal vittighed på hver af de 17 baner og 16 reaktioner på ællinger, vind, frost og Ravdragen. [Replikkerne](../../src/replikker.js) trækkes fra hver sin bunke. Når alle er brugt, blandes bunken igen. I anden bølge er det stedets vittighed, der står først i køen. I Jelling beder flokken for eksempel Rune om at læse runerne højt.
@@ -94,9 +98,16 @@ Spillet viser højst tre bobler i en bølge, én ad gangen. De har samme læseti
 ## Hvordan taler heltene?
 
 Hver helt har en dansk biblioteksstemme, der er valgt efter portrættet. Arne Jacobsen er tør og eftertænksom, mens Holger Danske brummer ved placering og brøler ved områdeevnen. Ved indlæsningen af de 52 danske klip får hver stemme en dansk optakt og alle fire replikker med lange pauser imellem. Sproget er sat til dansk. Optakten og pauserne klippes væk ved tidskoderne, før klippene lægges i spillet.
- De 220 replikker er lavet med ElevenLabs Eleven v4. Browseren kan afspille dem offline og gemmer højst tolv afkodede klip ad gangen. Et kampråb får forrang for en svensk replik. [Se roller og lydtags](../../research/stemmer.md).
+
+De 220 replikker er lavet med ElevenLabs Eleven v4. Browseren kan afspille dem offline og gemmer højst tolv afkodede klip ad gangen. Et kampråb får forrang for en svensk replik. [Se roller og lydtags](../../research/stemmer.md).
 
 Under **Menu → Leksikon** kan du høre en svensk replik ved at trykke på citatet. Vælg **Helte** og tryk på **Hør kampråb** for at høre de to blå evneråb, områdeevnen og hilsenen ved placering. Ved en bygningsquiz venter musikken, indtil kampen fortsætter.
+
+## ElevenLabs Eleven v4 og dansk udtale
+
+De korte indlæsninger i 0.1.0 kunne lyde svenske, selv med dansk sprogvalg. I 0.1.1 valgte vi danske stemmer efter alder, køn og udtryk i portrætterne. Vi brugte `model_id=eleven_v4`, `language_code=da` og `[long pause]` mellem optakten og hver af de fire replikker. Holgers brøl kommer fra en anden samlet indlæsning med samme stemme.
+
+Læs [manuskripterne til Holger, Arne og Bohr](../../research/stemmer.md#fra-manuskript-til-fire-klip). [Prøv at samle de 220 klip lokalt](../../research/stemmer.md#prøv-at-bygge-indekset-i-en-ny-mappe). Tjek både udtalen og om stemmen passer til portrættet. En vellykket afkodning fortæller kun, at lyden kan afspilles.
 
 ## Fra puls til Ravdrage
 

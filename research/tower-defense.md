@@ -143,7 +143,9 @@ Hvorfor hjælper mere pause så lidt? De fem første starter allerede på vejen 
 
 ### B · Kan den samme indkøbsliste klare alt?
 
-| Forsøg på de faste pladser | Sejre | Observation |
+Placeringerne i denne måling er faste for at gøre forsøgene sammenlignelige. I [det færdige spil](../docs/spillets-valg.md#fri-placering-af-helte-og-tårne) vælger spilleren frit blandt egnede flader.
+
+| Forsøg med faste testplaceringer | Sejre | Observation |
 |---|---:|---|
 | 0 · Specialist | 17/17 | 13 med alle 20 liv |
 | 3 · Én samlet konge | 16/17 | Egeskov går fra 8 liv til nederlag |

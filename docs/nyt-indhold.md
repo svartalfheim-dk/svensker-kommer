@@ -74,6 +74,8 @@ For virkelige steder kan du følge [opmålingen med danske-data](udvikling.md#ar
 
 ### 2. Definér vej og felter
 
+Se [fri placering i Aarhus](spillets-valg.md#fri-placering-af-helte-og-tårne). Tegn først det område, hvor både helte og tårne kan stå. Lad form og størrelse afgøre det enkelte valg. Faste tagpladser og markeringer i træningen er særlige tilfælde.
+
 En bane har navn, kort introduktion, `route`, `pads`, `factor`, `terrain` og kameratal som `angle` og `pitch`. Se [Christiansborg](../src/game.js), [Aarhus](../src/vest-data.js) og [de østlige baner](../src/oest-data.js). Denne terminalprøve måler den faktiske vej. Du kan erstatte ruten i kopien af objektet og genberegne uden grafik.
 
 ```sh
@@ -123,7 +125,9 @@ En frivillig kampquiz stopper spillet. Et korrekt svar giver 20 guld. Et forkert
 | Musik | [score.js](../src/score.js) og [instruments.js](../src/instruments.js) | Samme motiv kan være roligt ved køb og tættere i kamp. Test alle tempi og pause. |
 | Stemmer | [replikker.js](../src/replikker.js), [stemmer.js](../src/stemmer.js) og [stemmeindeks](../assets/stemmer.json) | Hver helt kan genkendes, teksten stemmer med lyden, og korte replikker har den rigtige udtale. |
 
-Til de danske helte samlede vi replikker pr. rolle, gav stemmen dansk kontekst og pauser og klippede bagefter de enkelte linjer ud. [Stemmenoterne](../research/stemmer.md) beskriver optagelser og kontrol. Indekset er `[startbyte,antal bytes]` i `assets/stemmer.bin`. `hero0-0` er placering, `-1` og `-2` skiftes ved den almindelige evne, `-3` er områdeevnen. Talebobler bruger teksten som nøgle. Selv en ændret stavemåde kræver derfor kontrol af lydindekset. Byg lydpakken og dens indeks sammen, og afprøv dem offline.
+[Musik og lydeffekter](../research/lyd.md) beskriver de konkrete lydkilder og prøver ved høj fart. Til de danske helte brugte vi ElevenLabs Eleven v4 med `language_code=da` og en dansk stemme pr. portræt. Giv hele rollen en optakt, indsæt `[long pause]` og klip ved tidskoderne. [Se Arne og Holgers faktiske manuskripter](../research/stemmer.md#fra-manuskript-til-fire-klip).
+
+Indekset er `[startbyte,antal bytes]` i `assets/stemmer.bin`. `hero0-0` er placering, `-1` og `-2` skiftes ved den almindelige evne, `-3` er områdeevnen. Talebobler bruger teksten som nøgle. Selv en ændret stavemåde kræver derfor kontrol af lydindekset. Byg lydpakken og dens indeks sammen, og afprøv dem offline.
 
 De færdige optagelser og modeller følger med. En ny rolle kræver nye lydvalg. Læg produktionsnøgler uden for repoet. Se [illustrationerne](../assets/Illustrationer.md), [musikkilderne](../assets/orchestra/Kilder.md) og [projektets kreditering](../LICENSER.md), når materiale genbruges eller udskiftes.
 

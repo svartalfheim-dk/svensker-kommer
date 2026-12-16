@@ -1,6 +1,6 @@
 # Spilplan for et nyt tema
 
-[Tilbage til opskriften](opskrift.md) · [Et færdigt forsøg](nattevagt.md)
+[Spillets designvalg](spillets-valg.md) · [Tilbage til opskriften](opskrift.md) · [Et færdigt forsøg](nattevagt.md)
 
 Kopiér denne side til `docs/mit-spil.md` i det nye projekt. Skriv så kort, at en anden udvikler kan overtage efter én gennemlæsning. Erstat eksemplerne i tabellerne, når du har valgt dit tema.
 
@@ -13,9 +13,24 @@ Kopiér denne side til `docs/mit-spil.md` i det nye projekt. Skriv så kort, at 
 - **Vejen tilbage** — Hvad får spilleren at vide efter et nederlag? Hvilken tidligere beslutning må ændres?
 - **Stemning** — Vælg tre farver, ét genkendeligt omrids, en lyd for en god beslutning og én sætning, en figur kunne finde på at sige.
 
+## Hvad tager vi med fra originalen?
+
+Spil den tilsvarende situation i originalen først. Skriv **behold**, **tilpas** eller **udelad** i hver række. Beskriv spillerens gevinst og angiv den relevante [undersøgelse eller spilprøve](spillets-valg.md#find-de-oprindelige-undersøgelser). Tilføj egne rækker, hvor det nye tema har andre behov.
+
+| Valg | Beslutning og begrundelse | Sådan opdager vi en forringelse |
+| --- | --- | --- |
+| Fri jord, forskellige størrelser, særlige tage og styret træning | | Prøv en placering mellem gamle punkter. Flyt helten og genåbn spillet. |
+| Genkendelige steder og brugbart udsnit | | Find to gode sving i begge skærmretninger uden først at zoome. |
+| Pause ved valg, fortsat kamp i Gadeblik | | Følg samme figur og tid under begge handlinger. |
+| Helte, to opgraderingsveje, varsler og modtræk | | Kan spilleren se, hvorfor et ellers stærkt hold svigter? |
+| Sværhedsgrader, finale og nyt forsøg | | Sammenlign samme hold med og uden aktivering. |
+| Leksikon, korte opgaver, rejser og frivillig læring | | Slå en type op, gå tilbage og fortsæt fra samme sted. |
+| Lydeffekter, musik, stemmer og humor | | Lyt til samme handling i ro og ved 3×. Gentag uden lyd. |
+| Gemte spil, offlinebrug og opdateringer | | Genåbn efter baneskift, afbrudt bølge og ny version. |
+
 ## Første bane
 
-Tegn en lille skitse. Markér to steder, hvor man kan bygge fornuftigt, og en fristende plads med en reel ulempe. Beskriv først spillets geometri i ord.
+Tegn rute og frie arealer. A, B og C viser tre mulige taktikker i samme åbne terræn. Spilleren skal også kunne vælge andre egnede steder. Beskriv, hvor helten, et lille og et stort forsvar kan stå, og hvad der blokerer hver af dem.
 
 ```text
 Indgang ── A ──┐        A ser de første gæster og får tid til at lade op.
@@ -55,6 +70,26 @@ Udfyld dette kort for hver ny type.
 | 2 | Hvilken type går fri | Ens hold mod blandet hold | Hvem slipper forbi, og kan man betale for et svar? |
 | 3 | Hvornår en opgradering giver mening | Samme køb, forskelligt valg på sidste trin | Resultat, overskud og brugte evner |
 
+## Resten af spillet
+
+- **Efter åbningen** — Hvilke nye valg stiller midtspillet og finalen? Hvornår ændrer spilleren sin strategi? Hvilke placeringsfordele består på alle sværhedsgrader?
+- **Efter nederlag** — Hvad viser vi om det sidste gennembrud, og hvad kan ændres ved et nyt forsøg?
+- **Efter sejr** — Hvilke nye steder, missioner og udfordringer kan man vælge? Hvad er gemt ved næste besøg?
+- **Første prøve og færdigt spil** — Hvilke dele af opgaven er stadig uprøvede efter tre bølger? Beskriv, hvad der skal virke ved aflevering.
+
+## Hvordan lyder det?
+
+Skriv et kort pr. rolle. Brug [de danske optagelser](../research/stemmer.md#fra-manuskript-til-fire-klip) som eksempel.
+
+| Valg | Udfyld for dit tema |
+| --- | --- |
+| Portræt, sprog, alder, køn, klang og temperament | |
+| Hvad hører man ved placering, evne A, evne B og områdeevne? | |
+| Samlet indlæsning med optakt, pauser, ord der skal udtales rigtigt og en alternativ levering | |
+| Hvilken replik må afbryde en anden? Hvad kan spilleren se uden lyd? | |
+| Lyde for valg, køb, træf, advarsel og sejr. Hvad dæmpes under pres? | |
+| Musik ved indkøb, kamp og overgange. Optagelser, kreditering og offlineprøve | |
+
 ## Før aflevering
 
 | Prøve | Før | Én ændring | Efter | Behold eller forkast og hvorfor |
@@ -64,5 +99,8 @@ Udfyld dette kort for hver ny type.
 | Lille mobil, begge retninger | | | | |
 | Luk og genåbn under en bølge | | | | |
 | Spil uden lyd eller quizbonus | | | | |
+| Helteråb, reaktion og musik i en tæt flok | | | | |
+| Sen bølge, finale, nederlag og genforsøg | | | | |
+| Fortsæt rejse og åbn samme profil offline | | | | |
 
 Afslut med **hvad kan spilles nu**, **hvilke dele kommer stadig fra originalen**, **hvilke prøver er kørt** og **hvad er næste konkrete forbedring**. Angiv startkommandoer og den commit, du har målt på.

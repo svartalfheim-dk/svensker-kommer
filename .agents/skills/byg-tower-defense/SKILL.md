@@ -1,15 +1,22 @@
 ---
 name: byg-tower-defense
-description: Byg et selvstændigt tower defense-spil med et nyt tema ud fra Svenskerne Kommer!, eller udvid dette spil med tårne, visuelle effekter, helte, fjender, baner og missioner. Brug til spildesign, implementering og afprøvning i dette repo eller en kopi af det.
+description: Byg et selvstændigt tower defense-spil med nyt tema ud fra Svenskerne Kommer!, eller udvid det eksisterende spil. Brug til spildesign, fri placering, baner, tårne, helte, balance, lyddesign, stemmer og afprøvning i repoet eller en kopi af det.
 ---
 
 # Byg et tower defense-spil
 
-Brug denne vejledning sammen med kildekoden. Find projektroden tre niveauer over denne fil. Begynd i [opskriften](../../../docs/opskrift.md).
+Find projektroden tre niveauer over denne fil. Til en afgrænset ændring følger du kun de relevante afsnit og prøver. Bevar eksisterende id'er og gemte spil ved udvidelser.
 
-1. Afgør om opgaven handler om et nyt spil eller en ændring af det nuværende. Til et nyt spil skal du arbejde i et selvstændigt projekt med egne gemmenøgler og egen identitet. Brug en eksisterende målmappe, hvis brugeren allerede har udpeget den. Hold originalen intakt.
-2. Skriv en kort plan med spillerens første valg, et synligt modtræk, første nederlag og en måde at måle forbedringen på. Brug [skabelonen](../../../docs/spilplan.md). Byg derefter den mindst mulige spilbare mission.
-3. Kør grundprøverne. Følg en eksisterende mekanik fra regler til præsentation og gemt spil. Bevar eksisterende id'er ved udvidelser. Brug [Duglygten](../../../docs/duglygte.md) til målvalg, effekter og opgraderinger og [Nattevagten](../../../docs/nattevagt.md) til bølger og balance. Anvend kun de medfølgende patches i en separat øvekopi, hvis selve eksemplerne ønskes.
-4. Brug [indholdsguiden](../../../docs/nyt-indhold.md) til nye figurer, lyd, baner og quiz. Brug SolidCraft via CLI eller MCP til al ny CAD og 3D-modellering. Hold tal og regler i simulationen. Lad visning og lyd reagere på dens hændelser.
-5. Test den ændrede regel isoleret og gennemfør en kamp i browseren. Kontrollér en lille touchskærm, genindlæsning og den færdige webudgave. Sammenlign to opstillinger på samme bane. Ret én årsag ad gangen og gentag. Følg [test og udgivelse](../../../docs/proevning.md).
-6. Aflever den kørende prototype, genstartskommando, testresultater, valgte afvejninger og kendte begrænsninger. Vis hvor værdier kan justeres. Beskriv præcist hvilke modeller, tekster og lyde der stadig er lånt fra originalen. Brug kun en aftalt udgivelsesdestination.
+## Når opgaven er et nyt spil
+
+1. Læs [spillets designvalg](../../../docs/spillets-valg.md) først. Brug [forskningsoversigten](../../../docs/spillets-valg.md#find-de-oprindelige-undersøgelser) til at undersøge de valg, du vil ændre. Spil åbningen i originalen. Prøv fri placering med både helt og tårn, et bølgevarsel, en pause, Gadeblik og en stemme. Sammenhold ældre forslag med den kørende kode og prøverne.
+2. Begynd med [en selvstændig kopi af hele spillet](../../../docs/opskrift.md#begynd-på-dit-eget-spil) uden `--eksempel` eller brug det målprojekt, brugeren har udpeget. Hold originalen intakt. Giv kopien egen identitet, gemmenøgler og udgivelse.
+3. Udfyld [spilplanen](../../../docs/spilplan.md) med de valg, som skal bevares, tilpasses eller udgå i det nye tema, og hvorfor. Når brugeren ønsker et spil på niveau med originalen, er den første korte mission en delprøve. Arbejd videre gennem hele det aftalte forløb, herunder modtræk, progression, genbesøg og afslutning. Aflever en prototype som slutresultat, når det er det ønskede omfang.
+
+## Når du bygger og prøver
+
+- Bevar fri placering som udgangspunkt. Spilleren vælger selv egnet jord. `map.pads` er ingen facitliste over byggefelter. Tagpladser og styring på øvebanen er særtilfælde. Prøv begge købsrækkefølger og placering uden for de gamle punkter.
+- Følg reglen fra simulation til effekter, menuer, lyd og gemt spil. [Duglygten](../../../docs/duglygte.md) og [Nattevagten](../../../docs/nattevagt.md) er øvelser. Anvend kun deres patches i en særskilt øvekopi, hvis eksemplerne ønskes.
+- Følg [indholdsguiden](../../../docs/nyt-indhold.md) for figurer og baner. Brug SolidCraft via CLI eller MCP til ny CAD og 3D-modellering. Læs [lyddesignet](../../../research/lyd.md) og [arbejdsgangen for ElevenLabs Eleven v4](../../../research/stemmer.md) ved lydarbejde. Vælg stemme efter portræt og sprog, indtal hele rollen med pauser, lyt og klip lokalt. Spillet afspiller færdige klip offline.
+- Kør [relevante prøver](../../../docs/proevning.md) før og efter. Sammenlign to strategier med samme budget og bane. Prøv også en rigtig kamp med mus og berøring, genindlæsning og den byggede udgave. Justér ud fra det, du observerer, og gentag.
+- Aflever det aftalte spil med startkommando, målinger, resterende begrænsninger og henvisninger til de vigtigste justeringer. Angiv hvilke modeller, tekster og lyde der stadig er lånt. Brug kun en aftalt udgivelsesdestination.

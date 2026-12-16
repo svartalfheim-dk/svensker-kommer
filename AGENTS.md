@@ -1,6 +1,6 @@
 # Nye tower defense-spil
 
-Hvis opgaven er at bruge dette repo som udgangspunkt for et nyt tema, læs [opskriften](docs/opskrift.md) og [agentvejledningen](.agents/skills/byg-tower-defense/SKILL.md). Arbejd i en selvstændig kopi. Eksemplerne i `examples/` er til øvelser. Det almindelige spil bygger direkte fra `src/`.
+Når du bygger et nyt spil ud fra dette repo, begynd med [spillets designvalg og undersøgelser](docs/spillets-valg.md), [agentvejledningen](.agents/skills/byg-tower-defense/SKILL.md) og [opskriften](docs/opskrift.md). Tag udgangspunkt i det færdige spil i `src/`. Bevar som udgangspunkt fri placering af helt og tårne på egnet jord. Følg også beslutningerne om kamera, balance, lydeffekter og stemmer. Arbejd i en selvstændig kopi. Tre bølger i `examples/` er en øvelse.
 
 <!-- OPENWIKI:START -->
 

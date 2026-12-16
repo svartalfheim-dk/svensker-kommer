@@ -5,8 +5,10 @@ description: Saml og afprøv spillets geometri, regler, brugerflade og lyd i bro
 tags: [solidcraft, webgl, build, testing]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-16T09:33:18.855Z
+    at: 2026-12-16T15:13:33.004Z
 sources:
+  - id: openwiki-source-10fc9f1db7ae1085d38833ae
+    resource: repo://.agents/skills/byg-tower-defense/SKILL.md
   - id: openwiki-source-cbb06d97ba6060270bf5d3dc
     resource: repo://cad/enheder.mjs
   - id: openwiki-source-3491adf3ad7fce78250a9093
@@ -15,6 +17,8 @@ sources:
     resource: repo://cad/rav.mjs
   - id: openwiki-source-7ca86d9fef650a50f87808b4
     resource: repo://capacitor.config.json
+  - id: openwiki-source-fb36ccbec7cdfe80f8484f2d
+    resource: repo://docs/opskrift.md
   - id: openwiki-source-4fa84f3bd12b79bef52b5bb4
     resource: repo://docs/udvikling.md
   - id: openwiki-source-ba14ce8763de6c331b24dc71
@@ -95,7 +99,7 @@ sources:
     resource: repo://tools/spilkopi.mjs
   - id: openwiki-source-befde9ab9e00284521b2781d
     resource: repo://tools/stemmer.mjs
-generated: { by: "codex", at: "2026-12-16T09:33:18.855Z" }
+generated: { by: "codex", at: "2026-12-16T15:13:33.004Z" }
 ---
 
 # Fra SolidCraft til en afprøvet browserfil
@@ -114,6 +118,12 @@ node tools/browser.mjs
 Installér først Playwrights Chromium med `npx playwright install chromium`, hvis browseren mangler. [Byggescriptet](../../tools/build.mjs) bruger esbuild med `src/main.js` som indgang. JavaScript, stilark, licenser, skrifter, billeder, WAV-lyde og GLB-data kommer i samme HTML-fil. Åbn `dist/index.html` direkte i en browser med WebGL 2. Den lille fil i projektroden er en skabelon.
 
 [MIT-licensen](../../LICENSE.md) og [tredjepartslicenserne](../../LICENSER.md) følger med i HTML-filen under `id="licenses"`. Se [udviklingsvejledningen](../../docs/udvikling.md) for valg af værktøjer, bygningskilder og prøver.
+
+## Byg et helt nyt spil med en agent
+
+Begynd med [de valg, der formede spillet](../../docs/spillets-valg.md) og [agentvejledningen](../../.agents/skills/byg-tower-defense/SKILL.md). Prøv først selv at flytte en helt til fri jord, læse et bølgevarsel og se kampen fortsætte fra gaden. Åbn også en helts fire replikker i leksikonet.
+
+Brug `node tools/spilkopi.mjs ../nyt-spil` i en klon, når du vil tage hele spillet med til en ny mappe. Følg [opskriften](../../docs/opskrift.md#begynd-på-dit-eget-spil) og skriv i [spilplanen](../../docs/spilplan.md), hvad der skal bevares, tilpasses og udgå. En kort mission kan afprøve et modtræk. Prøv også en finale, et nederlag, en genåbning og [lyden i en tæt bølge](lyd.md) i det nye spil.
 
 ## Prøv et nyt forsvar i en selvstændig kopi
 

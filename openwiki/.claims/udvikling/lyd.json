@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:d21cb723e963246df696383c8b5aa5e628d0aabcbdb2f747efe9d8ca1efc1640",
+  "pageVersion": "sha256:e22057c78ecbfdcdc7863aa6810c050e01bf155edb6a3f16fbf45a4a3058845b",
   "claims": [
     {
       "id": "claim_eb66ed7049fd4612ad619e2efa2abaa5",
@@ -97,7 +97,7 @@
       "statement": "Spillet rummer 18 lydeffekter og 23 instrumentoptagelser fra fem samlinger under CC0.",
       "evidence": [
         {
-          "resource": "repo://research/lyd.md#L20-L43",
+          "resource": "repo://research/lyd.md#L33-L56",
           "version": "repo-lines-v1:sha256:452baa766c04555e35f58facce1d97c0a9263329095c0129faa726cc4bf68d73:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwNzVmNTA5MGFjODc2ZWRkOGZmNGJhNGI3MThmOWI2MDJjNmE3YjIxODdlZmUyM2RkZDIwNGY3MTYxYzg3ZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwODkwMDM0NjA5MmRkOTdmNTFiY2ZjZTExMzUzNDY0OWFiOTBlZTk1NTQ1NTJmN2RhYTI2NjQ5NmQzYmZmYzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYwZWY5MTlmMjM1YWU3MjE3NWZiNzU4MjFiOGU3MGNhZjEzYmEwYzc3NGM1Y2VjN2U2OWEyYTZiYjQ0NjE4Y2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgzM2EyMTZlMDI1MDk3MWI4MWU5MmU1YTNjNjNmMmE4NDdjOTY4MTVhOTFlNzNlNWM5YTI5YWE5ZDk5NTU3Y2IifQ"
         },
         {
@@ -281,8 +281,8 @@
       "statement": "Hver af de 13 danske roller indtales i sammenhæng med en optakt og lange pauser. De fire replikker skilles ad med tidskoder, så pauserne forsvinder.",
       "evidence": [
         {
-          "resource": "repo://research/stemmer.md#L31-L41",
-          "version": "repo-lines-v1:sha256:3858c073110577dfb1d92c380aa43be712269cc5b59a9de112ccfa6d73389cba:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3OWUzYjAzMTQyNmQ5OGY4OWE2ZGVmYTFlZTAyNTI2YzlmMGYxNWZlYjc2M2Q1NDBhYjUyZTI3NzQ0YjZiZjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1ODljYWZiM2E4NTFkYzYyMWVjYTQ2NzU5YTE4YjdkZjQ3NmM4Y2IzYjZmY2ZiMjc4YzYzNzJlMmJjOThjZjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhiYTBmZTY5OGVjOWFlZjNhYzAzZTQyZTVmMDdlN2M0MWYxZTFiMDU5MjE5ZDg5MjA0MjE1OTY1MjAxMzYxMDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM4NmE2OTc1ZmIzNTkwYmNhMDVmYzAyMjM1NTMzODY2ZWZmZmY3MjNmOTNkNGQyMmVjZGZjMzE5ZjQ5NTQ4MDcifQ"
+          "resource": "repo://research/stemmer.md#L31-L39",
+          "version": "repo-lines-v1:sha256:661ddd1f7f87f61de1ec414fd56ad977fe02ba4c1c64ad87b65d72e57c6beb16:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjc5ZTNiMDMxNDI2ZDk4Zjg5YTZkZWZhMWVlMDI1MjZjOWYwZjE1ZmViNzYzZDU0MGFiNTJlMjc3NDRiNmJmOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzA4OTMwYjFhYzhmODllM2M0Mzg2YWViMWNhNDcyMGQxM2NkZTQ4MzMwNzE0OWVjM2MwMDJiMGY2YzYzOWY4NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGJhMGZlNjk4ZWM5YWVmM2FjMDNlNDJlNWYwN2U3YzQxZjFlMWIwNTkyMTlkODkyMDQyMTU5NjUyMDEzNjEwOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzhiNWUwYmYxNjg1NzgzYmYxOGI0NmZjNDE0ZjViOTRjMzlmZGM2OWJkMDIzODkzNTJlMDhhZDFjNGU4NDRhNSJ9"
         },
         {
           "resource": "repo://research/stemmer.md#L7-L25",
@@ -303,10 +303,46 @@
           "version": "repo-lines-v1:sha256:15caa8845abda043ae2c19c1362a4d2794eb6dd4c26fb3d1f0041a003db4b167:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjYmJjYzk2YmM5NWQ4MTQzZTc0YTNlNzU0NDYwMWNjNzBlY2QzZTFiYmYzNGEwYzc0ZjExOWY4YjJhZWI5YWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjZTIyNGU1MGE0NGMwYTVlOTE5OTYxNjYyNmIzYjQ1MWU5OTFmZDBjMzNhNmNjYWJiM2UxNTJjNTU0ZjQzYzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQwYzEwYjA0NTEzNTE1OTY3YWE3YzU5N2U4NDJiZWMzNWRiZmMwNGQ0ZjdiZmRjNDkxNmUyNTUwMTUxYzc0YzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZhNjcyZDA5NjRiOGNmNTU4YzVjNWMwNTFkODk0N2Y2ZTU3MWM1ZGU0NjY1OWJjMDU0YTQ3ZjMzNjViNjgwM2YifQ"
         }
       ]
+    },
+    {
+      "id": "claim_fe99284b1be1493aa2cfb9f74a753157",
+      "statement": "Ved høj fart begrænser en pulje med tre hurtige angrebslyde og ti nye pr. sekund mængden af lyd. Træning og særlige evner dæmper kort musikken.",
+      "evidence": [
+        {
+          "resource": "repo://research/lyd.md#L20-L31",
+          "version": "repo-lines-v1:sha256:6f5df0cf298136f68c1c3b48750c310cc4004ecdf59b29a4ee6983869a91c114:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwYzc1YzFjM2IxY2NhZWJjZTQ1MjA4ZWY4NzFmNDkzZDU1NWI2MDkyYWQ1ZGMxMThiMTEyZWQ0YTM3NDgzY2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyMTUyOWVlNDY3ZDE4NWFjMDRkZDZlMmUyNGNlNzU5NDhmYzk3ODQ0ZDNmMDMzNmMyMTVhMDY5YzhkYmUyNzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYwZWY5MTlmMjM1YWU3MjE3NWZiNzU4MjFiOGU3MGNhZjEzYmEwYzc3NGM1Y2VjN2U2OWEyYTZiYjQ0NjE4Y2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk4YTI0ZjFjNDNlZGVmNGYyMjUzNWFkOTdlZmU1ZDAwMjAxYjI2ZDI3ODE4M2Q3Yjc4YjAxNzkwY2VmNTYyMjgifQ"
+        },
+        {
+          "resource": "repo://src/audio.js#L339-L347",
+          "version": "repo-lines-v1:sha256:d9f1901252ee492a8711714320a71a70b45624c88df18d7dc1a8f50f92361813:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmJmNGZlODFhZGM2Y2Q3OWI2YmU4NTJkZDYxZWMxYzljMjNmY2U1MTA2ZmFjNjYyZjhmMTRmNDZhYzdhYWRhYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDU0MmFmN2RjNDkyMjgwNzExMjNkN2NjNGM2M2JkZTY0NzE1NDc5Mjc4Y2I4NzE1NzNmMjk3MTY5ZTAzMDQ2YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTA5YWQyMGRkYzI5NDkwMWJmZTY4ZmYyNzcwNjQ0NTY3MzVkMjY1MmRmODI0MTE4NGViMjQ1YzhmNmFkZmY0NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGZjNjY3NmRkZTExZWI3Y2M2ZTAwNDk1ZmQ4MmQ3ZWZmNmUwY2MxNzk0MGIyZWVmNDYyODIyN2Y3Yzg4OTkyMiJ9"
+        },
+        {
+          "resource": "repo://src/audio.js#L602-L610",
+          "version": "repo-lines-v1:sha256:45e22a8737785e52c0e3fa6f7770bc876eb16c655f6c2d9f2757e89baebfea69:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjA4ZTllNGFjNDdmZmJkMjNlYWJlYTdhNjA1NDI0MzA1OGRmMDY1NjZlM2ViZmIzMjRjYWUwNzA4NGJhYjRhZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTM3Y2ZlNmFlYzJkMzdhODZmY2U5NWE5NmIyNWM1YzkyMGIwMWFkODc1NzI5ZmQ0NzMyZTlhMGZhYWUzMmU1ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGI0YWNkNzA2Zjc0YjNkZTVmN2M0MTYwOTQwZmZlOWU5ZTk1NTRjYTRkNGQwN2IwNmY3NmZkMTQyMjlhODFmYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjJkYTFiMDRiMzA4MzQ4Y2MxNzU3YzkzOWUyMzk5OWQ5YmFjZTU4OGU1MDdmN2EwMGYwNjFkZTk3NjdhOWRhOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_494239f7dfc24b3788974cbb578db506",
+      "statement": "De første korte klip kunne lyde svenske på trods af dansk sprogvalg. I 0.1.1 blev de danske roller indtalt med eleven_v4, da og [long pause]. Manuskripterne til Arne, Holger og Bohr samt et lokalt eksempel på samling af klippene er tilgængelige.",
+      "evidence": [
+        {
+          "resource": "repo://research/stemmer.md#L109-L141",
+          "version": "repo-lines-v1:sha256:8e5ac728f4c14346ebc7dce2360122218e6af0eec6a1ed20a9475f07ead64d1c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1NTc1YTliNWViYzFjYTkzOGEwZGZkMzYwNzliMDkzMGQ2MzE3ODgzMmMxMGNkNGE2Mjc3NWFiMDhlZmIyMmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjNGNlYzU1YmQwOTE2MDhiNTU4MTQ1OGEyMjlmNmI2YWM0MzE0ZDg0N2JlMTZiNmNjNjk4YTVmNTFhYjU5OGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA2ODY5ZTQ4M2Q4ZTU5NGNmODViZmU3OWI0YjE5NTZlZTNmYTI5MzI5OTcyM2Y5ODRmYmYzODA1ZTlhNTQwMTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEzNDdkNDE2MWFiYjU0NDFjYmVjMWNmOGY4NDI1ZmU4ODRhOTdlNzY1YjMzNTQ4YzY5MzRkNjhhZGQ5YWZlYzgifQ"
+        },
+        {
+          "resource": "repo://research/stemmer.md#L31-L45",
+          "version": "repo-lines-v1:sha256:b5721580e6a6f9d156f9f017776b49ecceb016876a30ce6f63833737caac3ca7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3OWUzYjAzMTQyNmQ5OGY4OWE2ZGVmYTFlZTAyNTI2YzlmMGYxNWZlYjc2M2Q1NDBhYjUyZTI3NzQ0YjZiZjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiODEyMzBlMTMxYmQzMmI5NzUyOTU1YmEyY2NiOTc1YmEzN2FjNGU5MGQzZWE4N2MzNGI5NTJhNzUwYzc5OGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhiYTBmZTY5OGVjOWFlZjNhYzAzZTQyZTVmMDdlN2M0MWYxZTFiMDU5MjE5ZDg5MjA0MjE1OTY1MjAxMzYxMDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFiOWJmMGNhMWNkOTUzMjMyNGE0ZDUwYjU3MjQzNmQzMzhkNGY5MmNjZjE1NWYyMTU0ZWQ5YmJhNjhhYTZiZWUifQ"
+        },
+        {
+          "resource": "repo://research/stemmer.md#L47-L91",
+          "version": "repo-lines-v1:sha256:72585313573a726deda065e4aee71ef8368db6ba3fa39d627bfdbfb77ba39f8d:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwMDg1ZGNlNTE3Njk2N2Q5NTRlMWI4OWJlMzY2NDYyZDk2ZTNjMWQxY2YxNzA1ODliNGQ1MmZhZWU1OTMwYjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YzA2YzU2MWQ1YzMyNzM0MzY4NTI2OGE0NmIzMzkxZjM5OThlZWU4OTBkMmJlNTFmMGQyMWNjNGE1M2FlNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBjOGY0YmZkYzBkZGQ1ZDZjZWUxZGIyNDU4NzVmYzJlZDA2ZjRkMjFmYWExMDBkZjA3OWI3MzMzMzhjMWUzMmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNmMzc1M2U1MDY2NTE3MmI5OWJjZTlhMDJmYzExNTM2NWZmZTg5MTg4MjE3NGExZmQzMzJiOGU0NTQ5YTEzMWIifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-16T08:11:57.000Z"
+    "at": "2026-12-16T15:13:33.004Z"
   }
 }

@@ -5,12 +5,14 @@ description: Begynd med øvebanen, lær at bygge under bølgens pause, og gå vi
 tags: [quickstart, denmark, tower-defense]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-16T09:33:18.855Z
+    at: 2026-12-16T15:13:33.004Z
 sources:
   - id: openwiki-source-fb36ccbec7cdfe80f8484f2d
     resource: repo://docs/opskrift.md
   - id: openwiki-source-06fcc74a77d8f3c58a207e2f
     resource: repo://docs/spilguide.md
+  - id: openwiki-source-f1333bceb9b0897d497fe096
+    resource: repo://docs/spillets-valg.md
   - id: openwiki-source-7e8465a20cf8fb0dec46d599
     resource: repo://examples/nattevagt.patch
   - id: openwiki-source-42f767c1a3898e2de8c4737e
@@ -85,12 +87,14 @@ sources:
     resource: repo://tools/practice.mjs
   - id: openwiki-source-da38d7a15473edf5bbb0a3db
     resource: repo://tools/skills.mjs
-generated: { by: "codex", at: "2026-12-16T09:33:18.855Z" }
+generated: { by: "codex", at: "2026-12-16T15:13:33.004Z" }
 ---
 
 # Find rundt i Svenskerne Kommer!
 
 [Spil i browseren](https://svenskerne-kommer.svartalfheim.dk/) eller føj spillet til hjemmeskærmen. Se [vejledningen til iPhone, iPad og Android](../docs/spilguide.md#spil-fra-hjemmeskærmen).
+
+**Vil du bygge et andet spil med samme dybde?** Begynd med [de valg, der formede spillet](../docs/spillets-valg.md). Find de [17 undersøgelser efter emne](../docs/spillets-valg.md#find-de-oprindelige-undersøgelser), og læs [vejledningen til en ny agent](udvikling/byg-og-test.md#byg-et-helt-nyt-spil-med-en-agent).
 
 ## Få spillet med på mobilen
 
@@ -166,6 +170,9 @@ Alle seks missioner har deres egne gemte hold og fremskridt. Spilkopier tager og
 
 | Spørgsmål | Læs først | Gå til grundlaget |
 | --- | --- | --- |
+| Hvor er de faste plusser blevet af? | [Fri placering af helte og tårne](spil/strategi.md#fri-placering-af-helte-og-tårne) | [Aarhus Rådhus i praksis](../docs/spillets-valg.md#fri-placering-af-helte-og-tårne) og [browserprøven](../tools/free-placement.mjs) |
+| Hvordan kan jeg høre helten gennem en tæt flok? | [Lydeffekter ved tredobbelt fart](udvikling/lyd.md#lydeffekter-ved-tredobbelt-fart) | [Lydmotor og lytteprøve](../research/lyd.md#lydeffekter-i-en-tæt-bølge) |
+| Hvordan blev heltenes stemmer danske? | [ElevenLabs Eleven v4 og dansk udtale](udvikling/lyd.md#elevenlabs-eleven-v4-og-dansk-udtale) | [Manuskripter til Arne, Holger og Bohr](../research/stemmer.md#fra-manuskript-til-fire-klip) |
 | Hvordan bygger jeg et spil med et andet tema? | [Opskrift og opgave til en agent](../docs/opskrift.md) | [Duglygten](../docs/duglygte.md), [Nattevagten](../docs/nattevagt.md) og [den selvstændige kopi](udvikling/byg-og-test.md#prøv-et-nyt-forsvar-i-en-selvstændig-kopi) |
 | Hvilken helt passer til situationen? | [Tretten helte og deres niveauer](spil/helte.md) | [13 historiske personer og sagnfigurer med kilder](../research/helte.md) |
 | Hvad får jeg på niveau 3? | [Alle helte, tårne og Ravdragen](../research/evner.md) | [Områdeevner og flyvning](../src/evner.js) |

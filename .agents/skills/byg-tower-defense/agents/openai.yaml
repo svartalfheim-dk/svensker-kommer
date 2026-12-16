@@ -1,4 +1,4 @@
 interface:
   display_name: "Byg et tower defense-spil"
-  short_description: "Skab nye temaer, tårne, effekter og missioner"
-  default_prompt: "Brug $byg-tower-defense til at bygge en særskilt prototype med mit tema ud fra Svenskerne Kommer!"
+  short_description: "Byg videre på spillets mekanik, baner og lyddesign"
+  default_prompt: "Brug $byg-tower-defense til at bygge et selvstændigt spil med mit tema ud fra det færdige Svenskerne Kommer! og afprøv det mod originalen."

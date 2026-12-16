@@ -2,7 +2,7 @@
 
 ## Lyt i spillet
 
-Tryk på et kort for at starte lyden. I **Pause** kan du høre banens melodi med **Lyt**, mens spillet står stille. **Musik** og **Effekter** har hver sin lydstyrke. De starter på 65 % og 75 %. Indstillingerne gemmes i samme browser som spillet. **M** slår al lyd fra eller til under spillet.
+Tryk på et kort for at starte lyden. I **Pause** kan du høre banens melodi med **Lyt**, mens spillet står stille. **Musik**, **Effekter** og **Stemmer** har hver sin lydstyrke. De starter på henholdsvis 65 %, 75 % og 80 %. Indstillingerne gemmes i samme browser som spillet. **M** slår al lyd fra eller til under spillet.
 
 ## Fire originale danse
 
@@ -16,6 +16,19 @@ Hver landsdel har sin egen melodi i 6/8. Harpe og cello kommer frem i de rolige 
 | Sjælland og øerne | Lanterner i sundet | Molmelodi med fløjte, violin og klarinet over en rolig bas. |
 
 Hvert stykke har otte takter til indkøb, 16 takter til kamp og to lettere overgangstakter. Instrumenterne får en kort rumklang. Når man træner en helt eller bruger en særlig evne, træder musikken kort tilbage. Sangene er skrevet til spillet og afspilles fra noder med korte enkeltoptagelser. De færdige MP3-udgaver samler rolige passager og kampvers, så man kan høre begge dele.
+
+## Lydeffekter i en tæt bølge
+
+Prøv et sving med mange billige tårne. Sæt spillet på 3× og brug en helteevne, mens en gæst taler. Hvis alt bliver højere, bliver det sværere at høre, at trykket virkede. Vi lod [lydmotoren](../src/audio.js) prioritere efter handling.
+
+| Hændelse | Hvad spilleren hører | Hvorfor |
+| --- | --- | --- |
+| Valg, køb, bladring | Korte klik og enkeltoptagelser. To forskellige sider skiftes ved bladring. | Man kan høre forskel på at vælge, udføre og fortryde. |
+| Mange samtidige angreb | Hver type har sin egen klang. `shot` tillader tre lyde straks og fylder puljen op med ti pr. sekund. Livgarden har mindst 120 ms mellem lyde, andre typer 200 ms. | Spillet kan fortsat registrere alle træf. Kun lydmængden begrænses. |
+| Træning, helteevne eller tårnets særlige evne | `accent` dæmper kort musikken mod 57 % af dens indstillede niveau. Efter 420 ms begynder den at vende tilbage. | Spillerens aktive valg skal kunne skelnes fra den automatiske rytme. |
+| En helt afbryder en svensk taleboble | Helteråbet får forrang. En for sen vittighed springes over. Spilleren kan stadig læse teksten med stumme stemmer. | [Stemmerne](stemmer.md#fra-manuskript-til-fire-klip) skal følge det, der sker på skærmen. |
+
+Musik og begrænsningen af gentagne lyde bruger lydkortets ur. Prøv den samme bølge ved 1× og 3×. Lyt først til effekter alene, så med orkester og til sidst med stemmer. Vurdér den mest travle del af bølgen på en lille højttaler. [Prøverne af lydmotoren](../tests/audio.test.js) sender bl.a. tusind samtidige træffere og mønthændelser og kontrollerer, at den næste helteevne stadig får sit signal.
 
 ## Gratis kilder, der faktisk bruges
 

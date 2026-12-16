@@ -2,6 +2,8 @@
 
 [Spil originalen](https://svenskerne-kommer.svartalfheim.dk/) · [Spilguide](spilguide.md) · [Kildekode](../src/) · [Til udviklere](udvikling.md)
 
+**Vil du bygge et nyt spil på niveau med originalen?** Læs først [hvad vi ændrede undervejs og hvorfor](spillets-valg.md). [Begynd på dit eget spil](#begynd-på-dit-eget-spil) med en kopi af hele spillet. De to øvelser herunder isolerer hver sin mekanik. De viser kun en lille del af et færdigt spil.
+
 **Start med det valg, spilleren skal træffe i anden bølge.** I vores eksempel kan én lygte nå begge ender af optoget. Så kommer en gæst med sin egen lyskrans. Lygten kan intet stille op. Skal man sætte en hjælper ved udgangen, opgradere et andet forsvar eller gemme heltens evne til det afgørende sving?
 
 Her lærer du at bygge det valg ind i et rigtigt spil. Eksemplerne er to små udvidelser af *Svenskerne Kommer!* i en selvstændig kopi. Du kan også bruge de samme arbejdsgange til et helt nyt univers.
@@ -21,22 +23,30 @@ Erstat haveidéen med din egen. Agenten kan læse [den lokale vejledning](../.ag
 
 ```text
 Brug https://github.com/svartalfheim-dk/svensker-kommer som reference.
-Læs docs/opskrift.md og .agents/skills/byg-tower-defense/SKILL.md.
+Læs AGENTS.md, docs/spillets-valg.md, docs/opskrift.md og
+.agents/skills/byg-tower-defense/SKILL.md. Prøv originalen og følg
+henvisningerne til de relevante undersøgelser, før du ændrer reglerne.
 
 Byg et selvstændigt browser-spil med arbejdstitlen Nattehaven. En gartner
 skal beskytte den sidste natblomst mod en kø af søvnige biller. Spilleren
 skal opdage, at lys hjælper i begge ender af køen, men at blanke skjolde
 sender det tilbage. Lad skjoldet kunne genkendes på afstand.
 
-Lav en kort plan med docs/spilplan.md. Byg så én gennemført bane med
-tre bølger, en placerbar helt, fire slags forsvar, mindst én aktiv
-opgradering, et tydeligt modtræk, et nederlag og en mulighed for at prøve
-igen. Giv spillet egne navne, farver, lyde og gemte spil. Brug en separat
-mappe og en anden lokal port. Bevar kilderepoet og dets udgivelse.
+Arbejd i en separat kopi af hele spillet uden øvelsespatches. Brug
+docs/spilplan.md til at forklare, hvad du bevarer og ændrer. Sigt efter
+samme dybde og finish. Giv spillet egen identitet, egne gemte spil,
+baner, figurer, replikker og musik. Bevar originalen og dens udgivelse.
 
-Test to opstillinger, genindlæsning og berøring i begge retninger.
-Justér mindst én ting ud fra resultaterne og gentag prøven. Aflever
-en spilbar lokal udgave, kort vejledning, målinger og det, der mangler.
+Lad spilleren placere helt og forsvar frit på egnet jord. Gør virkninger
+og undtagelser synlige i begge kameraer. Afprøv først en kort mission.
+Fortsæt med opgraderingsvalg, forskellige sværhedsgrader, finale,
+nye forsøg, gemte rejser og hjælp. Giv tempo, lydeffekter og stemmer
+samme opmærksomhed som figurerne. Tilpas omfanget til det nye tema.
+
+Spil fra åbning til afslutning. Test ensidige og blandede hold,
+genindlæsning, lyd og berøring i begge skærmretninger. Justér ud fra
+resultaterne og gentag prøven. Aflever et spilbart lokalt spil, en kort
+vejledning, målinger og en oversigt over eventuelle mangler.
 ```
 
 *Nattehaven* er et forslag til et nyt spil. Øvekopien nedenfor bruger stadig Christiansborg, Holger og de svenske figurer, så du kan sammenligne den nye mekanik med resten af spillet.
@@ -146,14 +156,16 @@ Følg et enkelt klik hele vejen.
 4. `Game.strike` ændrer livspointene. `App.event` sender blandt andet `shot` og `cast` videre til [grafikken](../src/fx.js) og [lyden](../src/audio.js). Et tabt animationsbillede må aldrig ændre udfaldet.
 5. [Lagringen](../src/progress.js) gendanner en opstilling ved bølgestart. [Spilkopier](../src/saves.js) samler profilerne til eksport. [Byggeværktøjet](../tools/build.mjs) pakker spillet til web eller Android.
 
-### Fire ændringer, der forklarer designet
+### Ændringer, der forklarer designet
 
 | Spørgsmål undervejs | Hvad vi ændrede | Hvad du kan genbruge |
 | --- | --- | --- |
+| Hvorfor kan jeg kun bygge på plusserne? | [Fri placering, terræn og kamera](https://github.com/svartalfheim-dk/svensker-kommer/commit/59b50e45efd0e058c3426ad242aef29adae3f1c2) | Lad tårnets størrelse og den synlige jord afgøre, hvor det kan stå. Bevar gamle gemte koordinater. |
 | Hvem i flokken kræver min opmærksomhed? | [Tydeligere optog, finale og forsøg igen](https://github.com/svartalfheim-dk/svensker-kommer/commit/b28e77246b50957c0d6073f9acccef803dbec18a) | Lad spilleren genkende faren og lære af en tabt bølge. |
 | Kan jeg gå helt ned på gaden? | [Et nyt kamera](https://github.com/svartalfheim-dk/svensker-kommer/commit/7a95b8186a3368af783b495981526911652a1d88) og [fortsat kamp i gadehøjde](https://github.com/svartalfheim-dk/svensker-kommer/commit/c14fc8296c1df960d62a95c726ca11006bf1546d) | Lad begge kameraer vise samme kamp, og styr pause separat. |
 | Hvorfor kan det samme hold vinde igen og igen? | [Lange forløb med immuniteter](https://github.com/svartalfheim-dk/svensker-kommer/commit/7b7a369c745e1e79c6238738ebc98fc80206edca) og [gentagne målinger](../research/felttog-proever.md) | Sammenlign billige, ensidige og blandede hold på de samme baner. |
 | Hvad gør den kringle egentlig? | [Leksikon, opgaver og quiz](https://github.com/svartalfheim-dk/svensker-kommer/commit/209c0c0f510d1ce33d63c2e6ef775facea615568) og [navigation, tale og Android](https://github.com/svartalfheim-dk/svensker-kommer/commit/ee8d249640215b98b0a771bd62b87e122ca36e14) | Vis reglen før købet, vis ressourcen undervejs, og lad spilleren vende tilbage til samme sted. |
+| Hvorfor lyder de danske helte svenske? | [Fra korte klip til hele roller i Eleven v4](../research/stemmer.md#fra-indlæsning-til-spil) | Giv stemmen dansk kontekst og retning. Lyt med portræt og handling i billedet. |
 
 Vil du efterprøve idéerne bag forløbet, ligger [genreundersøgelsen](../research/tower-defense.md), [spildesignet](../research/spildesign.md), [de tidlige målinger](../research/balance-foer.md) og [arkitekturkilderne](udvikling.md#arkitektur-og-kilder) i repoet. Brug kildekode og test som facit, når en gammel plan afviger fra det aktuelle spil.
 

@@ -6,7 +6,7 @@ Et mål for den første version kan være, at en ny spiller kan vinde med et bla
 
 ## Begynd med det mindste forsøg
 
-Dette lille program spiller en bølge uden grafik med helten og to forsvar. Kør det fra projektets rod. De faste numre er pejlemærker på Christiansborg. Brug `site` og `locate` til frie placeringer og en browser til at tjekke rigtigt terræn.
+Dette lille program spiller en bølge uden grafik med helten og to forsvar. Kør det fra projektets rod. De faste numre er pejlemærker på Christiansborg. Den normale spiller vælger selv en flade med plads nok til sin enhed. Brug `site` og `locate` til frie placeringer. [Prøv også med terrænet indlæst i browseren](spillets-valg.md#fri-placering-af-helte-og-tårne). Uden scenen kan prøven fx bygge et sted, hvor en facade ville have spærret for trykket.
 
 ```sh
 node --input-type=module <<'JS'
@@ -79,10 +79,12 @@ Kør `npm ci` i et nyt projekt, `npm test` og `npm run build`. Brug `npx playwri
 | Bane eller kamera | `node --test tests/placement.test.js tests/framing.test.js tests/touch.test.js` | `node tools/scenes.mjs 0 3` for bane 0 og 3, `node tools/free-placement.mjs` for Aarhus og `node tools/gade.mjs` |
 | Bølger eller gæster | `node --test tests/procession.test.js tests/felttog.test.js tests/wave-guide.test.js` | `node tools/felttog-browser.mjs` og `node tools/leksikon.mjs` |
 | Mission eller quiz | `node --test tests/missioner.test.js tests/quiz.test.js tests/leksikon.test.js` | `node tools/missioner.mjs`, `node tools/quiz.mjs` og `node tools/rejse.mjs` |
-| Lyd og replikker | `node --test tests/audio.test.js tests/stemmer.test.js tests/replikker.test.js` | `node tools/stemmer.mjs` og `WEBKIT=1 node tools/stemmer.mjs` |
+| Lyd og replikker | `node --test tests/audio.test.js tests/stemmer.test.js tests/replikker.test.js` | `node tools/soundcheck.mjs`, `node tools/stemmer.mjs` og `WEBKIT=1 node tools/stemmer.mjs` |
 | Gemte spil og udgivelse | `node --test tests/progress.test.js tests/saves.test.js` | `node tools/browser.mjs` og `node tools/pwa.mjs` |
 
 Mange scripts forventer præcis `http://127.0.0.1:4180/`. Sørg for, at det er den rigtige kopi, der kører dér. `window.app` findes kun på udviklingsserveren. [browser.mjs](../tools/browser.mjs) åbner den byggede `dist/index.html` offline, og [pwa.mjs](../tools/pwa.mjs) starter sin egen server. Flere prøver er skrevet til bestemte danske navne, kort og startbeløb. Når temaet ændres, opdatér forventningerne, så de stadig opdager en manglende funktion.
+
+**Kør to forskellige lydprøver.** `soundcheck` kontrollerer bl.a. musik, effekter, lydstyrker og gemte valg. `stemmer` afkoder klippene og prøver også afspilning i menuerne. Lyt bagefter til en helts fire replikker sammen med portrættet og i kamp. Bedøm udtale, timing, alder og klang. Hold en svensk taleboble op mod en helteevne ved 3×. Se [lytteprøven](../research/stemmer.md#fra-manuskript-til-fire-klip).
 
 **Afprøv på en lille skærm.** Køb med en finger, afbryd en placering, læs det sidste kort, drej skærmen med menuen åben, og følg en gæst i Gadeblik. Tiden skal stå stille under inspektion og quiz og gå videre i Gadeblik. Luk et dybt opslag i leksikonet, og se om du kommer tilbage til samme sted. Prøv uden lyd, med høretelefoner og med lavt batteri. En simuleret touchskærm kan afsløre overlap. Brug også en fysisk telefon, når du vurderer varme, respons og læsbarhed.
 

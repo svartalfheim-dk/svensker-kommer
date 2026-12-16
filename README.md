@@ -9,6 +9,7 @@
   <a href="https://svenskerne-kommer.svartalfheim.dk/"><strong>▶ Spil nu</strong></a>
   &nbsp;·&nbsp; <a href="docs/spilguide.md">Spilguide</a>
   &nbsp;·&nbsp; <a href="docs/udvikling.md">Udvikling</a>
+  &nbsp;·&nbsp; <a href="docs/spillets-valg.md">Designvalg og research</a>
   &nbsp;·&nbsp; <a href="docs/opskrift.md">Byg dit eget spil</a>
   &nbsp;·&nbsp; <a href="LICENSE.md">MIT</a>
 </p>
@@ -63,11 +64,13 @@ Spillet gemmer lokalt. Lukker du midt i en bølge, begynder den forfra med din o
 
 ## Byg dit eget tower defense-spil
 
-**[Følg opskriften fra idé til spilbar bane](docs/opskrift.md)**. Prøv først [Duglygten](docs/duglygte.md), der rammer begge ender af en flok. Byg derefter [Nattevagten](docs/nattevagt.md), hvor én opgradering kan afgøre den sidste bølge. Begge eksempler kører i din egen kopi.
+**[Begynd med de valg, der formede spillet](docs/spillets-valg.md)**. Her kan du se, hvordan vi gik fra faste plusser til fri placering, hvorfor vi opgav kortere rækkevidde på Svær, og hvordan Holger fik sit brøl. [Find de 17 undersøgelser](docs/spillets-valg.md#find-de-oprindelige-undersøgelser) eller [følg opskriften i en selvstændig kopi](docs/opskrift.md#begynd-på-dit-eget-spil).
 
-Giv en anden agent dette udgangspunkt og skift temaet ud.
+Giv en anden agent denne opgave og skift temaet ud.
 
-> Brug https://github.com/svartalfheim-dk/svensker-kommer som reference. Læs docs/opskrift.md og .agents/skills/byg-tower-defense/SKILL.md. Byg et selvstændigt spil om en have efter mørkets frembrud. Lav én bane med tre bølger, en helt, fire forsvar og en fjende, der kræver et nyt modtræk. Spil det, justér det, og vis mig, hvad der ændrede sig.
+> Brug https://github.com/svartalfheim-dk/svensker-kommer til at bygge et selvstændigt tower defense-spil om en have efter mørkets frembrud. Læs AGENTS.md, docs/spillets-valg.md og .agents/skills/byg-tower-defense/SKILL.md. Tag udgangspunkt i hele det færdige spil. Bevar fri placering af helte og tårne, dybden i kampene og kvaliteten af lyd og mobilbetjening. Giv det nye tema egne steder, evner, stemmer og humor. Spil det, justér det og vis, hvad der blev bedre.
+
+Vil du øve én mekanik ad gangen, så prøv [Duglygten](docs/duglygte.md) og [Nattevagten](docs/nattevagt.md) i en øvekopi.
 
 ## Kør lokalt
 
