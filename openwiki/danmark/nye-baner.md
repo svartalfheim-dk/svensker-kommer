@@ -5,7 +5,7 @@ description: De fire landsdele, alle 17 steder og deres opgaver i sidste bølge.
 tags: [level-design, architecture, landmarks, campaign]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-16T23:36:15.798Z
+    at: 2026-12-17T01:05:23.532Z
 sources:
   - id: openwiki-source-fa7dd566ce666c98ed26d300
     resource: repo://research/steder.md
@@ -49,7 +49,7 @@ sources:
     resource: repo://tests/touch.test.js
   - id: openwiki-source-0f10d408dd629cecdfcad9d2
     resource: repo://tools/design.mjs
-generated: { by: "codex", at: "2026-12-16T23:36:15.798Z" }
+generated: { by: "codex", at: "2026-12-17T01:05:23.532Z" }
 ---
 
 # Danmarks 17 baner og deres vartegn
@@ -84,6 +84,8 @@ Du kan spille hvert sted i **Hurtig**, **Let**, **Mellem** og **Svær**. De fire
 De første udvidelser var Aarhus Rådhus, Ribe Domkirke og Kronborg. Et sted skulle kunne genkendes, rumme en historie og inspirere til en beslutning. [Det oprindelige notat](../../research/steder.md) gemmer kilder og alternativer. Idéen om at lade klokken styre tempoet i Aarhus er stadig et forslag. I det færdige spil er det rådhusets arkitekt og tagpladser, der indgår i udfordringen.
 
 ## Tilføj et sted
+
+Brug [idealgrafen](../udvikling/idealgraf.md) til at følge et stop fra rutevalg til en genåbnet kamp.
 
 1. Modellér de karakteristiske former i SolidCraft. Brug [geometrioversigten](../../research/geometri.md) til at sammenligne størrelser. Afkort afstande med omtanke, så eksempelvis tårnene kan skelnes fra den normale spilvinkel.
 2. Lad stedets interne indeks være stabilt. [Rækkefølgen på kortet](../../src/tour.js) er separat. Det gør det muligt at flytte en bane mellem kapitler og bevare dens stempler. Københavns tre oprindelige scener har egne funktioner. De næste fjorten fordeles mellem [vest](../../src/vest.js) og [øst](../../src/oest.js). Vælg den rigtige gruppe, og kontrollér forskydningen fra det globale nummer til gruppens lokale indeks.

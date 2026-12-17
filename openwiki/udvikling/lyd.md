@@ -5,7 +5,7 @@ description: Hør banens melodi i pausen og find de 41 instrument- og effektklip
 tags: [audio, music, web-audio, performance]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-16T15:13:33.004Z
+    at: 2026-12-17T01:05:23.532Z
 sources:
   - id: openwiki-source-4a06cca645fd77f106b3ba64
     resource: repo://research/lyd.md
@@ -23,6 +23,8 @@ sources:
     resource: repo://src/formation.js
   - id: openwiki-source-677bca0bf1c40c06e51fe737
     resource: repo://src/fx.js
+  - id: openwiki-source-0020548db3166cf7a080902d
+    resource: repo://src/helteregler.js
   - id: openwiki-source-02e4578e0542d3da73a3885d
     resource: repo://src/leksikon.js
   - id: openwiki-source-d108f687449b962ddcdaeba8
@@ -53,7 +55,7 @@ sources:
     resource: repo://tools/quiz.mjs
   - id: openwiki-source-befde9ab9e00284521b2781d
     resource: repo://tools/stemmer.mjs
-generated: { by: "codex", at: "2026-12-16T15:13:33.004Z" }
+generated: { by: "codex", at: "2026-12-17T01:05:23.532Z" }
 ---
 
 # Fire melodier og lyden af en bølge
@@ -118,5 +120,7 @@ Figurerne går forskudt af hinanden. Taleboblerne følger figurernes synlige pla
 Finalens konge kalder på fire Fikaløbere ved halvt liv. Et klokkesignal og en nedtælling varsler ankomsten tre spilsekunder i forvejen. Løberne kommer fra den eksisterende kø.
 
 ## Afprøvning
+
+Kamp, heltekort og lydindstillinger bruger [heroClip](../../src/helteregler.js) til at finde det samme klip. [Stemmeprøven](../../tests/stemmer.test.js) holder øje med, at en gentaget evne ikke giver to kampråb. I [idealgrafen](idealgraf.md) hedder den tilsvarende handling `action.sound`. Lyt stadig efter udtale og om stemmen passer til portrættet.
 
 `node --test tests/audio.test.js` kontrollerer valg af toner, pauser, samtidige hændelser og lagrede indstillinger. [Browserprøven ved Rubjerg](../../tools/expedition.mjs) skifter musik og lyd, genindlæser og udløser både Dybbøl Mølle og Solvognen. Med udviklingsserveren kørende afprøver `node tools/soundcheck.mjs` lydklip og betjening. Kør `node tools/lydspor.mjs MAPPE` for at gemme de fire stykker og et kort kampeksempel som WAV. Vurder også balancen på den konkrete højttaler eller med hovedtelefoner. [Øvrige prøver](byg-og-test.md) dækker bygning og offlinebrug.

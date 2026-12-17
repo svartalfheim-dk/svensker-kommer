@@ -5,7 +5,7 @@ description: Begynd med øvebanen, lær at bygge under bølgens pause, og gå vi
 tags: [quickstart, denmark, tower-defense]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-16T23:36:15.798Z
+    at: 2026-12-17T01:05:23.532Z
 sources:
   - id: openwiki-source-fadc3d1213529e2e60203732
     resource: repo://docs/design-tjekliste.md
@@ -23,10 +23,14 @@ sources:
     resource: repo://docs/spilproeve.md
   - id: openwiki-source-7e8465a20cf8fb0dec46d599
     resource: repo://examples/nattevagt.patch
+  - id: openwiki-source-3b236a2f40b89628b82a4f3e
+    resource: repo://gdd/README.md
   - id: openwiki-source-42f767c1a3898e2de8c4737e
     resource: repo://LICENSE.md
   - id: openwiki-source-e3e64164b557b7d90f59d4c9
     resource: repo://LICENSER.md
+  - id: openwiki-source-5b54a58d1b51cd490b0e7162
+    resource: repo://package.json
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
   - id: openwiki-source-1ca442b5224341027c6b4637
@@ -63,6 +67,8 @@ sources:
     resource: repo://src/missioner.js
   - id: openwiki-source-8634fadd8036282804bce28c
     resource: repo://src/mixer.js
+  - id: openwiki-source-83bde58685ff98f013c13d98
+    resource: repo://src/modtraek.js
   - id: openwiki-source-11e494dea6d4e80350eb520c
     resource: repo://src/opslag.js
   - id: openwiki-source-6a60e6743dca757d70be07f8
@@ -93,13 +99,17 @@ sources:
     resource: repo://tools/build-menu.mjs
   - id: openwiki-source-0f10d408dd629cecdfcad9d2
     resource: repo://tools/design.mjs
+  - id: openwiki-source-35bde2183f4c363be77bff0f
+    resource: repo://tools/gdd.mjs
   - id: openwiki-source-fe80f7af0935c1aec06cc2c8
     resource: repo://tools/leksikon.mjs
+  - id: openwiki-source-70b80597e7ae94b8739f10ed
+    resource: repo://tools/pdd.mjs
   - id: openwiki-source-c49672d6172a61529c9775d7
     resource: repo://tools/practice.mjs
   - id: openwiki-source-da38d7a15473edf5bbb0a3db
     resource: repo://tools/skills.mjs
-generated: { by: "codex", at: "2026-12-16T23:36:15.798Z" }
+generated: { by: "codex", at: "2026-12-17T01:05:23.532Z" }
 ---
 
 # Find rundt i Svenskerne Kommer!
@@ -107,6 +117,8 @@ generated: { by: "codex", at: "2026-12-16T23:36:15.798Z" }
 [Spil i browseren](https://svenskerne-kommer.svartalfheim.dk/) eller føj spillet til hjemmeskærmen. Se [vejledningen til iPhone, iPad og Android](../docs/spilguide.md#spil-fra-hjemmeskærmen).
 
 **Vil du bygge et andet spil med samme dybde?** Begynd med [de valg, der formede spillet](../docs/spillets-valg.md). Find [undersøgelserne efter emne](../docs/spillets-valg.md#find-de-oprindelige-undersøgelser), og læs [vejledningen til en ny agent](udvikling/byg-og-test.md#byg-et-helt-nyt-spil-med-en-agent).
+
+**Skal du ændre en regel eller bygge en ny motor?** [Find idealgrafen i wikien](udvikling/idealgraf.md) og [følg en ændring i repoet](../gdd/README.md). Brug `npm run gdd` til at kontrollere forbindelserne mellem regel, kode og plan. `npm run pdd` afprøver også de aftalte fejl.
 
 **Kan spilleren forklare, hvad et tårn gør, før hun køber det?** Brug [tjeklisterne til dit eget spil](../docs/forstaar-spilleren.md). Prøv først den korte tekst alene, og undersøg derefter, om spilleren selv kan finde en forklaring og komme tilbage til samme valg.
 
@@ -206,6 +218,7 @@ Alle seks missioner har deres egne gemte hold og fremskridt. Spilkopier tager og
 | Hvor findes de enkelte steder? | [Danmarks 17 baner](danmark/nye-baner.md) | [Kilder, tvivlsspørgsmål og idéer til prototyper](../research/steder.md) |
 | Hvorfor ændrer musikken sig? | [Fire melodier og lyden af en bølge](udvikling/lyd.md) | [Noder](../src/score.js) og [afspilning](../src/audio.js) |
 | Hvordan blev arkitekturen til? | [Geometrioversigt](../research/geometri.md) | [Stedernes særpræg og kilder](../research/steder.md) |
+| Hvilken fejl skal en prøve opdage? | [GDD og PDD](udvikling/idealgraf.md) | [Kontrakterne](../gdd/kontrakter.md) |
 | Hvordan bygger man en ny version? | [Modeller, browserfil og prøver](udvikling/byg-og-test.md) | [Kommandoer og forlæg](../docs/udvikling.md) |
 | Hvilken licens har spillet? | [MIT-licensen](../LICENSE.md) | [Ophav og vilkår for lyd, Three.js og skrifttyper](../LICENSER.md) |
 

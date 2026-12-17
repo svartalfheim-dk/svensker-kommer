@@ -5,7 +5,7 @@ description: Følg en spiller fra banevalg til nyt forsøg. Se hvad kortet skal 
 tags: [tower-defense, design, navigation, enemies, landscape, playtesting]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-16T23:36:15.798Z
+    at: 2026-12-17T01:05:23.532Z
 sources:
   - id: openwiki-source-46b705f19e08a0fc4f3fa2cf
     resource: repo://docs/bredformat.md
@@ -25,9 +25,13 @@ sources:
     resource: repo://src/game.js
   - id: openwiki-source-02e4578e0542d3da73a3885d
     resource: repo://src/leksikon.js
+  - id: openwiki-source-83bde58685ff98f013c13d98
+    resource: repo://src/modtraek.js
   - id: openwiki-source-1e45618076b7b7a063aaa73f
     resource: repo://src/pwa.js
-generated: { by: "codex", at: "2026-12-16T23:36:15.798Z" }
+  - id: openwiki-source-0f10d408dd629cecdfcad9d2
+    resource: repo://tools/design.mjs
+generated: { by: "codex", at: "2026-12-17T01:05:23.532Z" }
 ---
 
 # Designtjekliste, bredformat og fjendetyper
@@ -56,7 +60,9 @@ Begynd med [de 48 prøver i Markdown](../../docs/design-tjekliste.md). Vælg fø
 
 Følg [Vasaløberen fra varsel til Pølsevognen](../../docs/fjender.md#fra-ski-til-ristede-løg). Når spilleren står før bølge 6 og vælger **Næste · 7**, sender [bølgeoversigten](../../src/army.js) den valgte bølge med til [leksikonet](../../src/leksikon.js). Slå op og følg en henvisning. Ved Tilbage genskabes opslaget, og næste skridt fører ud til varslet. Selve kampen er stadig på bølge 6.
 
-**Hvilket tårn kan ramme?** Oversigten sammenholder de byggede typer med [immuniteterne](../../src/felttog.js). Ved angreb kontrollerer [kampen](../../src/game.js) også afstanden og vælger et mål. Undersøg derfor placeringen, selv om spilleren ejer et egnet forsvar. Brug [skemaet til en ny fjendetype](../../docs/fjender.md#lav-en-ny-fjendetype) til at beskrive modtræk og kendetegn.
+**Hvilket tårn kan ramme?** Oversigten sammenholder de byggede typer med [immuniteterne](../../src/modtraek.js) gennem [canHit](../../src/felttog.js). Ved angreb kontrollerer [kampen](../../src/game.js) også afstanden og vælger et mål. Undersøg derfor placeringen, selv om spilleren ejer et egnet forsvar. Brug [skemaet til en ny fjendetype](../../docs/fjender.md#lav-en-ny-fjendetype) til at beskrive modtræk og kendetegn.
+
+[Browserprøven](../../tools/design.mjs) læser »Frost virker ikke« i både varsel og opslag. Efter lukning skal spilleren stadig have 75 guld. Se [hvordan et bevidst forkert råd afprøves](idealgraf.md).
 
 ## Bredformat på mobil og tablet
 

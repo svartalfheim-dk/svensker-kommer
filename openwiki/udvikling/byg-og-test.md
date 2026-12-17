@@ -5,7 +5,7 @@ description: Saml og afprøv spillets geometri, regler, brugerflade og lyd i bro
 tags: [solidcraft, webgl, build, testing]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-16T23:36:15.798Z
+    at: 2026-12-17T01:05:23.532Z
 sources:
   - id: openwiki-source-10fc9f1db7ae1085d38833ae
     resource: repo://.agents/skills/byg-tower-defense/SKILL.md
@@ -99,6 +99,8 @@ sources:
     resource: repo://tools/missioner.mjs
   - id: openwiki-source-f9cda9b7f7cf13be53f3bf58
     resource: repo://tools/optog-browser.mjs
+  - id: openwiki-source-70b80597e7ae94b8739f10ed
+    resource: repo://tools/pdd.mjs
   - id: openwiki-source-c49672d6172a61529c9775d7
     resource: repo://tools/practice.mjs
   - id: openwiki-source-d2dd4476d6c710a7f63a7a9a
@@ -115,7 +117,7 @@ sources:
     resource: repo://tools/spilkopi.mjs
   - id: openwiki-source-befde9ab9e00284521b2781d
     resource: repo://tools/stemmer.mjs
-generated: { by: "codex", at: "2026-12-16T23:36:15.798Z" }
+generated: { by: "codex", at: "2026-12-17T01:05:23.532Z" }
 ---
 
 # Fra SolidCraft til en afprøvet browserfil
@@ -187,7 +189,9 @@ Følg [Kronkringlen fra byggekort til opslag](spillerens-valg.md). Mens udviklin
 
 ## Tjek valg uden rul
 
-Kør `npm run check` før udgivelse. Den kører regelprøverne, [designprøven](../../tools/design.mjs) og bygger til sidst spilfilen. `npm run test:design` kan også køres alene med Playwrights Chromium. Den behøver ingen udviklingsserver.
+Kør `npm run check` før udgivelse. Den kontrollerer først [idealgrafen](idealgraf.md) og kører så regelprøverne, [designprøven](../../tools/design.mjs) og bygger til sidst spilfilen. `npm run test:design` kan også køres alene med Playwrights Chromium. Den behøver ingen udviklingsserver.
+
+Når en regel ændres, kan du køre `npm run pdd` med GDD og Chromium. Den afprøver også opdatering af den installerbare webapp og de aftalte fejl i en separat kopi, før GDD vurderer målingerne.
 
 Lad helten stå på sidste side, drej skærmen og se efter navnet på valgknappen. Designprøven måler synlighed og dækning inden tryk i otte skærmstørrelser. Et almindeligt automatisk klik kan selv rulle hen til en skjult knap. [Prøv samme valg selv](../../docs/spilproeve.md#tjek-ved-hver-ændring) og brug de [faste spørgsmål](../../docs/spilproeve.md#faste-spørgsmål-til-alle-testere) til at undersøge, hvad spilleren forventer.
 

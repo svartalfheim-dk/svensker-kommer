@@ -5,7 +5,7 @@ description: Vælg en af de 13 helte, placér den ved ruten og lås op for en bo
 tags: [heroes, progression, history]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-16T23:36:15.798Z
+    at: 2026-12-17T01:05:23.532Z
 sources:
   - id: openwiki-source-3d18fc8051c6ea9c6575b5fd
     resource: repo://research/evner.md
@@ -27,6 +27,8 @@ sources:
     resource: repo://src/game.js
   - id: openwiki-source-1bb3d19311cd1172fc0b5a03
     resource: repo://src/helte.js
+  - id: openwiki-source-0020548db3166cf7a080902d
+    resource: repo://src/helteregler.js
   - id: openwiki-source-fc46cba87d257a7d42f4df6c
     resource: repo://src/heltevalg.css
   - id: openwiki-source-02e4578e0542d3da73a3885d
@@ -37,10 +39,14 @@ sources:
     resource: repo://src/practice.js
   - id: openwiki-source-4a060f93bffef8afd8fe9c84
     resource: repo://src/stemmer.js
+  - id: openwiki-source-e3c13813ae8a4a19a74fb385
+    resource: repo://src/training.js
   - id: openwiki-source-6eee6a84301809a2ccd46dea
     resource: repo://src/ui.js
   - id: openwiki-source-f17dac415363235bca07c2b4
     resource: repo://tests/collection.test.js
+  - id: openwiki-source-e206bd923cef324b6a044a30
+    resource: repo://tests/contracts.test.js
   - id: openwiki-source-c1e49d3acc0d26972a2e5b40
     resource: repo://tests/evner.test.js
   - id: openwiki-source-405f6d1366493412ba81b97d
@@ -51,7 +57,7 @@ sources:
     resource: repo://tools/design.mjs
   - id: openwiki-source-befde9ab9e00284521b2781d
     resource: repo://tools/stemmer.mjs
-generated: { by: "codex", at: "2026-12-16T23:36:15.798Z" }
+generated: { by: "codex", at: "2026-12-17T01:05:23.532Z" }
 ---
 
 # Heltene og deres evner
@@ -80,6 +86,8 @@ Tryk på **Hør kampråb** på heltekortet eller i leksikonet. Du hører de to v
 Portrætter og biografier er faste kort. De fantastiske virkninger på banen er opdigtede til spillet. [Biografier](../../src/helte.js) og [spilevner](../../src/game.js) er adskilt og koblet via samme rækkefølge. Flyttes en helt, skal portræt, regler, effekt og tekst følge med.
 
 ## Hvad får man ved næste niveau?
+
+Har du ét point og 79 guld, beholder du både pengene og pointet. Med 80 guld kan du købe de sidste to point til niveau 2. Så har du tre point og nul guld. Se [temaets satser](../../src/helteregler.js), [beregningen](../../src/training.js) og [den tilsvarende prøve](../udvikling/idealgraf.md).
 
 Helten starter på niveau 1 i et nyt spil. En automatisk puls rammer normalt op til tre i cirklen hvert 1,65 sekund. Brug den blå knap til en selvstændig evne én gang pr. bølge.
 

@@ -5,7 +5,7 @@ description: Find tjeklister til byggekort, opgraderinger, helte, fjender og lek
 tags: [tower-defense, usability, information-architecture, playtesting]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-16T23:36:15.798Z
+    at: 2026-12-17T01:05:23.532Z
 sources:
   - id: openwiki-source-6eff364a73551a61bf373544
     resource: repo://docs/fjender.md
@@ -25,19 +25,23 @@ sources:
     resource: repo://src/forklaring.js
   - id: openwiki-source-02e4578e0542d3da73a3885d
     resource: repo://src/leksikon.js
+  - id: openwiki-source-83bde58685ff98f013c13d98
+    resource: repo://src/modtraek.js
   - id: openwiki-source-0471f53acef223bbba108e1d
     resource: repo://src/nye-forsvar.js
   - id: openwiki-source-11e494dea6d4e80350eb520c
     resource: repo://src/opslag.js
   - id: openwiki-source-fbab837ca343b88513fd2ec6
     resource: repo://src/svenskere.js
+  - id: openwiki-source-463be940e61966cdbdf30886
+    resource: repo://tools/controls.mjs
   - id: openwiki-source-0f10d408dd629cecdfcad9d2
     resource: repo://tools/design.mjs
   - id: openwiki-source-09326379470a3449a6f41aaf
     resource: repo://tools/forklaring.mjs
   - id: openwiki-source-fe80f7af0935c1aec06cc2c8
     resource: repo://tools/leksikon.mjs
-generated: { by: "codex", at: "2026-12-16T23:36:15.798Z" }
+generated: { by: "codex", at: "2026-12-17T01:05:23.532Z" }
 ---
 
 # Forstår spilleren tårnet før køb?
@@ -83,6 +87,8 @@ I 0.1.1 stod begge evner i teksten. Søgningen i Forsvar brugte navn, rolle og k
 Et søgeresultat kan skyldes en undtagelse. »Løber« i Forsvar fandt i 0.1.1 Snedronningen, fordi Vasaløberen er immun over for frost. Under Svenskere kan du søge efter »ski«, vælge Vasaløber og følge henvisningen til Pølsevognen. [Fjendeprofilerne](../../src/svenskere.js) indeholder både kendetegn og forslag til modtræk.
 
 ## Hvad kan man se inden det første tryk?
+
+Følg [Vasaløberens regel fra kilde til skærm](idealgraf.md). Leksikonet viser »Frost virker ikke« i sit eget felt. Browserprøven afviser et forkert svar i feltet. Bed også en spiller vælge et forsvar og forklare hvorfor.
 
 Sammenlign [to skærme fra 0.1.1](../../docs/forstaar-spilleren.md#to-skærme-at-prøve-på-en-telefon) med [valget af Bohr i 0.1.2](../../docs/billeder/bohr-uden-rul.png). I [heltevalget](../../src/collection.js) kan man læse om en helt uden at ændre sit hold. Prøv selv at bladre og skifte helt. Hvilket navn står nu på knappen, og hvad sker der, hvis du lukker?
 

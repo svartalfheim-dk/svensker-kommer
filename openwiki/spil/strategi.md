@@ -5,7 +5,7 @@ description: Vælg mellem faste bonusser og aktive tårnevner. Følg Ravdragen o
 tags: [game-design, economy, simulation]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-16T23:36:15.798Z
+    at: 2026-12-17T01:05:23.532Z
 sources:
   - id: openwiki-source-06fcc74a77d8f3c58a207e2f
     resource: repo://docs/spilguide.md
@@ -37,6 +37,8 @@ sources:
     resource: repo://src/leksikon.js
   - id: openwiki-source-d108f687449b962ddcdaeba8
     resource: repo://src/main.js
+  - id: openwiki-source-83bde58685ff98f013c13d98
+    resource: repo://src/modtraek.js
   - id: openwiki-source-0471f53acef223bbba108e1d
     resource: repo://src/nye-forsvar.js
   - id: openwiki-source-11e494dea6d4e80350eb520c
@@ -55,6 +57,8 @@ sources:
     resource: repo://src/wave-guide.js
   - id: openwiki-source-f17dac415363235bca07c2b4
     resource: repo://tests/collection.test.js
+  - id: openwiki-source-e206bd923cef324b6a044a30
+    resource: repo://tests/contracts.test.js
   - id: openwiki-source-18b4b1b7d47750c5cc9c3117
     resource: repo://tests/procession.test.js
   - id: openwiki-source-7cd02529226e48ae271d6f6c
@@ -71,7 +75,7 @@ sources:
     resource: repo://tools/free-placement.mjs
   - id: openwiki-source-f003df9e84f32e6129d751a9
     resource: repo://tools/strategies.mjs
-generated: { by: "codex", at: "2026-12-16T23:36:15.798Z" }
+generated: { by: "codex", at: "2026-12-17T01:05:23.532Z" }
 ---
 
 # Tårne, økonomi og balance
@@ -123,7 +127,7 @@ Når varslet tilbyder **Slå op**, fører det til figuren i den varslede bølge.
 
 I de lange spil kan du trykke på bølgetallet og skifte mellem **Nu** og **Næste**. Knækbrødsvagten går fri af Livgarden, Vasaløberen slipper for frost, Krebsegæsten undviger Tivolikanonen og Midsommerdanseren undgår lyn. Solvognen og fyret springer Luciabæreren over. Gem plads til de to løbere, der kommer ud af en Fladpakke.
 
-Let, Mellem og Svær har henholdsvis 400, 350 og 300 guld fra start. Du kan have én mønt. Dens faste opgraderinger giver 5, 10 eller 15 guld pr. hel bølge. Du skal standse kongen i finalen. Se [spilguiden](../../docs/spilguide.md#vælg-sværhedsgrad) og [balancetesten på alle baner](../../research/felttog-proever.md).
+Let, Mellem og Svær har henholdsvis 400, 350 og 300 guld fra start. Du kan have én mønt. En ekstra mønt bliver afvist allerede ved valg af sted, og den koster dig ingenting. Sælg den første for at bygge en ny. Se [hvordan prisen bliver kontrolleret](../udvikling/idealgraf.md). Dens faste opgraderinger giver 5, 10 eller 15 guld pr. hel bølge. Du skal standse kongen i finalen. Se [spilguiden](../../docs/spilguide.md#vælg-sværhedsgrad) og [balancetesten på alle baner](../../research/felttog-proever.md).
 
 ## Hvad køber du for de sidste 150 guld?
 
