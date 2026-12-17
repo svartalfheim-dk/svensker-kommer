@@ -53,6 +53,8 @@ Se [tests af gæsternes modtræk](../tests/leksikon.test.js), [bølgeplanerne](.
 
 ## Byg en helt med tre trin
 
+Vælg erfaring, pointpris og klipnøgler i [helteregler.js](../src/helteregler.js). [training.js](../src/training.js) beregner næste trin og prisen på manglende erfaring. Prøv først med ét point og 79 guld og derefter med 80. Ved det sidste forsøg skal helten have tre point og nul guld. Sammenlign med kortet, opslaget og et genåbnet spil. [Idealgrafen](../gdd/README.md) forbinder de fire steder.
+
 En helt placeres gratis og kan flyttes mellem bølger. Det er afgørende, om spilleren skal dække et godt sving med helten eller spare pladsen til et tårn. Vælg én styrke som bliver tydeligere, når helten vokser.
 
 | Trin | Motorens regel | Eksempel med gartneren |

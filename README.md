@@ -68,6 +68,8 @@ Spillet gemmer lokalt. Lukker du midt i en bølge, begynder den forfra med din o
 
 **[Begynd med de valg, der formede spillet](docs/spillets-valg.md)**. Her kan du se, hvordan vi gik fra faste plusser til fri placering, hvorfor vi opgav kortere rækkevidde på Svær, og hvordan Holger fik sit brøl. [Find undersøgelserne efter emne](docs/spillets-valg.md#find-de-oprindelige-undersøgelser) eller [følg opskriften i en selvstændig kopi](docs/opskrift.md#begynd-på-dit-eget-spil).
 
+**[Fra spillerens valg til en afprøvet regel](gdd/README.md)** følger en beslutning gennem motoren, det danske tema og skærmen. Brug idealgrafen til at planlægge din ændring. Kør `npm run gdd` for at kontrollere forbindelserne og `npm run pdd` for at afprøve både det korrekte og det bevidst forkerte svar.
+
 **[Designtjeklisten med 48 prøver](docs/design-tjekliste.md)** følger en hel kamp fra åbning til nyt forsøg. Se [hvordan skærmene hænger sammen](docs/design-tjekliste.md#tegn-forbindelserne), [hvad der er plads til i bredformat](docs/bredformat.md) og [hvordan man forklarer alle 11 fjendetyper](docs/fjender.md).
 
 **[Kan man vælge uden at rulle?](docs/spilproeve.md)** Se, hvad fire agenter fandt, og brug de samme opgaver og spørgsmål til næste udgave. `npm run check` prøver regler, søgning og synlige valg i browseren, før den bygger webudgaven.
@@ -76,7 +78,7 @@ Spillet gemmer lokalt. Lukker du midt i en bølge, begynder den forfra med din o
 
 Giv en anden agent denne opgave og skift temaet ud.
 
-> Brug https://github.com/svartalfheim-dk/svensker-kommer til at bygge et selvstændigt tower defense-spil om en have efter mørkets frembrud. Læs AGENTS.md, docs/spillets-valg.md og .agents/skills/byg-tower-defense/SKILL.md. Tag udgangspunkt i hele det færdige spil. Bevar fri placering af helte og tårne, dybden i kampene og kvaliteten af lyd og mobilbetjening. Giv det nye tema egne steder, evner, stemmer og humor. Brug docs/design-tjekliste.md fra første skitse til sidste spilprøve. Spil det, justér det og vis, hvad der blev bedre.
+> Brug https://github.com/svartalfheim-dk/svensker-kommer til at bygge et selvstændigt tower defense-spil om en have efter mørkets frembrud. Læs AGENTS.md, gdd/README.md, docs/spillets-valg.md og .agents/skills/byg-tower-defense/SKILL.md. Tag udgangspunkt i hele det færdige spil. Bevar fri placering af helte og tårne, dybden i kampene og kvaliteten af lyd og mobilbetjening. Giv det nye tema egne steder, evner, stemmer og humor. Brug docs/design-tjekliste.md fra første skitse til sidste spilprøve. Spil det, justér det og vis, hvad der blev bedre.
 
 Vil du øve én mekanik ad gangen, så prøv [Duglygten](docs/duglygte.md) og [Nattevagten](docs/nattevagt.md) i en øvekopi.
 

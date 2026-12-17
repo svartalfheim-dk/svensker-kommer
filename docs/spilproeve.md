@@ -66,7 +66,7 @@ Efter `npm ci` og `npx playwright install chromium` kan du køre følgende fra p
 npm run check
 ```
 
-Kommandoen kører [prøver af spillereglerne](../tests/opslag.test.js), [designprøven](../tools/design.mjs) og bygger webudgaven. Brug `npm run test:design` alene, `SHOTS=/tmp/spilproeve npm run test:design` for billeder og `WEBKIT=1 npm run test:design` med en installeret Playwright WebKit. Et lokalt program kan angives med `WEBKIT_BIN`.
+Kommandoen kontrollerer først [idealgrafen](../gdd/README.md), kører [prøver af spillereglerne](../tests/opslag.test.js), [designprøven](../tools/design.mjs) og bygger webudgaven. Brug `npm run test:design` alene, `SHOTS=/tmp/spilproeve npm run test:design` for billeder og `WEBKIT=1 npm run test:design` med en installeret Playwright WebKit. Et lokalt program kan angives med `WEBKIT_BIN`.
 
 Prøven åbner en frisk browserprofil. Den tester først tryk med skærmkoordinater. Den måler, om der er fri adgang til toppen, midten og bunden af elementet, og om et overordnet panel beskærer det. Et normalt automatiseret klik kan rulle knappen ind i billedet og skjule en fejl. Derefter opstiller prøven særskilte situationer direkte i spillet og måler synlighed, bl.a. for alle helte. De direkte tilstandsskift tæller aldrig som en spiller, der fandt vej. Prøven af søgning sammenligner både kategori og id med spillets data.
 

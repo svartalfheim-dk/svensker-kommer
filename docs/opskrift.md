@@ -12,6 +12,7 @@ Her lærer du at bygge det valg ind i et rigtigt spil. Eksemplerne er to små ud
 | --- | --- | --- |
 | Give opgaven til en anden agent | [Kopiér opgaven](#giv-opgaven-til-en-agent) og [spilplanen](spilplan.md) | En konkret bestilling og en prøve på, om spillet virker |
 | Prøve koden | [Lav en øvekopi](#spil-eksemplet) | Et spil med et nyt tårn, en mission og tilhørende tests |
+| Ændre en spilregel og undgå tilbagefald | [Idealgraf og modprøver](../gdd/README.md) | Fra det ønskede valg til funktion, tekst og bevis |
 | Ændre et tårn eller en effekt | [Duglygten](duglygte.md) | Målvalg, to opgraderingsveje, immunitet, lyd og grafik i to kameraer |
 | Gøre et valg forståeligt | [Kan spilleren forklare sit valg?](forstaar-spilleren.md) | Tjeklister for tekster, opgraderinger, helte, fjender og vejen tilbage fra et opslag |
 | Forbinde skærmene | [Designtjekliste](design-tjekliste.md) og [bredformat](bredformat.md) | Tegn de vigtigste veje. Afprøv menuer, betjening, pause og retur på forskellige skærme |
@@ -39,6 +40,10 @@ Arbejd i en separat kopi af hele spillet uden øvelsespatches. Brug
 docs/spilplan.md til at forklare, hvad du bevarer og ændrer. Sigt efter
 samme dybde og finish. Giv spillet egen identitet, egne gemte spil,
 baner, figurer, replikker og musik. Bevar originalen og dens udgivelse.
+
+Følg gdd/README.md i kopien. Beskriv valget og en konkret fejl, som
+prøven skal opdage, før du retter koden. Brug npm run gdd og npm run pdd
+til at sammenholde det færdige spil med den nye idealgraf.
 
 Lad spilleren placere helt og forsvar frit på egnet jord. Gør virkninger
 og undtagelser synlige i begge kameraer. Afprøv først en kort mission.

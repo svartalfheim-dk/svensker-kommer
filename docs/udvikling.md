@@ -4,6 +4,8 @@
 
 ## Kør projektet
 
+Se [idealgrafen og de to kontrolniveauer](../gdd/README.md). Kør `npm run gdd` under udviklingen. Den fulde `npm run pdd` med GDD 1.0.0 og Chromium kører også `npm run check` og tester hver aftalt fejl i en separat kopi.
+
 Brug Node.js og npm. Kør kommandoerne fra projektets rod. Udviklingsserveren bygger igen, når fanen genindlæses.
 
 ```sh

@@ -13,6 +13,12 @@ Find projektroden tre niveauer over denne fil. Til en afgrænset ændring følge
 2. Begynd med [en selvstændig kopi af hele spillet](../../../docs/opskrift.md#begynd-på-dit-eget-spil) uden `--eksempel` eller brug det målprojekt, brugeren har udpeget. Hold originalen intakt. Giv kopien egen identitet, gemmenøgler og udgivelse.
 3. Udfyld [spilplanen](../../../docs/spilplan.md) med de valg, som skal bevares, tilpasses eller udgå i det nye tema, og hvorfor. Når brugeren ønsker et spil på niveau med originalen, er den første korte mission en delprøve. Arbejd videre gennem hele det aftalte forløb, herunder modtræk, progression, genbesøg og afslutning. Aflever en prototype som slutresultat, når det er det ønskede omfang.
 
+## Fra idealgraf til kode
+
+Læs [GDD og PDD](../../../gdd/README.md) og følg en relevant beslutning fra [spillerens vej](../../../gdd/spiller.json) til kontrakt, funktion og prøve. Læs også de handlinger, der afhænger af den. Tilpas kopiens tema og begrund ændrede krav. En afvigelse mellem ønsket spil og eksisterende kode kan kræve en rettelse i motoren. Bevar tidligere eksempler og deres faktiske resultater.
+
+Kør `npm run gdd` for at opdage brud på de tilsigtede kald. Ved ændrede mekanikker skal den samlede kode kunne afvise de konkrete fejl i [prøveregistret](../../../tools/controls.mjs). Kør `npm run pdd` med GDD og Chromium og læs de nye resultater. Angiv åbne prøver særskilt, hvis et værktøj mangler.
+
 ## Når du bygger og prøver
 
 - Hold valget, virkningen og bekræftelsen synlige samtidig. Lad spilleren bladre, når der er mange valg. Følg [prøverne uden rul](../../../docs/spilproeve.md) med de faste spørgsmål og en ny prøve efter rettelser. Kør `npm run check` før udgivelse, og tilpas [browserprøven](../../../tools/design.mjs) til et nyt temas navne og valg.
