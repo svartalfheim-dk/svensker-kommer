@@ -1,0 +1,547 @@
+{
+  "format": "gdd-fragment/0.3",
+  "nodes": {
+    "actor.player": {
+      "kind": "gdd.product.actor",
+      "description": "Spiller",
+      "data": {
+        "goal": "Vælg et forsvar, forstå næste fjende og fortsæt rejsen."
+      }
+    },
+    "step.start": {
+      "kind": "gdd.product.journey_step",
+      "description": "Åbn rejsen.",
+      "data": {
+        "user_action": "Åbn rejsen.",
+        "system_response": "Vis stop og gemt hold."
+      }
+    },
+    "step.pick": {
+      "kind": "gdd.product.journey_step",
+      "description": "Sammenlign to helte.",
+      "data": {
+        "user_action": "Sammenlign to helte.",
+        "system_response": "Behold fanen og vis hele bekræftelsen."
+      }
+    },
+    "step.ground": {
+      "kind": "gdd.product.journey_step",
+      "description": "Prøv en fri flade.",
+      "data": {
+        "user_action": "Prøv en fri flade.",
+        "system_response": "Vis lovlig plads og pris inden køb."
+      }
+    },
+    "step.watch": {
+      "kind": "gdd.product.journey_step",
+      "description": "Start bølgen.",
+      "data": {
+        "user_action": "Start bølgen.",
+        "system_response": "Vis rute og optog. Afspil en replik."
+      }
+    },
+    "step.read": {
+      "kind": "gdd.product.journey_step",
+      "description": "Åbn varslet.",
+      "data": {
+        "user_action": "Åbn varslet.",
+        "system_response": "Betragt næste gæst og sammenlign to modtræk."
+      }
+    },
+    "step.adapt": {
+      "kind": "gdd.product.journey_step",
+      "description": "Vælg en opgradering.",
+      "data": {
+        "user_action": "Vælg en opgradering.",
+        "system_response": "Vis hvad der ændres og hvilke mål der går fri."
+      }
+    },
+    "step.learn": {
+      "kind": "gdd.product.journey_step",
+      "description": "Besvar eller spring over.",
+      "data": {
+        "user_action": "Besvar eller spring over.",
+        "system_response": "Bevar svaret, så samme kort ikke kan betale igen."
+      }
+    },
+    "step.again": {
+      "kind": "gdd.product.journey_step",
+      "description": "Genåbn spillet.",
+      "data": {
+        "user_action": "Genåbn spillet.",
+        "system_response": "Vis det aktuelle stop og saldoen."
+      }
+    }
+  },
+  "edges": [
+    {
+      "id": "edge.entity.round.relates_to.entity.crew",
+      "from": "entity.round",
+      "relation": "gdd.product.relates_to",
+      "to": "entity.crew",
+      "data": {}
+    },
+    {
+      "id": "edge.entity.tower.relates_to.entity.site",
+      "from": "entity.tower",
+      "relation": "gdd.product.relates_to",
+      "to": "entity.site",
+      "data": {}
+    },
+    {
+      "id": "edge.entity.round.relates_to.entity.tower",
+      "from": "entity.round",
+      "relation": "gdd.product.relates_to",
+      "to": "entity.tower",
+      "data": {}
+    },
+    {
+      "id": "edge.entity.round.relates_to.entity.guest",
+      "from": "entity.round",
+      "relation": "gdd.product.relates_to",
+      "to": "entity.guest",
+      "data": {}
+    },
+    {
+      "id": "edge.entity.stop.relates_to.entity.round",
+      "from": "entity.stop",
+      "relation": "gdd.product.relates_to",
+      "to": "entity.round",
+      "data": {}
+    },
+    {
+      "id": "edge.entity.stop.relates_to.entity.card",
+      "from": "entity.stop",
+      "relation": "gdd.product.relates_to",
+      "to": "entity.card",
+      "data": {}
+    },
+    {
+      "id": "edge.entity.checkpoint.relates_to.entity.round",
+      "from": "entity.checkpoint",
+      "relation": "gdd.product.relates_to",
+      "to": "entity.round",
+      "data": {}
+    },
+    {
+      "id": "edge.entity.event.relates_to.entity.guest",
+      "from": "entity.event",
+      "relation": "gdd.product.relates_to",
+      "to": "entity.guest",
+      "data": {}
+    },
+    {
+      "id": "edge.actor.player.participates.step.start",
+      "from": "actor.player",
+      "relation": "gdd.product.participates",
+      "to": "step.start",
+      "data": {}
+    },
+    {
+      "id": "edge.step.start.realized_by.component.session",
+      "from": "step.start",
+      "relation": "gdd.product.realized_by",
+      "to": "component.session",
+      "data": {}
+    },
+    {
+      "id": "edge.step.start.realized_by.component.denmark",
+      "from": "step.start",
+      "relation": "gdd.product.realized_by",
+      "to": "component.denmark",
+      "data": {}
+    },
+    {
+      "id": "edge.actor.player.participates.step.pick",
+      "from": "actor.player",
+      "relation": "gdd.product.participates",
+      "to": "step.pick",
+      "data": {}
+    },
+    {
+      "id": "edge.step.pick.realized_by.component.interface",
+      "from": "step.pick",
+      "relation": "gdd.product.realized_by",
+      "to": "component.interface",
+      "data": {}
+    },
+    {
+      "id": "edge.step.pick.realized_by.component.denmark",
+      "from": "step.pick",
+      "relation": "gdd.product.realized_by",
+      "to": "component.denmark",
+      "data": {}
+    },
+    {
+      "id": "edge.step.start.next.step.pick",
+      "from": "step.start",
+      "relation": "gdd.product.next",
+      "to": "step.pick",
+      "data": {}
+    },
+    {
+      "id": "edge.actor.player.participates.step.ground",
+      "from": "actor.player",
+      "relation": "gdd.product.participates",
+      "to": "step.ground",
+      "data": {}
+    },
+    {
+      "id": "edge.step.ground.realized_by.component.board",
+      "from": "step.ground",
+      "relation": "gdd.product.realized_by",
+      "to": "component.board",
+      "data": {}
+    },
+    {
+      "id": "edge.step.ground.realized_by.component.wallet",
+      "from": "step.ground",
+      "relation": "gdd.product.realized_by",
+      "to": "component.wallet",
+      "data": {}
+    },
+    {
+      "id": "edge.step.pick.next.step.ground",
+      "from": "step.pick",
+      "relation": "gdd.product.next",
+      "to": "step.ground",
+      "data": {}
+    },
+    {
+      "id": "edge.actor.player.participates.step.watch",
+      "from": "actor.player",
+      "relation": "gdd.product.participates",
+      "to": "step.watch",
+      "data": {}
+    },
+    {
+      "id": "edge.step.watch.realized_by.component.rules",
+      "from": "step.watch",
+      "relation": "gdd.product.realized_by",
+      "to": "component.rules",
+      "data": {}
+    },
+    {
+      "id": "edge.step.watch.realized_by.component.presentation",
+      "from": "step.watch",
+      "relation": "gdd.product.realized_by",
+      "to": "component.presentation",
+      "data": {}
+    },
+    {
+      "id": "edge.step.ground.next.step.watch",
+      "from": "step.ground",
+      "relation": "gdd.product.next",
+      "to": "step.watch",
+      "data": {}
+    },
+    {
+      "id": "edge.actor.player.participates.step.read",
+      "from": "actor.player",
+      "relation": "gdd.product.participates",
+      "to": "step.read",
+      "data": {}
+    },
+    {
+      "id": "edge.step.read.realized_by.component.guests",
+      "from": "step.read",
+      "relation": "gdd.product.realized_by",
+      "to": "component.guests",
+      "data": {}
+    },
+    {
+      "id": "edge.step.read.realized_by.component.interface",
+      "from": "step.read",
+      "relation": "gdd.product.realized_by",
+      "to": "component.interface",
+      "data": {}
+    },
+    {
+      "id": "edge.step.watch.next.step.read",
+      "from": "step.watch",
+      "relation": "gdd.product.next",
+      "to": "step.read",
+      "data": {}
+    },
+    {
+      "id": "edge.actor.player.participates.step.adapt",
+      "from": "actor.player",
+      "relation": "gdd.product.participates",
+      "to": "step.adapt",
+      "data": {}
+    },
+    {
+      "id": "edge.step.adapt.realized_by.component.wallet",
+      "from": "step.adapt",
+      "relation": "gdd.product.realized_by",
+      "to": "component.wallet",
+      "data": {}
+    },
+    {
+      "id": "edge.step.adapt.realized_by.component.rules",
+      "from": "step.adapt",
+      "relation": "gdd.product.realized_by",
+      "to": "component.rules",
+      "data": {}
+    },
+    {
+      "id": "edge.step.read.next.step.adapt",
+      "from": "step.read",
+      "relation": "gdd.product.next",
+      "to": "step.adapt",
+      "data": {}
+    },
+    {
+      "id": "edge.actor.player.participates.step.learn",
+      "from": "actor.player",
+      "relation": "gdd.product.participates",
+      "to": "step.learn",
+      "data": {}
+    },
+    {
+      "id": "edge.step.learn.realized_by.component.denmark",
+      "from": "step.learn",
+      "relation": "gdd.product.realized_by",
+      "to": "component.denmark",
+      "data": {}
+    },
+    {
+      "id": "edge.step.learn.realized_by.component.session",
+      "from": "step.learn",
+      "relation": "gdd.product.realized_by",
+      "to": "component.session",
+      "data": {}
+    },
+    {
+      "id": "edge.step.adapt.next.step.learn",
+      "from": "step.adapt",
+      "relation": "gdd.product.next",
+      "to": "step.learn",
+      "data": {}
+    },
+    {
+      "id": "edge.actor.player.participates.step.again",
+      "from": "actor.player",
+      "relation": "gdd.product.participates",
+      "to": "step.again",
+      "data": {}
+    },
+    {
+      "id": "edge.step.again.realized_by.component.session",
+      "from": "step.again",
+      "relation": "gdd.product.realized_by",
+      "to": "component.session",
+      "data": {}
+    },
+    {
+      "id": "edge.step.again.realized_by.component.interface",
+      "from": "step.again",
+      "relation": "gdd.product.realized_by",
+      "to": "component.interface",
+      "data": {}
+    },
+    {
+      "id": "edge.step.learn.next.step.again",
+      "from": "step.learn",
+      "relation": "gdd.product.next",
+      "to": "step.again",
+      "data": {}
+    },
+    {
+      "id": "edge.step.adapt.next.step.watch",
+      "from": "step.adapt",
+      "relation": "gdd.product.next",
+      "to": "step.watch",
+      "data": {}
+    },
+    {
+      "id": "edge.step.learn.next.step.watch",
+      "from": "step.learn",
+      "relation": "gdd.product.next",
+      "to": "step.watch",
+      "data": {}
+    },
+    {
+      "id": "edge.step.again.next.step.start",
+      "from": "step.again",
+      "relation": "gdd.product.next",
+      "to": "step.start",
+      "data": {}
+    },
+    {
+      "id": "edge.step.read.next.step.watch",
+      "from": "step.read",
+      "relation": "gdd.product.next",
+      "to": "step.watch",
+      "data": {}
+    },
+    {
+      "id": "edge.component.board.uses.entity.site",
+      "from": "component.board",
+      "relation": "gdd.product.uses",
+      "to": "entity.site",
+      "data": {}
+    },
+    {
+      "id": "edge.component.board.uses.entity.crew",
+      "from": "component.board",
+      "relation": "gdd.product.uses",
+      "to": "entity.crew",
+      "data": {}
+    },
+    {
+      "id": "edge.component.wallet.uses.entity.site",
+      "from": "component.wallet",
+      "relation": "gdd.product.uses",
+      "to": "entity.site",
+      "data": {}
+    },
+    {
+      "id": "edge.component.wallet.uses.entity.round",
+      "from": "component.wallet",
+      "relation": "gdd.product.uses",
+      "to": "entity.round",
+      "data": {}
+    },
+    {
+      "id": "edge.component.wallet.uses.entity.tower",
+      "from": "component.wallet",
+      "relation": "gdd.product.uses",
+      "to": "entity.tower",
+      "data": {}
+    },
+    {
+      "id": "edge.component.rules.uses.entity.round",
+      "from": "component.rules",
+      "relation": "gdd.product.uses",
+      "to": "entity.round",
+      "data": {}
+    },
+    {
+      "id": "edge.component.rules.uses.entity.crew",
+      "from": "component.rules",
+      "relation": "gdd.product.uses",
+      "to": "entity.crew",
+      "data": {}
+    },
+    {
+      "id": "edge.component.rules.uses.entity.guest",
+      "from": "component.rules",
+      "relation": "gdd.product.uses",
+      "to": "entity.guest",
+      "data": {}
+    },
+    {
+      "id": "edge.component.rules.uses.entity.tower",
+      "from": "component.rules",
+      "relation": "gdd.product.uses",
+      "to": "entity.tower",
+      "data": {}
+    },
+    {
+      "id": "edge.component.session.uses.entity.checkpoint",
+      "from": "component.session",
+      "relation": "gdd.product.uses",
+      "to": "entity.checkpoint",
+      "data": {}
+    },
+    {
+      "id": "edge.component.session.uses.entity.round",
+      "from": "component.session",
+      "relation": "gdd.product.uses",
+      "to": "entity.round",
+      "data": {}
+    },
+    {
+      "id": "edge.component.session.uses.entity.crew",
+      "from": "component.session",
+      "relation": "gdd.product.uses",
+      "to": "entity.crew",
+      "data": {}
+    },
+    {
+      "id": "edge.component.interface.uses.entity.guest",
+      "from": "component.interface",
+      "relation": "gdd.product.uses",
+      "to": "entity.guest",
+      "data": {}
+    },
+    {
+      "id": "edge.component.interface.uses.entity.crew",
+      "from": "component.interface",
+      "relation": "gdd.product.uses",
+      "to": "entity.crew",
+      "data": {}
+    },
+    {
+      "id": "edge.component.interface.uses.entity.round",
+      "from": "component.interface",
+      "relation": "gdd.product.uses",
+      "to": "entity.round",
+      "data": {}
+    },
+    {
+      "id": "edge.component.presentation.uses.entity.site",
+      "from": "component.presentation",
+      "relation": "gdd.product.uses",
+      "to": "entity.site",
+      "data": {}
+    },
+    {
+      "id": "edge.component.presentation.uses.entity.event",
+      "from": "component.presentation",
+      "relation": "gdd.product.uses",
+      "to": "entity.event",
+      "data": {}
+    },
+    {
+      "id": "edge.component.presentation.uses.entity.round",
+      "from": "component.presentation",
+      "relation": "gdd.product.uses",
+      "to": "entity.round",
+      "data": {}
+    },
+    {
+      "id": "edge.component.wallet.uses.entity.crew",
+      "from": "component.wallet",
+      "relation": "gdd.product.uses",
+      "to": "entity.crew",
+      "data": {}
+    },
+    {
+      "id": "edge.component.guests.uses.entity.guest",
+      "from": "component.guests",
+      "relation": "gdd.product.uses",
+      "to": "entity.guest",
+      "data": {}
+    },
+    {
+      "id": "edge.component.denmark.uses.entity.crew",
+      "from": "component.denmark",
+      "relation": "gdd.product.uses",
+      "to": "entity.crew",
+      "data": {}
+    },
+    {
+      "id": "edge.component.denmark.uses.entity.stop",
+      "from": "component.denmark",
+      "relation": "gdd.product.uses",
+      "to": "entity.stop",
+      "data": {}
+    },
+    {
+      "id": "edge.component.denmark.uses.entity.round",
+      "from": "component.denmark",
+      "relation": "gdd.product.uses",
+      "to": "entity.round",
+      "data": {}
+    },
+    {
+      "id": "edge.component.denmark.uses.entity.card",
+      "from": "component.denmark",
+      "relation": "gdd.product.uses",
+      "to": "entity.card",
+      "data": {}
+    }
+  ]
+}

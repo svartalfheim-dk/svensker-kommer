@@ -1,0 +1,850 @@
+{
+  "format": "gdd-fragment/0.3",
+  "nodes": {
+    "component.denmark": {
+      "kind": "component",
+      "maturity": "specified",
+      "label": "Danske steder og helte",
+      "description": "Bestem udvalget af helte, rejser og faktakort.",
+      "boundary": {
+        "responsibility": "Bestem udvalget af helte, rejser og faktakort.",
+        "rationale": "En ny udgave kan udskifte indhold og progression efter tema.",
+        "excludes": [
+          "Geometrisk placering og webopdatering."
+        ]
+      },
+      "interfaces": [
+        "action.roster",
+        "action.journey",
+        "action.quiz"
+      ],
+      "source_refs": [
+        {
+          "source": "source.brief",
+          "purpose": "provenance"
+        }
+      ]
+    },
+    "component.guests": {
+      "kind": "component",
+      "maturity": "specified",
+      "label": "Svenskerne",
+      "description": "Vælg særregler, signalement og modtræk for hver figur.",
+      "boundary": {
+        "responsibility": "Vælg særregler, signalement og modtræk for hver figur.",
+        "rationale": "En ny gæst kan få andre undtagelser uden en ny kampmotor.",
+        "excludes": [
+          "Køb og afvikling af angreb."
+        ]
+      },
+      "interfaces": [
+        "action.guests"
+      ],
+      "source_refs": [
+        {
+          "source": "source.brief",
+          "purpose": "provenance"
+        }
+      ]
+    },
+    "entity.guest": {
+      "kind": "entity",
+      "maturity": "specified",
+      "description": "Figur med kendetegn og modtræk.",
+      "fields": {
+        "id": {
+          "type": "string"
+        },
+        "look": {
+          "type": "string"
+        },
+        "immunities": {
+          "type": "object"
+        },
+        "counters": {
+          "type": "object"
+        }
+      }
+    },
+    "entity.stop": {
+      "kind": "entity",
+      "maturity": "specified",
+      "description": "Et navngivet sted på en bestemt rute.",
+      "fields": {
+        "mission": {
+          "type": "string"
+        },
+        "stage": {
+          "type": "integer"
+        },
+        "map": {
+          "type": "integer"
+        }
+      }
+    },
+    "entity.card": {
+      "kind": "entity",
+      "maturity": "specified",
+      "description": "Kildebelagt faktakort med tre svar.",
+      "fields": {
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "answer": {
+          "type": "integer"
+        }
+      }
+    },
+    "action.guests": {
+      "kind": "action",
+      "description": "Knyt hver fjende til dens faktiske modtræk.",
+      "maturity": "specified",
+      "behavior": "Hold undtagelser ved figurens type og beskriv dens særregel tydeligt på både kort og i kamp.",
+      "contract": {
+        "input": {
+          "type": {
+            "type": "string"
+          }
+        },
+        "context": {
+          "guest": {
+            "type": "reference",
+            "target": "entity.guest"
+          }
+        },
+        "output": {
+          "type": "object"
+        },
+        "errors": {},
+        "preconditions": [
+          "De medfølgende data og en enkelt lokal kamp."
+        ],
+        "postconditions": [
+          "Skiløberen går fri af frost. De øvrige typer følger deres erklærede immuniteter.",
+          "Mindst to udpegede modtræk kan ramme hver fjende."
+        ],
+        "external_effects": [],
+        "effects_complete": true,
+        "dependencies_complete": true,
+        "risks": {
+          "authorization": {
+            "relevant": false,
+            "rationale": "Lokal spilhandling uden fjernkonto.",
+            "scenarios": []
+          },
+          "concurrency": {
+            "relevant": false,
+            "rationale": "Læsning eller synkront valg på spillets hovedtråd.",
+            "scenarios": []
+          },
+          "boundaries": {
+            "relevant": true,
+            "rationale": "Frost kan stadig ramme den.",
+            "scenarios": [
+              "scenario.guests.limit"
+            ]
+          },
+          "idempotency": {
+            "relevant": false,
+            "rationale": "Observationen ændrer ingen kampdata.",
+            "scenarios": []
+          },
+          "atomicity": {
+            "relevant": false,
+            "rationale": "Ingen delvis betaling eller skrivning af kampdata.",
+            "scenarios": []
+          }
+        },
+        "error_cases": {}
+      },
+      "source_refs": [
+        {
+          "source": "source.choices",
+          "purpose": "contract",
+          "selector": {
+            "kind": "markdown-heading",
+            "value": "Hvad skal overleve et nyt tema? / Danmark"
+          }
+        }
+      ],
+      "annotations": {
+        "sk.check": {
+          "defect": "lost-immunity"
+        }
+      }
+    },
+    "rule.guests": {
+      "kind": "rule",
+      "description": "Knyt hver fjende til dens faktiske modtræk.",
+      "rule": {
+        "category": "invariant",
+        "scope": "targeted",
+        "statement": "Knyt hver fjende til dens faktiske modtræk. Frost kan stadig ramme den.",
+        "blocking": true,
+        "verification": [
+          "node"
+        ]
+      },
+      "annotations": {
+        "gdd.pdd": {
+          "node": {
+            "kind": "test",
+            "claims": {
+              "action.guests": [
+                0,
+                1
+              ]
+            },
+            "assumptions": [
+              "De medfølgende data og en enkelt lokal kamp."
+            ],
+            "outside": [
+              "Aktuel position, ventetid, pris og særlige holdbegrænsninger."
+            ]
+          }
+        }
+      }
+    },
+    "scenario.guests.ok": {
+      "kind": "scenario",
+      "description": "Møllen og vognen er mulige.",
+      "scenario": {
+        "category": "normal",
+        "given": "Vasaløber med ski.",
+        "when": "Undersøg modtræk.",
+        "then": "Møllen og vognen er mulige."
+      }
+    },
+    "scenario.guests.limit": {
+      "kind": "scenario",
+      "description": "Frost kan stadig ramme den.",
+      "scenario": {
+        "category": "boundary",
+        "given": "En almindelig Blåfrakke.",
+        "when": "Lad Snedronningen angribe.",
+        "then": "Frost kan stadig ramme den."
+      }
+    },
+    "action.roster": {
+      "kind": "action",
+      "description": "Gør hver helts navne og oplåsning genfindelige.",
+      "maturity": "specified",
+      "behavior": "Brug den samme erfaringsstige i heltekort, træning og leksikon.",
+      "contract": {
+        "input": {
+          "hero": {
+            "type": "integer"
+          }
+        },
+        "context": {
+          "crew": {
+            "type": "reference",
+            "target": "entity.crew"
+          }
+        },
+        "output": {
+          "type": "object"
+        },
+        "errors": {},
+        "preconditions": [
+          "De medfølgende data og en enkelt lokal kamp."
+        ],
+        "postconditions": [
+          "Alle danske helte kan slås op via deres evner.",
+          "Bohrs Lysspektrum opnås ved 7 erfaring. Træning fra nul koster 120 og derefter 220 guld."
+        ],
+        "external_effects": [],
+        "effects_complete": true,
+        "dependencies_complete": true,
+        "risks": {
+          "authorization": {
+            "relevant": false,
+            "rationale": "Lokal spilhandling uden fjernkonto.",
+            "scenarios": []
+          },
+          "concurrency": {
+            "relevant": false,
+            "rationale": "Læsning eller synkront valg på spillets hovedtråd.",
+            "scenarios": []
+          },
+          "boundaries": {
+            "relevant": true,
+            "rationale": "Vis trinnet og begge betalinger.",
+            "scenarios": [
+              "scenario.roster.limit"
+            ]
+          },
+          "idempotency": {
+            "relevant": false,
+            "rationale": "Observationen ændrer ingen kampdata.",
+            "scenarios": []
+          },
+          "atomicity": {
+            "relevant": false,
+            "rationale": "Ingen delvis betaling eller skrivning af kampdata.",
+            "scenarios": []
+          }
+        },
+        "error_cases": {}
+      },
+      "source_refs": [
+        {
+          "source": "source.choices",
+          "purpose": "contract",
+          "selector": {
+            "kind": "markdown-heading",
+            "value": "Hvad skal overleve et nyt tema? / Danmark"
+          }
+        }
+      ],
+      "annotations": {
+        "sk.check": {
+          "defect": "wrong-threshold"
+        }
+      }
+    },
+    "rule.roster": {
+      "kind": "rule",
+      "description": "Gør hver helts navne og oplåsning genfindelige.",
+      "rule": {
+        "category": "invariant",
+        "scope": "targeted",
+        "statement": "Gør hver helts navne og oplåsning genfindelige. Vis trinnet og begge betalinger.",
+        "blocking": true,
+        "verification": [
+          "node"
+        ]
+      },
+      "annotations": {
+        "gdd.pdd": {
+          "node": {
+            "kind": "test",
+            "claims": {
+              "action.roster": [
+                0,
+                1
+              ]
+            },
+            "assumptions": [
+              "De medfølgende data og en enkelt lokal kamp."
+            ],
+            "outside": [
+              "Biografier, udtale og kunstnerisk udtryk."
+            ]
+          }
+        }
+      }
+    },
+    "scenario.roster.ok": {
+      "kind": "scenario",
+      "description": "Vis Bohr.",
+      "scenario": {
+        "category": "normal",
+        "given": "En spiller kender kun navnet Kvantespring.",
+        "when": "Søg på navnet.",
+        "then": "Vis Bohr."
+      }
+    },
+    "scenario.roster.limit": {
+      "kind": "scenario",
+      "description": "Vis trinnet og begge betalinger.",
+      "scenario": {
+        "category": "boundary",
+        "given": "Ingen erfaring.",
+        "when": "Spørg om Lysspektrum.",
+        "then": "Vis trinnet og begge betalinger."
+      }
+    },
+    "action.journey": {
+      "kind": "action",
+      "description": "Før holdet videre til det korrekte sted.",
+      "maturity": "specified",
+      "behavior": "Bevar spilleren og valgte typer mellem stop. Brug særbølger ved udfordringer og almindelige bølger i København.",
+      "contract": {
+        "input": {
+          "mission": {
+            "type": "string"
+          }
+        },
+        "context": {
+          "crew": {
+            "type": "reference",
+            "target": "entity.crew"
+          },
+          "stop": {
+            "type": "reference",
+            "target": "entity.stop"
+          },
+          "round": {
+            "type": "reference",
+            "target": "entity.round"
+          }
+        },
+        "output": {
+          "type": "object",
+          "nullable": true
+        },
+        "errors": {},
+        "preconditions": [
+          "De medfølgende data og en enkelt lokal kamp."
+        ],
+        "postconditions": [
+          "Københavnerrejsen har tre stop og bevarer holdet gennem en genåbning.",
+          "Den sidste sejr afslutter rejsen uden at oprette et ekstra stop."
+        ],
+        "external_effects": [],
+        "effects_complete": true,
+        "dependencies_complete": true,
+        "risks": {
+          "authorization": {
+            "relevant": false,
+            "rationale": "Lokal spilhandling uden fjernkonto.",
+            "scenarios": []
+          },
+          "concurrency": {
+            "relevant": false,
+            "rationale": "Læsning eller synkront valg på spillets hovedtråd.",
+            "scenarios": []
+          },
+          "boundaries": {
+            "relevant": true,
+            "rationale": "Ingen ny opstilling.",
+            "scenarios": [
+              "scenario.journey.limit"
+            ]
+          },
+          "idempotency": {
+            "relevant": false,
+            "rationale": "Observationen ændrer ingen kampdata.",
+            "scenarios": []
+          },
+          "atomicity": {
+            "relevant": false,
+            "rationale": "Ingen delvis betaling eller skrivning af kampdata.",
+            "scenarios": []
+          }
+        },
+        "error_cases": {}
+      },
+      "source_refs": [
+        {
+          "source": "source.choices",
+          "purpose": "contract",
+          "selector": {
+            "kind": "markdown-heading",
+            "value": "Hvad skal overleve et nyt tema? / Danmark"
+          }
+        }
+      ],
+      "annotations": {
+        "sk.check": {
+          "defect": "wrong-stop"
+        }
+      }
+    },
+    "rule.journey": {
+      "kind": "rule",
+      "description": "Før holdet videre til det korrekte sted.",
+      "rule": {
+        "category": "invariant",
+        "scope": "targeted",
+        "statement": "Før holdet videre til det korrekte sted. Ingen ny opstilling.",
+        "blocking": true,
+        "verification": [
+          "node"
+        ]
+      },
+      "annotations": {
+        "gdd.pdd": {
+          "node": {
+            "kind": "test",
+            "claims": {
+              "action.journey": [
+                0,
+                1
+              ]
+            },
+            "assumptions": [
+              "De medfølgende data og en enkelt lokal kamp."
+            ],
+            "outside": [
+              "Genoptagelse på en anden enhed uden overført kode."
+            ]
+          }
+        }
+      }
+    },
+    "scenario.journey.ok": {
+      "kind": "scenario",
+      "description": "Samme helt står ved næste bygning.",
+      "scenario": {
+        "category": "normal",
+        "given": "Første stop vundet.",
+        "when": "Gem og læs næste stop.",
+        "then": "Samme helt står ved næste bygning."
+      }
+    },
+    "scenario.journey.limit": {
+      "kind": "scenario",
+      "description": "Ingen ny opstilling.",
+      "scenario": {
+        "category": "boundary",
+        "given": "Sidste stop vundet.",
+        "when": "Bed om næste stop.",
+        "then": "Ingen ny opstilling."
+      }
+    },
+    "action.quiz": {
+      "kind": "action",
+      "description": "Giv kun bonus for det første rigtige svar på et kort.",
+      "maturity": "specified",
+      "behavior": "Læs facit fra det aktuelle sted. Medtag svaret ved genstart, også hvis spilleren sprang over.",
+      "contract": {
+        "input": {
+          "card": {
+            "type": "integer"
+          },
+          "answer": {
+            "type": "integer",
+            "nullable": true
+          }
+        },
+        "context": {
+          "card": {
+            "type": "reference",
+            "target": "entity.card"
+          },
+          "round": {
+            "type": "reference",
+            "target": "entity.round"
+          }
+        },
+        "output": {
+          "type": "object",
+          "nullable": true
+        },
+        "errors": {},
+        "preconditions": [
+          "De medfølgende data og en enkelt lokal kamp."
+        ],
+        "postconditions": [
+          "Et rigtigt svar giver nøjagtig 20 guld én gang.",
+          "Fejl og spring over fjerner hverken penge eller liv. Alle spillesteder har tre kort."
+        ],
+        "external_effects": [],
+        "effects_complete": true,
+        "dependencies_complete": true,
+        "risks": {
+          "authorization": {
+            "relevant": false,
+            "rationale": "Lokal spilhandling uden fjernkonto.",
+            "scenarios": []
+          },
+          "concurrency": {
+            "relevant": false,
+            "rationale": "Læsning eller synkront valg på spillets hovedtråd.",
+            "scenarios": []
+          },
+          "boundaries": {
+            "relevant": true,
+            "rationale": "Der udbetales ingen ny bonus.",
+            "scenarios": [
+              "scenario.quiz.limit"
+            ]
+          },
+          "idempotency": {
+            "relevant": true,
+            "rationale": "Gentagelse skal respektere den aktuelle tilstand.",
+            "scenarios": [
+              "scenario.quiz.limit"
+            ]
+          },
+          "atomicity": {
+            "relevant": true,
+            "rationale": "Hold opstillingen og saldoen konsistente ved afvisning.",
+            "scenarios": [
+              "scenario.quiz.limit"
+            ]
+          }
+        },
+        "error_cases": {}
+      },
+      "source_refs": [
+        {
+          "source": "source.choices",
+          "purpose": "contract",
+          "selector": {
+            "kind": "markdown-heading",
+            "value": "Hvad skal overleve et nyt tema? / Danmark"
+          }
+        }
+      ],
+      "annotations": {
+        "sk.check": {
+          "defect": "repeat-bonus"
+        }
+      }
+    },
+    "rule.quiz": {
+      "kind": "rule",
+      "description": "Giv kun bonus for det første rigtige svar på et kort.",
+      "rule": {
+        "category": "invariant",
+        "scope": "targeted",
+        "statement": "Giv kun bonus for det første rigtige svar på et kort. Der udbetales ingen ny bonus.",
+        "blocking": true,
+        "verification": [
+          "node"
+        ]
+      },
+      "annotations": {
+        "gdd.pdd": {
+          "node": {
+            "kind": "test",
+            "claims": {
+              "action.quiz": [
+                0,
+                1
+              ]
+            },
+            "assumptions": [
+              "De medfølgende data og en enkelt lokal kamp."
+            ],
+            "outside": [
+              "Faktatjek af kilder, læringseffekt og historisk præcision."
+            ]
+          }
+        }
+      }
+    },
+    "scenario.quiz.ok": {
+      "kind": "scenario",
+      "description": "Saldoen vokser med 20.",
+      "scenario": {
+        "category": "normal",
+        "given": "Et ubesvaret kort i kamp.",
+        "when": "Svar korrekt.",
+        "then": "Saldoen vokser med 20."
+      }
+    },
+    "scenario.quiz.limit": {
+      "kind": "scenario",
+      "description": "Der udbetales ingen ny bonus.",
+      "scenario": {
+        "category": "boundary",
+        "given": "Et allerede brugt kort.",
+        "when": "Prøv igen.",
+        "then": "Der udbetales ingen ny bonus."
+      }
+    }
+  },
+  "edges": [
+    {
+      "id": "edge.entity.guest.owned_by.component.guests",
+      "from": "entity.guest",
+      "relation": "owned_by",
+      "to": "component.guests"
+    },
+    {
+      "id": "edge.entity.stop.owned_by.component.denmark",
+      "from": "entity.stop",
+      "relation": "owned_by",
+      "to": "component.denmark"
+    },
+    {
+      "id": "edge.entity.card.owned_by.component.denmark",
+      "from": "entity.card",
+      "relation": "owned_by",
+      "to": "component.denmark"
+    },
+    {
+      "id": "edge.action.guests.owned_by.component.guests",
+      "from": "action.guests",
+      "relation": "owned_by",
+      "to": "component.guests"
+    },
+    {
+      "id": "edge.action.guests.reads.entity.guest",
+      "from": "action.guests",
+      "relation": "reads",
+      "to": "entity.guest"
+    },
+    {
+      "id": "edge.rule.guests.constrains.action.guests",
+      "from": "rule.guests",
+      "relation": "constrains",
+      "to": "action.guests"
+    },
+    {
+      "id": "edge.scenario.guests.ok.exercises.action.guests",
+      "from": "scenario.guests.ok",
+      "relation": "exercises",
+      "to": "action.guests"
+    },
+    {
+      "id": "edge.scenario.guests.ok.verifies.rule.guests",
+      "from": "scenario.guests.ok",
+      "relation": "verifies",
+      "to": "rule.guests"
+    },
+    {
+      "id": "edge.scenario.guests.limit.exercises.action.guests",
+      "from": "scenario.guests.limit",
+      "relation": "exercises",
+      "to": "action.guests"
+    },
+    {
+      "id": "edge.scenario.guests.limit.verifies.rule.guests",
+      "from": "scenario.guests.limit",
+      "relation": "verifies",
+      "to": "rule.guests"
+    },
+    {
+      "id": "edge.action.roster.owned_by.component.denmark",
+      "from": "action.roster",
+      "relation": "owned_by",
+      "to": "component.denmark"
+    },
+    {
+      "id": "edge.action.roster.reads.entity.crew",
+      "from": "action.roster",
+      "relation": "reads",
+      "to": "entity.crew"
+    },
+    {
+      "id": "edge.rule.roster.constrains.action.roster",
+      "from": "rule.roster",
+      "relation": "constrains",
+      "to": "action.roster"
+    },
+    {
+      "id": "edge.scenario.roster.ok.exercises.action.roster",
+      "from": "scenario.roster.ok",
+      "relation": "exercises",
+      "to": "action.roster"
+    },
+    {
+      "id": "edge.scenario.roster.ok.verifies.rule.roster",
+      "from": "scenario.roster.ok",
+      "relation": "verifies",
+      "to": "rule.roster"
+    },
+    {
+      "id": "edge.scenario.roster.limit.exercises.action.roster",
+      "from": "scenario.roster.limit",
+      "relation": "exercises",
+      "to": "action.roster"
+    },
+    {
+      "id": "edge.scenario.roster.limit.verifies.rule.roster",
+      "from": "scenario.roster.limit",
+      "relation": "verifies",
+      "to": "rule.roster"
+    },
+    {
+      "id": "edge.action.journey.owned_by.component.denmark",
+      "from": "action.journey",
+      "relation": "owned_by",
+      "to": "component.denmark"
+    },
+    {
+      "id": "edge.action.journey.reads.entity.crew",
+      "from": "action.journey",
+      "relation": "reads",
+      "to": "entity.crew"
+    },
+    {
+      "id": "edge.action.journey.reads.entity.stop",
+      "from": "action.journey",
+      "relation": "reads",
+      "to": "entity.stop"
+    },
+    {
+      "id": "edge.action.journey.reads.entity.round",
+      "from": "action.journey",
+      "relation": "reads",
+      "to": "entity.round"
+    },
+    {
+      "id": "edge.rule.journey.constrains.action.journey",
+      "from": "rule.journey",
+      "relation": "constrains",
+      "to": "action.journey"
+    },
+    {
+      "id": "edge.scenario.journey.ok.exercises.action.journey",
+      "from": "scenario.journey.ok",
+      "relation": "exercises",
+      "to": "action.journey"
+    },
+    {
+      "id": "edge.scenario.journey.ok.verifies.rule.journey",
+      "from": "scenario.journey.ok",
+      "relation": "verifies",
+      "to": "rule.journey"
+    },
+    {
+      "id": "edge.scenario.journey.limit.exercises.action.journey",
+      "from": "scenario.journey.limit",
+      "relation": "exercises",
+      "to": "action.journey"
+    },
+    {
+      "id": "edge.scenario.journey.limit.verifies.rule.journey",
+      "from": "scenario.journey.limit",
+      "relation": "verifies",
+      "to": "rule.journey"
+    },
+    {
+      "id": "edge.action.quiz.owned_by.component.denmark",
+      "from": "action.quiz",
+      "relation": "owned_by",
+      "to": "component.denmark"
+    },
+    {
+      "id": "edge.action.quiz.reads.entity.card",
+      "from": "action.quiz",
+      "relation": "reads",
+      "to": "entity.card"
+    },
+    {
+      "id": "edge.action.quiz.changes.entity.round",
+      "from": "action.quiz",
+      "relation": "changes",
+      "to": "entity.round"
+    },
+    {
+      "id": "edge.rule.quiz.constrains.action.quiz",
+      "from": "rule.quiz",
+      "relation": "constrains",
+      "to": "action.quiz"
+    },
+    {
+      "id": "edge.scenario.quiz.ok.exercises.action.quiz",
+      "from": "scenario.quiz.ok",
+      "relation": "exercises",
+      "to": "action.quiz"
+    },
+    {
+      "id": "edge.scenario.quiz.ok.verifies.rule.quiz",
+      "from": "scenario.quiz.ok",
+      "relation": "verifies",
+      "to": "rule.quiz"
+    },
+    {
+      "id": "edge.scenario.quiz.limit.exercises.action.quiz",
+      "from": "scenario.quiz.limit",
+      "relation": "exercises",
+      "to": "action.quiz"
+    },
+    {
+      "id": "edge.scenario.quiz.limit.verifies.rule.quiz",
+      "from": "scenario.quiz.limit",
+      "relation": "verifies",
+      "to": "rule.quiz"
+    }
+  ]
+}

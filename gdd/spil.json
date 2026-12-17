@@ -1,0 +1,56 @@
+{
+  "format": "gdd/0.3",
+  "project": {
+    "id": "project.svenskerne",
+    "title": "Svenskerne Kommer!",
+    "goal": "Spilleren kan forudsige, gennemføre og genfinde et valg i et tower defense-spil.",
+    "scope": "Motorens beslutninger, skærme, lydsignaler og dansk indhold fra heltevalg til genoptagelse. Ingen graf i spillets runtime."
+  },
+  "nodes": {
+    "community.engine": {
+      "kind": "community",
+      "description": "Genbrugelige valg i motoren."
+    },
+    "community.theme": {
+      "kind": "community",
+      "description": "Svenskerne Kommer! som spilbart eksempel."
+    }
+  },
+  "edges": [],
+  "includes": [
+    "motor.json",
+    "danmark.json",
+    "spiller.json"
+  ],
+  "record_files": [],
+  "sources": {
+    "source.brief": {
+      "role": "input",
+      "title": "Bestilling og førmåling",
+      "uri": "bestilling.md",
+      "format": "text/markdown",
+      "normative": true,
+      "revision": {
+        "sha256": "b9a09eb1004b9cf4c6093be85231f1d5cf6e51464331d0ae54b08ac9e3f92b05"
+      }
+    },
+    "source.choices": {
+      "role": "knowledge",
+      "title": "Hvad skal overleve et nyt tema?",
+      "uri": "kontrakter.md",
+      "format": "text/markdown",
+      "normative": true,
+      "revision": {
+        "sha256": "ca1a4381ce077d81b7262f58f960f7529c2e3200a4116672210e5c85c5ca6737"
+      }
+    }
+  },
+  "extensions": {
+    "gdd.product": {
+      "namespace": "gdd.product",
+      "version": "0.1.0",
+      "path": "product-0.1.json",
+      "sha256": "a78514e534911cb3859b9c4fb2d6eb8f46e98691d2341e6b9a43ddd78ebbb832"
+    }
+  }
+}

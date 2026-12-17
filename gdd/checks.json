@@ -1,0 +1,353 @@
+{
+  "format": "gdd-records/0.2",
+  "project_id": "project.svenskerne",
+  "records": {
+    "check.place.4ac68fc483db": {
+      "kind": "check",
+      "description": "Afvis overlap i en isoleret kopi.",
+      "spec_revision": "sha256:4ac68fc483db6b2d4ff67ff3e7ae8c8d03d8bd3b27c6e0d8019f606b449f27a7",
+      "scope": [
+        "rule.place",
+        "scenario.place.ok",
+        "scenario.place.limit"
+      ],
+      "method": "node",
+      "required_environment": [
+        "node",
+        "platform"
+      ],
+      "negative_controls": [
+        "overlap"
+      ]
+    },
+    "check.buy.4ac68fc483db": {
+      "kind": "check",
+      "description": "Afvis second-mint i en isoleret kopi.",
+      "spec_revision": "sha256:4ac68fc483db6b2d4ff67ff3e7ae8c8d03d8bd3b27c6e0d8019f606b449f27a7",
+      "scope": [
+        "rule.buy",
+        "scenario.buy.ok",
+        "scenario.buy.limit"
+      ],
+      "method": "node",
+      "required_environment": [
+        "node",
+        "platform"
+      ],
+      "negative_controls": [
+        "second-mint"
+      ]
+    },
+    "check.train.4ac68fc483db": {
+      "kind": "check",
+      "description": "Afvis overcharge i en isoleret kopi.",
+      "spec_revision": "sha256:4ac68fc483db6b2d4ff67ff3e7ae8c8d03d8bd3b27c6e0d8019f606b449f27a7",
+      "scope": [
+        "rule.train",
+        "scenario.train.ok",
+        "scenario.train.limit"
+      ],
+      "method": "node",
+      "required_environment": [
+        "node",
+        "platform"
+      ],
+      "negative_controls": [
+        "overcharge"
+      ]
+    },
+    "check.target.4ac68fc483db": {
+      "kind": "check",
+      "description": "Afvis ice-hit i en isoleret kopi.",
+      "spec_revision": "sha256:4ac68fc483db6b2d4ff67ff3e7ae8c8d03d8bd3b27c6e0d8019f606b449f27a7",
+      "scope": [
+        "rule.target",
+        "scenario.target.ok",
+        "scenario.target.limit"
+      ],
+      "method": "node",
+      "required_environment": [
+        "node",
+        "platform"
+      ],
+      "negative_controls": [
+        "ice-hit"
+      ]
+    },
+    "check.cast.4ac68fc483db": {
+      "kind": "check",
+      "description": "Afvis duplicate-cast i en isoleret kopi.",
+      "spec_revision": "sha256:4ac68fc483db6b2d4ff67ff3e7ae8c8d03d8bd3b27c6e0d8019f606b449f27a7",
+      "scope": [
+        "rule.cast",
+        "scenario.cast.ok",
+        "scenario.cast.limit"
+      ],
+      "method": "node",
+      "required_environment": [
+        "node",
+        "platform"
+      ],
+      "negative_controls": [
+        "duplicate-cast"
+      ]
+    },
+    "check.wave.4ac68fc483db": {
+      "kind": "check",
+      "description": "Afvis lost-royal i en isoleret kopi.",
+      "spec_revision": "sha256:4ac68fc483db6b2d4ff67ff3e7ae8c8d03d8bd3b27c6e0d8019f606b449f27a7",
+      "scope": [
+        "rule.wave",
+        "scenario.wave.ok",
+        "scenario.wave.limit"
+      ],
+      "method": "node",
+      "required_environment": [
+        "node",
+        "platform"
+      ],
+      "negative_controls": [
+        "lost-royal"
+      ]
+    },
+    "check.restore.4ac68fc483db": {
+      "kind": "check",
+      "description": "Afvis lost-xp i en isoleret kopi.",
+      "spec_revision": "sha256:4ac68fc483db6b2d4ff67ff3e7ae8c8d03d8bd3b27c6e0d8019f606b449f27a7",
+      "scope": [
+        "rule.restore",
+        "scenario.restore.ok",
+        "scenario.restore.limit"
+      ],
+      "method": "node",
+      "required_environment": [
+        "node",
+        "platform"
+      ],
+      "negative_controls": [
+        "lost-xp"
+      ]
+    },
+    "check.guide.4ac68fc483db": {
+      "kind": "check",
+      "description": "Afvis false-tip i en isoleret kopi.",
+      "spec_revision": "sha256:4ac68fc483db6b2d4ff67ff3e7ae8c8d03d8bd3b27c6e0d8019f606b449f27a7",
+      "scope": [
+        "rule.guide",
+        "scenario.guide.ok",
+        "scenario.guide.limit"
+      ],
+      "method": "browser",
+      "required_environment": [
+        "node",
+        "platform",
+        "chromium"
+      ],
+      "negative_controls": [
+        "false-tip"
+      ]
+    },
+    "check.choice.4ac68fc483db": {
+      "kind": "check",
+      "description": "Afvis hidden-pick i en isoleret kopi.",
+      "spec_revision": "sha256:4ac68fc483db6b2d4ff67ff3e7ae8c8d03d8bd3b27c6e0d8019f606b449f27a7",
+      "scope": [
+        "rule.choice",
+        "scenario.choice.ok",
+        "scenario.choice.limit"
+      ],
+      "method": "browser",
+      "required_environment": [
+        "node",
+        "platform",
+        "chromium"
+      ],
+      "negative_controls": [
+        "hidden-pick"
+      ]
+    },
+    "check.frame.4ac68fc483db": {
+      "kind": "check",
+      "description": "Afvis wrong-angle i en isoleret kopi.",
+      "spec_revision": "sha256:4ac68fc483db6b2d4ff67ff3e7ae8c8d03d8bd3b27c6e0d8019f606b449f27a7",
+      "scope": [
+        "rule.frame",
+        "scenario.frame.ok",
+        "scenario.frame.limit"
+      ],
+      "method": "node",
+      "required_environment": [
+        "node",
+        "platform"
+      ],
+      "negative_controls": [
+        "wrong-angle"
+      ]
+    },
+    "check.view.4ac68fc483db": {
+      "kind": "check",
+      "description": "Afvis freeze-street i en isoleret kopi.",
+      "spec_revision": "sha256:4ac68fc483db6b2d4ff67ff3e7ae8c8d03d8bd3b27c6e0d8019f606b449f27a7",
+      "scope": [
+        "rule.view",
+        "scenario.view.ok",
+        "scenario.view.limit"
+      ],
+      "method": "browser",
+      "required_environment": [
+        "node",
+        "platform",
+        "chromium"
+      ],
+      "negative_controls": [
+        "freeze-street"
+      ]
+    },
+    "check.sound.4ac68fc483db": {
+      "kind": "check",
+      "description": "Afvis echo-voice i en isoleret kopi.",
+      "spec_revision": "sha256:4ac68fc483db6b2d4ff67ff3e7ae8c8d03d8bd3b27c6e0d8019f606b449f27a7",
+      "scope": [
+        "rule.sound",
+        "scenario.sound.ok",
+        "scenario.sound.limit"
+      ],
+      "method": "node",
+      "required_environment": [
+        "node",
+        "platform"
+      ],
+      "negative_controls": [
+        "echo-voice"
+      ]
+    },
+    "check.offline.4ac68fc483db": {
+      "kind": "check",
+      "description": "Afvis bad-hash i en isoleret kopi.",
+      "spec_revision": "sha256:4ac68fc483db6b2d4ff67ff3e7ae8c8d03d8bd3b27c6e0d8019f606b449f27a7",
+      "scope": [
+        "rule.offline",
+        "scenario.offline.ok",
+        "scenario.offline.limit",
+        "scenario.offline.race"
+      ],
+      "method": "pwa",
+      "required_environment": [
+        "node",
+        "platform",
+        "chromium"
+      ],
+      "negative_controls": [
+        "bad-hash"
+      ]
+    },
+    "check.guests.4ac68fc483db": {
+      "kind": "check",
+      "description": "Afvis lost-immunity i en isoleret kopi.",
+      "spec_revision": "sha256:4ac68fc483db6b2d4ff67ff3e7ae8c8d03d8bd3b27c6e0d8019f606b449f27a7",
+      "scope": [
+        "rule.guests",
+        "scenario.guests.ok",
+        "scenario.guests.limit"
+      ],
+      "method": "node",
+      "required_environment": [
+        "node",
+        "platform"
+      ],
+      "negative_controls": [
+        "lost-immunity"
+      ]
+    },
+    "check.roster.4ac68fc483db": {
+      "kind": "check",
+      "description": "Afvis wrong-threshold i en isoleret kopi.",
+      "spec_revision": "sha256:4ac68fc483db6b2d4ff67ff3e7ae8c8d03d8bd3b27c6e0d8019f606b449f27a7",
+      "scope": [
+        "rule.roster",
+        "scenario.roster.ok",
+        "scenario.roster.limit"
+      ],
+      "method": "node",
+      "required_environment": [
+        "node",
+        "platform"
+      ],
+      "negative_controls": [
+        "wrong-threshold"
+      ]
+    },
+    "check.journey.4ac68fc483db": {
+      "kind": "check",
+      "description": "Afvis wrong-stop i en isoleret kopi.",
+      "spec_revision": "sha256:4ac68fc483db6b2d4ff67ff3e7ae8c8d03d8bd3b27c6e0d8019f606b449f27a7",
+      "scope": [
+        "rule.journey",
+        "scenario.journey.ok",
+        "scenario.journey.limit"
+      ],
+      "method": "node",
+      "required_environment": [
+        "node",
+        "platform"
+      ],
+      "negative_controls": [
+        "wrong-stop"
+      ]
+    },
+    "check.quiz.4ac68fc483db": {
+      "kind": "check",
+      "description": "Afvis repeat-bonus i en isoleret kopi.",
+      "spec_revision": "sha256:4ac68fc483db6b2d4ff67ff3e7ae8c8d03d8bd3b27c6e0d8019f606b449f27a7",
+      "scope": [
+        "rule.quiz",
+        "scenario.quiz.ok",
+        "scenario.quiz.limit"
+      ],
+      "method": "node",
+      "required_environment": [
+        "node",
+        "platform"
+      ],
+      "negative_controls": [
+        "repeat-bonus"
+      ]
+    },
+    "check.quote.4ac68fc483db": {
+      "kind": "check",
+      "description": "Afvis false-price i en isoleret kopi.",
+      "spec_revision": "sha256:4ac68fc483db6b2d4ff67ff3e7ae8c8d03d8bd3b27c6e0d8019f606b449f27a7",
+      "scope": [
+        "rule.quote",
+        "scenario.quote.ok",
+        "scenario.quote.limit"
+      ],
+      "method": "node",
+      "required_environment": [
+        "node",
+        "platform"
+      ],
+      "negative_controls": [
+        "false-price"
+      ]
+    },
+    "check.level.4ac68fc483db": {
+      "kind": "check",
+      "description": "Afvis wrong-level i en isoleret kopi.",
+      "spec_revision": "sha256:4ac68fc483db6b2d4ff67ff3e7ae8c8d03d8bd3b27c6e0d8019f606b449f27a7",
+      "scope": [
+        "rule.level",
+        "scenario.level.ok",
+        "scenario.level.limit"
+      ],
+      "method": "node",
+      "required_environment": [
+        "node",
+        "platform"
+      ],
+      "negative_controls": [
+        "wrong-level"
+      ]
+    }
+  }
+}

@@ -1,0 +1,3233 @@
+{
+  "format": "gdd-fragment/0.3",
+  "nodes": {
+    "component.board": {
+      "kind": "component",
+      "maturity": "specified",
+      "label": "Spilleplade",
+      "description": "Afgør om en enhed kan stå på fladen.",
+      "boundary": {
+        "responsibility": "Afgør om en enhed kan stå på fladen.",
+        "rationale": "Både finger og mus skal bedømmes ens.",
+        "excludes": [
+          "Priser, farver og køb."
+        ]
+      },
+      "interfaces": [
+        "action.place"
+      ],
+      "source_refs": [
+        {
+          "source": "source.brief",
+          "purpose": "provenance"
+        }
+      ]
+    },
+    "component.rules": {
+      "kind": "component",
+      "maturity": "specified",
+      "label": "Spilregler",
+      "description": "Vælg mål og grupper og afgør progression.",
+      "boundary": {
+        "responsibility": "Vælg mål og grupper og afgør progression.",
+        "rationale": "Kamp og visning deler afgørelser.",
+        "excludes": [
+          "DOM og lydklip."
+        ]
+      },
+      "interfaces": [
+        "action.train",
+        "action.target",
+        "action.cast",
+        "action.wave",
+        "action.level"
+      ],
+      "source_refs": [
+        {
+          "source": "source.brief",
+          "purpose": "provenance"
+        }
+      ]
+    },
+    "component.wallet": {
+      "kind": "component",
+      "maturity": "specified",
+      "label": "Indkøb",
+      "description": "Vurder og gennemfør køb.",
+      "boundary": {
+        "responsibility": "Vurder og gennemfør køb.",
+        "rationale": "Samme afgørelse skal kunne læses gratis før køb.",
+        "excludes": [
+          "Tekstlayout og terrængeometri."
+        ]
+      },
+      "interfaces": [
+        "action.buy",
+        "action.quote"
+      ],
+      "source_refs": [
+        {
+          "source": "source.brief",
+          "purpose": "provenance"
+        }
+      ]
+    },
+    "component.session": {
+      "kind": "component",
+      "maturity": "specified",
+      "label": "Kamp og genoptagelse",
+      "description": "Bevar fremskridt for et bestemt forsøg.",
+      "boundary": {
+        "responsibility": "Bevar fremskridt for et bestemt forsøg.",
+        "rationale": "Et nyt forsøg må ikke ændre andre rejser eller profiler.",
+        "excludes": [
+          "Stemmer og kamerageometri."
+        ]
+      },
+      "interfaces": [
+        "action.restore",
+        "action.offline"
+      ],
+      "source_refs": [
+        {
+          "source": "source.brief",
+          "purpose": "provenance"
+        }
+      ]
+    },
+    "component.interface": {
+      "kind": "component",
+      "maturity": "specified",
+      "label": "Betjening",
+      "description": "Vis et forståeligt valg og giv spilleren kontrol over tid.",
+      "boundary": {
+        "responsibility": "Vis et forståeligt valg og giv spilleren kontrol over tid.",
+        "rationale": "Brugeren skal kunne undersøge og vende tilbage.",
+        "excludes": [
+          "Nye beregninger af pris, immunitet eller erfaring."
+        ]
+      },
+      "interfaces": [
+        "action.guide",
+        "action.choice"
+      ],
+      "source_refs": [
+        {
+          "source": "source.brief",
+          "purpose": "provenance"
+        }
+      ]
+    },
+    "component.presentation": {
+      "kind": "component",
+      "maturity": "specified",
+      "label": "Billede og lyd",
+      "description": "Omsæt kampens signaler til billede og lyd.",
+      "boundary": {
+        "responsibility": "Omsæt kampens signaler til billede og lyd.",
+        "rationale": "Samme kamp skal kunne opleves fra flere vinkler.",
+        "excludes": [
+          "Ændringer af kampens koordinater og saldo."
+        ]
+      },
+      "interfaces": [
+        "action.frame",
+        "action.view",
+        "action.sound"
+      ],
+      "source_refs": [
+        {
+          "source": "source.brief",
+          "purpose": "provenance"
+        }
+      ]
+    },
+    "entity.site": {
+      "kind": "entity",
+      "maturity": "specified",
+      "description": "Sted og nødvendig frigang.",
+      "fields": {
+        "x": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        },
+        "radius": {
+          "type": "number"
+        }
+      }
+    },
+    "entity.round": {
+      "kind": "entity",
+      "maturity": "specified",
+      "description": "Ét forsøg på en bane.",
+      "fields": {
+        "map": {
+          "type": "integer"
+        },
+        "mode": {
+          "type": "string"
+        },
+        "wave": {
+          "type": "integer"
+        },
+        "lives": {
+          "type": "integer"
+        },
+        "coins": {
+          "type": "integer"
+        }
+      }
+    },
+    "entity.crew": {
+      "kind": "entity",
+      "maturity": "specified",
+      "description": "Et hold af helten og de tilladte tårntyper.",
+      "fields": {
+        "hero": {
+          "type": "integer"
+        },
+        "experience": {
+          "type": "integer"
+        },
+        "towers": {
+          "type": "object"
+        }
+      }
+    },
+    "entity.tower": {
+      "kind": "entity",
+      "maturity": "specified",
+      "description": "En placeret enhed med investeret guld.",
+      "fields": {
+        "type": {
+          "type": "integer"
+        },
+        "rank": {
+          "type": "integer"
+        },
+        "path": {
+          "type": "integer"
+        },
+        "invested": {
+          "type": "integer"
+        }
+      }
+    },
+    "entity.checkpoint": {
+      "kind": "entity",
+      "maturity": "specified",
+      "description": "Valideret opstilling ved en bølgegrænse.",
+      "fields": {
+        "round": {
+          "type": "object"
+        },
+        "sites": {
+          "type": "object"
+        },
+        "hero": {
+          "type": "integer"
+        }
+      }
+    },
+    "entity.event": {
+      "kind": "entity",
+      "maturity": "specified",
+      "description": "Hændelse og dens visuelle mål.",
+      "fields": {
+        "kind": {
+          "type": "string"
+        },
+        "detail": {
+          "type": "object"
+        }
+      }
+    },
+    "action.place": {
+      "kind": "action",
+      "description": "Afgør fri placering og kontrollér den igen ved bekræftelse.",
+      "maturity": "specified",
+      "behavior": "Afrund til en halv enhed, prøv terræn og overlap med enhedens radius. Tag og øvebane følger deres særregler.",
+      "contract": {
+        "input": {
+          "x": {
+            "type": "number"
+          },
+          "z": {
+            "type": "number"
+          },
+          "type": {
+            "type": "integer"
+          }
+        },
+        "context": {
+          "site": {
+            "type": "reference",
+            "target": "entity.site"
+          },
+          "crew": {
+            "type": "reference",
+            "target": "entity.crew"
+          }
+        },
+        "output": {
+          "type": "object"
+        },
+        "errors": {},
+        "preconditions": [
+          "De medfølgende data og en enkelt lokal kamp."
+        ],
+        "postconditions": [
+          "En ledig flade uden et fast punkt kan vælges. En forhåndsvisning koster intet.",
+          "En afvist placering flytter intet og optager ingen ny plads."
+        ],
+        "external_effects": [],
+        "effects_complete": true,
+        "dependencies_complete": true,
+        "risks": {
+          "authorization": {
+            "relevant": false,
+            "rationale": "Lokal spilhandling uden fjernkonto.",
+            "scenarios": []
+          },
+          "concurrency": {
+            "relevant": false,
+            "rationale": "Læsning eller synkront valg på spillets hovedtråd.",
+            "scenarios": []
+          },
+          "boundaries": {
+            "relevant": true,
+            "rationale": "Afvis uden at oprette en plads.",
+            "scenarios": [
+              "scenario.place.limit"
+            ]
+          },
+          "idempotency": {
+            "relevant": true,
+            "rationale": "Gentagelse skal respektere den aktuelle tilstand.",
+            "scenarios": [
+              "scenario.place.limit"
+            ]
+          },
+          "atomicity": {
+            "relevant": true,
+            "rationale": "Hold opstillingen og saldoen konsistente ved afvisning.",
+            "scenarios": [
+              "scenario.place.limit"
+            ]
+          }
+        },
+        "error_cases": {}
+      },
+      "source_refs": [
+        {
+          "source": "source.choices",
+          "purpose": "contract",
+          "selector": {
+            "kind": "markdown-heading",
+            "value": "Hvad skal overleve et nyt tema? / Plads og pris"
+          }
+        }
+      ],
+      "annotations": {
+        "sk.check": {
+          "defect": "overlap"
+        }
+      }
+    },
+    "rule.place": {
+      "kind": "rule",
+      "description": "Afgør fri placering og kontrollér den igen ved bekræftelse.",
+      "rule": {
+        "category": "invariant",
+        "scope": "targeted",
+        "statement": "Afgør fri placering og kontrollér den igen ved bekræftelse. Afvis uden at oprette en plads.",
+        "blocking": true,
+        "verification": [
+          "node"
+        ]
+      },
+      "annotations": {
+        "gdd.pdd": {
+          "node": {
+            "kind": "test",
+            "claims": {
+              "action.place": [
+                0,
+                1
+              ]
+            },
+            "assumptions": [
+              "De medfølgende data og en enkelt lokal kamp."
+            ],
+            "outside": [
+              "Modellernes geometriske nøjagtighed og skjulte flader under kamerabevægelse."
+            ]
+          }
+        }
+      }
+    },
+    "scenario.place.ok": {
+      "kind": "scenario",
+      "description": "Centrum følger det halve gitter.",
+      "scenario": {
+        "category": "normal",
+        "given": "Fri jord uden for de gamle punkter.",
+        "when": "Vis og bekræft et sted.",
+        "then": "Centrum følger det halve gitter."
+      }
+    },
+    "scenario.place.limit": {
+      "kind": "scenario",
+      "description": "Afvis uden at oprette en plads.",
+      "scenario": {
+        "category": "boundary",
+        "given": "Optaget sted eller vej.",
+        "when": "Prøv samme sted med et andet tårn.",
+        "then": "Afvis uden at oprette en plads."
+      }
+    },
+    "action.buy": {
+      "kind": "action",
+      "description": "Giv samme afgørelse ved opslag og køb.",
+      "maturity": "specified",
+      "behavior": "Tjek hold, missionsregler og møntgrænse før betaling. Afvis en ugyldig pris eller plads uden træk.",
+      "contract": {
+        "input": {
+          "type": {
+            "type": "integer"
+          },
+          "site": {
+            "type": "integer"
+          }
+        },
+        "context": {
+          "site": {
+            "type": "reference",
+            "target": "entity.site"
+          },
+          "round": {
+            "type": "reference",
+            "target": "entity.round"
+          },
+          "tower": {
+            "type": "reference",
+            "target": "entity.tower"
+          }
+        },
+        "output": {
+          "type": "boolean"
+        },
+        "errors": {},
+        "preconditions": [
+          "De medfølgende data og en enkelt lokal kamp."
+        ],
+        "postconditions": [
+          "Rabatten og den manglende saldo svarer til købsprisen.",
+          "En ekstra mønt i langt spil afvises allerede i rådet og ændrer hverken penge eller hold."
+        ],
+        "external_effects": [
+          "Et accepteret køb udsender en byggehændelse."
+        ],
+        "effects_complete": true,
+        "dependencies_complete": true,
+        "risks": {
+          "authorization": {
+            "relevant": false,
+            "rationale": "Lokal spilhandling uden fjernkonto.",
+            "scenarios": []
+          },
+          "concurrency": {
+            "relevant": false,
+            "rationale": "Læsning eller synkront valg på spillets hovedtråd.",
+            "scenarios": []
+          },
+          "boundaries": {
+            "relevant": true,
+            "rationale": "Afvis næste mønt uden betaling.",
+            "scenarios": [
+              "scenario.buy.limit"
+            ]
+          },
+          "idempotency": {
+            "relevant": true,
+            "rationale": "Gentagelse skal respektere den aktuelle tilstand.",
+            "scenarios": [
+              "scenario.buy.limit"
+            ]
+          },
+          "atomicity": {
+            "relevant": true,
+            "rationale": "Hold opstillingen og saldoen konsistente ved afvisning.",
+            "scenarios": [
+              "scenario.buy.limit"
+            ]
+          }
+        },
+        "error_cases": {}
+      },
+      "source_refs": [
+        {
+          "source": "source.choices",
+          "purpose": "contract",
+          "selector": {
+            "kind": "markdown-heading",
+            "value": "Hvad skal overleve et nyt tema? / Plads og pris"
+          }
+        }
+      ],
+      "annotations": {
+        "sk.check": {
+          "defect": "second-mint"
+        }
+      }
+    },
+    "rule.buy": {
+      "kind": "rule",
+      "description": "Giv samme afgørelse ved opslag og køb.",
+      "rule": {
+        "category": "invariant",
+        "scope": "targeted",
+        "statement": "Giv samme afgørelse ved opslag og køb. Afvis næste mønt uden betaling.",
+        "blocking": true,
+        "verification": [
+          "node"
+        ]
+      },
+      "annotations": {
+        "gdd.pdd": {
+          "node": {
+            "kind": "test",
+            "claims": {
+              "action.buy": [
+                0,
+                1
+              ]
+            },
+            "assumptions": [
+              "De medfølgende data og en enkelt lokal kamp."
+            ],
+            "outside": [
+              "Balance af hvert tårn på hver bane."
+            ]
+          }
+        }
+      }
+    },
+    "scenario.buy.ok": {
+      "kind": "scenario",
+      "description": "Der mangler 35.",
+      "scenario": {
+        "category": "normal",
+        "given": "En mølle koster 125 og spilleren har 75.",
+        "when": "Giv 15 i rabat.",
+        "then": "Der mangler 35."
+      }
+    },
+    "scenario.buy.limit": {
+      "kind": "scenario",
+      "description": "Afvis næste mønt uden betaling.",
+      "scenario": {
+        "category": "boundary",
+        "given": "En mønt er købt i et langt spil.",
+        "when": "Vælg en mønt igen.",
+        "then": "Afvis næste mønt uden betaling."
+      }
+    },
+    "action.train": {
+      "kind": "action",
+      "description": "Del erfaringstrin og træningspris med spillerens kort.",
+      "maturity": "specified",
+      "behavior": "Find det første uopnåede trin. Betal kun forskellen mellem bølgerne.",
+      "contract": {
+        "input": {
+          "experience": {
+            "type": "integer"
+          }
+        },
+        "context": {
+          "round": {
+            "type": "reference",
+            "target": "entity.round"
+          },
+          "crew": {
+            "type": "reference",
+            "target": "entity.crew"
+          }
+        },
+        "output": {
+          "type": "boolean"
+        },
+        "errors": {},
+        "preconditions": [
+          "De medfølgende data og en enkelt lokal kamp."
+        ],
+        "postconditions": [
+          "Træning til næste trin giver præcis det viste niveau og den viste pris.",
+          "Et køb med for få penge, i kamp eller på sidste niveau giver intet og koster intet."
+        ],
+        "external_effects": [
+          "En gennemført træning udløser en hændelse."
+        ],
+        "effects_complete": true,
+        "dependencies_complete": true,
+        "risks": {
+          "authorization": {
+            "relevant": false,
+            "rationale": "Lokal spilhandling uden fjernkonto.",
+            "scenarios": []
+          },
+          "concurrency": {
+            "relevant": false,
+            "rationale": "Læsning eller synkront valg på spillets hovedtråd.",
+            "scenarios": []
+          },
+          "boundaries": {
+            "relevant": true,
+            "rationale": "Bevar både guld og erfaring.",
+            "scenarios": [
+              "scenario.train.limit"
+            ]
+          },
+          "idempotency": {
+            "relevant": true,
+            "rationale": "Gentagelse skal respektere den aktuelle tilstand.",
+            "scenarios": [
+              "scenario.train.limit"
+            ]
+          },
+          "atomicity": {
+            "relevant": true,
+            "rationale": "Hold opstillingen og saldoen konsistente ved afvisning.",
+            "scenarios": [
+              "scenario.train.limit"
+            ]
+          }
+        },
+        "error_cases": {}
+      },
+      "source_refs": [
+        {
+          "source": "source.choices",
+          "purpose": "contract",
+          "selector": {
+            "kind": "markdown-heading",
+            "value": "Hvad skal overleve et nyt tema? / Helt og tårn"
+          }
+        }
+      ],
+      "annotations": {
+        "sk.check": {
+          "defect": "overcharge"
+        }
+      }
+    },
+    "rule.train": {
+      "kind": "rule",
+      "description": "Del erfaringstrin og træningspris med spillerens kort.",
+      "rule": {
+        "category": "invariant",
+        "scope": "targeted",
+        "statement": "Del erfaringstrin og træningspris med spillerens kort. Bevar både guld og erfaring.",
+        "blocking": true,
+        "verification": [
+          "node"
+        ]
+      },
+      "annotations": {
+        "gdd.pdd": {
+          "node": {
+            "kind": "test",
+            "claims": {
+              "action.train": [
+                0,
+                1
+              ]
+            },
+            "assumptions": [
+              "De medfølgende data og en enkelt lokal kamp."
+            ],
+            "outside": [
+              "Balancen mellem at vente og at betale."
+            ]
+          }
+        }
+      }
+    },
+    "scenario.train.ok": {
+      "kind": "scenario",
+      "description": "Helten har 3 erfaring og 0 guld.",
+      "scenario": {
+        "category": "normal",
+        "given": "Én erfaring og 80 guld.",
+        "when": "Træn den placerede helt.",
+        "then": "Helten har 3 erfaring og 0 guld."
+      }
+    },
+    "scenario.train.limit": {
+      "kind": "scenario",
+      "description": "Bevar både guld og erfaring.",
+      "scenario": {
+        "category": "boundary",
+        "given": "Samme helt med 79 guld.",
+        "when": "Prøv at træne.",
+        "then": "Bevar både guld og erfaring."
+      }
+    },
+    "action.target": {
+      "kind": "action",
+      "description": "Anvend modstanderens undtagelser ved direkte og afledte træf.",
+      "maturity": "specified",
+      "behavior": "Afvis støtte uden angreb og anvend én regel pr. typepar. Tjek skub særskilt.",
+      "contract": {
+        "input": {
+          "type": {
+            "type": "integer"
+          },
+          "enemy": {
+            "type": "string"
+          }
+        },
+        "context": {
+          "guest": {
+            "type": "reference",
+            "target": "entity.guest"
+          },
+          "tower": {
+            "type": "reference",
+            "target": "entity.tower"
+          }
+        },
+        "output": {
+          "type": "boolean"
+        },
+        "errors": {},
+        "preconditions": [
+          "De medfølgende data og en enkelt lokal kamp."
+        ],
+        "postconditions": [
+          "Et ugyldigt mål får hverken skade eller forsinkelse fra typen.",
+          "Et gyldigt mål kan stå fast under et skub og stadig tage skade."
+        ],
+        "external_effects": [],
+        "effects_complete": true,
+        "dependencies_complete": true,
+        "risks": {
+          "authorization": {
+            "relevant": false,
+            "rationale": "Lokal spilhandling uden fjernkonto.",
+            "scenarios": []
+          },
+          "concurrency": {
+            "relevant": false,
+            "rationale": "Læsning eller synkront valg på spillets hovedtråd.",
+            "scenarios": []
+          },
+          "boundaries": {
+            "relevant": true,
+            "rationale": "Skiløberens fart og livspoint er uændrede.",
+            "scenarios": [
+              "scenario.target.limit"
+            ]
+          },
+          "idempotency": {
+            "relevant": false,
+            "rationale": "Observationen ændrer ingen kampdata.",
+            "scenarios": []
+          },
+          "atomicity": {
+            "relevant": false,
+            "rationale": "Ingen delvis betaling eller skrivning af kampdata.",
+            "scenarios": []
+          }
+        },
+        "error_cases": {}
+      },
+      "source_refs": [
+        {
+          "source": "source.choices",
+          "purpose": "contract",
+          "selector": {
+            "kind": "markdown-heading",
+            "value": "Hvad skal overleve et nyt tema? / En bølge"
+          }
+        }
+      ],
+      "annotations": {
+        "sk.check": {
+          "defect": "ice-hit"
+        }
+      }
+    },
+    "rule.target": {
+      "kind": "rule",
+      "description": "Anvend modstanderens undtagelser ved direkte og afledte træf.",
+      "rule": {
+        "category": "invariant",
+        "scope": "targeted",
+        "statement": "Anvend modstanderens undtagelser ved direkte og afledte træf. Skiløberens fart og livspoint er uændrede.",
+        "blocking": true,
+        "verification": [
+          "node"
+        ]
+      },
+      "annotations": {
+        "gdd.pdd": {
+          "node": {
+            "kind": "test",
+            "claims": {
+              "action.target": [
+                0,
+                1
+              ]
+            },
+            "assumptions": [
+              "De medfølgende data og en enkelt lokal kamp."
+            ],
+            "outside": [
+              "Afstand til den konkrete placering og heltens særregler."
+            ]
+          }
+        }
+      }
+    },
+    "scenario.target.ok": {
+      "kind": "scenario",
+      "description": "Kongen mister livspoint og forbliver på ruten.",
+      "scenario": {
+        "category": "normal",
+        "given": "Møllen dækker kongen.",
+        "when": "Udløs et vindstød.",
+        "then": "Kongen mister livspoint og forbliver på ruten."
+      }
+    },
+    "scenario.target.limit": {
+      "kind": "scenario",
+      "description": "Skiløberens fart og livspoint er uændrede.",
+      "scenario": {
+        "category": "boundary",
+        "given": "Skiløberen står midt i frostcirklen.",
+        "when": "Udløs frost.",
+        "then": "Skiløberens fart og livspoint er uændrede."
+      }
+    },
+    "action.cast": {
+      "kind": "action",
+      "description": "Skeln mellem en fast opgradering og en aktiv tårnevne.",
+      "maturity": "specified",
+      "behavior": "Kræv niveau tre og den aktive vej, find mål og brug først derefter typens tryk.",
+      "contract": {
+        "input": {
+          "slot": {
+            "type": "integer"
+          }
+        },
+        "context": {
+          "tower": {
+            "type": "reference",
+            "target": "entity.tower"
+          },
+          "round": {
+            "type": "reference",
+            "target": "entity.round"
+          }
+        },
+        "output": {
+          "type": "boolean"
+        },
+        "errors": {},
+        "preconditions": [
+          "De medfølgende data og en enkelt lokal kamp."
+        ],
+        "postconditions": [
+          "En aktivering spærrer andre tårne af samme type i resten af bølgen.",
+          "Et tomt målområde forbruger ingen aktivering."
+        ],
+        "external_effects": [
+          "Vellykket aktivering sender en hændelse til animation og lyd."
+        ],
+        "effects_complete": true,
+        "dependencies_complete": true,
+        "risks": {
+          "authorization": {
+            "relevant": false,
+            "rationale": "Lokal spilhandling uden fjernkonto.",
+            "scenarios": []
+          },
+          "concurrency": {
+            "relevant": false,
+            "rationale": "Læsning eller synkront valg på spillets hovedtråd.",
+            "scenarios": []
+          },
+          "boundaries": {
+            "relevant": true,
+            "rationale": "Første gyldige aktivering er stadig til rådighed.",
+            "scenarios": [
+              "scenario.cast.limit"
+            ]
+          },
+          "idempotency": {
+            "relevant": true,
+            "rationale": "Gentagelse skal respektere den aktuelle tilstand.",
+            "scenarios": [
+              "scenario.cast.limit"
+            ]
+          },
+          "atomicity": {
+            "relevant": true,
+            "rationale": "Hold opstillingen og saldoen konsistente ved afvisning.",
+            "scenarios": [
+              "scenario.cast.limit"
+            ]
+          }
+        },
+        "error_cases": {}
+      },
+      "source_refs": [
+        {
+          "source": "source.choices",
+          "purpose": "contract",
+          "selector": {
+            "kind": "markdown-heading",
+            "value": "Hvad skal overleve et nyt tema? / Helt og tårn"
+          }
+        }
+      ],
+      "annotations": {
+        "sk.check": {
+          "defect": "duplicate-cast"
+        }
+      }
+    },
+    "rule.cast": {
+      "kind": "rule",
+      "description": "Skeln mellem en fast opgradering og en aktiv tårnevne.",
+      "rule": {
+        "category": "invariant",
+        "scope": "targeted",
+        "statement": "Skeln mellem en fast opgradering og en aktiv tårnevne. Første gyldige aktivering er stadig til rådighed.",
+        "blocking": true,
+        "verification": [
+          "node"
+        ]
+      },
+      "annotations": {
+        "gdd.pdd": {
+          "node": {
+            "kind": "test",
+            "claims": {
+              "action.cast": [
+                0,
+                1
+              ]
+            },
+            "assumptions": [
+              "De medfølgende data og en enkelt lokal kamp."
+            ],
+            "outside": [
+              "Visuel kvalitet og styrken af alle kombinationer."
+            ]
+          }
+        }
+      }
+    },
+    "scenario.cast.ok": {
+      "kind": "scenario",
+      "description": "Det andet må vente til næste bølge.",
+      "scenario": {
+        "category": "normal",
+        "given": "To aktive tårne af samme type.",
+        "when": "Brug det ene med mål.",
+        "then": "Det andet må vente til næste bølge."
+      }
+    },
+    "scenario.cast.limit": {
+      "kind": "scenario",
+      "description": "Første gyldige aktivering er stadig til rådighed.",
+      "scenario": {
+        "category": "boundary",
+        "given": "Ingen gyldige mål.",
+        "when": "Tryk og vent på et mål.",
+        "then": "Første gyldige aktivering er stadig til rådighed."
+      }
+    },
+    "action.wave": {
+      "kind": "action",
+      "description": "Beregn modstandernes optog for den valgte bølge.",
+      "maturity": "specified",
+      "behavior": "Brug missionens rute ved særbølger, ellers kampens sværhedsgrad. Forlæng kun efter en lang sejr.",
+      "contract": {
+        "input": {
+          "wave": {
+            "type": "integer"
+          }
+        },
+        "context": {
+          "round": {
+            "type": "reference",
+            "target": "entity.round"
+          }
+        },
+        "output": {
+          "type": "object"
+        },
+        "errors": {},
+        "preconditions": [
+          "De medfølgende data og en enkelt lokal kamp."
+        ],
+        "postconditions": [
+          "Hurtig, Let, Mellem og Svær har i det danske spil mål ved henholdsvis 10, 40, 60 og 80 bølger.",
+          "En kongebølge markeres for hver tiende bølge i de lange forløb, også efter målet."
+        ],
+        "external_effects": [],
+        "effects_complete": true,
+        "dependencies_complete": true,
+        "risks": {
+          "authorization": {
+            "relevant": false,
+            "rationale": "Lokal spilhandling uden fjernkonto.",
+            "scenarios": []
+          },
+          "concurrency": {
+            "relevant": false,
+            "rationale": "Læsning eller synkront valg på spillets hovedtråd.",
+            "scenarios": []
+          },
+          "boundaries": {
+            "relevant": true,
+            "rationale": "Der kommer en konge uden et nyt slutmål.",
+            "scenarios": [
+              "scenario.wave.limit"
+            ]
+          },
+          "idempotency": {
+            "relevant": false,
+            "rationale": "Observationen ændrer ingen kampdata.",
+            "scenarios": []
+          },
+          "atomicity": {
+            "relevant": false,
+            "rationale": "Ingen delvis betaling eller skrivning af kampdata.",
+            "scenarios": []
+          }
+        },
+        "error_cases": {}
+      },
+      "source_refs": [
+        {
+          "source": "source.choices",
+          "purpose": "contract",
+          "selector": {
+            "kind": "markdown-heading",
+            "value": "Hvad skal overleve et nyt tema? / En bølge"
+          }
+        }
+      ],
+      "annotations": {
+        "sk.check": {
+          "defect": "lost-royal"
+        }
+      }
+    },
+    "rule.wave": {
+      "kind": "rule",
+      "description": "Beregn modstandernes optog for den valgte bølge.",
+      "rule": {
+        "category": "invariant",
+        "scope": "targeted",
+        "statement": "Beregn modstandernes optog for den valgte bølge. Der kommer en konge uden et nyt slutmål.",
+        "blocking": true,
+        "verification": [
+          "node"
+        ]
+      },
+      "annotations": {
+        "gdd.pdd": {
+          "node": {
+            "kind": "test",
+            "claims": {
+              "action.wave": [
+                0,
+                1
+              ]
+            },
+            "assumptions": [
+              "De medfølgende data og en enkelt lokal kamp."
+            ],
+            "outside": [
+              "En universel vinderstrategi eller oplevet sværhedsgrad."
+            ]
+          }
+        }
+      }
+    },
+    "scenario.wave.ok": {
+      "kind": "scenario",
+      "description": "Kongen indgår i optoget.",
+      "scenario": {
+        "category": "normal",
+        "given": "Svær bølge 80.",
+        "when": "Vis finalen.",
+        "then": "Kongen indgår i optoget."
+      }
+    },
+    "scenario.wave.limit": {
+      "kind": "scenario",
+      "description": "Der kommer en konge uden et nyt slutmål.",
+      "scenario": {
+        "category": "boundary",
+        "given": "Spilleren er gået i frit spil.",
+        "when": "Vis bølge 90.",
+        "then": "Der kommer en konge uden et nyt slutmål."
+      }
+    },
+    "action.restore": {
+      "kind": "action",
+      "description": "Genskab den rigtige kamp ved den gemte bølge.",
+      "maturity": "specified",
+      "behavior": "Kontrollér bane, profil og positioner. Genopbyg besatte felter og brug standarder for ældre gemte spil.",
+      "contract": {
+        "input": {
+          "map": {
+            "type": "integer"
+          },
+          "mode": {
+            "type": "string"
+          }
+        },
+        "context": {
+          "checkpoint": {
+            "type": "reference",
+            "target": "entity.checkpoint"
+          },
+          "round": {
+            "type": "reference",
+            "target": "entity.round"
+          },
+          "crew": {
+            "type": "reference",
+            "target": "entity.crew"
+          }
+        },
+        "output": {
+          "type": "object"
+        },
+        "errors": {},
+        "preconditions": [
+          "De medfølgende data og en enkelt lokal kamp."
+        ],
+        "postconditions": [
+          "Et gyldigt kontrolpunkt bevarer bølge, saldo, erfaring, hold og frie placeringer.",
+          "En uforenelig profil må ikke importere forsøget."
+        ],
+        "external_effects": [],
+        "effects_complete": true,
+        "dependencies_complete": true,
+        "risks": {
+          "authorization": {
+            "relevant": false,
+            "rationale": "Lokal spilhandling uden fjernkonto.",
+            "scenarios": []
+          },
+          "concurrency": {
+            "relevant": false,
+            "rationale": "Læsning eller synkront valg på spillets hovedtråd.",
+            "scenarios": []
+          },
+          "boundaries": {
+            "relevant": true,
+            "rationale": "Start Svær med sin egen saldo.",
+            "scenarios": [
+              "scenario.restore.limit"
+            ]
+          },
+          "idempotency": {
+            "relevant": true,
+            "rationale": "Gentagelse skal respektere den aktuelle tilstand.",
+            "scenarios": [
+              "scenario.restore.limit"
+            ]
+          },
+          "atomicity": {
+            "relevant": true,
+            "rationale": "Hold opstillingen og saldoen konsistente ved afvisning.",
+            "scenarios": [
+              "scenario.restore.limit"
+            ]
+          }
+        },
+        "error_cases": {}
+      },
+      "source_refs": [
+        {
+          "source": "source.choices",
+          "purpose": "contract",
+          "selector": {
+            "kind": "markdown-heading",
+            "value": "Hvad skal overleve et nyt tema? / Fortsættelse"
+          }
+        }
+      ],
+      "annotations": {
+        "sk.check": {
+          "defect": "lost-xp"
+        }
+      }
+    },
+    "rule.restore": {
+      "kind": "rule",
+      "description": "Genskab den rigtige kamp ved den gemte bølge.",
+      "rule": {
+        "category": "invariant",
+        "scope": "targeted",
+        "statement": "Genskab den rigtige kamp ved den gemte bølge. Start Svær med sin egen saldo.",
+        "blocking": true,
+        "verification": [
+          "node"
+        ]
+      },
+      "annotations": {
+        "gdd.pdd": {
+          "node": {
+            "kind": "test",
+            "claims": {
+              "action.restore": [
+                0,
+                1
+              ]
+            },
+            "assumptions": [
+              "De medfølgende data og en enkelt lokal kamp."
+            ],
+            "outside": [
+              "Tab af lager under nedbrud og synkronisering på tværs af enheder."
+            ]
+          }
+        }
+      }
+    },
+    "scenario.restore.ok": {
+      "kind": "scenario",
+      "description": "Erfaring og koordinater er de samme.",
+      "scenario": {
+        "category": "normal",
+        "given": "En helt har trænet og er flyttet.",
+        "when": "Gem og læs runden igen.",
+        "then": "Erfaring og koordinater er de samme."
+      }
+    },
+    "scenario.restore.limit": {
+      "kind": "scenario",
+      "description": "Start Svær med sin egen saldo.",
+      "scenario": {
+        "category": "boundary",
+        "given": "Gemt i Hurtig.",
+        "when": "Læs som Svær.",
+        "then": "Start Svær med sin egen saldo."
+      }
+    },
+    "action.guide": {
+      "kind": "action",
+      "description": "Giv samme afgørende regel i varsel og opslag.",
+      "maturity": "specified",
+      "behavior": "Indeksér navn og evner, beregn modtræk og kostpris i kampens nuværende kontekst.",
+      "contract": {
+        "input": {
+          "query": {
+            "type": "string"
+          },
+          "wave": {
+            "type": "integer"
+          }
+        },
+        "context": {
+          "guest": {
+            "type": "reference",
+            "target": "entity.guest"
+          },
+          "crew": {
+            "type": "reference",
+            "target": "entity.crew"
+          },
+          "round": {
+            "type": "reference",
+            "target": "entity.round"
+          }
+        },
+        "output": {
+          "type": "object"
+        },
+        "errors": {},
+        "preconditions": [
+          "De medfølgende data og en enkelt lokal kamp."
+        ],
+        "postconditions": [
+          "Slå op fra varsel før bølge syv viser frostreglen ved Vasaløber og to mulige svar med aktuelle priser.",
+          "Læsning ændrer hverken mødemærker, bølge eller penge. Navne skal give rigtig ejer."
+        ],
+        "external_effects": [
+          "Vis opslaget og bevar returen."
+        ],
+        "effects_complete": true,
+        "dependencies_complete": true,
+        "risks": {
+          "authorization": {
+            "relevant": false,
+            "rationale": "Lokal spilhandling uden fjernkonto.",
+            "scenarios": []
+          },
+          "concurrency": {
+            "relevant": false,
+            "rationale": "Læsning eller synkront valg på spillets hovedtråd.",
+            "scenarios": []
+          },
+          "boundaries": {
+            "relevant": true,
+            "rationale": "Bevar den aktuelle bølge seks og 75 guld.",
+            "scenarios": [
+              "scenario.guide.limit"
+            ]
+          },
+          "idempotency": {
+            "relevant": true,
+            "rationale": "Et genbesøg eller en gentaget hændelse skal bevare kampens tilstand.",
+            "scenarios": [
+              "scenario.guide.limit"
+            ]
+          },
+          "atomicity": {
+            "relevant": false,
+            "rationale": "Ingen delvis betaling eller skrivning af kampdata.",
+            "scenarios": []
+          }
+        },
+        "error_cases": {}
+      },
+      "source_refs": [
+        {
+          "source": "source.choices",
+          "purpose": "contract",
+          "selector": {
+            "kind": "markdown-heading",
+            "value": "Hvad skal overleve et nyt tema? / En bølge"
+          }
+        }
+      ],
+      "annotations": {
+        "sk.check": {
+          "defect": "false-tip"
+        }
+      }
+    },
+    "rule.guide": {
+      "kind": "rule",
+      "description": "Giv samme afgørende regel i varsel og opslag.",
+      "rule": {
+        "category": "invariant",
+        "scope": "targeted",
+        "statement": "Giv samme afgørende regel i varsel og opslag. Bevar den aktuelle bølge seks og 75 guld.",
+        "blocking": true,
+        "verification": [
+          "browser"
+        ]
+      },
+      "annotations": {
+        "gdd.pdd": {
+          "browser": {
+            "kind": "test",
+            "claims": {
+              "action.guide": [
+                0,
+                1
+              ]
+            },
+            "assumptions": [
+              "De medfølgende data og en enkelt lokal kamp."
+            ],
+            "outside": [
+              "Om en ny spiller forstår rådet eller de humoristiske replikker."
+            ]
+          }
+        }
+      }
+    },
+    "scenario.guide.ok": {
+      "kind": "scenario",
+      "description": "Pølsevognen kan købes, møllen mangler 50.",
+      "scenario": {
+        "category": "normal",
+        "given": "75 guld før bølge syv.",
+        "when": "Slå skiløberen op.",
+        "then": "Pølsevognen kan købes, møllen mangler 50."
+      }
+    },
+    "scenario.guide.limit": {
+      "kind": "scenario",
+      "description": "Bevar den aktuelle bølge seks og 75 guld.",
+      "scenario": {
+        "category": "boundary",
+        "given": "En spiller undersøger næste bølge.",
+        "when": "Luk opslaget igen.",
+        "then": "Bevar den aktuelle bølge seks og 75 guld."
+      }
+    },
+    "action.choice": {
+      "kind": "action",
+      "description": "Hold navn, evne og bekræftelse synlige uden rulning.",
+      "maturity": "specified",
+      "behavior": "Bladr på lav skærm, fasthold fanen ved sammenligning og bekræft en helt med et særskilt tryk.",
+      "contract": {
+        "input": {
+          "hero": {
+            "type": "integer"
+          },
+          "confirmed": {
+            "type": "boolean"
+          }
+        },
+        "context": {
+          "round": {
+            "type": "reference",
+            "target": "entity.round"
+          },
+          "crew": {
+            "type": "reference",
+            "target": "entity.crew"
+          }
+        },
+        "output": {
+          "type": "object"
+        },
+        "errors": {},
+        "preconditions": [
+          "De medfølgende data og en enkelt lokal kamp."
+        ],
+        "postconditions": [
+          "Ved åbning og sammenligning kan hver helt bekræftes uden rul i skærmprøven.",
+          "Et portræt skifter kun det viste kort. Bekræftelse starter gratis placering i en ny kamp."
+        ],
+        "external_effects": [
+          "Vis den valgte fane og gå ved bekræftelse til fri placering."
+        ],
+        "effects_complete": true,
+        "dependencies_complete": true,
+        "risks": {
+          "authorization": {
+            "relevant": false,
+            "rationale": "Lokal spilhandling uden fjernkonto.",
+            "scenarios": []
+          },
+          "concurrency": {
+            "relevant": false,
+            "rationale": "Læsning eller synkront valg på spillets hovedtråd.",
+            "scenarios": []
+          },
+          "boundaries": {
+            "relevant": true,
+            "rationale": "Den valgte fane er stadig åben.",
+            "scenarios": [
+              "scenario.choice.limit"
+            ]
+          },
+          "idempotency": {
+            "relevant": true,
+            "rationale": "Gentagelse skal respektere den aktuelle tilstand.",
+            "scenarios": [
+              "scenario.choice.limit"
+            ]
+          },
+          "atomicity": {
+            "relevant": true,
+            "rationale": "Hold opstillingen og saldoen konsistente ved afvisning.",
+            "scenarios": [
+              "scenario.choice.limit"
+            ]
+          }
+        },
+        "error_cases": {}
+      },
+      "source_refs": [
+        {
+          "source": "source.choices",
+          "purpose": "contract",
+          "selector": {
+            "kind": "markdown-heading",
+            "value": "Hvad skal overleve et nyt tema? / Helt og tårn"
+          }
+        }
+      ],
+      "annotations": {
+        "sk.check": {
+          "defect": "hidden-pick"
+        }
+      }
+    },
+    "rule.choice": {
+      "kind": "rule",
+      "description": "Hold navn, evne og bekræftelse synlige uden rulning.",
+      "rule": {
+        "category": "invariant",
+        "scope": "targeted",
+        "statement": "Hold navn, evne og bekræftelse synlige uden rulning. Den valgte fane er stadig åben.",
+        "blocking": true,
+        "verification": [
+          "browser"
+        ]
+      },
+      "annotations": {
+        "gdd.pdd": {
+          "browser": {
+            "kind": "test",
+            "claims": {
+              "action.choice": [
+                0,
+                1
+              ]
+            },
+            "assumptions": [
+              "De medfølgende data og en enkelt lokal kamp."
+            ],
+            "outside": [
+              "Fysiske enheder, hjælpemidler og forstørret systemtekst."
+            ]
+          }
+        }
+      }
+    },
+    "scenario.choice.ok": {
+      "kind": "scenario",
+      "description": "Bohr kan placeres med uændret saldo.",
+      "scenario": {
+        "category": "normal",
+        "given": "Holger er valgt.",
+        "when": "Læs om Bohr og bekræft.",
+        "then": "Bohr kan placeres med uændret saldo."
+      }
+    },
+    "scenario.choice.limit": {
+      "kind": "scenario",
+      "description": "Den valgte fane er stadig åben.",
+      "scenario": {
+        "category": "boundary",
+        "given": "Spilleren skifter fane og portræt.",
+        "when": "Vend tilbage til Bohr.",
+        "then": "Den valgte fane er stadig åben."
+      }
+    },
+    "action.frame": {
+      "kind": "action",
+      "description": "Vis ruten og tagpladserne i det brugbare vindue.",
+      "maturity": "specified",
+      "behavior": "Beregn udsnit efter vindue og hver banes retning, før spilleren zoomer.",
+      "contract": {
+        "input": {
+          "width": {
+            "type": "integer"
+          },
+          "height": {
+            "type": "integer"
+          }
+        },
+        "context": {
+          "site": {
+            "type": "reference",
+            "target": "entity.site"
+          }
+        },
+        "output": {
+          "type": "object"
+        },
+        "errors": {},
+        "preconditions": [
+          "De medfølgende data og en enkelt lokal kamp."
+        ],
+        "postconditions": [
+          "Rute og tage ligger mellem de faste kontroller i de undersøgte skærmstørrelser.",
+          "Aarhus udnytter den lange skærm i højformat."
+        ],
+        "external_effects": [],
+        "effects_complete": true,
+        "dependencies_complete": true,
+        "risks": {
+          "authorization": {
+            "relevant": false,
+            "rationale": "Lokal spilhandling uden fjernkonto.",
+            "scenarios": []
+          },
+          "concurrency": {
+            "relevant": false,
+            "rationale": "Læsning eller synkront valg på spillets hovedtråd.",
+            "scenarios": []
+          },
+          "boundaries": {
+            "relevant": true,
+            "rationale": "Udsnittet drejer og bevarer ruten.",
+            "scenarios": [
+              "scenario.frame.limit"
+            ]
+          },
+          "idempotency": {
+            "relevant": false,
+            "rationale": "Observationen ændrer ingen kampdata.",
+            "scenarios": []
+          },
+          "atomicity": {
+            "relevant": false,
+            "rationale": "Ingen delvis betaling eller skrivning af kampdata.",
+            "scenarios": []
+          }
+        },
+        "error_cases": {}
+      },
+      "source_refs": [
+        {
+          "source": "source.choices",
+          "purpose": "contract",
+          "selector": {
+            "kind": "markdown-heading",
+            "value": "Hvad skal overleve et nyt tema? / Udsyn og signaler"
+          }
+        }
+      ],
+      "annotations": {
+        "sk.check": {
+          "defect": "wrong-angle"
+        }
+      }
+    },
+    "rule.frame": {
+      "kind": "rule",
+      "description": "Vis ruten og tagpladserne i det brugbare vindue.",
+      "rule": {
+        "category": "invariant",
+        "scope": "targeted",
+        "statement": "Vis ruten og tagpladserne i det brugbare vindue. Udsnittet drejer og bevarer ruten.",
+        "blocking": true,
+        "verification": [
+          "node"
+        ]
+      },
+      "annotations": {
+        "gdd.pdd": {
+          "node": {
+            "kind": "test",
+            "claims": {
+              "action.frame": [
+                0,
+                1
+              ]
+            },
+            "assumptions": [
+              "De medfølgende data og en enkelt lokal kamp."
+            ],
+            "outside": [
+              "Selvvalgt zoom og bygningernes arkitektoniske lighed."
+            ]
+          }
+        }
+      }
+    },
+    "scenario.frame.ok": {
+      "kind": "scenario",
+      "description": "Ruten er synlig.",
+      "scenario": {
+        "category": "normal",
+        "given": "En bred skærm.",
+        "when": "Projicér kortet.",
+        "then": "Ruten er synlig."
+      }
+    },
+    "scenario.frame.limit": {
+      "kind": "scenario",
+      "description": "Udsnittet drejer og bevarer ruten.",
+      "scenario": {
+        "category": "boundary",
+        "given": "En høj telefon ved Aarhus Rådhus.",
+        "when": "Drej fra bredformat.",
+        "then": "Udsnittet drejer og bevarer ruten."
+      }
+    },
+    "action.view": {
+      "kind": "action",
+      "description": "Hold bevægelse i billedet adskilt fra simulationen.",
+      "maturity": "specified",
+      "behavior": "Tegn naboer i to spor uden at skrive i ruten. Ved eftersyn venter uret, i Gadeblik går det videre.",
+      "contract": {
+        "input": {
+          "camera": {
+            "type": "string"
+          }
+        },
+        "context": {
+          "event": {
+            "type": "reference",
+            "target": "entity.event"
+          },
+          "round": {
+            "type": "reference",
+            "target": "entity.round"
+          }
+        },
+        "output": {
+          "type": "object"
+        },
+        "errors": {},
+        "preconditions": [
+          "De medfølgende data og en enkelt lokal kamp."
+        ],
+        "postconditions": [
+          "Forskydning af figuren ændrer ikke dens logiske position.",
+          "Eftersyn og byggeri venter. En kamp i Gadeblik fortsætter."
+        ],
+        "external_effects": [
+          "Tegn den valgte vinkel."
+        ],
+        "effects_complete": true,
+        "dependencies_complete": true,
+        "risks": {
+          "authorization": {
+            "relevant": false,
+            "rationale": "Lokal spilhandling uden fjernkonto.",
+            "scenarios": []
+          },
+          "concurrency": {
+            "relevant": false,
+            "rationale": "Prøven undersøger beslutninger i én tråd. Lydplanlægning og tegning har egne ure.",
+            "scenarios": []
+          },
+          "boundaries": {
+            "relevant": true,
+            "rationale": "Ventetiden har ikke kostet tid i kampen.",
+            "scenarios": [
+              "scenario.view.limit"
+            ]
+          },
+          "idempotency": {
+            "relevant": true,
+            "rationale": "Et genbesøg eller en gentaget hændelse skal bevare kampens tilstand.",
+            "scenarios": [
+              "scenario.view.limit"
+            ]
+          },
+          "atomicity": {
+            "relevant": false,
+            "rationale": "Ingen delvis betaling eller skrivning af kampdata.",
+            "scenarios": []
+          }
+        },
+        "error_cases": {}
+      },
+      "source_refs": [
+        {
+          "source": "source.choices",
+          "purpose": "contract",
+          "selector": {
+            "kind": "markdown-heading",
+            "value": "Hvad skal overleve et nyt tema? / Udsyn og signaler"
+          }
+        }
+      ],
+      "annotations": {
+        "sk.check": {
+          "defect": "freeze-street"
+        }
+      }
+    },
+    "rule.view": {
+      "kind": "rule",
+      "description": "Hold bevægelse i billedet adskilt fra simulationen.",
+      "rule": {
+        "category": "invariant",
+        "scope": "targeted",
+        "statement": "Hold bevægelse i billedet adskilt fra simulationen. Ventetiden har ikke kostet tid i kampen.",
+        "blocking": true,
+        "verification": [
+          "browser"
+        ]
+      },
+      "annotations": {
+        "gdd.pdd": {
+          "browser": {
+            "kind": "test",
+            "claims": {
+              "action.view": [
+                0,
+                1
+              ]
+            },
+            "assumptions": [
+              "De medfølgende data og en enkelt lokal kamp."
+            ],
+            "outside": [
+              "Billedfrekvens og oplevet læsbarhed på fysisk telefon."
+            ]
+          }
+        }
+      }
+    },
+    "scenario.view.ok": {
+      "kind": "scenario",
+      "description": "Kampens tid vokser.",
+      "scenario": {
+        "category": "normal",
+        "given": "Løbende kamp.",
+        "when": "Gå i Gadeblik.",
+        "then": "Kampens tid vokser."
+      }
+    },
+    "scenario.view.limit": {
+      "kind": "scenario",
+      "description": "Ventetiden har ikke kostet tid i kampen.",
+      "scenario": {
+        "category": "boundary",
+        "given": "Byggemenu åben i kamp.",
+        "when": "Vent og luk.",
+        "then": "Ventetiden har ikke kostet tid i kampen."
+      }
+    },
+    "action.sound": {
+      "kind": "action",
+      "description": "Afspil ét signal for en hændelse.",
+      "maturity": "specified",
+      "behavior": "Vælg rolle og klip, prioritér helten og forlad forældet afkodning efter pause.",
+      "contract": {
+        "input": {
+          "kind": {
+            "type": "string"
+          },
+          "repeat": {
+            "type": "boolean"
+          }
+        },
+        "context": {
+          "event": {
+            "type": "reference",
+            "target": "entity.event"
+          }
+        },
+        "output": {
+          "type": "object"
+        },
+        "errors": {},
+        "preconditions": [
+          "De medfølgende data og en enkelt lokal kamp."
+        ],
+        "postconditions": [
+          "En helts to kampråb veksler, og gentagelser udløser intet ekstra råb.",
+          "Alle helte og alle replikker i det danske spil har lokale klip."
+        ],
+        "external_effects": [
+          "Vælg lydklip til den lokale afspiller."
+        ],
+        "effects_complete": true,
+        "dependencies_complete": true,
+        "risks": {
+          "authorization": {
+            "relevant": false,
+            "rationale": "Lokal spilhandling uden fjernkonto.",
+            "scenarios": []
+          },
+          "concurrency": {
+            "relevant": false,
+            "rationale": "Prøven undersøger beslutninger i én tråd. Lydplanlægning og tegning har egne ure.",
+            "scenarios": []
+          },
+          "boundaries": {
+            "relevant": true,
+            "rationale": "Der kommer intet ekstra råb.",
+            "scenarios": [
+              "scenario.sound.limit"
+            ]
+          },
+          "idempotency": {
+            "relevant": true,
+            "rationale": "Et genbesøg eller en gentaget hændelse skal bevare kampens tilstand.",
+            "scenarios": [
+              "scenario.sound.limit"
+            ]
+          },
+          "atomicity": {
+            "relevant": false,
+            "rationale": "Ingen skrivning af kampdata.",
+            "scenarios": []
+          }
+        },
+        "error_cases": {}
+      },
+      "source_refs": [
+        {
+          "source": "source.choices",
+          "purpose": "contract",
+          "selector": {
+            "kind": "markdown-heading",
+            "value": "Hvad skal overleve et nyt tema? / Udsyn og signaler"
+          }
+        }
+      ],
+      "annotations": {
+        "sk.check": {
+          "defect": "echo-voice"
+        }
+      }
+    },
+    "rule.sound": {
+      "kind": "rule",
+      "description": "Afspil ét signal for en hændelse.",
+      "rule": {
+        "category": "invariant",
+        "scope": "targeted",
+        "statement": "Afspil ét signal for en hændelse. Der kommer intet ekstra råb.",
+        "blocking": true,
+        "verification": [
+          "node"
+        ]
+      },
+      "annotations": {
+        "gdd.pdd": {
+          "node": {
+            "kind": "test",
+            "claims": {
+              "action.sound": [
+                0,
+                1
+              ]
+            },
+            "assumptions": [
+              "De medfølgende data og en enkelt lokal kamp."
+            ],
+            "outside": [
+              "Faktisk udtale, komisk timing og køn eller alder vurderes ved lytning."
+            ]
+          }
+        }
+      }
+    },
+    "scenario.sound.ok": {
+      "kind": "scenario",
+      "description": "De to råb er forskellige.",
+      "scenario": {
+        "category": "normal",
+        "given": "To almindelige aktiveringer.",
+        "when": "Afspil begge.",
+        "then": "De to råb er forskellige."
+      }
+    },
+    "scenario.sound.limit": {
+      "kind": "scenario",
+      "description": "Der kommer intet ekstra råb.",
+      "scenario": {
+        "category": "boundary",
+        "given": "En gentaget evne.",
+        "when": "Modtag hændelsen igen med repeat.",
+        "then": "Der kommer intet ekstra råb."
+      }
+    },
+    "action.offline": {
+      "kind": "action",
+      "description": "Opdatér først offlinekopien, når alle filer er intakte.",
+      "maturity": "specified",
+      "behavior": "Sammenlign hver fil med udgavens kontrolsum. Kassér en ufuldstændig kopi og behold den fungerende version.",
+      "contract": {
+        "input": {
+          "version": {
+            "type": "string"
+          }
+        },
+        "context": {
+          "checkpoint": {
+            "type": "reference",
+            "target": "entity.checkpoint"
+          }
+        },
+        "output": {
+          "type": "object"
+        },
+        "errors": {},
+        "preconditions": [
+          "Chromium, lokal HTTP på loopback og en eksisterende fungerende udgave."
+        ],
+        "postconditions": [
+          "En ødelagt opdatering afløser aldrig en fungerende offlinekopi.",
+          "En komplet opdatering kan aktiveres og åbnes offline med et gemt spil."
+        ],
+        "external_effects": [
+          "Installer og aktivér en samlet cache under et nyt navn."
+        ],
+        "effects_complete": true,
+        "dependencies_complete": true,
+        "risks": {
+          "authorization": {
+            "relevant": false,
+            "rationale": "Lokal spilhandling uden fjernkonto.",
+            "scenarios": []
+          },
+          "concurrency": {
+            "relevant": true,
+            "rationale": "Et forsøg kan hente filer fra uforenelige versioner.",
+            "scenarios": [
+              "scenario.offline.race"
+            ]
+          },
+          "boundaries": {
+            "relevant": true,
+            "rationale": "Fortsæt på den tidligere version.",
+            "scenarios": [
+              "scenario.offline.limit"
+            ]
+          },
+          "idempotency": {
+            "relevant": true,
+            "rationale": "Et genbesøg eller en gentaget hændelse skal bevare kampens tilstand.",
+            "scenarios": [
+              "scenario.offline.limit"
+            ]
+          },
+          "atomicity": {
+            "relevant": true,
+            "rationale": "Bevar den fungerende cache indtil alle filer er til rådighed.",
+            "scenarios": [
+              "scenario.offline.limit"
+            ]
+          }
+        },
+        "error_cases": {}
+      },
+      "source_refs": [
+        {
+          "source": "source.choices",
+          "purpose": "contract",
+          "selector": {
+            "kind": "markdown-heading",
+            "value": "Hvad skal overleve et nyt tema? / Fortsættelse"
+          }
+        }
+      ],
+      "annotations": {
+        "sk.check": {
+          "defect": "bad-hash"
+        }
+      }
+    },
+    "rule.offline": {
+      "kind": "rule",
+      "description": "Opdatér først offlinekopien, når alle filer er intakte.",
+      "rule": {
+        "category": "invariant",
+        "scope": "targeted",
+        "statement": "Opdatér først offlinekopien, når alle filer er intakte. Fortsæt på den tidligere version.",
+        "blocking": true,
+        "verification": [
+          "pwa"
+        ]
+      },
+      "annotations": {
+        "gdd.pdd": {
+          "pwa": {
+            "kind": "test",
+            "claims": {
+              "action.offline": [
+                0,
+                1
+              ]
+            },
+            "assumptions": [
+              "Chromium, lokal HTTP på loopback og en eksisterende fungerende udgave."
+            ],
+            "outside": [
+              "Udbyderens netværk, operativsystemets sletning af lager og Androids native pakke."
+            ]
+          }
+        }
+      }
+    },
+    "scenario.offline.ok": {
+      "kind": "scenario",
+      "description": "Nyt versionsnummer og bevaret spil.",
+      "scenario": {
+        "category": "normal",
+        "given": "En fuld ny version.",
+        "when": "Opdatér og genåbn offline.",
+        "then": "Nyt versionsnummer og bevaret spil."
+      }
+    },
+    "scenario.offline.limit": {
+      "kind": "scenario",
+      "description": "Fortsæt på den tidligere version.",
+      "scenario": {
+        "category": "boundary",
+        "given": "En opdatering med forkert ikon.",
+        "when": "Installer den nye kopi.",
+        "then": "Fortsæt på den tidligere version."
+      }
+    },
+    "scenario.offline.race": {
+      "kind": "scenario",
+      "description": "Behold hele den tidligere udgave.",
+      "scenario": {
+        "category": "concurrency",
+        "given": "Ny serverudgave under installation.",
+        "when": "Ét ikon har en uventet kontrolsum.",
+        "then": "Behold hele den tidligere udgave."
+      }
+    },
+    "action.quote": {
+      "kind": "action",
+      "description": "Slå prisen og grunden til en afvisning op uden at handle.",
+      "maturity": "specified",
+      "behavior": "Læs hold, allerede byggede tårne, rabat og penge. Bevar saldo og valg.",
+      "contract": {
+        "input": {
+          "type": {
+            "type": "integer"
+          }
+        },
+        "context": {
+          "round": {
+            "type": "reference",
+            "target": "entity.round"
+          },
+          "crew": {
+            "type": "reference",
+            "target": "entity.crew"
+          },
+          "tower": {
+            "type": "reference",
+            "target": "entity.tower"
+          }
+        },
+        "output": {
+          "type": "object"
+        },
+        "errors": {},
+        "preconditions": [
+          "De medfølgende data og en enkelt lokal kamp."
+        ],
+        "postconditions": [
+          "En rabat på 15 ved 75 guld giver et underskud på 35 for møllen.",
+          "En mønt, der allerede er bygget i en lang kamp, må ikke anbefales som et nyt køb."
+        ],
+        "external_effects": [],
+        "effects_complete": true,
+        "dependencies_complete": true,
+        "risks": {
+          "authorization": {
+            "relevant": false,
+            "rationale": "Lokal spilhandling uden fjernkonto.",
+            "scenarios": []
+          },
+          "concurrency": {
+            "relevant": false,
+            "rationale": "Læsning eller synkront valg på spillets hovedtråd.",
+            "scenarios": []
+          },
+          "boundaries": {
+            "relevant": true,
+            "rationale": "Vis grænsen og bevar pengene.",
+            "scenarios": [
+              "scenario.quote.limit"
+            ]
+          },
+          "idempotency": {
+            "relevant": false,
+            "rationale": "Observationen ændrer ingen kampdata.",
+            "scenarios": []
+          },
+          "atomicity": {
+            "relevant": false,
+            "rationale": "Ingen delvis betaling eller skrivning af kampdata.",
+            "scenarios": []
+          }
+        },
+        "error_cases": {}
+      },
+      "source_refs": [
+        {
+          "source": "source.choices",
+          "purpose": "contract",
+          "selector": {
+            "kind": "markdown-heading",
+            "value": "Hvad skal overleve et nyt tema? / Plads og pris"
+          }
+        }
+      ],
+      "annotations": {
+        "sk.check": {
+          "defect": "false-price"
+        }
+      }
+    },
+    "rule.quote": {
+      "kind": "rule",
+      "description": "Slå prisen og grunden til en afvisning op uden at handle.",
+      "rule": {
+        "category": "invariant",
+        "scope": "targeted",
+        "statement": "Slå prisen og grunden til en afvisning op uden at handle. Vis grænsen og bevar pengene.",
+        "blocking": true,
+        "verification": [
+          "node"
+        ]
+      },
+      "annotations": {
+        "gdd.pdd": {
+          "node": {
+            "kind": "test",
+            "claims": {
+              "action.quote": [
+                0,
+                1
+              ]
+            },
+            "assumptions": [
+              "De medfølgende data og en enkelt lokal kamp."
+            ],
+            "outside": [
+              "Skygger fra terrænet og endelig kontrol af pladsen."
+            ]
+          }
+        }
+      }
+    },
+    "scenario.quote.ok": {
+      "kind": "scenario",
+      "description": "Vis 110 og et underskud på 35.",
+      "scenario": {
+        "category": "normal",
+        "given": "75 guld og en rabat på 15.",
+        "when": "Læs møllens pris.",
+        "then": "Vis 110 og et underskud på 35."
+      }
+    },
+    "scenario.quote.limit": {
+      "kind": "scenario",
+      "description": "Vis grænsen og bevar pengene.",
+      "scenario": {
+        "category": "boundary",
+        "given": "Mønten findes i et langt spil.",
+        "when": "Læs prisen.",
+        "then": "Vis grænsen og bevar pengene."
+      }
+    },
+    "action.level": {
+      "kind": "action",
+      "description": "Beregn rang, næste grænse og træningspris uden at købe.",
+      "maturity": "specified",
+      "behavior": "Find næste grænse i temaets progression. Brug kun resterende point.",
+      "contract": {
+        "input": {
+          "experience": {
+            "type": "integer"
+          }
+        },
+        "context": {
+          "crew": {
+            "type": "reference",
+            "target": "entity.crew"
+          }
+        },
+        "output": {
+          "type": "object"
+        },
+        "errors": {},
+        "preconditions": [
+          "De medfølgende data og en enkelt lokal kamp."
+        ],
+        "postconditions": [
+          "Vis pris for de manglende point på de to trin.",
+          "Maksimal rang har ingen ny købspris."
+        ],
+        "external_effects": [],
+        "effects_complete": true,
+        "dependencies_complete": true,
+        "risks": {
+          "authorization": {
+            "relevant": false,
+            "rationale": "Lokal spilhandling uden fjernkonto.",
+            "scenarios": []
+          },
+          "concurrency": {
+            "relevant": false,
+            "rationale": "Læsning eller synkront valg på spillets hovedtråd.",
+            "scenarios": []
+          },
+          "boundaries": {
+            "relevant": true,
+            "rationale": "Vis sidste rang uden nyt køb.",
+            "scenarios": [
+              "scenario.level.limit"
+            ]
+          },
+          "idempotency": {
+            "relevant": false,
+            "rationale": "Observationen ændrer ingen kampdata.",
+            "scenarios": []
+          },
+          "atomicity": {
+            "relevant": false,
+            "rationale": "Ingen delvis betaling eller skrivning af kampdata.",
+            "scenarios": []
+          }
+        },
+        "error_cases": {}
+      },
+      "source_refs": [
+        {
+          "source": "source.choices",
+          "purpose": "contract",
+          "selector": {
+            "kind": "markdown-heading",
+            "value": "Hvad skal overleve et nyt tema? / Helt og tårn"
+          }
+        }
+      ],
+      "annotations": {
+        "sk.check": {
+          "defect": "wrong-level"
+        }
+      }
+    },
+    "rule.level": {
+      "kind": "rule",
+      "description": "Beregn rang, næste grænse og træningspris uden at købe.",
+      "rule": {
+        "category": "invariant",
+        "scope": "targeted",
+        "statement": "Beregn rang, næste grænse og træningspris uden at købe. Vis sidste rang uden nyt køb.",
+        "blocking": true,
+        "verification": [
+          "node"
+        ]
+      },
+      "annotations": {
+        "gdd.pdd": {
+          "node": {
+            "kind": "test",
+            "claims": {
+              "action.level": [
+                0,
+                1
+              ]
+            },
+            "assumptions": [
+              "De medfølgende data og en enkelt lokal kamp."
+            ],
+            "outside": [
+              "Den konkrete udformning af knappen."
+            ]
+          }
+        }
+      }
+    },
+    "scenario.level.ok": {
+      "kind": "scenario",
+      "description": "Tre manglende point koster 165.",
+      "scenario": {
+        "category": "normal",
+        "given": "4 erfaring.",
+        "when": "Læs pris.",
+        "then": "Tre manglende point koster 165."
+      }
+    },
+    "scenario.level.limit": {
+      "kind": "scenario",
+      "description": "Vis sidste rang uden nyt køb.",
+      "scenario": {
+        "category": "boundary",
+        "given": "7 erfaring.",
+        "when": "Beregn endnu en træning.",
+        "then": "Vis sidste rang uden nyt køb."
+      }
+    }
+  },
+  "edges": [
+    {
+      "id": "edge.entity.site.owned_by.component.board",
+      "from": "entity.site",
+      "relation": "owned_by",
+      "to": "component.board"
+    },
+    {
+      "id": "edge.entity.round.owned_by.component.session",
+      "from": "entity.round",
+      "relation": "owned_by",
+      "to": "component.session"
+    },
+    {
+      "id": "edge.entity.crew.owned_by.component.rules",
+      "from": "entity.crew",
+      "relation": "owned_by",
+      "to": "component.rules"
+    },
+    {
+      "id": "edge.entity.tower.owned_by.component.wallet",
+      "from": "entity.tower",
+      "relation": "owned_by",
+      "to": "component.wallet"
+    },
+    {
+      "id": "edge.entity.checkpoint.owned_by.component.session",
+      "from": "entity.checkpoint",
+      "relation": "owned_by",
+      "to": "component.session"
+    },
+    {
+      "id": "edge.entity.event.owned_by.component.presentation",
+      "from": "entity.event",
+      "relation": "owned_by",
+      "to": "component.presentation"
+    },
+    {
+      "id": "edge.action.place.owned_by.component.board",
+      "from": "action.place",
+      "relation": "owned_by",
+      "to": "component.board"
+    },
+    {
+      "id": "edge.action.place.reads.entity.site",
+      "from": "action.place",
+      "relation": "reads",
+      "to": "entity.site"
+    },
+    {
+      "id": "edge.action.place.changes.entity.crew",
+      "from": "action.place",
+      "relation": "changes",
+      "to": "entity.crew"
+    },
+    {
+      "id": "edge.rule.place.constrains.action.place",
+      "from": "rule.place",
+      "relation": "constrains",
+      "to": "action.place"
+    },
+    {
+      "id": "edge.scenario.place.ok.exercises.action.place",
+      "from": "scenario.place.ok",
+      "relation": "exercises",
+      "to": "action.place"
+    },
+    {
+      "id": "edge.scenario.place.ok.verifies.rule.place",
+      "from": "scenario.place.ok",
+      "relation": "verifies",
+      "to": "rule.place"
+    },
+    {
+      "id": "edge.scenario.place.limit.exercises.action.place",
+      "from": "scenario.place.limit",
+      "relation": "exercises",
+      "to": "action.place"
+    },
+    {
+      "id": "edge.scenario.place.limit.verifies.rule.place",
+      "from": "scenario.place.limit",
+      "relation": "verifies",
+      "to": "rule.place"
+    },
+    {
+      "id": "edge.action.buy.owned_by.component.wallet",
+      "from": "action.buy",
+      "relation": "owned_by",
+      "to": "component.wallet"
+    },
+    {
+      "id": "edge.buy.place",
+      "from": "action.buy",
+      "relation": "calls",
+      "to": "action.place"
+    },
+    {
+      "id": "edge.action.buy.reads.entity.site",
+      "from": "action.buy",
+      "relation": "reads",
+      "to": "entity.site"
+    },
+    {
+      "id": "edge.action.buy.changes.entity.round",
+      "from": "action.buy",
+      "relation": "changes",
+      "to": "entity.round"
+    },
+    {
+      "id": "edge.action.buy.changes.entity.tower",
+      "from": "action.buy",
+      "relation": "changes",
+      "to": "entity.tower"
+    },
+    {
+      "id": "edge.rule.buy.constrains.action.buy",
+      "from": "rule.buy",
+      "relation": "constrains",
+      "to": "action.buy"
+    },
+    {
+      "id": "edge.scenario.buy.ok.exercises.action.buy",
+      "from": "scenario.buy.ok",
+      "relation": "exercises",
+      "to": "action.buy"
+    },
+    {
+      "id": "edge.scenario.buy.ok.verifies.rule.buy",
+      "from": "scenario.buy.ok",
+      "relation": "verifies",
+      "to": "rule.buy"
+    },
+    {
+      "id": "edge.scenario.buy.limit.exercises.action.buy",
+      "from": "scenario.buy.limit",
+      "relation": "exercises",
+      "to": "action.buy"
+    },
+    {
+      "id": "edge.scenario.buy.limit.verifies.rule.buy",
+      "from": "scenario.buy.limit",
+      "relation": "verifies",
+      "to": "rule.buy"
+    },
+    {
+      "id": "edge.action.train.owned_by.component.rules",
+      "from": "action.train",
+      "relation": "owned_by",
+      "to": "component.rules"
+    },
+    {
+      "id": "edge.train.level",
+      "from": "action.train",
+      "relation": "calls",
+      "to": "action.level"
+    },
+    {
+      "id": "edge.action.train.changes.entity.round",
+      "from": "action.train",
+      "relation": "changes",
+      "to": "entity.round"
+    },
+    {
+      "id": "edge.action.train.changes.entity.crew",
+      "from": "action.train",
+      "relation": "changes",
+      "to": "entity.crew"
+    },
+    {
+      "id": "edge.rule.train.constrains.action.train",
+      "from": "rule.train",
+      "relation": "constrains",
+      "to": "action.train"
+    },
+    {
+      "id": "edge.scenario.train.ok.exercises.action.train",
+      "from": "scenario.train.ok",
+      "relation": "exercises",
+      "to": "action.train"
+    },
+    {
+      "id": "edge.scenario.train.ok.verifies.rule.train",
+      "from": "scenario.train.ok",
+      "relation": "verifies",
+      "to": "rule.train"
+    },
+    {
+      "id": "edge.scenario.train.limit.exercises.action.train",
+      "from": "scenario.train.limit",
+      "relation": "exercises",
+      "to": "action.train"
+    },
+    {
+      "id": "edge.scenario.train.limit.verifies.rule.train",
+      "from": "scenario.train.limit",
+      "relation": "verifies",
+      "to": "rule.train"
+    },
+    {
+      "id": "edge.action.target.owned_by.component.rules",
+      "from": "action.target",
+      "relation": "owned_by",
+      "to": "component.rules"
+    },
+    {
+      "id": "edge.target.guests",
+      "from": "action.target",
+      "relation": "calls",
+      "to": "action.guests"
+    },
+    {
+      "id": "edge.action.target.reads.entity.guest",
+      "from": "action.target",
+      "relation": "reads",
+      "to": "entity.guest"
+    },
+    {
+      "id": "edge.action.target.reads.entity.tower",
+      "from": "action.target",
+      "relation": "reads",
+      "to": "entity.tower"
+    },
+    {
+      "id": "edge.rule.target.constrains.action.target",
+      "from": "rule.target",
+      "relation": "constrains",
+      "to": "action.target"
+    },
+    {
+      "id": "edge.scenario.target.ok.exercises.action.target",
+      "from": "scenario.target.ok",
+      "relation": "exercises",
+      "to": "action.target"
+    },
+    {
+      "id": "edge.scenario.target.ok.verifies.rule.target",
+      "from": "scenario.target.ok",
+      "relation": "verifies",
+      "to": "rule.target"
+    },
+    {
+      "id": "edge.scenario.target.limit.exercises.action.target",
+      "from": "scenario.target.limit",
+      "relation": "exercises",
+      "to": "action.target"
+    },
+    {
+      "id": "edge.scenario.target.limit.verifies.rule.target",
+      "from": "scenario.target.limit",
+      "relation": "verifies",
+      "to": "rule.target"
+    },
+    {
+      "id": "edge.action.cast.owned_by.component.rules",
+      "from": "action.cast",
+      "relation": "owned_by",
+      "to": "component.rules"
+    },
+    {
+      "id": "edge.cast.target",
+      "from": "action.cast",
+      "relation": "calls",
+      "to": "action.target"
+    },
+    {
+      "id": "edge.action.cast.reads.entity.tower",
+      "from": "action.cast",
+      "relation": "reads",
+      "to": "entity.tower"
+    },
+    {
+      "id": "edge.action.cast.changes.entity.round",
+      "from": "action.cast",
+      "relation": "changes",
+      "to": "entity.round"
+    },
+    {
+      "id": "edge.rule.cast.constrains.action.cast",
+      "from": "rule.cast",
+      "relation": "constrains",
+      "to": "action.cast"
+    },
+    {
+      "id": "edge.scenario.cast.ok.exercises.action.cast",
+      "from": "scenario.cast.ok",
+      "relation": "exercises",
+      "to": "action.cast"
+    },
+    {
+      "id": "edge.scenario.cast.ok.verifies.rule.cast",
+      "from": "scenario.cast.ok",
+      "relation": "verifies",
+      "to": "rule.cast"
+    },
+    {
+      "id": "edge.scenario.cast.limit.exercises.action.cast",
+      "from": "scenario.cast.limit",
+      "relation": "exercises",
+      "to": "action.cast"
+    },
+    {
+      "id": "edge.scenario.cast.limit.verifies.rule.cast",
+      "from": "scenario.cast.limit",
+      "relation": "verifies",
+      "to": "rule.cast"
+    },
+    {
+      "id": "edge.action.wave.owned_by.component.rules",
+      "from": "action.wave",
+      "relation": "owned_by",
+      "to": "component.rules"
+    },
+    {
+      "id": "edge.wave.journey",
+      "from": "action.wave",
+      "relation": "calls",
+      "to": "action.journey"
+    },
+    {
+      "id": "edge.action.wave.reads.entity.round",
+      "from": "action.wave",
+      "relation": "reads",
+      "to": "entity.round"
+    },
+    {
+      "id": "edge.rule.wave.constrains.action.wave",
+      "from": "rule.wave",
+      "relation": "constrains",
+      "to": "action.wave"
+    },
+    {
+      "id": "edge.scenario.wave.ok.exercises.action.wave",
+      "from": "scenario.wave.ok",
+      "relation": "exercises",
+      "to": "action.wave"
+    },
+    {
+      "id": "edge.scenario.wave.ok.verifies.rule.wave",
+      "from": "scenario.wave.ok",
+      "relation": "verifies",
+      "to": "rule.wave"
+    },
+    {
+      "id": "edge.scenario.wave.limit.exercises.action.wave",
+      "from": "scenario.wave.limit",
+      "relation": "exercises",
+      "to": "action.wave"
+    },
+    {
+      "id": "edge.scenario.wave.limit.verifies.rule.wave",
+      "from": "scenario.wave.limit",
+      "relation": "verifies",
+      "to": "rule.wave"
+    },
+    {
+      "id": "edge.action.restore.owned_by.component.session",
+      "from": "action.restore",
+      "relation": "owned_by",
+      "to": "component.session"
+    },
+    {
+      "id": "edge.action.restore.reads.entity.checkpoint",
+      "from": "action.restore",
+      "relation": "reads",
+      "to": "entity.checkpoint"
+    },
+    {
+      "id": "edge.action.restore.changes.entity.round",
+      "from": "action.restore",
+      "relation": "changes",
+      "to": "entity.round"
+    },
+    {
+      "id": "edge.action.restore.changes.entity.crew",
+      "from": "action.restore",
+      "relation": "changes",
+      "to": "entity.crew"
+    },
+    {
+      "id": "edge.rule.restore.constrains.action.restore",
+      "from": "rule.restore",
+      "relation": "constrains",
+      "to": "action.restore"
+    },
+    {
+      "id": "edge.scenario.restore.ok.exercises.action.restore",
+      "from": "scenario.restore.ok",
+      "relation": "exercises",
+      "to": "action.restore"
+    },
+    {
+      "id": "edge.scenario.restore.ok.verifies.rule.restore",
+      "from": "scenario.restore.ok",
+      "relation": "verifies",
+      "to": "rule.restore"
+    },
+    {
+      "id": "edge.scenario.restore.limit.exercises.action.restore",
+      "from": "scenario.restore.limit",
+      "relation": "exercises",
+      "to": "action.restore"
+    },
+    {
+      "id": "edge.scenario.restore.limit.verifies.rule.restore",
+      "from": "scenario.restore.limit",
+      "relation": "verifies",
+      "to": "rule.restore"
+    },
+    {
+      "id": "edge.action.guide.owned_by.component.interface",
+      "from": "action.guide",
+      "relation": "owned_by",
+      "to": "component.interface"
+    },
+    {
+      "id": "edge.guide.wave",
+      "from": "action.guide",
+      "relation": "calls",
+      "to": "action.wave"
+    },
+    {
+      "id": "edge.guide.target",
+      "from": "action.guide",
+      "relation": "calls",
+      "to": "action.target"
+    },
+    {
+      "id": "edge.guide.quote",
+      "from": "action.guide",
+      "relation": "calls",
+      "to": "action.quote"
+    },
+    {
+      "id": "edge.guide.level",
+      "from": "action.guide",
+      "relation": "calls",
+      "to": "action.level"
+    },
+    {
+      "id": "edge.action.guide.reads.entity.guest",
+      "from": "action.guide",
+      "relation": "reads",
+      "to": "entity.guest"
+    },
+    {
+      "id": "edge.action.guide.reads.entity.crew",
+      "from": "action.guide",
+      "relation": "reads",
+      "to": "entity.crew"
+    },
+    {
+      "id": "edge.action.guide.reads.entity.round",
+      "from": "action.guide",
+      "relation": "reads",
+      "to": "entity.round"
+    },
+    {
+      "id": "edge.rule.guide.constrains.action.guide",
+      "from": "rule.guide",
+      "relation": "constrains",
+      "to": "action.guide"
+    },
+    {
+      "id": "edge.scenario.guide.ok.exercises.action.guide",
+      "from": "scenario.guide.ok",
+      "relation": "exercises",
+      "to": "action.guide"
+    },
+    {
+      "id": "edge.scenario.guide.ok.verifies.rule.guide",
+      "from": "scenario.guide.ok",
+      "relation": "verifies",
+      "to": "rule.guide"
+    },
+    {
+      "id": "edge.scenario.guide.limit.exercises.action.guide",
+      "from": "scenario.guide.limit",
+      "relation": "exercises",
+      "to": "action.guide"
+    },
+    {
+      "id": "edge.scenario.guide.limit.verifies.rule.guide",
+      "from": "scenario.guide.limit",
+      "relation": "verifies",
+      "to": "rule.guide"
+    },
+    {
+      "id": "edge.action.choice.owned_by.component.interface",
+      "from": "action.choice",
+      "relation": "owned_by",
+      "to": "component.interface"
+    },
+    {
+      "id": "edge.choice.level",
+      "from": "action.choice",
+      "relation": "calls",
+      "to": "action.level"
+    },
+    {
+      "id": "edge.action.choice.reads.entity.round",
+      "from": "action.choice",
+      "relation": "reads",
+      "to": "entity.round"
+    },
+    {
+      "id": "edge.action.choice.changes.entity.crew",
+      "from": "action.choice",
+      "relation": "changes",
+      "to": "entity.crew"
+    },
+    {
+      "id": "edge.rule.choice.constrains.action.choice",
+      "from": "rule.choice",
+      "relation": "constrains",
+      "to": "action.choice"
+    },
+    {
+      "id": "edge.scenario.choice.ok.exercises.action.choice",
+      "from": "scenario.choice.ok",
+      "relation": "exercises",
+      "to": "action.choice"
+    },
+    {
+      "id": "edge.scenario.choice.ok.verifies.rule.choice",
+      "from": "scenario.choice.ok",
+      "relation": "verifies",
+      "to": "rule.choice"
+    },
+    {
+      "id": "edge.scenario.choice.limit.exercises.action.choice",
+      "from": "scenario.choice.limit",
+      "relation": "exercises",
+      "to": "action.choice"
+    },
+    {
+      "id": "edge.scenario.choice.limit.verifies.rule.choice",
+      "from": "scenario.choice.limit",
+      "relation": "verifies",
+      "to": "rule.choice"
+    },
+    {
+      "id": "edge.action.frame.owned_by.component.presentation",
+      "from": "action.frame",
+      "relation": "owned_by",
+      "to": "component.presentation"
+    },
+    {
+      "id": "edge.action.frame.reads.entity.site",
+      "from": "action.frame",
+      "relation": "reads",
+      "to": "entity.site"
+    },
+    {
+      "id": "edge.rule.frame.constrains.action.frame",
+      "from": "rule.frame",
+      "relation": "constrains",
+      "to": "action.frame"
+    },
+    {
+      "id": "edge.scenario.frame.ok.exercises.action.frame",
+      "from": "scenario.frame.ok",
+      "relation": "exercises",
+      "to": "action.frame"
+    },
+    {
+      "id": "edge.scenario.frame.ok.verifies.rule.frame",
+      "from": "scenario.frame.ok",
+      "relation": "verifies",
+      "to": "rule.frame"
+    },
+    {
+      "id": "edge.scenario.frame.limit.exercises.action.frame",
+      "from": "scenario.frame.limit",
+      "relation": "exercises",
+      "to": "action.frame"
+    },
+    {
+      "id": "edge.scenario.frame.limit.verifies.rule.frame",
+      "from": "scenario.frame.limit",
+      "relation": "verifies",
+      "to": "rule.frame"
+    },
+    {
+      "id": "edge.action.view.owned_by.component.presentation",
+      "from": "action.view",
+      "relation": "owned_by",
+      "to": "component.presentation"
+    },
+    {
+      "id": "edge.action.view.reads.entity.event",
+      "from": "action.view",
+      "relation": "reads",
+      "to": "entity.event"
+    },
+    {
+      "id": "edge.action.view.reads.entity.round",
+      "from": "action.view",
+      "relation": "reads",
+      "to": "entity.round"
+    },
+    {
+      "id": "edge.rule.view.constrains.action.view",
+      "from": "rule.view",
+      "relation": "constrains",
+      "to": "action.view"
+    },
+    {
+      "id": "edge.scenario.view.ok.exercises.action.view",
+      "from": "scenario.view.ok",
+      "relation": "exercises",
+      "to": "action.view"
+    },
+    {
+      "id": "edge.scenario.view.ok.verifies.rule.view",
+      "from": "scenario.view.ok",
+      "relation": "verifies",
+      "to": "rule.view"
+    },
+    {
+      "id": "edge.scenario.view.limit.exercises.action.view",
+      "from": "scenario.view.limit",
+      "relation": "exercises",
+      "to": "action.view"
+    },
+    {
+      "id": "edge.scenario.view.limit.verifies.rule.view",
+      "from": "scenario.view.limit",
+      "relation": "verifies",
+      "to": "rule.view"
+    },
+    {
+      "id": "edge.action.sound.owned_by.component.presentation",
+      "from": "action.sound",
+      "relation": "owned_by",
+      "to": "component.presentation"
+    },
+    {
+      "id": "edge.sound.roster",
+      "from": "action.sound",
+      "relation": "calls",
+      "to": "action.roster"
+    },
+    {
+      "id": "edge.action.sound.reads.entity.event",
+      "from": "action.sound",
+      "relation": "reads",
+      "to": "entity.event"
+    },
+    {
+      "id": "edge.rule.sound.constrains.action.sound",
+      "from": "rule.sound",
+      "relation": "constrains",
+      "to": "action.sound"
+    },
+    {
+      "id": "edge.scenario.sound.ok.exercises.action.sound",
+      "from": "scenario.sound.ok",
+      "relation": "exercises",
+      "to": "action.sound"
+    },
+    {
+      "id": "edge.scenario.sound.ok.verifies.rule.sound",
+      "from": "scenario.sound.ok",
+      "relation": "verifies",
+      "to": "rule.sound"
+    },
+    {
+      "id": "edge.scenario.sound.limit.exercises.action.sound",
+      "from": "scenario.sound.limit",
+      "relation": "exercises",
+      "to": "action.sound"
+    },
+    {
+      "id": "edge.scenario.sound.limit.verifies.rule.sound",
+      "from": "scenario.sound.limit",
+      "relation": "verifies",
+      "to": "rule.sound"
+    },
+    {
+      "id": "edge.action.offline.owned_by.component.session",
+      "from": "action.offline",
+      "relation": "owned_by",
+      "to": "component.session"
+    },
+    {
+      "id": "edge.action.offline.reads.entity.checkpoint",
+      "from": "action.offline",
+      "relation": "reads",
+      "to": "entity.checkpoint"
+    },
+    {
+      "id": "edge.rule.offline.constrains.action.offline",
+      "from": "rule.offline",
+      "relation": "constrains",
+      "to": "action.offline"
+    },
+    {
+      "id": "edge.scenario.offline.ok.exercises.action.offline",
+      "from": "scenario.offline.ok",
+      "relation": "exercises",
+      "to": "action.offline"
+    },
+    {
+      "id": "edge.scenario.offline.ok.verifies.rule.offline",
+      "from": "scenario.offline.ok",
+      "relation": "verifies",
+      "to": "rule.offline"
+    },
+    {
+      "id": "edge.scenario.offline.limit.exercises.action.offline",
+      "from": "scenario.offline.limit",
+      "relation": "exercises",
+      "to": "action.offline"
+    },
+    {
+      "id": "edge.scenario.offline.limit.verifies.rule.offline",
+      "from": "scenario.offline.limit",
+      "relation": "verifies",
+      "to": "rule.offline"
+    },
+    {
+      "id": "edge.scenario.offline.race.exercises.action.offline",
+      "from": "scenario.offline.race",
+      "relation": "exercises",
+      "to": "action.offline"
+    },
+    {
+      "id": "edge.scenario.offline.race.verifies.rule.offline",
+      "from": "scenario.offline.race",
+      "relation": "verifies",
+      "to": "rule.offline"
+    },
+    {
+      "id": "edge.action.quote.owned_by.component.wallet",
+      "from": "action.quote",
+      "relation": "owned_by",
+      "to": "component.wallet"
+    },
+    {
+      "id": "edge.action.quote.reads.entity.round",
+      "from": "action.quote",
+      "relation": "reads",
+      "to": "entity.round"
+    },
+    {
+      "id": "edge.action.quote.reads.entity.crew",
+      "from": "action.quote",
+      "relation": "reads",
+      "to": "entity.crew"
+    },
+    {
+      "id": "edge.action.quote.reads.entity.tower",
+      "from": "action.quote",
+      "relation": "reads",
+      "to": "entity.tower"
+    },
+    {
+      "id": "edge.rule.quote.constrains.action.quote",
+      "from": "rule.quote",
+      "relation": "constrains",
+      "to": "action.quote"
+    },
+    {
+      "id": "edge.scenario.quote.ok.exercises.action.quote",
+      "from": "scenario.quote.ok",
+      "relation": "exercises",
+      "to": "action.quote"
+    },
+    {
+      "id": "edge.scenario.quote.ok.verifies.rule.quote",
+      "from": "scenario.quote.ok",
+      "relation": "verifies",
+      "to": "rule.quote"
+    },
+    {
+      "id": "edge.scenario.quote.limit.exercises.action.quote",
+      "from": "scenario.quote.limit",
+      "relation": "exercises",
+      "to": "action.quote"
+    },
+    {
+      "id": "edge.scenario.quote.limit.verifies.rule.quote",
+      "from": "scenario.quote.limit",
+      "relation": "verifies",
+      "to": "rule.quote"
+    },
+    {
+      "id": "edge.action.level.owned_by.component.rules",
+      "from": "action.level",
+      "relation": "owned_by",
+      "to": "component.rules"
+    },
+    {
+      "id": "edge.level.roster",
+      "from": "action.level",
+      "relation": "calls",
+      "to": "action.roster"
+    },
+    {
+      "id": "edge.action.level.reads.entity.crew",
+      "from": "action.level",
+      "relation": "reads",
+      "to": "entity.crew"
+    },
+    {
+      "id": "edge.rule.level.constrains.action.level",
+      "from": "rule.level",
+      "relation": "constrains",
+      "to": "action.level"
+    },
+    {
+      "id": "edge.scenario.level.ok.exercises.action.level",
+      "from": "scenario.level.ok",
+      "relation": "exercises",
+      "to": "action.level"
+    },
+    {
+      "id": "edge.scenario.level.ok.verifies.rule.level",
+      "from": "scenario.level.ok",
+      "relation": "verifies",
+      "to": "rule.level"
+    },
+    {
+      "id": "edge.scenario.level.limit.exercises.action.level",
+      "from": "scenario.level.limit",
+      "relation": "exercises",
+      "to": "action.level"
+    },
+    {
+      "id": "edge.scenario.level.limit.verifies.rule.level",
+      "from": "scenario.level.limit",
+      "relation": "verifies",
+      "to": "rule.level"
+    },
+    {
+      "id": "edge.buy.quote",
+      "from": "action.buy",
+      "relation": "calls",
+      "to": "action.quote"
+    },
+    {
+      "id": "edge.component.board.member_of.community.engine",
+      "from": "component.board",
+      "relation": "member_of",
+      "to": "community.engine"
+    },
+    {
+      "id": "edge.component.rules.member_of.community.engine",
+      "from": "component.rules",
+      "relation": "member_of",
+      "to": "community.engine"
+    },
+    {
+      "id": "edge.component.wallet.member_of.community.engine",
+      "from": "component.wallet",
+      "relation": "member_of",
+      "to": "community.engine"
+    },
+    {
+      "id": "edge.component.session.member_of.community.engine",
+      "from": "component.session",
+      "relation": "member_of",
+      "to": "community.engine"
+    },
+    {
+      "id": "edge.component.interface.member_of.community.engine",
+      "from": "component.interface",
+      "relation": "member_of",
+      "to": "community.engine"
+    },
+    {
+      "id": "edge.component.presentation.member_of.community.engine",
+      "from": "component.presentation",
+      "relation": "member_of",
+      "to": "community.engine"
+    },
+    {
+      "id": "edge.component.denmark.member_of.community.theme",
+      "from": "component.denmark",
+      "relation": "member_of",
+      "to": "community.theme"
+    },
+    {
+      "id": "edge.component.guests.member_of.community.theme",
+      "from": "component.guests",
+      "relation": "member_of",
+      "to": "community.theme"
+    }
+  ]
+}
