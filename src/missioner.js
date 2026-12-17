@@ -1,3 +1,5 @@
+import {exceptions} from './modtraek.js'
+
 // På de to nye rejser falder tilskuddet efter hvert stop. Dusøren for
 // den enkelte svensker og startguldet er det samme hele vejen.
 const stopBonus=[90,65,45]
@@ -20,7 +22,7 @@ export const missions={
   ski:{
     name:'Den store skitur',route:[7],waves:3,gold:300,lives:1,hero:4,types:[2,8,10,0],
     description:'Hold tre bølger uden at miste liv. Vælg mellem Dybbøl Mølle og Pølsevognen. Sælg for at skifte.',
-    tip:'Vasaløbere suser gennem frost. Ved duften af ristede løg stiller de sig pænt i kø.',
+    tip:exceptions.i.warning+' Ved duften af ristede løg stiller de sig pænt i kø.',
     stops:['Fyret er flyttet. Ingen har husket at sige det til skiklubben.']
   },
   ur:{
@@ -76,7 +78,7 @@ const challenges={
     ['To med det hele','vvhhssrrhhssvrrf',.48,'Stop pakken og begge løbere. Gem Ællingeflokken til pakken åbner.']
   ],
   ski:[
-    ['Der er sne i sandet','issrrsssi',.83,'Vasaløbere glider gennem frost. Vælg mølle eller pølsevogn.'],
+    ['Der er sne i sandet','issrrsssi',.83,exceptions.i.warning+' Vælg mølle eller pølsevogn.'],
     ['Ud i sporet','rrhsssiisshirri',.53,'Stil en garder i svinget, og vælg Hurtigst. Du har kun ét liv.'],
     ['Sidste bakke','vvhhriisshhiiissirrii',.41,'Gem Gefions furer til de bageste skiløbere. Alle skal stoppes.']
   ],
@@ -145,6 +147,6 @@ export function failedObjective(g,e){
     if(e.type==='f')return 'Fladpakken nåede frem i ét stykke. Opgradér bageren, før den kommer.'
     if(e.fragment)return 'En løber smuttede ud af pakken. Brug Ællingeflokken lige efter den åbner.'
   }
-  if(g.trip.id==='ski'&&e.loss)return 'Én forbi er én for meget. Vasaløbere går fri af frost. Prøv at bremse dem med Gefions furer.'
+  if(g.trip.id==='ski'&&e.loss)return 'Én forbi er én for meget. '+exceptions.i.warning+' Prøv at bremse dem med Gefions furer.'
   return ''
 }

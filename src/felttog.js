@@ -1,3 +1,4 @@
+import {exceptions} from './modtraek.js'
 // De korte spil beholder deres oprindelige ruter, bølger og økonomi.
 export const modes={
   quick:{name:'Hurtig',waves:10,lives:20,gold:350,speed:1,hp:1},
@@ -7,9 +8,8 @@ export const modes={
 }
 export const longModes=['easy','normal','hard']
 export const debut={s:1,r:2,h:3,v:4,k:5,i:7,b:10,c:12,m:15,l:18,f:22}
-const blocked={k:[0],c:[1],i:[2],m:[3],l:[6,9],b:[10]}
 export function canHit(type,e){
-  return type!==4&&type!==5&&!blocked[e.type]?.includes(type)
+  return type!==4&&type!==5&&!exceptions[e.type]?.immune.includes(type)
 }
 
 export const visitors={

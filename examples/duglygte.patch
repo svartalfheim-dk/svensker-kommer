@@ -98,17 +98,16 @@ index a5236b3..54a186e 100644
 +      break
    }
    g.event('cast',{p,affected,hero:g.hero,type:t.type,color:t.stats.color,radius:g.range(t)})
-diff --git a/src/felttog.js b/src/felttog.js
-index 34d0d96..099d093 100644
---- a/src/felttog.js
-+++ b/src/felttog.js
-@@ -8,5 +8,5 @@ export const modes={
- export const longModes=['easy','normal','hard']
- export const debut={s:1,r:2,h:3,v:4,k:5,i:7,b:10,c:12,m:15,l:18,f:22}
--const blocked={k:[0],c:[1],i:[2],m:[3],l:[6,9],b:[10]}
-+const blocked={k:[0],c:[1],i:[2],m:[3],l:[6,9,12],b:[10]}
- export function canHit(type,e){
-   return type!==4&&type!==5&&!blocked[e.type]?.includes(type)
+diff --git a/src/modtraek.js b/src/modtraek.js
+--- a/src/modtraek.js
++++ b/src/modtraek.js
+@@ -5,5 +5,5 @@
+   i:{immune:[2],rule:'Frost virker ikke.',warning:'Vasaløbere går fri af frost.'},
+   m:{immune:[3],rule:'Ørsteds lyn rammer ikke.',warning:'Midsommerdansere går fri.'},
+-  l:{immune:[6,9],rule:'Solvognen og Grisetåodde Fyr rammer ikke.',warning:'Luciabærere går fri.'},
++  l:{immune:[6,9,12],rule:'Solvognen, Grisetåodde Fyr og Duglygten rammer ikke.',warning:'Luciabærere går fri.'},
+   b:{immune:[10],windproof:true,rule:'Kongen går forbi Pølsevognen og står fast i møllens vind.',warning:'Kong Kanel går forbi.'}
+ }
 diff --git a/src/forklaring.js b/src/forklaring.js
 index 905f53f..9b0c03b 100644
 --- a/src/forklaring.js
@@ -118,7 +117,7 @@ index 905f53f..9b0c03b 100644
      joke:'Det er ikke smørret, der gør dem tunge. Det er landingen.'
 +  },
 +  {
-+    summary:t=>`Rammer ${t.tier===3?'to i hver ende':'den forreste og den bageste'} i cirklen for ${t.hit} skade hver. Højst ét træf pr. mål. Luciabærere går fri.`,
++    summary:t=>`Rammer ${t.tier===3?'to i hver ende':'den forreste og den bageste'} i cirklen for ${t.hit} skade hver. Højst ét træf pr. mål.`,
 +    tip:'Dæk to sving med samme lygte. Den når både dem på vej ind og dem på vej ud.',
 +    joke:'Sidste mand slukker lyset. Hvis han når så langt.'
    }
@@ -282,17 +281,6 @@ index 67a9d94..b4935e0 100644
 +const radii=[1.18,1.18,1.38,1.28,1.2,1.32,1.4,1.32,1.18,1.42,1.21,1.32,1.28,1.21]
  export const footprint=type=>Number.isInteger(type)?radii[type+1]:undefined
  const snap=v=>Math.round(v*2)/2||0
-diff --git a/src/svenskere.js b/src/svenskere.js
-index f337898..59af24f 100644
---- a/src/svenskere.js
-+++ b/src/svenskere.js
-@@ -15,5 +15,5 @@ export const profiles={
-   c:['Røde kløer og festhat','Tivolikanonen kan ikke ramme. Sæt en garder der, hvor gæsterne går ind i svinget.',[0,6],'Klør sig i nakken. Meget forsigtigt.'],
-   m:['Blomsterkrans','Danser uden om lyn. Lad dem danse tæt sammen, og ram hele flokken med konfetti.',[1,0],'Kan danse som en lille frø hele vejen til København.'],
--  l:['En krans af lys','Går fri af både Solvognen og fyret. Lynet kan stadig springe mellem flere i optoget.',[3,0],'Har lyskilder nok derhjemme, tak.'],
-+  l:['En krans af lys','Går fri af Solvognen, fyret og Duglygten. Lynet kan stadig springe mellem flere i optoget.',[3,0],'Har lyskilder nok derhjemme, tak.'],
-   f:['Papkasse med blå bånd','Når kassen går i stykker, slipper to Fikaløbere ud. Dæk det sidste sving, så der også er plads til at fange dem.',[0,8,11],'Indeholder to løbere og en umbrakonøgle. Vejledning mangler.']
- }
 diff --git a/src/ui.js b/src/ui.js
 index 3b166ba..9fac20f 100644
 --- a/src/ui.js
@@ -304,17 +292,6 @@ index 3b166ba..9fac20f 100644
 +      </div><div>${this.web.pauseRow()}${item('handbook','Alle forsvar','help')}${item('guide','Sådan spiller du','help')}
          ${g.practice?item('practice','Start øvebanen forfra','restart'):g.trip?'':again}${mixer(audio)}
        </div></div>`,
-diff --git a/src/wave-guide.js b/src/wave-guide.js
-index 2892a74..79054c0 100644
---- a/src/wave-guide.js
-+++ b/src/wave-guide.js
-@@ -12,5 +12,5 @@ export const advice={
-   m:'Ørsteds lyn rammer ikke. Brug Livgarden eller Tivolikanonen.',
-   i:'Snedronningen kan hverken ramme eller bremse. Prøv Dybbøl Mølle eller Pølsevognen.',
--  l:'Solvognen og Grisetåodde Fyr rammer ikke. Brug Ørsteds lyn eller Livgarden.',
-+  l:'Solvognen, Grisetåodde Fyr og Duglygten rammer ikke. Brug Ørsteds lyn eller Livgarden.',
-   f:'Når pakken åbner, kommer to Fikaløbere. Stil Livgarden eller en mølle ved sidste sving.'
- }
 diff --git a/tests/duglygte.test.js b/tests/duglygte.test.js
 new file mode 100644
 index 0000000..1f29b74

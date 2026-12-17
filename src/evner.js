@@ -1,3 +1,4 @@
+import {windMoves} from './modtraek.js'
 import {canHit} from './felttog.js'
 import {newSkills,serve,guests,trayLimit} from './nye-forsvar.js'
 
@@ -255,7 +256,7 @@ export function pressTower(g,i){
       for(const e of affected){e.mark=7;e.rune=1}
       break
     case 8:
-      for(const e of affected){hurt(e,75);if(e.type!=='b')push(e,8)}
+      for(const e of affected){hurt(e,75);if(windMoves(e))push(e,8)}
       break
     case 9:
       affected=affected.slice(0,10)

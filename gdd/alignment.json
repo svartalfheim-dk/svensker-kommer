@@ -1,0 +1,379 @@
+{
+  "format": "gdd-code-alignment/0.1",
+  "project": "project.svenskerne",
+  "source_id": "source.graphify",
+  "bindings": [
+    {
+      "id": "code.place",
+      "targets": [
+        "action.place",
+        "component.board"
+      ],
+      "selectors": [
+        {
+          "symbol": {
+            "file": "src/placement.js",
+            "label": "claimPad()"
+          }
+        }
+      ]
+    },
+    {
+      "id": "code.buy",
+      "targets": [
+        "action.buy",
+        "component.wallet"
+      ],
+      "selectors": [
+        {
+          "symbol": {
+            "file": "src/game.js",
+            "label": ".build()"
+          }
+        }
+      ]
+    },
+    {
+      "id": "code.train",
+      "targets": [
+        "action.train",
+        "component.rules"
+      ],
+      "selectors": [
+        {
+          "symbol": {
+            "file": "src/game.js",
+            "label": ".trainHero()"
+          }
+        }
+      ]
+    },
+    {
+      "id": "code.target",
+      "targets": [
+        "action.target",
+        "component.rules"
+      ],
+      "selectors": [
+        {
+          "symbol": {
+            "file": "src/felttog.js",
+            "label": "canHit()"
+          }
+        }
+      ]
+    },
+    {
+      "id": "code.cast",
+      "targets": [
+        "action.cast",
+        "component.rules"
+      ],
+      "selectors": [
+        {
+          "symbol": {
+            "file": "src/evner.js",
+            "label": "pressTower()"
+          }
+        }
+      ]
+    },
+    {
+      "id": "code.wave",
+      "targets": [
+        "action.wave",
+        "component.rules"
+      ],
+      "selectors": [
+        {
+          "symbol": {
+            "file": "src/game.js",
+            "label": ".planFor()"
+          }
+        }
+      ]
+    },
+    {
+      "id": "code.restore",
+      "targets": [
+        "action.restore",
+        "component.session"
+      ],
+      "selectors": [
+        {
+          "symbol": {
+            "file": "src/progress.js",
+            "label": "loadRound()"
+          }
+        }
+      ]
+    },
+    {
+      "id": "code.guide",
+      "targets": [
+        "action.guide",
+        "component.interface"
+      ],
+      "selectors": [
+        {
+          "symbol": {
+            "file": "src/leksikon.js",
+            "label": "article()"
+          }
+        }
+      ]
+    },
+    {
+      "id": "code.choice",
+      "targets": [
+        "action.choice",
+        "component.interface"
+      ],
+      "selectors": [
+        {
+          "symbol": {
+            "file": "src/collection.js",
+            "label": ".heroMenu()"
+          }
+        }
+      ]
+    },
+    {
+      "id": "code.frame",
+      "targets": [
+        "action.frame",
+        "component.presentation"
+      ],
+      "selectors": [
+        {
+          "symbol": {
+            "file": "src/framing.js",
+            "label": "framing()"
+          }
+        }
+      ]
+    },
+    {
+      "id": "code.view",
+      "targets": [
+        "action.view",
+        "component.presentation"
+      ],
+      "selectors": [
+        {
+          "symbol": {
+            "file": "src/formation.js",
+            "label": "marchPosition()"
+          }
+        }
+      ]
+    },
+    {
+      "id": "code.sound",
+      "targets": [
+        "action.sound",
+        "component.presentation"
+      ],
+      "selectors": [
+        {
+          "symbol": {
+            "file": "src/stemmer.js",
+            "label": ".emit()"
+          }
+        }
+      ]
+    },
+    {
+      "id": "code.offline",
+      "targets": [
+        "action.offline",
+        "component.session"
+      ],
+      "selectors": [
+        {
+          "symbol": {
+            "file": "src/service-worker.js",
+            "label": "verified()"
+          }
+        }
+      ]
+    },
+    {
+      "id": "code.guests",
+      "targets": [
+        "action.guests",
+        "component.guests"
+      ],
+      "selectors": [
+        {
+          "symbol": {
+            "file": "src/svenskere.js",
+            "label": "waveFacts()"
+          }
+        }
+      ]
+    },
+    {
+      "id": "code.roster",
+      "targets": [
+        "action.roster",
+        "component.denmark"
+      ],
+      "selectors": [
+        {
+          "symbol": {
+            "file": "src/opslag.js",
+            "label": "heroEntries()"
+          }
+        }
+      ]
+    },
+    {
+      "id": "code.journey",
+      "targets": [
+        "action.journey",
+        "component.denmark"
+      ],
+      "selectors": [
+        {
+          "symbol": {
+            "file": "src/progress.js",
+            "label": "journeyState()"
+          }
+        }
+      ]
+    },
+    {
+      "id": "code.quiz",
+      "targets": [
+        "action.quiz",
+        "component.denmark"
+      ],
+      "selectors": [
+        {
+          "symbol": {
+            "file": "src/quiz.js",
+            "label": "quizAnswer()"
+          }
+        }
+      ]
+    },
+    {
+      "id": "code.quote",
+      "targets": [
+        "action.quote",
+        "component.wallet"
+      ],
+      "selectors": [
+        {
+          "symbol": {
+            "file": "src/game.js",
+            "label": ".quote()"
+          }
+        }
+      ]
+    },
+    {
+      "id": "code.level",
+      "targets": [
+        "action.level",
+        "component.rules"
+      ],
+      "selectors": [
+        {
+          "symbol": {
+            "file": "src/training.js",
+            "label": "training()"
+          }
+        }
+      ]
+    },
+    {
+      "id": "code.view.pause",
+      "targets": [
+        "action.view"
+      ],
+      "selectors": [
+        {
+          "symbol": {
+            "file": "src/main.js",
+            "label": ".stopped()"
+          }
+        }
+      ]
+    },
+    {
+      "id": "code.cast.targets",
+      "targets": [
+        "action.cast"
+      ],
+      "selectors": [
+        {
+          "symbol": {
+            "file": "src/evner.js",
+            "label": "skillTargets()"
+          }
+        }
+      ]
+    },
+    {
+      "id": "code.journey.plan",
+      "targets": [
+        "action.journey"
+      ],
+      "selectors": [
+        {
+          "symbol": {
+            "file": "src/missioner.js",
+            "label": "missionPlan()"
+          }
+        }
+      ]
+    },
+    {
+      "id": "code.guide.advice",
+      "targets": [
+        "action.guide"
+      ],
+      "selectors": [
+        {
+          "symbol": {
+            "file": "src/opslag.js",
+            "label": "buildAdvice()"
+          }
+        }
+      ]
+    },
+    {
+      "id": "code.target.strike",
+      "targets": [
+        "action.target"
+      ],
+      "selectors": [
+        {
+          "symbol": {
+            "file": "src/game.js",
+            "label": ".strike()"
+          }
+        }
+      ]
+    },
+    {
+      "id": "code.place.site",
+      "targets": [
+        "action.place"
+      ],
+      "selectors": [
+        {
+          "symbol": {
+            "file": "src/placement.js",
+            "label": "groundSite()"
+          }
+        }
+      ]
+    }
+  ],
+  "relations": {
+    "calls": "calls"
+  }
+}

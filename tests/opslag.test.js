@@ -9,7 +9,7 @@ import {waveGuide} from '../src/wave-guide.js'
 
 function catalog(g){
   return {
-    foes:Object.entries(profiles).map(([id,[look,find]])=>({name:troops[id].name,look,find})),
+    foes:Object.entries(profiles).map(([id,{look,find}])=>({name:troops[id].name,look,find})),
     towers:towers.map((t,i)=>({name:t.name,find:t.desc,skills:towerEntries(g,i)})),
     heroes:helte.map((h,i)=>({name:h.navn,find:h.art,skills:heroEntries(i)}))
   }
@@ -60,7 +60,7 @@ test('Varslet slår den rigtige bølge op og modtrækkene følger spillets prise
   g.coins=75
   g.wave=6
   assert.deepEqual(waveGuide(g).slice(2),['i',7])
-  for(const [type,[,,counters]] of Object.entries(profiles)){
+  for(const [type,{counters}] of Object.entries(profiles)){
     for(const i of counters)assert.ok(canHit(i,{type}),type+' / '+towers[i].name)
   }
   assert.deepEqual(buildAdvice(g,10),{price:75,reason:'',missing:0})

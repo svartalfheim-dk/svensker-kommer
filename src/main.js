@@ -1,3 +1,4 @@
+import {bonusXP,burstXP} from './training.js'
 import './style.css'
 import {towerKeys} from './game.js'
 import {modes} from './felttog.js'
@@ -253,13 +254,13 @@ class App{
       this.hud.toast(type==='trainHero'?'Ny evne · '+name:type==='burst'?skill.burst+'!':towerSkills[data.type].active+'!',1600)
     }
     if(type==='clear'){
-      if(g.heroPad>=0&&(g.heroXP===3||g.heroXP===7)){
+      if(g.heroPad>=0&&(g.heroXP===bonusXP||g.heroXP===burstXP)){
         const level={p:g.pads[g.heroPad],hero:g.hero,rank:g.heroRank}
         this.fx.emit('trainHero',level);this.audio.emit('trainHero',level)
       }
       this.hud.refresh()
       const skill=heroSkills[g.hero]
-      const extra=g.heroXP===3?' · Ny bonus · '+skill.passive:g.heroXP===7?' · Ny områdeevne · '+skill.burst:''
+      const extra=g.heroXP===bonusXP?' · Ny bonus · '+skill.passive:g.heroXP===burstXP?' · Ny områdeevne · '+skill.burst:''
       if(!g.practice)this.hud.toast(`Bølge ${g.wave-1} klaret!  +${data} guld`+extra,2500)
     }
     if(type==='leak')this.hud.toast(data.loss===0?'Dronning Dagmar reddede dine liv!':`${data.stats.name} slap igennem!  −${data.loss??data.stats.cost} liv`,1200)

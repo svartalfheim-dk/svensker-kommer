@@ -1,8 +1,9 @@
+import {bonusXP,burstXP} from './training.js'
 import './rejser.css'
 import {openLexicon} from './leksikon.js'
 import {quizToggle,wireQuizToggle} from './quiz-toggle.js'
 import {battleUI,battleStatus,lossReport} from './battle-hud.js'
-import {missionFor,missionBuildBlock} from './missioner.js'
+import {missionFor} from './missioner.js'
 import {journeyForm,wireJourney,losses,missionMenu,tripBrief,tripResult,swapForm,storyAt} from './expedition.js'
 import {waveGuide} from './wave-guide.js'
 import {army,wireArmy} from './army.js'
@@ -188,16 +189,14 @@ export class HUD{
     a.innerHTML=this.placing?svg('close')+'Annullér':needsHero?svg('flag')+(this.pending||g.pads[this.spot]&&!g.pads[this.spot].tower?'Placér her':'Placér helt'):ready?svg('play')+'Start bølge':g.buff>0?`${g.power.name} · ${Math.ceil(g.buff)} s`:g.used?g.powerStatus||`${g.remaining} tilbage`:svg('flag')+g.power.name
     a.title=this.placing?'Afbryd placering (Esc)':needsHero?'Placér '+helte[g.hero].navn+' på en fri flade (mellemrum)':ready?'Start næste bølge (mellemrum)':g.power.describe(g.heroRank-1)+' (mellemrum)'
     this.cards.forEach((b,i)=>{
-      const price=g.price(i),info=towerFor(g,i)
-      const built=i===5&&g.long&&g.pads.some(q=>q.tower?.type===5)
-      const blocked=missionBuildBlock(g,i)
-      const role=blocked?'Begrænset':built?'Allerede bygget':info.role
-      b.setAttribute('aria-disabled',!!blocked||built||g.coins<price)
+      const {price,reason,built,missing}=g.quote(i),info=towerFor(g,i)
+      const role=built?'Allerede bygget':reason?'Begrænset':info.role
+      b.setAttribute('aria-disabled',!!reason||missing>0)
       if(+b.dataset.price!==price||b.dataset.role!==role){
         b.dataset.price=price
         b.dataset.role=role
         b.querySelector('.role').textContent=role
-        b.setAttribute('aria-label',info.name+', '+price+' guld. '+(built?'Allerede bygget. ':'')+info.desc)
+        b.setAttribute('aria-label',info.name+', '+price+' guld. '+(reason?reason+' ':'')+info.desc)
         b.querySelector('.cost').outerHTML=cost(price)
       }
     })
@@ -255,16 +254,12 @@ export class HUD{
     this.refresh()
   }
   choose(i){
-    if(this.g.trip&&!this.g.trip.types.includes(i)){this.toast('Det forsvar er ikke med på rejsen.');return}
     const p=this.g.pads[this.spot]
-    const block=missionBuildBlock(this.g,i)
-    if(block){this.toast(block,3500);return}
+    const {reason,missing}=this.g.quote(i)
+    if(reason){this.toast(reason,3500);return}
     if(this.g.practice&&this.g.purchase?.type!==i){explainPracticeCard(this,i);return}
-    if(i===5&&this.g.long&&this.g.pads.some(p=>p.tower?.type===5)){
-      this.toast('Du kan kun have én mønt i et langt spil.');return
-    }
     if(this.picked===i){this.cancel();return}
-    if(this.g.coins<this.g.price(i)){this.toast('Du mangler '+(this.g.price(i)-this.g.coins)+' guld.');return}
+    if(missing){this.toast('Du mangler '+missing+' guld.');return}
     if(this.pending)return this.commit(this.pending,i)
     if(p&&!p.tower&&!p.hero){this.build(p.i,i);return}
     this.placing=false
@@ -465,7 +460,7 @@ export class HUD{
       <p>Tryk på <b>Byg forsvar</b> eller brug T. Vælg et kort, og tryk på en grøn flade. Du kan også vælge et sted på jorden først. På en telefon kan du trække enheden og se rækkevidden, inden du slipper. Store tårne kræver mere plads. På en gylden tagplads får du 25 % ekstra rækkevidde. Klik på en figur for at sælge eller opgradere den.</p>
       <p>Bølgen holder pause, mens du vælger et forsvar eller undersøger et tårn eller din helt. Byg, luk panelet eller tryk på den grønne pil for at fortsætte med samme fart.</p>
       <p>Vælg din helt på portrættet. Tryk på Placér helt, og vælg en fri flade tæt på vejen. Pulsen rammer automatisk op til tre i cirklen. Brug den blå knap én gang pr. bølge.</p>
-      <p>Tryk på helten mellem bølgerne for at flytte eller træne. Du får 1 erfaring pr. bølge. Ved 3 får du en fast bonus og ved 7 en ekstra områdeevne. Du kan betale med guld for at nå næste niveau tidligere.</p>
+      <p>Tryk på helten mellem bølgerne for at flytte eller træne. Du får 1 erfaring pr. bølge. Ved ${bonusXP} får du en fast bonus og ved ${burstXP} en ekstra områdeevne. Du kan betale med guld for at nå næste niveau tidligere.</p>
       <p>På niveau 3 vælger du en fast bonus eller en aktiv evne til tårnet. Når knappen til evnen lyser og viser Klar, er der et mål. Tryk for at bruge den. Tårne af samme type deler én aktivering pr. bølge.</p>
       <p>Rådhusklokken styrker tårnene omkring sig. Den Kgl. Mønt giver guld efter hver hel bølge. Du kan vælge målprioritet for Livgarden, Tivolikanonen, Ørsteds lyn, Solvognen, Jellingstenen, fyret og bageren.</p>
       <p>I <b>Pause → Leksikon</b> kan du dreje de svenske figurer og finde et forsvar mod hver af dem. Under <b>Missioner</b> kan du prøve tre korte udfordringer og tre rejser.</p>

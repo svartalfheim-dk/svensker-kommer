@@ -1,3 +1,4 @@
+import {warnings} from './modtraek.js'
 import {beamLimit,queueLimit,trayLimit,bakeSeconds,initialPastries} from './nye-forsvar.js'
 
 // Samme rækkefølge som i byggemenuen. Hold det praktiske råd adskilt
@@ -6,22 +7,22 @@ const pct=f=>Math.round(f*100)+' %'
 const dansk=n=>String(n).replace('.',',')
 const forsvar=[
   {
-    summary:t=>`Ét mål ad gangen. Hvert træf giver ${t.hit} skade. Der går ${dansk(+t.delay.toFixed(2))} sekund mellem skuddene. Knækbrødsvagter går fri.`,
+    summary:t=>`Ét mål ad gangen. Hvert træf giver ${t.hit} skade. Der går ${dansk(+t.delay.toFixed(2))} sekund mellem skuddene.`,
     tip:'Stil garderen midt i et sving. Vælg Hurtigst, når Fikaløberne overhaler flokken.',
     joke:'Garderen må godt blinke. Bare helst med ét øje ad gangen.'
   },
   {
-    summary:t=>`Hver svensker tæt på nedslaget mister ${t.hit} livspoint. Krebsegæster går fri.`,
+    summary:t=>`Hver svensker tæt på nedslaget mister ${t.hit} livspoint.`,
     tip:'Lad Snedronningen bremse de forreste, så resten af flokken når med til braget.',
     joke:'Fri entré. Konfettien må du selv pille ud af overskægget.'
   },
   {
-    summary:t=>`Hver frostbølge bremser alle i cirklen med ${pct(1-t.slow)} og giver ${t.hit} skade. Vasaløbere glider lige igennem.`,
+    summary:t=>`Hver frostbølge bremser alle i cirklen med ${pct(1-t.slow)} og giver ${t.hit} skade.`,
     tip:'Stil hende lige før Livgarden. Så får garderen tid til flere træf.',
     joke:'H.C. Andersens bud på en helt almindelig dansk juni.'
   },
   {
-    summary:t=>`Lynet rammer op til ${t.jumps} mål tæt på hinanden. Første mål mister ${t.hit} livspoint. Midsommerdansere går fri.`,
+    summary:t=>`Lynet rammer op til ${t.jumps} mål tæt på hinanden. Første mål mister ${t.hit} livspoint.`,
     tip:'Vælg et sving, hvor flokken går tæt. Lynet mister 16 % styrke for hvert spring. En Dalahest alene giver ingen spring.',
     joke:'Det kilder lidt i tandfyldningerne.'
   },
@@ -36,7 +37,7 @@ const forsvar=[
     joke:'Det klinger af guld. Og en lille smule af skattefar.'
   },
   {
-    summary:t=>`Første træf giver ${t.hit} skade. Hvert nyt træf på samme mål giver ${dansk(t.hit/4)} mere, op til ${t.hit*(t.tier===3?3:2)}. Luciabærere går fri.`,
+    summary:t=>`Første træf giver ${t.hit} skade. Hvert nyt træf på samme mål giver ${dansk(t.hit/4)} mere, op til ${t.hit*(t.tier===3?3:2)}.`,
     tip:'Dæk en lang vejstrækning. Vælg Stærkest, når Kong Kanel er på vej. Strålen starter forfra, når den skifter mål.',
     joke:'Solgaranti. Også på en tirsdag i november.'
   },
@@ -51,12 +52,12 @@ const forsvar=[
     joke:'Let brise, som de siger i Sønderjylland.'
   },
   {
-    summary:t=>`Lysstriben rammer op til ${beamLimit({stats:t})} på række for ${t.hit} skade hver. Luciabærere går fri.`,
+    summary:t=>`Lysstriben rammer op til ${beamLimit({stats:t})} på række for ${t.hit} skade hver.`,
     tip:'Sæt fyret for enden af en lige vej, så det kan lyse gennem hele rækken.',
     joke:'Lange lys. Også i tæt trafik.'
   },
   {
-    summary:t=>`De ${queueLimit({stats:t})} hurtigste i cirklen stopper i 0,7 sekund og mister ${t.hit} livspoint hver. Kong Kanel går forbi.`,
+    summary:t=>`De ${queueLimit({stats:t})} hurtigste i cirklen stopper i 0,7 sekund og mister ${t.hit} livspoint hver.`,
     tip:'Stil vognen ved andre tårne. Der går 4 sekunder, før en gæst kan stoppe ved en vogn igen.',
     joke:'Svenskerne kan ikke modstå en dansk pølse med ristede løg. Kongen har madpakke med.'
   },
@@ -69,7 +70,7 @@ const forsvar=[
 
 export function towerText(g,i,rank=1,path=0){
   const stats=g.specs(i,rank,false,path),{summary,tip,joke}=forsvar[i]
-  return {summary:summary(stats,g),tip:typeof tip==='function'?tip(stats,g):tip,joke}
+  return {summary:summary(stats,g)+warnings(i),tip:typeof tip==='function'?tip(stats,g):tip,joke}
 }
 
 export function finalRankText(g,i){

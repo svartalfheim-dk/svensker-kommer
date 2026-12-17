@@ -1,3 +1,4 @@
+import {bonusXP,burstXP} from './training.js'
 import './leksikon.css'
 import {heroEntries,towerEntries,lookup,buildAdvice} from './opslag.js'
 import {maps,towers,troops,powers,heroSkills,towerFor,canAim,isAttack} from './game.js'
@@ -23,7 +24,7 @@ const rules=[
   ['Immun',enemyArt('i'),'Tårnet kan hverken gøre skade eller bremse den type. En Vasaløber er immun over for Snedronningen. Stil en Pølsevogn ved siden af. Helten kan altid ramme med sin puls.'],
   ['Målvalg',towerArt(0),'Tryk på tårnet for at vælge. Forrest går efter den nærmeste ved udgangen. Stærkest går efter flest livspoint tilbage. Hurtigst går efter den største grundfart. Det hjælper mod Fikaløbere.'],
   ['Rækkevidde',art(4),'Cirklen viser, hvor tårnet kan nå. Kig på den markerede del af vejen før køb. En gylden tagplads øger rækkevidden med 25 %. Rådhusklokken styrker kun angribende tårne i cirklen.'],
-  ['Helteevner',portrait(0),'Pulsen virker af sig selv. Brug den blå knap én gang pr. bølge. Helten får 1 erfaring for hver klaret bølge. Ved 3 får du en fast bonus og ved 7 en ekstra knap til en områdeevne. Du kan også købe træning mellem bølgerne.'],
+  ['Helteevner',portrait(0),`Pulsen virker af sig selv. Brug den blå knap én gang pr. bølge. Helten får 1 erfaring for hver klaret bølge. Ved ${bonusXP} får du en fast bonus og ved ${burstXP} en ekstra knap til en områdeevne. Du kan også købe træning mellem bølgerne.`],
   ['Tårnevner',towerArt(6),'På niveau 3 vælger du en fast bonus eller en knap, du kan bruge én gang pr. bølge. Alle tårne af samme slags deler ét tryk. Står der Klar, kan evnen bruges nu.'],
   ['Liv ved passage',art(5),'Når en svensker når udgangen, mister du liv. Skjolde og nogle helteevner kan mindske tabet. I finalen på Let, Mellem og Svær koster Kong Kanel alle dine resterende liv.'],
   ['Optog og bølger',enemyArt('b'),'En bølge kan være delt i to optog. Bølgens evner gælder for begge tilsammen. På Let, Mellem og Svær kommer kongen hver tiende bølge. Når du har vundet, kan du gå videre i frit spil.'],
@@ -40,7 +41,7 @@ const nameBreaks=s=>s.replace('Midsommerdanser','Midsommer&shy;danser').replace(
 const row=(id,name,image,note='',find='',skills=[],look='')=>({id:String(id),name,image,note,find,skills,look})
 function index(app){
   const book={
-    foes:visitors.map(id=>row(id,troops[id].name,enemyArt(id),app.met.has(id)?'✓ Mødt':'',profiles[id][1],[],profiles[id][0])),
+    foes:visitors.map(id=>row(id,troops[id].name,enemyArt(id),app.met.has(id)?'✓ Mødt':'',profiles[id].find,[],profiles[id].look)),
     towers:towers.map((t,i)=>row(i,t.name,towerArt(i),'',towerFor(app.game,i).role+' '+towerText(app.game,i).summary,towerEntries(app.game,i))),
     heroes:helte.map((person,i)=>row(i,person.navn,portrait(i),'',person.art+' '+powers[i].role,heroEntries(i))),
     sites:maps.map((m,i)=>row(i,m.name,`<span class="preview m${i}"></span>`,'',steder[i].kort.map(c=>c.titel).join(' '))),
@@ -71,24 +72,23 @@ function article(h,book,tab,entry,wave){
   const links=(label,section,keys)=>keys.length?`<h4>${label}</h4><div class="lex-links">${keys.map(key=>link(section,key)).join('')}</div>`:''
   const head=(subtitle,extra='',image=entry.image)=>`<div class="lex-head">${image}<div><small>${subtitle}</small><h3 tabindex="-1">${entry.name}</h3>${extra}</div></div>`
   if(tab==='foes'){
-    const [look,tip,counters,joke]=profiles[id],t=troops[id],{count,alive,hp,loss}=waveFacts(g,id,wave)
+    const {look,rule,detail,counters,joke}=profiles[id],t=troops[id],{count,alive,hp,loss}=waveFacts(g,id,wave)
     const speed=t.speed>=4?'Lynhurtig':t.speed>=2.6?'Hurtig':t.speed>=2?'Mellem':'Langsom'
     const line=lines[id][(wave-1+g.index)%lines[id].length]
     const figure=`<div class="lex-stage"><canvas width="288" height="288" aria-label="${entry.name} på banen. Træk for at dreje."></canvas>
       <button data-turn="-1" aria-label="Drej til venstre">${svg('restart')}</button><button data-turn="1" aria-label="Drej til højre">${svg('restart')}</button></div>`
-    const rule=tip.slice(0,tip.indexOf('.')+1)
     return head(entry.note||'Endnu ikke mødt',`<p>${look}</p><p class="lex-rule">${rule}</p>`,figure)+
       `<div class="lex-counters">${counters.map(i=>counter(g,i)).join('')}</div>
       ${audioButton(app.audio,'foe',`<em lang="sv">“${line}”</em>`)}`+
       `<div class="lex-stats"><span>Fart<b>${speed}</b></span><span>Liv ved passage<b>${loss}</b></span><span>Første bølge<b>${quickDebut[id]?'Hurtig '+quickDebut[id]+'<br>':''}Langt spil ${debut[id]}</b></span></div>
       ${hp.length?`<p class="lex-wave">Bølge ${wave} · ${count} i optoget${alive!=null?' · '+alive+' på vejen':''}<br>${hp.join(' eller ')} livspoint ved ankomst${hp.length>1?' · forstærket fortrop':''}</p>`:''}
-      <p>${tip.slice(rule.length)}</p>`+aside(joke)+
+      <p>${detail}</p>`+aside(joke)+
       (id==='f'||id==='b'?links('Se også','foes',['r']):'')
   }
   if(tab==='towers'){
     const t=towerFor(g,i),s=towerSkill(g,i),card=towerText(g,i)
     const missed=isAttack(i)?visitors.filter(key=>!canHit(i,{type:key})):[]
-    const hits=visitors.filter(key=>profiles[key][2].includes(i))
+    const hits=visitors.filter(key=>profiles[key].counters.includes(i))
     const special=i===11?`<p>Fire hurtige kast kan tage ${4*g.specs(i).hit} livspoint på under ét sekund. En Pølsevogn kan holde flokken tilbage, mens bageren arbejder.</p>`:''
     return head(g.price(i)+' guld · '+t.role)+highlight(entry.match)+`<p>${card.summary}</p><p>${t.origin}</p>`+aside(card.joke)+text('God placering',card.tip)+special+
       text('Niveau 2 · '+g.specs(i).upgrade+' guld',s.second)+text('Niveau 3 · vælg én for '+g.specs(i,2).upgrade+' guld',finalRankText(g,i))+
@@ -100,8 +100,8 @@ function article(h,book,tab,entry,wave){
     const hero=helte[i],power=powers[i],s=heroSkills[i],card=heroText(i)
     return head(hero.art+' · '+hero.tid,audioButton(app.audio,'hero','Hør kampråb'))+highlight(entry.match)+
       text('Automatisk puls',pulseText(i))+text(power.name+' · '+powerScope[i],power.describe(0)+' Tryk på den blå knap én gang pr. bølge.')+
-      text('God timing',card.tip)+aside(card.joke)+text('Niveau 2 · '+s.passive,'Ved 3 erfaring. '+s.passiveDesc+' '+pulseText(i,2))+text('Blå knap · '+power.name,power.describe(1))+
-      text('Niveau 3 · '+s.burst,'Ved 7 erfaring. '+s.burstDesc+' Tryk én gang pr. bølge. '+pulseText(i,3))+text('Blå knap · '+power.name,power.describe(2))+
+      text('God timing',card.tip)+aside(card.joke)+text('Niveau 2 · '+s.passive,`Ved ${bonusXP} erfaring. `+s.passiveDesc+' '+pulseText(i,2))+text('Blå knap · '+power.name,power.describe(1))+
+      text('Niveau 3 · '+s.burst,`Ved ${burstXP} erfaring. `+s.burstDesc+' Tryk én gang pr. bølge. '+pulseText(i,3))+text('Blå knap · '+power.name,power.describe(2))+
       text('Historien bag helten',hero.tekst)+source(hero)+links('Spilleregler','rules',[5])
   }
   if(tab==='sites'){

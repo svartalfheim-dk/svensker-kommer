@@ -1,3 +1,4 @@
+import {exceptions} from './modtraek.js'
 import {troops,isAttack} from './game.js'
 import {debut,canHit} from './felttog.js'
 
@@ -6,19 +7,19 @@ export const advice={
   r:'Løber fra de andre. Vælg Hurtigst, eller brems med Snedronningen.',
   v:'Har mange liv. Alle angreb gør fuld skade. Hold Solvognen på samme mål.',
   h:'Hurtig og sej. Dæk et langt vejstykke, eller brems med Snedronningen.',
-  b:'Kongen går forbi Pølsevognen og står fast i møllens vind. Brug Solvognen eller Holgers Kæmpeskridt.',
-  k:'Livgarden rammer ikke. Brug Tivolikanonen eller Ørsteds lyn.',
-  c:'Tivolikanonen rammer ikke. Brug Livgarden eller Solvognen.',
-  m:'Ørsteds lyn rammer ikke. Brug Livgarden eller Tivolikanonen.',
-  i:'Snedronningen kan hverken ramme eller bremse. Prøv Dybbøl Mølle eller Pølsevognen.',
-  l:'Solvognen og Grisetåodde Fyr rammer ikke. Brug Ørsteds lyn eller Livgarden.',
+  b:exceptions.b.rule+' Brug Solvognen eller Holgers Kæmpeskridt.',
+  k:exceptions.k.rule+' Brug Tivolikanonen eller Ørsteds lyn.',
+  c:exceptions.c.rule+' Brug Livgarden eller Solvognen.',
+  m:exceptions.m.rule+' Brug Livgarden eller Tivolikanonen.',
+  i:exceptions.i.rule+' Prøv Dybbøl Mølle eller Pølsevognen.',
+  l:exceptions.l.rule+' Brug Ørsteds lyn eller Livgarden.',
   f:'Når pakken åbner, kommer to Fikaløbere. Stil Livgarden eller en mølle ved sidste sving.'
 }
 
 const firstVisit=Object.keys(debut).filter(id=>debut[id]>=5)
 const welcome={
   b:'Kongen kalder fire løbere ved halvt liv. Gem en evne til dem.',
-  i:'Frost virker ikke. Prøv møllen eller Pølsevognen.',
+  i:exceptions.i.rule+' Prøv møllen eller Pølsevognen.',
   f:'Pakken gemmer to Fikaløbere. Dæk sidste sving.'
 }
 

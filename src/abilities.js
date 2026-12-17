@@ -1,3 +1,4 @@
+import {training} from './training.js'
 import {heroSkills,canAim,targets,towerFor,attackRate} from './game.js'
 import {skillTargets,towerSkill} from './evner.js'
 import {trayLimit,bakeSeconds,initialPastries} from './nye-forsvar.js'
@@ -13,7 +14,7 @@ const close=`<button id="unpick" aria-label="Luk">${svg('close')}</button>`
 const action=(id,label,used)=>`<button id="${id}" class="magic" ${used?'disabled':''}>${svg('star')} ${used?'Brugt i denne bølge':label}</button>`
 
 function heroPanel(g,p){
-  const rank=g.heroRank,s=heroSkills[g.hero],ready=g.state==='ready',next=rank===1?3:7
+  const rank=g.heroRank,s=heroSkills[g.hero],ready=g.state==='ready',{next}=training(g.heroXP)
   const local=skillTargets(g,-1).length
   const count=g.hero===7?Math.min(5,local):local
   const enemyCount=g.enemies.filter(e=>e.hp>0).length

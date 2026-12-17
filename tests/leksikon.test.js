@@ -28,7 +28,7 @@ function start(id,stage=0){
 test('Alle svenske opslag har sande modtræk, første bølge og samme livspoint som i kampen',()=>{
   assert.deepEqual(new Set(visitors),new Set(Object.keys(troops)))
   for(const id of visitors){
-    const [look,tip,counters,joke]=profiles[id]
+    const {look,find:tip,counters,joke}=profiles[id]
     assert.ok(look&&tip&&joke&&counters.length>=2)
     for(const tower of counters)assert.ok(canHit(tower,{type:id}))
     for(const mode of ['quick','hard']){

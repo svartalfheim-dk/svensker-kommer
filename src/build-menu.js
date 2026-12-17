@@ -100,8 +100,8 @@ export function explainCard(h){
     let info=isAttack(i)?'Rækkevidde '+range+' · Skade '+stats.hit:'Radius '+range+' · Støtte'
     if(i===5){
       const rounds=Math.max(0,g.waveCount-g.wave-(g.state==='running'?1:0))
-      info=g.long&&g.pads.some(q=>q.tower?.type===5)?'Du har allerede bygget Den Kgl. Mønt.':
-        g.endless?'Frit spil · '+stats.income+' guld pr. hel bølge':rounds*stats.income+' guld inden finalen på niveau 1'
+      info=g.quote(i).reason||(
+        g.endless?'Frit spil · '+stats.income+' guld pr. hel bølge':rounds*stats.income+' guld inden finalen på niveau 1')
     }
     const {summary,joke}=towerText(g,i)
     tip.innerHTML=`<strong>${t.name}</strong>${summary}<small>${info}</small><em>${joke}</em>`

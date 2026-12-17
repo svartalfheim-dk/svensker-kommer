@@ -1,3 +1,4 @@
+import {bonusXP,burstXP} from './training.js'
 import {helte} from './helte.js'
 import {maps,powers,heroSkills,trainingCost} from './game.js'
 import {tour,numberFor} from './tour.js'
@@ -66,12 +67,12 @@ export class Collection{
             <p><b>${p.name}</b> ${powerScope[n]}. ${p.describe(rank-1)}</p>
             <div class="puls"><small>Automatisk puls · Niveau ${rank}</small><p>${pulseText(n,rank)}</p></div>
             <p class="hero-advice">${tip}</p></section>
-          <section hidden><small>2 · Fast bonus ved 3 erfaring</small>
+          <section hidden><small>2 · Fast bonus ved ${bonusXP} erfaring</small>
             <p><b>${s.passive}</b> ${s.passiveDesc}</p>
             <p class="hero-advice">+1 erfaring pr. bølge. Træn mellem bølgerne for højst ${trainingCost(0)} guld.</p></section>
-          <section hidden><small>3 · Områdeevne ved 7 erfaring</small>
+          <section hidden><small>3 · Områdeevne ved ${burstXP} erfaring</small>
             <p><b>${s.burst}</b> ${s.burstDesc} Én gang pr. bølge.</p>
-            <p class="hero-advice">+1 erfaring pr. bølge. Træn fra niveau 2 for højst ${trainingCost(3)} guld.</p></section>
+            <p class="hero-advice">+1 erfaring pr. bølge. Træn fra niveau 2 for højst ${trainingCost(bonusXP)} guld.</p></section>
           <section hidden><small>${h.art} · ${h.tid}</small>
             <p>${h.tekst}</p>${source(h.url,h.kilde)}<p class="hero-joke">${joke}</p></section>
           <section hidden><small>Automatisk puls · Niveau ${rank}</small>

@@ -1,15 +1,15 @@
+import {bonusXP,burstXP} from './training.js'
 import {heroSkills,powers,towerFor,trainingCost} from './game.js'
 import {towerSkill} from './evner.js'
 import {powerScope} from './forklaring.js'
-import {missionBuildBlock} from './missioner.js'
 
 // Brug kampens egne navne, priser og varianter. Søgning hører til hele bogen.
 export function heroEntries(i){
   const s=heroSkills[i],p=powers[i]
   return [
     {name:p.name,level:1,kind:'Blå knap',desc:powerScope[i]+'. '+p.describe(0),how:'Fra start · én gang pr. bølge.'},
-    {name:s.passive,level:2,kind:'Fast bonus',desc:s.passiveDesc,how:`Ved 3 erfaring · +1 pr. bølge. Træn mellem bølgerne for højst ${trainingCost(0)} guld.`},
-    {name:s.burst,level:3,kind:'Områdeevne',desc:s.burstDesc,how:`Ved 7 erfaring · +1 pr. bølge. Træn mellem bølgerne fra nul for ${trainingCost(0)} + ${trainingCost(3)} guld. Ét tryk pr. bølge.`}
+    {name:s.passive,level:2,kind:'Fast bonus',desc:s.passiveDesc,how:`Ved ${bonusXP} erfaring · +1 pr. bølge. Træn mellem bølgerne for højst ${trainingCost(0)} guld.`},
+    {name:s.burst,level:3,kind:'Områdeevne',desc:s.burstDesc,how:`Ved ${burstXP} erfaring · +1 pr. bølge. Træn mellem bølgerne fra nul for ${trainingCost(0)} + ${trainingCost(bonusXP)} guld. Ét tryk pr. bølge.`}
   ]
 }
 export function towerEntries(g,i){
@@ -21,10 +21,7 @@ export function towerEntries(g,i){
   ]
 }
 export function buildAdvice(g,type){
-  const price=g.price(type)
-  const reason=g.trip&&!g.trip.types.includes(type)?'Uden for holdet':missionBuildBlock(g,type)
-  const missing=Math.max(0,price-g.coins)
-  return {price,reason,missing}
+  return g.quote(type)
 }
 
 const clean=s=>s.toLowerCase().trim().replace(/\s+/g,' ')

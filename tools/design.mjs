@@ -55,6 +55,7 @@ try{
     await run(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))))
   }
 
+  const original=await run(()=>app.game.hero)
   await tap('#hero')
   await tap('[data-person="1"]')
   await tap('[data-detail="1"]')
@@ -62,6 +63,9 @@ try{
   assert.equal(await page.locator('[data-detail="1"]').getAttribute('aria-pressed'),'true')
   await tap('[data-person="1"]')
   await tap('[data-detail="0"]')
+  assert.equal(await run(()=>app.game.hero),original)
+  const pick=await run(visible,'[data-pick="1"]')
+  assert.equal(typeof pick,'object','PDD:hidden-pick '+JSON.stringify(pick))
   await shot('bohr-uden-rul')
   await size(390,844)
   await tap('[data-pick="1"]')
@@ -117,7 +121,7 @@ try{
   assert.equal(await run(()=>app.game.hero),1)
   console.log('Valg, drejning, placeringstilstand, to opslag og rejse med Bohr OK')
 
-  const sizes=[[844,390],[390,844],[320,568],[568,320],[568,250],[860,387],[1024,768],[1280,720]]
+  const sizes=process.argv.includes('--one-size')?[[844,390]]:[[844,390],[390,844],[320,568],[568,320],[568,250],[860,387],[1024,768],[1280,720]]
   for(const [width,height] of sizes){
     const label=width+'×'+height
     await size(width,height)
@@ -170,8 +174,11 @@ try{
       app.hud.refresh()
     })
     await check('#wave-guide button')
+    assert.match(await page.locator('#wave-guide button').textContent(),/Frost virker ikke\./)
     await run(()=>document.querySelector('#wave-guide button').click())
     await check('.lex-rule','[data-ref="towers:8"]','[data-ref="towers:10"]','[data-back]')
+    assert.equal(await page.locator('.lex-rule').textContent(),'Frost virker ikke.','PDD:false-tip')
+    assert.equal(await page.locator('.lex-head h3').textContent(),'Vasaløber')
     assert.match(await page.locator('.lex-wave').innerText(),/Bølge 7/)
     assert.match(await page.locator('.lex-counters').innerText(),/125 guld · Mangler 50[\s\S]*75 guld · Du har råd/)
     if(width===844)await shot('vasaloeber-uden-rul')
@@ -183,6 +190,33 @@ try{
     await run(()=>app.hud.close())
     console.log(label,issues.length===start?'OK':issues.slice(start))
   }
+  // Et eftersyn giver tænketid. Et besøg på vejen gør ikke.
+  await size(844,390)
+  const paused=await run(async()=>{
+    app.hud.close()
+    app.load(0,true)
+    const g=app.game
+    g.placeHero(2)
+    g.start()
+    document.querySelector('#build-toggle').click()
+    const before=g.spent
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())))
+    const menu=app.stopped&&app.hud.deckOpen&&g.spent===before
+    app.hud.cancel()
+    app.hud.select(2)
+    const inspect=app.stopped&&app.hud.inspecting
+    app.hud.cancel()
+    app.street.pick()
+    const p=app.view.project(-12,0,7)
+    app.street.drop(p.x,p.y)
+    return {menu,inspect,looking:app.street.looking,stopped:app.stopped,time:g.spent}
+  })
+  assert.ok(paused.menu&&paused.inspect&&paused.looking,JSON.stringify(paused))
+  assert.equal(paused.stopped,false,'PDD:freeze-street')
+  await page.waitForFunction(t=>app.game.spent>t&&app.game.enemies.length,paused.time)
+  await run(()=>app.street.exit())
+  console.log('Byggeri og eftersyn på pause, kamp i Gadeblik OK')
+
   assert.deepEqual(issues,[])
 }finally{
   await browser.close()

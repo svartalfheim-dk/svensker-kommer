@@ -1,3 +1,6 @@
+import {training} from './training.js'
+import {windMoves} from './modtraek.js'
+export {trainingCost} from './training.js'
 import {modes,visitors,canHit,debut,longPlan,visitorStats,longBonus} from './felttog.js'
 import {newTowers,newHits,onNewHit,tickBaker,resetBaker} from './nye-forsvar.js'
 import {parade,prepareMarch,marchTick,summon} from './procession.js'
@@ -163,10 +166,6 @@ export function arrivalStats(g,type,fragment=false){
   return {stats,hp}
 }
 
-export function trainingCost(xp){
-  return xp<3?(3-xp)*40:xp<7?(7-xp)*55:0
-}
-
 export class Game {
   constructor(index=0,onEvent=()=>{},mode='quick'){
     this.mode=mode
@@ -187,10 +186,10 @@ export class Game {
     if(this.long&&type===5)Object.assign(t,longMint,{income:5*t.tier})
     return t
   }
-  get heroRank(){return this.heroXP>=7?3:this.heroXP>=3?2:1}
+  get heroRank(){return training(this.heroXP).rank}
   get heroRadius(){return this.heroRangeAt(this.heroPad)}
   heroRangeAt(i){return (6.2+.5*(this.heroRank-1))*(this.pads[i]?.y>0?1.25:1)}
-  get trainCost(){return trainingCost(this.heroXP)}
+  get trainCost(){return training(this.heroXP).cost}
   site(x,z,type){return groundSite(this,x,z,type)}
   locate(site,type){return locateGround(this,site,type)}
   placeHero(i){
@@ -204,10 +203,10 @@ export class Game {
     return true
   }
   trainHero(){
-    const p=this.pads[this.heroPad],cost=this.trainCost
+    const p=this.pads[this.heroPad],{cost,next}=training(this.heroXP)
     if(this.state!=='ready'||!p||!cost||this.coins<cost)return false
     this.coins-=cost
-    this.heroXP=this.heroRank===1?3:7
+    this.heroXP=next
     this.syncSupport()
     this.event('trainHero',{hero:this.hero,p,rank:this.heroRank})
     return true
@@ -264,6 +263,15 @@ export class Game {
     return ''
   }
   price(type){return towers[type].cost-(isAttack(type)?this.discount:0)}
+  quote(type){
+    if(!Number.isInteger(type)||!towers[type])return {price:0,missing:0,reason:'Ukendt forsvar.'}
+    const price=this.price(type),missing=Math.max(0,price-this.coins)
+    const reason=this.trip&&!this.trip.types.includes(type)?'Uden for holdet':missionBuildBlock(this,type)
+    if(!reason&&this.long&&type===5&&this.pads.some(p=>p.tower?.type===5)){
+      return {price,missing,built:true,reason:'Du kan kun have én mønt i et langt spil.'}
+    }
+    return {price,missing,reason}
+  }
   get customWaves(){return !!this.trip?.id&&this.trip.id!=='kbh'}
   planFor(wave){
     if(this.customWaves)return missionPlan(this.trip,wave)
@@ -311,14 +319,11 @@ export class Game {
     this.syncSupport()
   }
   build(i,type){
-    this.buildBlock=missionBuildBlock(this,type)
-    if(this.buildBlock)return false
-    if(this.trip&&!this.trip.types.includes(type))return false
-    if(this.long&&type===5&&this.pads.some(q=>q.tower?.type===5))return false
-    if(this.done||!Number.isInteger(type)||!towers[type]||this.coins<this.price(type))return false
+    const {price:cost,reason,missing}=this.quote(type)
+    this.buildBlock=reason
+    if(this.done||reason||missing)return false
     const p=claimPad(this,i,type)
     if(!p)return false
-    const cost=this.price(type)
     this.coins-=cost
     if(isAttack(type))this.discount=0
     p.tower=makeTower(this,p,type,1)
@@ -515,7 +520,7 @@ export class Game {
       if(a.type===7&&(!e.mark||t.rune>=e.rune)){
         e.mark=3;e.rune=t.rune
       }
-      if(a.type===8&&e.type!=='b'&&e.gust<=0){
+      if(a.type===8&&windMoves(e)&&e.gust<=0){
         // Kort læ efter hvert pust forhindrer, at en række møller låser ruten.
         e.gust=2.1
         e.push=Math.max(e.push,Math.min(e.d,t.tier===3?1.85:1.2))

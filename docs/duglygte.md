@@ -66,7 +66,7 @@ if(t.type===12){
 
 Ved fem gæster A B C D E rammer niveau 1 A og E. Dobbelt lys rammer A B D E. Ved tre gæster rammer Dobbelt lys A B C én gang hver. Et tomt felt udløser intet. Spillet beregner skade og bonusser centralt efter målvalget. Trækker du også liv fra inde i `newHits`, får gæsten dobbelt skade.
 
-[Immunitet](../src/felttog.js) står i `blocked`. Udvid `l:[6,9]` til `l:[6,9,12]`. Både angrebet og `skillTargets` filtrerer gennem `canHit`. Opdatér [bølgevarslet](../src/wave-guide.js) og [fjendens opslag](../src/svenskere.js), så spilleren kan forudse undtagelsen og få et brugbart råd.
+[Immunitet](../src/modtraek.js) står i `exceptions`. Udvid listen for `l` fra `[6,9]` til `[6,9,12]`, og tilføj Duglygten til forklaringen i `rule`. Både angrebet og `skillTargets` filtrerer gennem [canHit](../src/felttog.js). Bølgevarslet, tårnets kort og fjendens opslag læser nu samme undtagelse. Følg [målreglen og opslaget i grafen](../gdd/README.md), og prøv både et lovligt mål og en Luciabærer.
 
 ### 3. Gør opgraderingen til en beslutning
 

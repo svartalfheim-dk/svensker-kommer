@@ -54,7 +54,12 @@ function indexFor(g,site){
 export function locateGround(g,site,type){
   g.pendingSite=null
   if(!site||site.ok===false||site.y!==0||g.done||!footprint(type))return -1
-  if(type===-1?g.state!=='ready':g.coins<g.price(type))return -1
+  if(type===-1){
+    if(g.state!=='ready')return -1
+  }else{
+    const {reason,missing}=g.quote(type)
+    if(reason||missing)return -1
+  }
   const fresh=groundSite(g,site.x,site.z,type)
   if(!fresh.ok)return -1
   const i=indexFor(g,fresh)
