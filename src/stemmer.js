@@ -1,3 +1,4 @@
+import {heroClip} from './helteregler.js'
 // Små, selvstændige mp3-klip i én pakke. Højst 12 af dem ligger udpakket
 // ad gangen. Kun taleboblernes tekst og heltenes nummer bruges som nøgle.
 export class Speech{
@@ -31,11 +32,11 @@ export class Speech{
     if(type==='quip')return this.say(data.text,false,data.actor.x,data.reply)
     if(data?.repeat)return
     const h=data?.hero
-    if(type==='placeHero')this.say('hero'+h+'-0',true)
-    if(type==='burst')this.say('hero'+h+'-3',true)
+    if(type==='placeHero')this.say(heroClip(h,0),true)
+    if(type==='burst')this.say(heroClip(h,3),true)
     if(type==='buff'){
       this.alternate[h]=!this.alternate[h]
-      this.say('hero'+h+(this.alternate[h]?'-1':'-2'),true)
+      this.say(heroClip(h,this.alternate[h]?1:2),true)
     }
   }
   async say(id,hero,x=0,reply=false){

@@ -12,7 +12,8 @@ import {journeyState,validJourney,loadRound,roundState} from '../src/progress.js
 const longGame=()=>new Game(0,undefined,'easy')
 test('action.place',()=>{
   const g=longGame(),before=roundState(g)
-  const site=g.site(0,18,-1)
+  const site=g.site(.17,18.3,-1)
+  assert.deepEqual([site.x,site.z],[0,18.5])
   assert.ok(site.ok&&site.i===-1)
   const i=g.locate(site,-1)
   assert.deepEqual(roundState(g),before)
@@ -62,12 +63,12 @@ test('action.level',()=>{
 test('action.train',()=>{
   const g=longGame()
   assert.ok(g.placeHero(0))
-  g.heroXP=2
-  g.coins=39
+  g.heroXP=1
+  g.coins=79
   assert.equal(g.trainHero(),false)
-  assert.deepEqual([g.heroXP,g.coins],[2,39])
-  g.coins=400
-  for(const [cost,xp,rank,left] of [[40,3,2,360],[220,7,3,140]]){
+  assert.deepEqual([g.heroXP,g.coins],[1,79])
+  for(const [cost,xp,rank,left] of [[80,3,2,0],[220,7,3,140]]){
+    g.coins=cost+left
     assert.equal(g.trainCost,cost)
     assert.ok(g.trainHero())
     assert.deepEqual([g.heroXP,g.heroRank,g.coins],[xp,rank,left])
@@ -141,11 +142,12 @@ test('action.wave',()=>{
 })
 
 test('action.restore',()=>{
-  const g=longGame()
+  const g=new Game()
   g.hero=1
   g.wave=6
   assert.ok(g.placeHero(g.locate(g.site(0,18,-1),-1)))
   assert.ok(g.trainHero())
+  assert.ok(g.placeHero(g.locate(g.site(-3,18,-1),-1)))
   assert.ok(g.build(g.locate(g.site(6,18,0),0),0))
   const saved=roundState(g)
   assert.deepEqual(roundState(loadRound(0,saved)),saved)

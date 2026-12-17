@@ -1,4 +1,4 @@
-import {bonusXP,burstXP} from './training.js'
+import {bonusXP,burstXP} from './helteregler.js'
 import './rejser.css'
 import {openLexicon} from './leksikon.js'
 import {quizToggle,wireQuizToggle} from './quiz-toggle.js'

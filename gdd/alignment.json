@@ -202,7 +202,8 @@
       "id": "code.guests",
       "targets": [
         "action.guests",
-        "component.guests"
+        "component.guests",
+        "action.guide"
       ],
       "selectors": [
         {
@@ -217,7 +218,8 @@
       "id": "code.roster",
       "targets": [
         "action.roster",
-        "component.denmark"
+        "component.denmark",
+        "action.guide"
       ],
       "selectors": [
         {
@@ -368,6 +370,62 @@
           "symbol": {
             "file": "src/placement.js",
             "label": "groundSite()"
+          }
+        }
+      ]
+    },
+    {
+      "id": "code.guests.immune",
+      "targets": [
+        "action.guests"
+      ],
+      "selectors": [
+        {
+          "symbol": {
+            "file": "src/modtraek.js",
+            "label": "immuneTo()"
+          }
+        }
+      ]
+    },
+    {
+      "id": "code.roster.clip",
+      "targets": [
+        "action.roster"
+      ],
+      "selectors": [
+        {
+          "symbol": {
+            "file": "src/helteregler.js",
+            "label": "heroClip()"
+          }
+        }
+      ]
+    },
+    {
+      "id": "code.roster.step",
+      "targets": [
+        "action.roster"
+      ],
+      "selectors": [
+        {
+          "symbol": {
+            "file": "src/helteregler.js",
+            "label": "heroStep()"
+          }
+        }
+      ]
+    },
+    {
+      "id": "code.level.price",
+      "targets": [
+        "action.level"
+      ],
+      "selectors": [
+        {
+          "symbol": {
+            "file": "src/training.js",
+            "label": "trainingCost()"
           }
         }
       ]

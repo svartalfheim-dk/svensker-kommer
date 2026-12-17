@@ -11,7 +11,9 @@
     "android:apk": "npm run android:sync && cd android && ./gradlew :app:assembleRelease",
     "test": "node --test tests/*.test.js",
     "test:design": "node tools/design.mjs",
-    "check": "npm test && npm run test:design && npm run build"
+    "check": "npm run gdd && npm test && npm run test:design && npm run build",
+    "gdd": "node tools/gdd.mjs",
+    "pdd": "node tools/pdd.mjs"
   },
   "dependencies": {
     "@capacitor/android": "9.2.0",
@@ -26,6 +28,7 @@
     "three": "^0.180.0"
   },
   "devDependencies": {
-    "@capacitor/cli": "9.2.0"
+    "@capacitor/cli": "9.2.0",
+    "acorn": "8.19.2"
   }
 }

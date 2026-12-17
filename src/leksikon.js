@@ -1,4 +1,4 @@
-import {bonusXP,burstXP} from './training.js'
+import {bonusXP,burstXP} from './helteregler.js'
 import './leksikon.css'
 import {heroEntries,towerEntries,lookup,buildAdvice} from './opslag.js'
 import {maps,towers,troops,powers,heroSkills,towerFor,canAim,isAttack} from './game.js'

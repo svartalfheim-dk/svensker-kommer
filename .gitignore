@@ -9,3 +9,5 @@ dist-android/
 *.p12
 
 .codex-attachments/
+
+.gdd-runs/

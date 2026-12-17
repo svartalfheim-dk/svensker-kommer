@@ -8,6 +8,10 @@ export const exceptions={
   b:{immune:[10],windproof:true,rule:'Kongen går forbi Pølsevognen og står fast i møllens vind.',warning:'Kong Kanel går forbi.'}
 }
 
+export function immuneTo(id,type){
+  return exceptions[id]?.immune.includes(type)??false
+}
+
 export const windMoves=e=>!exceptions[e.type]?.windproof
 
 export function warnings(type){

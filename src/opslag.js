@@ -1,5 +1,6 @@
-import {bonusXP,burstXP} from './training.js'
-import {heroSkills,powers,towerFor,trainingCost} from './game.js'
+import {bonusXP,burstXP} from './helteregler.js'
+import {heroSkills,powers,towerFor} from './game.js'
+import {trainingCost} from './training.js'
 import {towerSkill} from './evner.js'
 import {powerScope} from './forklaring.js'
 

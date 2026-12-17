@@ -38,8 +38,8 @@ Alle bølger bruger tegn som nøgler. `s` er Blåfrakke, `r` Fikaløber, `h` Dal
 // visitors i felttog.js
 p:{name:'Spejlbille',hp:110,speed:2.6,bounty:5,cost:2}
 
-// blocked i felttog.js
-p:[6,9,12]
+// exceptions i modtraek.js i kopien med Duglygten
+p:{immune:[6,9,12],rule:'Går fri af lys.',warning:'Spejlbiller går fri.'}
 ```
 
 1. **Regel.** `hp` er udgangspunktet før banens og bølgens skalering. `speed` er fart langs ruten. `bounty` giver guld ved nederlag for gæsten. `cost` er tabte liv ved passage, før eventuelle skjolde. Følg `arrivalStats` og `visitorStats` til de tal, der faktisk vises.

@@ -1,4 +1,4 @@
-import {bonusXP,burstXP} from './training.js'
+import {bonusXP,burstXP} from './helteregler.js'
 import './style.css'
 import {towerKeys} from './game.js'
 import {modes} from './felttog.js'

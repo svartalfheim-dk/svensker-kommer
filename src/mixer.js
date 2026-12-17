@@ -1,3 +1,4 @@
+import {heroClip} from './helteregler.js'
 import {svg} from './icons.js'
 
 const slider=(audio,key,label)=>`<label>${label}
@@ -46,7 +47,7 @@ export function wireMixer(h,modal){
     }
     input.onchange=()=>{
       if(input.dataset.volume==='effects')audio.emit('income',{x:0})
-      if(input.dataset.volume==='speech')audio.speech?.say('hero'+h.g.hero+'-0',true)
+      if(input.dataset.volume==='speech')audio.speech?.say(heroClip(h.g.hero,0),true)
     }
   }
   sync()

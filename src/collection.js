@@ -1,6 +1,7 @@
-import {bonusXP,burstXP} from './training.js'
+import {bonusXP,burstXP,heroClip} from './helteregler.js'
 import {helte} from './helte.js'
-import {maps,powers,heroSkills,trainingCost} from './game.js'
+import {maps,powers,heroSkills} from './game.js'
+import {trainingCost} from './training.js'
 import {tour,numberFor} from './tour.js'
 import {steder} from './steder.js'
 import {svg} from './icons.js'
@@ -15,7 +16,7 @@ export function hearHero(audio,hero,button){
   const n=Number(button.dataset.take||0)%4+1
   button.dataset.take=n
   button.innerHTML=svg('sound')+' Hør kampråb · '+n+'/4'
-  audio.previewSpeech('hero'+hero+'-'+(n%4))
+  audio.previewSpeech(heroClip(hero,n%4))
 }
 const source=(url,name)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${name} <span aria-hidden="true">↗</span></a>`
 const places=[
